@@ -5,7 +5,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 ## Alcance
 
 - HU03 Recibir y leer los pedidos en la oficina: 2 funcionalidades, 7 criterios.
-- HU04 Decidir y gestionar la atención de cada ítem: 8 funcionalidades, 36 criterios.
+- HU04 Decidir y gestionar la atención de cada ítem: 7 funcionalidades vigentes y 34 criterios (CU-04.7 retirada el 17/12/2026).
 - Requerimientos: RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF23. RF22 (monto de lo comprado) y CU-04.7 están retirados: no se programan.
 - Nada fuera de esta lista se programa aquí. Si una funcionalidad necesita algo de otro módulo, se usa lo que ese módulo expone.
 

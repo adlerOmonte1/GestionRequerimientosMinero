@@ -46,7 +46,7 @@ El script comprueba:
 | Criterios | El total de CA coincide con las cifras de control |
 | Secuencias | Cada CU tiene su diagrama y este cita todos sus CA |
 | Actividad | Cada módulo tiene `diagramas/actividad.md` |
-| RF | Los 54 RF existen una sola vez, están en `requerimientos-funcionales.md` y los cita al menos un caso de uso |
+| RF | Los RF existen una sola vez (los retirados se marcan con `| Estado | Retirado |`), están en `requerimientos-funcionales.md` y los cita al menos un caso de uso |
 | Generados | `casos-de-uso.md` y `entidad-relacion.md` están al día con su origen |
 | Skills | Cabecera, secciones obligatorias y rutas citadas existentes |
 | AGENTS.md | Las rutas que cita existen |
