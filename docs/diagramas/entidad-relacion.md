@@ -1,14 +1,14 @@
 # Diagrama entidad-relación del sistema
 
-> Generado por `scripts/docs/generar_er.py` desde `docs/arquitectura/base-de-datos/scripts-sql/` (01_tablas_publicas_desarrollo.sql, 02_tablas.sql). No se edita a mano: se cambia el SQL o las migraciones y se vuelve a generar.
+> Generado por `scripts/docs/generar_er.py` desde `docs/arquitectura/base-de-datos/scripts-sql/` (02_tablas.sql). No se edita a mano: se cambia el SQL o las migraciones y se vuelve a generar.
 
-Es el único diagrama de clases de datos del sistema: 30 tablas y 58 llaves foráneas. Las tablas `usuario` y `rol` son de la base de la tesis (esquema `public`, solo lectura); el resto está en el esquema `pedidos`. Las clases del código (modelos de Django) deben coincidir con este diagrama; las demás clases (servicios, vistas) pueden cambiar sin tocarlo.
+Es el único diagrama de clases de datos del sistema: 29 tablas y 57 llaves foráneas. Todas las tablas son propias del sistema y están en el esquema `pedidos`; `usuario` y `rol` usan los mismos campos que el sistema de ingresos de mineral para una integración futura (RNF17, ADR-18). Las clases del código (modelos de Django) deben coincidir con este diagrama; las demás clases (servicios, vistas) pueden cambiar sin tocarlo.
 
 Notación: `||` uno obligatorio, `|o` cero o uno, `o{` cero o muchos. La etiqueta de cada relación es la columna FK.
 
 | Grupo | Tablas |
 |---|---|
-| Cuentas (tesis) y perfiles | `usuario`, `rol`, `usuario_perfil`, `suscripcion_push` |
+| Usuarios y perfiles | `rol`, `usuario`, `suscripcion_push` |
 | Catálogos | `unidad_medida`, `categoria_item`, `item_catalogo`, `motivo_no_envio`, `frente_area`, `tipo_equipo`, `tipo_vehiculo`, `taller_externo`, `parametro_sistema`, `chofer`, `vehiculo` |
 | Pedidos y atención | `pedido`, `pedido_lectura`, `historial_estado_pedido`, `pedido_item`, `consulta_item`, `asignacion_item`, `historial_estado_item` |
 | Despachos y recepción | `despacho`, `despacho_detalle` |
@@ -23,22 +23,20 @@ erDiagram
     }
     usuario {
         bigint id PK
-        varchar nombre_usuario UK
-        varchar correo UK
+        varchar password
+        timestamptz last_login
+        boolean is_superuser
+        varchar username UK
         varchar nombres
         varchar apellidos
-        varchar clave
-        boolean activo
         bigint rol_id FK
-    }
-    usuario_perfil {
-        bigint id PK
-        bigint usuario_id FK, UK
-        varchar perfil
         varchar cargo
-        boolean activo
-        timestamptz fecha_creacion
-        timestamptz fecha_actualizacion
+        boolean is_active
+        boolean is_staff
+        timestamptz date_joined
+        smallint intentos_fallidos
+        timestamptz bloqueado_hasta
+        boolean debe_cambiar_clave
     }
     suscripcion_push {
         bigint id PK
@@ -200,7 +198,6 @@ erDiagram
         date fecha_prevista
         timestamptz fecha_hora_compra
         varchar proveedor
-        numeric monto_compra
         text motivo_anulacion
         timestamptz fecha_anulacion
         bigint usuario_anulacion_id FK
@@ -348,8 +345,7 @@ erDiagram
         smallint anio
         integer ultimo_valor
     }
-    rol |o--o{ usuario : "rol_id"
-    usuario ||--|o usuario_perfil : "usuario_id"
+    rol ||--o{ usuario : "rol_id"
     usuario ||--o{ suscripcion_push : "usuario_id"
     unidad_medida |o--o{ item_catalogo : "unidad_medida_id"
     categoria_item |o--o{ item_catalogo : "categoria_item_id"

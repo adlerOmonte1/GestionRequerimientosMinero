@@ -6,7 +6,7 @@
 -- Ejecutar con psql y ON_ERROR_STOP=1.
 -- =====================================================================
 
--- Ejecutar una sola vez, con un usuario administrador, conectado a la base que ya usa la tesis LogisticaMinera.
+-- Ejecutar una sola vez, con un usuario administrador, conectado a la base del sistema.
 -- Las contraseñas se pasan como variables de psql, nunca se escriben en el script:
 --   psql -v ON_ERROR_STOP=1 -v clave_propietario='...' -v clave_app='...' -d <base> -f 00_esquema_y_roles.sql
 -- pedidos_propietario: dueño del esquema; lo usa el despliegue para aplicar las migraciones de Django.
@@ -16,7 +16,7 @@ CREATE ROLE pedidos_propietario LOGIN PASSWORD :'clave_propietario';
 CREATE ROLE pedidos_app LOGIN PASSWORD :'clave_app';
 
 CREATE SCHEMA IF NOT EXISTS pedidos AUTHORIZATION pedidos_propietario;
-COMMENT ON SCHEMA pedidos IS 'Sistema web de gestión de requerimientos mina–oficina. Las tablas de la tesis siguen en public.';
+COMMENT ON SCHEMA pedidos IS 'Sistema web de gestión de requerimientos mina–oficina. public solo guarda las extensiones unaccent y pg_trgm.';
 
 -- Extensiones de confianza (PostgreSQL 13+): búsqueda sin tildes y por similitud (RF07, RF46).
 CREATE EXTENSION IF NOT EXISTS unaccent WITH SCHEMA public;
@@ -29,5 +29,3 @@ ALTER ROLE pedidos_app         SET search_path = pedidos, public;
 ALTER ROLE pedidos_propietario SET timezone = 'America/Lima';
 ALTER ROLE pedidos_app         SET timezone = 'America/Lima';
 
--- Tablas de la tesis: lectura de rol; lectura y escritura de usuario para la gestión de usuarios (RF03).
--- Se otorga cuando las tablas existen (en desarrollo, después del script 01).

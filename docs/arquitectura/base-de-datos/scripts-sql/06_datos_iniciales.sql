@@ -9,6 +9,10 @@
 SET search_path = pedidos, public;
 -- Valores iniciales de D03 §9.8 (HT01 CA4.1). El Administrador puede ampliarlos y desactivarlos.
 
+-- Perfiles del sistema (RF02). El primer Administrador se crea con el comando de Django
+-- «crear_administrador», porque su contraseña debe cifrarse con el algoritmo de Django.
+INSERT INTO pedidos.rol (nombre) VALUES ('UNIDAD_MINERA'), ('OFICINA'), ('ADMINISTRADOR');
+
 INSERT INTO pedidos.unidad_medida (nombre, grupo, orden) VALUES
     ('unidad', 'CONTEO', 1),
     ('par', 'CONTEO', 2),
