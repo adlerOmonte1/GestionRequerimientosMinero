@@ -46,7 +46,7 @@ Un solo repositorio con backend y frontend. La raíz sigue la forma del otro pro
 
 ## Backend
 
-Estructura objetivo. El entorno ya generó `config/` (con `settings/` por entorno), `core/` y la app `cuentas`; las demás apps se crean con la skill `crear-app-django` cuando toque su sprint.
+Estructura del backend. Ya existen `config/` (con `settings/` por entorno), `core/` y las nueve apps con sus carpetas por capa, vacías (17/12/2026); se llenan módulo por módulo según el [plan](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md).
 
 La estructura por carpetas de cada app es la que el usuario ya usa (carpeta por capa, aplicando SOLID). Refina el D06 §7.3, que listaba archivos sueltos (`models.py`, `services.py`…): aquí cada capa es una carpeta con un archivo por clase o por agregado.
 

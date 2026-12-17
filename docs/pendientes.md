@@ -7,8 +7,11 @@ Nada de esta lista se da por decidido en el código. Cuando el usuario confirme 
 | N.º | Punto | Qué se hizo mientras tanto |
 |---|---|---|
 | B6 | Flujo paso a paso de los casos de uso. El expediente no lo tiene; cada caso de uso usa los criterios de aceptación como escenarios, y cada uno tiene su diagrama de secuencia. | Pendiente por decisión del usuario (16/12/2026): se escribirá más adelante, solo con información verídica del expediente. |
+| B8 | `vehiculo` tiene una llave foránea a `tipo_vehiculo` (D07). `vehiculo` y `chofer` son de HU05 (app `despachos`) y `tipo_vehiculo` es un catálogo base de HU01 (app `catalogos`), pero el D08 §4.1 no permite que `despachos` importe `catalogos`. | Se decide en la F0 de M04: mover `vehiculo` y `chofer` a `catalogos`, o agregar `catalogos` a las dependencias de `despachos` con un ADR. |
 
 ## Decisiones de esta base ya resueltas
+
+**17/12/2026.** Desarrollo módulo por módulo, con backend y frontend a la par, en fases F0 a F6 con puerta ([plan-de-desarrollo-por-modulo.md](plan-de-trabajo/plan-de-desarrollo-por-modulo.md)). Las nueve apps del backend y las seis features del frontend se crearon de una vez, vacías. El agente entrega los comandos git para copiar y el autor los ejecuta.
 
 Confirmadas por el usuario el 16/12/2026. Criterio general: usar las mismas versiones y herramientas que la tesis LogisticaMinera, porque ambos sistemas se unirán más adelante.
 
