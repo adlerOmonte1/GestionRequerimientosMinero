@@ -215,7 +215,7 @@ COMMENT ON TABLE pedidos.parametro_sistema IS 'Parámetros de operación configu
 COMMENT ON COLUMN pedidos.parametro_sistema.id IS 'Identificador interno (clave primaria).';
 COMMENT ON COLUMN pedidos.parametro_sistema.clave IS 'Nombre técnico del parámetro.';
 COMMENT ON COLUMN pedidos.parametro_sistema.valor IS 'Valor vigente, guardado como texto.';
-COMMENT ON COLUMN pedidos.parametro_sistema.tipo_dato IS 'Tipo para validar el valor (HT01 CA6.2).';
+COMMENT ON COLUMN pedidos.parametro_sistema.tipo_dato IS 'Tipo para validar el valor (HU01 CA6.2).';
 COMMENT ON COLUMN pedidos.parametro_sistema.descripcion IS 'Qué controla el parámetro.';
 COMMENT ON COLUMN pedidos.parametro_sistema.fecha_actualizacion IS 'Última modificación.';
 COMMENT ON COLUMN pedidos.parametro_sistema.usuario_actualizacion_id IS 'Último usuario que lo modificó.';

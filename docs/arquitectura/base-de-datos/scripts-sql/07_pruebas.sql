@@ -81,7 +81,7 @@ BEGIN
   EXCEPTION WHEN check_violation THEN RAISE NOTICE 'OK P11 No enviar sin motivo rechazado (RN09)'; END;
 END $$;
 
--- P12 · Catálogo sin duplicados por mayúsculas, tildes ni espacios (HT01 CA4.3, CA5.2)
+-- P12 · Catálogo sin duplicados por mayúsculas, tildes ni espacios (HU01 CA4.3, CA5.2)
 DO $$ BEGIN
   INSERT INTO item_catalogo (nombre) VALUES ('Pala  tipo cuchara');
   BEGIN INSERT INTO item_catalogo (nombre) VALUES ('PALA TIPO CUCHARA '); RAISE EXCEPTION 'P12 falló';
