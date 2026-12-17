@@ -1,3 +1,3 @@
-"""Rutas de la app; se incluyen en config/urls.py bajo /api/v1/."""
+"""Rutas de la app cuentas; config/urls.py las incluye bajo /api/v1/."""
 
 urlpatterns: list = []

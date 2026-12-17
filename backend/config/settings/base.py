@@ -32,9 +32,17 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "drf_spectacular",
-    # Proyecto (las demás apps se agregan con la skill crear-app-django cuando toque su sprint)
+    # Proyecto: núcleo y una app por módulo (docs/arquitectura/estructura/estructura-monorepo.md)
     "core",
     "apps.cuentas",
+    "apps.catalogos",
+    "apps.pedidos",
+    "apps.atencion",
+    "apps.despachos",
+    "apps.mantenimiento",
+    "apps.notificaciones",
+    "apps.auditoria",
+    "apps.reportes",
 ]
 
 MIDDLEWARE = [
