@@ -15,7 +15,10 @@ def test_base_usa_el_esquema_pedidos():
 
 def test_paginacion_de_20_y_sesion_de_django():
     assert settings.REST_FRAMEWORK["PAGE_SIZE"] == 20
-    assert "SessionAuthentication" in settings.REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"][0]
+    # Sesión de Django en cookie (ADR-09); es SessionAuthentication, pero responde 401 sin sesión
+    assert settings.REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] == [
+        "core.permisos.SesionConCookie"
+    ]
 
 
 def test_la_clave_secreta_viene_del_entorno_y_no_es_la_de_ejemplo():
