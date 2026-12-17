@@ -42,7 +42,7 @@ Al terminar cada fase o tarea, el agente entrega en el chat **bloques listos par
 
    ```bash
    git switch main && git pull
-   git switch -c m01-acceso-usuarios-catalogos
+   git switch -c modulo-01-cuentas
    ```
 
 2. **Un bloque por commit**: `git add` con las rutas exactas del commit (nunca `git add .` ni `-A`, para no subir algo por error) y `git commit` con su mensaje.
@@ -56,13 +56,13 @@ Al terminar cada fase o tarea, el agente entrega en el chat **bloques listos par
 4. **Push** al final de la fase, o del módulo si el usuario lo prefiere:
 
    ```bash
-   git push -u origin m01-acceso-usuarios-catalogos
+   git push -u origin modulo-01-cuentas
    ```
 
 5. **PR** al cerrar el módulo, con el cuerpo de la plantilla ya escrito en un archivo:
 
    ```bash
-   gh pr create --base main --title "M01 · Acceso, usuarios y catálogos" --body-file docs/plan-de-trabajo/pr/m01.md
+   gh pr create --base main --title "Módulo 1 · cuentas: sesión, usuarios y contraseña" --body-file docs/plan-de-trabajo/avance/pr/modulo-01-cuentas.md
    ```
 
 Reglas de los bloques:
@@ -93,7 +93,7 @@ Propuesta de esta base (`convenciones.md`): una rama por historia o caso de uso,
 | Tipo | Forma | Ejemplo |
 |---|---|---|
 | Funcionalidad | `huNN-descripcion-corta` | `hu02-registrar-pedido` |
-| Módulo (desde el 17/12/2026) | `mNN-nombre-del-modulo` | `m01-acceso-usuarios-catalogos` |
+| Módulo (desde el 17/12/2026) | `modulo-NN-carpeta` | `modulo-01-cuentas` |
 | Historia técnica | `htNN-descripcion` | `ht01-entorno-y-estandares` |
 | Corrección | `fix/huNN-caN.N` | `fix/hu04-ca2.3` |
 | Solo documentación | `docs/descripcion` | `docs/secuencia-cu-04-1` |

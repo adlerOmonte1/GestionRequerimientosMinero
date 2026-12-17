@@ -1,6 +1,8 @@
-# M01 · Ficha de implementación (fase F0)
+# M01 · Ficha de implementación (paso B0 de los módulos 1, 2 y 3)
 
-Resultado de la fase F0 del Módulo 1 ([plan por módulo](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md), skill `desarrollar-modulo`). **Aprobada por el usuario el 17/12/2026**, con las decisiones de la sección 1. La fase F1 parte de aquí.
+Resultado de la preparación (paso B0) de los módulos de construcción 1 · `cuentas`, 2 · `catalogos` y 3 · `auditoria` ([plan por módulo](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md), skill `desarrollar-modulo`). **Aprobada por el usuario el 17/12/2026**, con las decisiones de la sección 1. La fase F1 parte de aquí.
+
+> **Módulos de construcción (decisión del usuario, 17/12/2026).** Esta ficha cubre tres módulos, uno por carpeta, cada uno completo (backend y frontend) antes del siguiente: 1 · `cuentas` (CU-01.1 a CU-01.3), 2 · `catalogos` (CU-01.4 a CU-01.6) y 3 · `auditoria` (CU-09.1). Las tablas y el diseño de abajo no cambian, solo el orden en que se construyen. Plan: [plan por módulo](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md); avance: [avance](../../plan-de-trabajo/avance/README.md).
 
 | Campo | Valor |
 |---|---|
@@ -12,7 +14,7 @@ Resultado de la fase F0 del Módulo 1 ([plan por módulo](../../plan-de-trabajo/
 | Backend | `core/`, `cuentas`, `catalogos`, `auditoria` (base) |
 | Frontend | `core/` (armazón, sesión, interceptores), `shared/`, `catalogos-usuarios` |
 | Pantallas | W01 Inicio de sesión, W29 Usuarios, W30 Catálogos, W31 Parámetros |
-| Rama | `m01-acceso-usuarios-catalogos` |
+| Ramas | `modulo-01-cuentas`, `modulo-02-catalogos`, `modulo-03-auditoria` |
 
 ## 1. Decisiones (17/12/2026)
 
@@ -37,7 +39,7 @@ Los perfiles siguen los nombres del RF02. Si se prefiere mostrar otras etiquetas
 | `rol` | `cuentas` | Tres filas iniciales: `UNIDAD_MINERA`, `OFICINA`, `ADMINISTRADOR` |
 | `usuario` | `cuentas` | Modelo de usuario de Django (`AUTH_USER_MODEL = "cuentas.Usuario"`): `username`, `password`, `last_login`, `is_superuser`, `nombres`, `apellidos`, `rol_id`, `cargo`, `is_active`, `is_staff`, `date_joined`, `intentos_fallidos`, `bloqueado_hasta`, `debe_cambiar_clave` |
 | `unidad_medida`, `categoria_item`, `item_catalogo`, `motivo_no_envio`, `frente_area`, `tipo_equipo`, `tipo_vehiculo`, `taller_externo` | `catalogos` | Nombres únicos sin distinguir mayúsculas ni tildes (índices `ux_*` sobre `pedidos.normalizar`) |
-| `parametro_sistema` | `catalogos` | Cinco parámetros iniciales |
+| `parametro_sistema` | `catalogos` | Seis parámetros iniciales: los cinco de D9 y `foto_tamano_max_kb` |
 | `evento_auditoria` | `auditoria` | Solo inserción: disparadores `tg_evento_auditoria_*` y permisos |
 
 El primer Administrador se crea con un comando de gestión (`crear_administrador`), porque su contraseña se cifra con el algoritmo de Django.
@@ -164,6 +166,6 @@ CA3.1 a CA3.3 retirados (ADR-18): no se programan ni se prueban.
 | La clave temporal se muestra una vez en pantalla | Solo al Administrador, en un diálogo que no la guarda; nunca va a la auditoría ni a los registros |
 | CA1.6 y CG1 dependen de que cada ruta declare su permiso | `PermisoPorPerfil` por defecto en todas las vistas, y prueba de 403 por ruta |
 
-## 6. Siguiente fase
+## 6. Avance
 
-**F1 · Datos:** `cuentas.Usuario` como `AUTH_USER_MODEL` y `Rol`; modelos de `catalogos` y `auditoria`; migraciones con los índices `ux_*`, `pedidos.normalizar`, los disparadores de auditoría, los datos iniciales y los permisos; reinicio de la base local; comparación con los scripts del D07.
+El avance de cada módulo se registra en [docs/plan-de-trabajo/avance/](../../plan-de-trabajo/avance/README.md): [módulo 1 · cuentas](../../plan-de-trabajo/avance/modulo-01-cuentas.md).

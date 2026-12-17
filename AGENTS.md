@@ -7,7 +7,7 @@ Sistema web de pedidos y despachos entre la unidad minera y la oficina de CONSMI
 ## Cómo se trabaja aquí, en cinco líneas
 
 1. **La documentación de `docs/` manda.** Se programa solo lo documentado; lo que falta se pregunta.
-2. **Módulo por módulo, backend y frontend a la par**, en fases F0 a F6 con una puerta cada una: skill `desarrollar-modulo` y `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`.
+2. **Módulo por módulo, cada uno completo.** Un módulo es una carpeta de app (`cuentas`, `catalogos`…): primero su backend entero, probado en Postman (**N-B**), y después su frontend (**N-F**). Plan: `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`; avance: `docs/plan-de-trabajo/avance/`; skill `desarrollar-modulo`.
 3. **Pruebas antes que código**: una por criterio de aceptación.
 4. **Código legible desde el primer commit**: skill `codigo-legible`, siempre junto con las de SOLID.
 5. **El agente hace el trabajo y entrega los comandos git para copiar**; el autor los ejecuta (skill `flujo-git-y-sprints`).
@@ -54,25 +54,30 @@ Procedimientos en `skills/` (un `SKILL.md` por carpeta; si tu herramienta no los
 
 Skills que se aplican juntas siempre que hay código: `codigo-legible` + `solid-buenas-practicas-backend` (en `backend/`) o `solid-buenas-practicas-frontend` (en `frontend/`).
 
-## Fases de cada módulo
+## Cómo se construye un módulo
 
-| Fase | Qué | Skills |
-|---|---|---|
-| F0 Preparación | Fichas de contexto, pendientes, rama `mNN-nombre` | `contexto-proyecto`, `leer-contexto-modulo`, `flujo-git-y-sprints` |
-| F1 Datos | Modelos, migraciones, permisos | `modelos-desde-er` |
-| F2 Reglas | Pruebas primero, estados, casos de uso, eventos | `pruebas-desde-criterios`, `maquina-estados`, `caso-de-uso-backend`, `eventos-auditoria-notificaciones` |
-| F3 API | Vistas, serializers, OpenAPI, Postman | `endpoint-api` |
-| F4 Frontend | `data-access/`, páginas, `ui/` y sus pruebas | `feature-angular`, `pedidos-sin-conexion` |
-| F5 Validación | Legibilidad, SOLID y cumplimiento | `codigo-legible`, `solid-buenas-practicas-backend`, `solid-buenas-practicas-frontend`, `validar-contra-docs` |
-| F6 Cierre | Docs, trazabilidad, push y PR | `actualizar-docs`, `revisar-trazabilidad`, `flujo-git-y-sprints` |
+Un módulo es una carpeta de app con todo su backend y todo su frontend. El autor lo pide por partes: «haz el módulo 1-B» y, cuando está probado en Postman, «haz el módulo 1-F».
 
-Cada fase termina con su puerta verificada y los comandos git para copiar.
+| Parte | Paso | Qué | Skills |
+|---|---|---|---|
+| **N-B** | B0 Preparación | Ficha del módulo, rama `modulo-NN-carpeta`, hoja de avance | `contexto-proyecto`, `leer-contexto-modulo`, `flujo-git-y-sprints` |
+| | B1 Datos | Modelos, migraciones, permisos; esquema igual al D07 | `modelos-desde-er` |
+| | B2 Reglas | Pruebas primero, estados, casos de uso, eventos | `pruebas-desde-criterios`, `maquina-estados`, `caso-de-uso-backend`, `eventos-auditoria-notificaciones` |
+| | B3 API | Serializers, vistas, rutas, OpenAPI, colección de Postman | `endpoint-api` |
+| | B4 Validación | Legibilidad, SOLID, cumplimiento; Postman en verde | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` |
+| **N-F** | F1 Acceso a la API | `data-access/` e interfaces | `feature-angular` |
+| | F2 Pantallas | `pages/`, `ui/` y sus pruebas | `feature-angular`, `pedidos-sin-conexion` |
+| | F3 Recorrido | Pantallas contra la API real a 360, 768 y 1280 px | `feature-angular` |
+| | F4 Validación y cierre | Revisión, docs, trazabilidad, push y PR | `codigo-legible`, `solid-buenas-practicas-frontend`, `validar-contra-docs`, `actualizar-docs`, `revisar-trazabilidad`, `flujo-git-y-sprints` |
+
+Un módulo a la vez: no se escribe código de otra app por adelantado (lo que falta se publica como evento). Cada paso termina con su puerta, la explicación de cada archivo nuevo, la hoja de avance al día y los comandos git para copiar.
 
 ## Mapa
 
 | Necesito | Dónde |
 |---|---|
-| Orden de los módulos y sus fases | `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md` |
+| Los nueve módulos, sus partes B y F y sus pasos | `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md` |
+| Qué se hizo, qué está en curso, commits y PR | `docs/plan-de-trabajo/avance/README.md` |
 | Qué hace una funcionalidad | `docs/modulos/Mxx-*/casos-de-uso/` y `hu.md` |
 | Texto exacto de un RF, RNF o regla | `docs/modulos/Mxx-*/requerimientos/`, `docs/arquitectura/calidad/reglas-negocio.md`, `docs/arquitectura/calidad/requerimientos-no-funcionales.md` |
 | Pasos, validaciones y respuestas de un caso de uso | `docs/modulos/Mxx-*/diagramas/secuencia/CU-xx.y-*.md` |
@@ -125,7 +130,7 @@ Cada fase termina con su puerta verificada y los comandos git para copiar.
 ## Git
 
 - El agente prepara y el autor ejecuta. Al cerrar cada fase, el agente entrega bloques listos para copiar: rama (la primera vez), un `git add` con rutas exactas y un `git commit` por cada commit, y al final `git push` y el PR. Formato en `flujo-git-y-sprints`.
-- Una rama por módulo: `m01-acceso-usuarios-catalogos`. Historias técnicas: `htNN-descripcion`.
+- Una rama por módulo: `modulo-01-cuentas`. Historias técnicas: `htNN-descripcion`. Un PR por módulo, con su descripción en `docs/plan-de-trabajo/avance/pr/`.
 - Commits convencionales que citan la historia y el criterio: `feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1)`.
 - Nunca `git add .`, nunca secretos (`.env`), nunca `push --force` a `main`.
 - La definición de terminado está en `docs/plan-de-trabajo/definicion-de-listo-y-terminado.md`.

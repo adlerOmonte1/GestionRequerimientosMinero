@@ -9,7 +9,7 @@ Las skills **no son documentación del sistema**: no definen requerimientos, est
 | Fase | Skill | Para qué | Salida |
 |---|---|---|---|
 | Contexto | [contexto-proyecto](contexto-proyecto/SKILL.md) | Punto de entrada: qué es el sistema, reglas de oro y qué skill usar | Orientación y skill siguiente |
-| Construcción | [desarrollar-modulo](desarrollar-modulo/SKILL.md) | Construir un módulo completo, backend y frontend, en fases F0 a F6 con puerta | Módulo en su rama con PR listo |
+| Construcción | [desarrollar-modulo](desarrollar-modulo/SKILL.md) | Construir un módulo (carpeta de app) completo: parte B hasta Postman y parte F en Angular, en pasos con puerta | Módulo en su rama con PR listo |
 | Contexto | [leer-contexto-modulo](leer-contexto-modulo/SKILL.md) | Juntar todo lo documentado de un caso de uso antes de programar | Ficha de contexto |
 | Planificación | [flujo-git-y-sprints](flujo-git-y-sprints/SKILL.md) | Issues, ramas, commits y PR por historia, con DoR y DoD | Issue, rama, PR |
 | Entorno | [preparar-entorno](preparar-entorno/SKILL.md) | HT01: generar Django y Angular con sus herramientas y llevarlos a la estructura | Proyecto que corre en local |
@@ -34,7 +34,7 @@ Las skills **no son documentación del sistema**: no definen requerimientos, est
 
 ```mermaid
 flowchart LR
-    A["contexto-proyecto"] --> M["desarrollar-modulo<br/>fases F0 a F6"]
+    A["contexto-proyecto"] --> M["desarrollar-modulo<br/>partes B y F"]
     M --> B["flujo-git-y-sprints<br/>issue y rama"]
     B --> C["leer-contexto-modulo"]
     C --> D["pruebas-desde-criterios<br/>pruebas en rojo"]

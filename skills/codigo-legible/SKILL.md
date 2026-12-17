@@ -20,7 +20,7 @@ En la tesis LogisticaMinera la primera entrega **funcionaba** (548 pruebas en ve
 ## Cuándo usarla
 
 - Siempre que se escribe o revisa código, junto con `solid-buenas-practicas-backend` o `solid-buenas-practicas-frontend`.
-- En la fase de validación de cada módulo (skill `desarrollar-modulo`).
+- En los pasos de validación de cada módulo, B4 y F4 (skill `desarrollar-modulo`).
 
 ## Fuentes de verdad
 
@@ -223,4 +223,4 @@ Las clases base del D08 (`CasoDeUso`, `MaquinaEstados`, `RepositorioBase[T]`, `C
 
 - Siempre junto a: `solid-buenas-practicas-backend` o `solid-buenas-practicas-frontend`.
 - Se aplica en: `caso-de-uso-backend`, `endpoint-api`, `feature-angular`, `pruebas-desde-criterios`.
-- Se comprueba en: `validar-contra-docs` y en la fase de validación de `desarrollar-modulo`.
+- Se comprueba en: `validar-contra-docs` y en los pasos B4 y F4 de `desarrollar-modulo`.

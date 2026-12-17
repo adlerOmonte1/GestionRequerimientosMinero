@@ -16,7 +16,7 @@ Se decide al ejecutar el despliegue (HT03, Sprint 5), según el presupuesto que 
 
 | Tema | Regla (decidida el 17/12/2026) |
 |---|---|
-| Flujo paso a paso de los casos de uso (antes B6) | El expediente no lo tiene. Se escribe en la sección «Flujo paso a paso» de cada caso de uso **al implementarlo** (fase F0 o F2 de su módulo), solo con lo que el usuario y el personal confirman en el trabajo real. Nunca se inventa |
+| Flujo paso a paso de los casos de uso (antes B6) | El expediente no lo tiene. Se escribe en la sección «Flujo paso a paso» de cada caso de uso **al implementarlo** (paso B0 o B2 de su módulo), solo con lo que el usuario y el personal confirman en el trabajo real. Nunca se inventa |
 | Ajustes que aparecen al programar junto al personal | Se registran en `docs/` en el momento (skill `actualizar-docs`) y se codifican. No hace falta esperar al expediente |
 | Expediente firmado | No se actualiza por cada cambio: se **consolida por lotes** cuando el autor lo decide, salvo un cambio grande. Mientras tanto manda `docs/` fuera de `docs/expediente/` |
 | Algo que la documentación no resuelve | Se anota en este archivo y se pregunta al usuario (AGENTS.md) |
@@ -35,7 +35,7 @@ Se decide al ejecutar el despliegue (HT03, Sprint 5), según el presupuesto que 
 | B8 | Dónde viven vehículos y choferes | En la app `catalogos`: son información consolidada que no cambia de un día para otro. Se registran en el momento desde el propio despacho (CU-05.1 CA1.4, RN14), sin pasar por la pantalla de catálogos. `despachos` puede usar `catalogos` | [estructura-monorepo.md](arquitectura/estructura/estructura-monorepo.md) |
 | B9 | Usuarios, correo, autenticación y bloqueo | Sistema **independiente** (RNF17): usuarios propios en `pedidos.usuario` y `pedidos.rol`, con los campos del sistema de ingresos de mineral; sin correo (el Administrador restablece la contraseña); sesión de Django en cookie; bloqueo con los campos del usuario | [ADR-18](arquitectura/adr/ADR-18-usuarios-propios-del-sistema-sin-correo.md), [ficha de M01](modulos/M01-acceso-usuarios-catalogos/ficha-de-implementacion.md) |
 
-Forma de trabajo (17/12/2026): desarrollo módulo por módulo, con backend y frontend a la par, en fases F0 a F6 con puerta ([plan](plan-de-trabajo/plan-de-desarrollo-por-modulo.md)); el agente entrega los comandos git para copiar y el autor los ejecuta.
+Forma de trabajo (17/12/2026): desarrollo módulo por módulo, un módulo por carpeta de app, completo: primero el backend hasta Postman (parte B) y luego el frontend (parte F), en pasos con puerta ([plan](plan-de-trabajo/plan-de-desarrollo-por-modulo.md)); el agente entrega los comandos git para copiar y el autor los ejecuta.
 
 ## Decisiones del expediente cerradas (17/12/2026)
 

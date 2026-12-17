@@ -34,17 +34,17 @@ Que todas las apps tengan la misma forma, de modo que cualquiera sepa dónde va 
 
 **Estado (17/12/2026): las nueve ya existen**, generadas con `startapp`, con sus carpetas por capa, su `README.md` y registradas en `INSTALLED_APPS`. Esta skill sirve para revisar que una app siga la forma y para crear una décima, que solo se agrega con un ADR.
 
-| App | Módulo | Puede importar de | Orden en el plan por módulo |
+| App | Módulo de construcción | Documentación | Puede importar de |
 |---|---|---|---|
-| `cuentas` | M01 | core | 1 |
-| `catalogos` | M01 | core | 1 |
-| `auditoria` | M01 (CU-09.1) y M08 | solo core (se suscribe a eventos) | 1 y 8 |
-| `pedidos` | M02 | core, cuentas, catalogos | 2 |
-| `atencion` | M03 | core, pedidos | 3 |
-| `notificaciones` | M07 | solo core (se suscribe a eventos) | 4 |
-| `despachos` | M04, M05 | core, atencion, mantenimiento, catalogos (vehículos y choferes, B8) | 5 y 6 |
-| `mantenimiento` | M06 | core, catalogos | 7 |
-| `reportes` | M09 | core, pedidos, despachos, mantenimiento | 9 |
+| `cuentas` | 1 | M01 | core |
+| `catalogos` | 2 | M01, M04 (vehículos), M06 (talleres) | core |
+| `auditoria` | 3 | M08 (CU-09.1, CU-09.4) | solo core (se suscribe a eventos) |
+| `pedidos` | 4 | M02, M08 (CU-09.2) | core, cuentas, catalogos |
+| `atencion` | 5 | M03 | core, pedidos |
+| `notificaciones` | 6 | M07 | solo core (se suscribe a eventos) |
+| `mantenimiento` | 7 | M06 | core, catalogos |
+| `despachos` | 8 | M04, M05 | core, atencion, mantenimiento, catalogos (vehículos y choferes, B8) |
+| `reportes` | 9 | M09, M08 (CU-09.3) | core, pedidos, despachos, mantenimiento |
 
 El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La prueba `backend/core/tests/test_dependencias_entre_apps.py` falla si una app importa otra que la tabla no permite.
 

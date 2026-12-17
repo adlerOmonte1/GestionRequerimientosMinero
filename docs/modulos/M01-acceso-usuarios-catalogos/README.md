@@ -17,7 +17,7 @@
 - [casos-de-uso/](casos-de-uso/README.md): un caso de uso por funcionalidad.
 - [diagramas/](diagramas/README.md): actividad del módulo, secuencia por caso de uso y pantallas.
 - [AGENTS.md](AGENTS.md): reglas para programar este módulo.
-- [ficha-de-implementacion.md](ficha-de-implementacion.md): resultado de la fase F0, diseño propuesto por capa, decisiones D1 a D9 y prueba de cada criterio.
+- [ficha-de-implementacion.md](ficha-de-implementacion.md): resultado de la preparación (paso B0) de los módulos 1 · `cuentas`, 2 · `catalogos` y 3 · `auditoria`, diseño propuesto por capa, decisiones D1 a D9 y prueba de cada criterio.
 
 ## Trazabilidad
 

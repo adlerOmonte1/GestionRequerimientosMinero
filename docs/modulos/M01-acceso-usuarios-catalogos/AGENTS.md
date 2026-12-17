@@ -32,7 +32,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Ficha de implementación
 
-Antes de programar, lee `ficha-de-implementacion.md` (fase F0): diseño por capa, rutas propuestas, decisiones D1 a D9 y la prueba de cada criterio.
+Antes de programar, lee `ficha-de-implementacion.md` (paso B0 de los módulos 1, 2 y 3): diseño por capa, rutas propuestas, decisiones D1 a D9 y la prueba de cada criterio.
 
 ## Decisiones que rigen este módulo (17/12/2026)
 
