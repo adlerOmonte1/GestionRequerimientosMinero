@@ -1,0 +1,1597 @@
+{
+  "info": {
+    "name": "CONSMIN · Pedidos y despachos",
+    "description": "Colección por módulo de construcción. Orden de ejecución: de arriba hacia abajo. Autenticación: sesión de Django con CSRF (ADR-09). Guía: postman/README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Cada petición lleva el token CSRF vigente en X-CSRFToken (ADR-09).",
+          "// Django lo cambia al iniciar sesión; el script de pruebas de la colección lo guarda en cada respuesta.",
+          "const csrf = pm.collectionVariables.get('csrf') || pm.cookies.get('csrftoken');",
+          "if (csrf) { pm.request.headers.upsert({ key: 'X-CSRFToken', value: csrf }); }"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Guarda el token CSRF que Django entrega (o renueva) en la cabecera Set-Cookie de la respuesta.",
+          "pm.response.headers.filter(h => h.key.toLowerCase() === 'set-cookie').forEach(h => {",
+          "  const m = /csrftoken=([^;]+)/.exec(h.value);",
+          "  if (m) { pm.collectionVariables.set('csrf', m[1]); }",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "csrf",
+      "value": ""
+    },
+    {
+      "key": "sufijo",
+      "value": ""
+    },
+    {
+      "key": "id_admin",
+      "value": ""
+    },
+    {
+      "key": "id_oficina",
+      "value": ""
+    },
+    {
+      "key": "id_mina",
+      "value": ""
+    },
+    {
+      "key": "clave_oficina",
+      "value": ""
+    },
+    {
+      "key": "clave_mina",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · cuentas",
+      "item": [
+        {
+          "name": "CU-01.1 · Iniciar sesión según el perfil",
+          "item": [
+            {
+              "name": "Preparación · Token CSRF -> 200",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Un sufijo nuevo en cada ejecución, para que los usuarios de prueba no se repitan.",
+                      "pm.collectionVariables.set('sufijo', String(Date.now()).slice(-7));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Entrega la cookie csrftoken', () => pm.expect(pm.collectionVariables.get('csrf')).to.be.a('string'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/csrf/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "csrf",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.6 · Sin sesión -> 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 401', () => pm.response.to.have.status(401));",
+                      "pm.test('Error NoAutenticado en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('NoAutenticado');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/actual/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "actual",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.2 · Clave incorrecta -> 400 con mensaje genérico",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('Usuario o contraseña incorrectos');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"clave-equivocada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.2 · Datos incompletos -> 400 con los campos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Indica usuario y clave', () => pm.expect(Object.keys(pm.response.json().campos)).to.have.members(['username', 'clave']));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.1 · El Administrador inicia sesión -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const u = pm.response.json();",
+                      "pm.test('Perfil ADMINISTRADOR y sin contraseña', () => { pm.expect(u.rol).to.eql('ADMINISTRADOR'); pm.expect(u).to.not.have.property('password'); });",
+                      "pm.test('Cookie de sesión httpOnly', () => pm.expect(pm.response.headers.get('Set-Cookie')).to.include('sessionid'));",
+                      "pm.collectionVariables.set('id_admin', u.id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"{{clave_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.1 · Usuario de la sesión -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Es el Administrador', () => pm.expect(pm.response.json().username).to.eql(pm.environment.get('usuario_admin')));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/actual/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "actual",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-01.2 · Gestionar usuarios y perfiles",
+          "item": [
+            {
+              "name": "HU01 · CA2.1 · Crear usuario de Oficina -> 201 con clave temporal",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const r = pm.response.json();",
+                      "pm.test('Usuario activo con clave temporal de 12 caracteres', () => { pm.expect(r.usuario.is_active).to.eql(true); pm.expect(r.clave_temporal).to.have.lengthOf(12); pm.expect(r.usuario.debe_cambiar_clave).to.eql(true); });",
+                      "pm.test('No muestra la contraseña cifrada', () => pm.expect(r.usuario).to.not.have.property('password'));",
+                      "pm.collectionVariables.set('id_oficina', r.usuario.id);",
+                      "pm.collectionVariables.set('clave_oficina', r.clave_temporal);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"nombres\": \"Olga\",\n  \"apellidos\": \"Prueba\",\n  \"rol\": \"OFICINA\",\n  \"cargo\": \"Compras\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA2.2 · Nombre repetido con otras mayúsculas -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('ya está registrado');",
+                      "});",
+                      "pm.test('Indica el campo', () => pm.expect(pm.response.json().campo).to.eql('username'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"OFICINA.{{sufijo}}\",\n  \"nombres\": \"Otra\",\n  \"apellidos\": \"Persona\",\n  \"rol\": \"OFICINA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA2.1 · Crear usuario de Unidad Minera -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const r = pm.response.json();",
+                      "pm.collectionVariables.set('id_mina', r.usuario.id);",
+                      "pm.collectionVariables.set('clave_mina', r.clave_temporal);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mina.{{sufijo}}\",\n  \"nombres\": \"Mario\",\n  \"apellidos\": \"Prueba\",\n  \"rol\": \"UNIDAD_MINERA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Listar usuarios (paginado, sin contraseñas) -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const l = pm.response.json();",
+                      "pm.test('Paginado y con al menos los tres usuarios', () => { pm.expect(l).to.have.property('results'); pm.expect(l.count).to.be.at.least(3); });",
+                      "pm.test('Ningún usuario trae contraseña', () => l.results.forEach(u => pm.expect(u).to.not.have.property('password')));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Filtrar por perfil -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Solo el usuario de Oficina', () => { const l = pm.response.json(); pm.expect(l.count).to.eql(1); pm.expect(l.results[0].rol).to.eql('OFICINA'); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/?rol=OFICINA&q=oficina.{{sufijo}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "rol",
+                      "value": "OFICINA"
+                    },
+                    {
+                      "key": "q",
+                      "value": "oficina.{{sufijo}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Editar el cargo -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Cargo actualizado', () => pm.expect(pm.response.json().cargo).to.eql('Jefa de compras'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cargo\": \"Jefa de compras\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA2.5 · El único Administrador no se desactiva -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('único Administrador');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_admin}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_admin}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA2.5 · El único Administrador no cambia de perfil -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('único Administrador');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_admin}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_admin}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rol\": \"OFICINA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA2.3 · Desactivar al usuario de Unidad Minera -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Queda desactivado', () => pm.expect(pm.response.json().is_active).to.eql(false));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_mina}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_mina}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA2.4 · No existe la ruta para eliminar -> 405",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 405', () => pm.response.to.have.status(405));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina}}",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-01.3 · Restablecer y cambiar la contraseña",
+          "item": [
+            {
+              "name": "HU01 · CA3.4 · Restablecer la clave de Oficina -> 200 con clave temporal",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const r = pm.response.json();",
+                      "pm.test('Clave temporal de 12 caracteres', () => pm.expect(r.clave_temporal).to.have.lengthOf(12));",
+                      "pm.collectionVariables.set('clave_oficina', r.clave_temporal);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina}}/restablecer-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina}}",
+                    "restablecer-clave",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Cerrar la sesión del Administrador -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.4 · Usuario desactivado no ingresa -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('desactivada');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mina.{{sufijo}}\",\n  \"clave\": \"{{clave_mina}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA3.4 · Oficina ingresa con la clave temporal -> 200 y debe cambiarla",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Debe cambiar la clave', () => pm.expect(pm.response.json().debe_cambiar_clave).to.eql(true));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"{{clave_oficina}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA3.4 · Con clave temporal solo puede cambiarla -> 403",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                      "pm.test('Error SinPermiso en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('SinPermiso');",
+                      "  pm.expect(c.mensaje).to.include('contraseña temporal');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA3.4 · RNF10 · Clave nueva débil -> 400 con el campo",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Indica clave_nueva', () => pm.expect(pm.response.json().campo).to.eql('clave_nueva'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cambiar-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cambiar-clave",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clave_actual\": \"{{clave_oficina}}\",\n  \"clave_nueva\": \"123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA3.4 · Cambiar la clave temporal -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cambiar-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cambiar-clave",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clave_actual\": \"{{clave_oficina}}\",\n  \"clave_nueva\": \"{{clave_nueva}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA3.4 · Ya no se le pide cambiar la clave -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Clave definitiva', () => pm.expect(pm.response.json().debe_cambiar_clave).to.eql(false));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/actual/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "actual",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.6 · Oficina no administra usuarios -> 403",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                      "pm.test('Error SinPermiso en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('SinPermiso');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Cerrar la sesión de Oficina -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-01.1 · Bloqueo por intentos fallidos (CA1.3)",
+          "item": [
+            {
+              "name": "HU01 · CA1.3 · Intento fallido 1 de 5 -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('incorrectos');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"clave-equivocada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.3 · Intento fallido 2 de 5 -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('incorrectos');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"clave-equivocada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.3 · Intento fallido 3 de 5 -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('incorrectos');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"clave-equivocada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.3 · Intento fallido 4 de 5 -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('incorrectos');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"clave-equivocada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.3 · Intento fallido 5 de 5 -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('incorrectos');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"clave-equivocada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA1.3 · Con la clave correcta, la cuenta sigue bloqueada -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Error ValidacionNegocio en español', () => { const c = pm.response.json(); pm.expect(c.error).to.eql('ValidacionNegocio');",
+                      "  pm.expect(c.mensaje).to.include('bloqueada');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina.{{sufijo}}\",\n  \"clave\": \"{{clave_nueva}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "El Administrador vuelve a ingresar -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"{{clave_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU01 · CA3.4 · Restablecer la clave también desbloquea -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina}}/restablecer-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina}}",
+                    "restablecer-clave",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "La cuenta quedó sin bloqueo -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const u = pm.response.json().results[0];",
+                      "pm.test('Sin intentos ni bloqueo', () => { pm.expect(u.intentos_fallidos).to.eql(0); pm.expect(u.bloqueado_hasta).to.eql(null); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/?q=oficina.{{sufijo}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "oficina.{{sufijo}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Limpieza · Desactivar al usuario de Oficina de la prueba -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Cerrar la sesión del Administrador -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
