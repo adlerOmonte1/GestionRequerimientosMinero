@@ -16,8 +16,9 @@ migrate:         ## Migraciones con el rol propietario y permisos de pedidos_app
 	scripts/dev/aplicar_permisos.sh
 shell:           ## Consola de Django
 	docker compose exec api python manage.py shell
-test:            ## Pruebas del backend con cobertura
-	docker compose exec api pytest --cov=core --cov=apps
+test:            ## Pruebas del backend con cobertura (crean su propia base de prueba con el superusuario local)
+	set -a; . ./.env; set +a; \
+	docker compose exec -e DB_USER=$$POSTGRES_USER -e DB_PASSWORD=$$POSTGRES_PASSWORD api pytest --cov=core --cov=apps
 lint:            ## Estilo y formato del backend
 	docker compose exec api ruff check .
 	docker compose exec api ruff format --check .
