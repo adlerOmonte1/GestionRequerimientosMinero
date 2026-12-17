@@ -1,6 +1,6 @@
 # API REST (D08 §6 y §3.3)
 
-> Las rutas detalladas son una **propuesta pendiente de confirmar por el usuario** (D08 §11, punto 1). Prefijo: `/api/v1/`. Convenciones: [convenciones.md](../estructura/convenciones.md).
+> Rutas aceptadas por el usuario el 17/12/2026 (D08 §11, punto 1), con las que se agregaron ese día para catálogos, bandeja, historial, auditoría, reportes y notificaciones. `/sesion/recuperar-clave/` se retiró (ADR-18). Prefijo: `/api/v1/`. Convenciones: [convenciones.md](../estructura/convenciones.md).
 
 | Método y ruta | Caso de uso del diseño | Perfiles | Origen | Módulo |
 |---|---|---|---|---|
@@ -28,10 +28,17 @@
 | `POST /ordenes/{codigo}/dar-de-baja/` | DarDeBajaEquipo | Oficina | RF38 | M06 |
 | `GET /ordenes/{codigo}/tiempos/` | ConsultarTiempos | Oficina, Administrador | RF39 | M06 |
 | `GET y POST /equipos/ · GET /equipos/ubicacion/ · GET /equipos/{id}/historial/` | RegistrarEquipo y consultas | Oficina, Mina | RF32, RF40 | M06 |
-| `GET /notificaciones/ · POST /notificaciones/{id}/leida/` | Bandeja de notificaciones | Todos | RF42 | M07 |
+| `GET /notificaciones/ · POST /notificaciones/{id}/leida/ · POST /notificaciones/marcar-todas/` | Bandeja de notificaciones | Todos | RF42 | M07 |
 | `POST /suscripciones-push/` | Registrar la suscripción del navegador | Todos | RF41 | M07 |
-| `GET /sesion/csrf/ · POST /sesion/iniciar/ · POST /sesion/cerrar/ · POST /sesion/recuperar-clave/` | Sesión | Todos | RF01, RF04 | M01 |
-| `GET, POST y PATCH /usuarios/ · POST /usuarios/{id}/desactivar/ · POST /usuarios/{id}/restablecer-clave/` | Administración de usuarios | Administrador | RF03 | M01 |
+| `GET /sesion/csrf/ · POST /sesion/iniciar/ · POST /sesion/cerrar/ · GET /sesion/actual/ · POST /sesion/cambiar-clave/` | Sesión, usuario actual y cambio de la clave temporal | Todos | RF01, RF02, RF04 | M01 |
+| `GET, POST y PATCH /usuarios/ · POST /usuarios/{id}/desactivar/ · POST /usuarios/{id}/activar/ · POST /usuarios/{id}/restablecer-clave/` | Administración de usuarios | Administrador | RF03, RF04 | M01 |
+| `GET y POST /catalogos/{catalogo}/ · PATCH /catalogos/{catalogo}/{id}/ · POST /catalogos/{catalogo}/{id}/desactivar/ · POST /catalogos/{catalogo}/{id}/activar/` | Catálogos base: `unidades-medida`, `categorias-item`, `items`, `motivos-no-envio`, `frentes-area`, `tipos-equipo`, `tipos-vehiculo`, `talleres` | Todos leen; Administrador escribe | RF48, RF49 | M01 |
+| `GET /catalogos/parametros/ · PATCH /catalogos/parametros/{clave}/` | Parámetros de operación | Administrador | RF50 | M01 |
+| `GET /pedidos/bandeja/` | Bandeja de pendientes de la oficina | Oficina | RF14 | M03 |
+| `GET /items/?estado=NO_ENVIADO` | Bandeja de no enviados (filtro del listado de ítems) | Oficina | RF20 | M03 |
+| `GET /pedidos/{codigo}/historial/ · GET /items/{id}/historial/` | Línea de tiempo | Todos | RF45 | M08 |
+| `GET /auditoria/ · GET /auditoria/{id}/` | Consulta de la auditoría | Administrador | RF47 | M08 |
+| `GET /reportes/{tipo}/ · GET /reportes/indicadores/` (con `formato=xlsx` para exportar) | Reportes, indicadores y Excel | Administrador | RF51, RF52, RF53 | M09 |
 
 *Los catálogos y parámetros (HU01), la auditoría (RF47) y los reportes (HU10) se exponen como listados y filtros de solo lectura o de mantenimiento simple bajo /catalogos/, /auditoria/ y /reportes/, con la paginación de 20 registros del D06 §7.4. Las rutas de catálogos se definirán con sus pantallas en el Sprint 1.*
 

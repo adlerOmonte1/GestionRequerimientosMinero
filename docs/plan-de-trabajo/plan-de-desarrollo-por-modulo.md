@@ -14,7 +14,7 @@ El orden sigue las dependencias entre apps (D08 §4.1) y el sprint en que el D04
 | 2 | [M02 Registro de pedidos](../modulos/M02-registro-pedidos/README.md) | CU-02.1 a CU-02.8 | `pedidos` | `pedidos`, `offline/` | W02, W05–W08, W32, W33 | S1–S4 | M01 |
 | 3 | [M03 Atención en la oficina](../modulos/M03-atencion-oficina/README.md) | CU-03.1, CU-03.2, CU-04.1 a CU-04.8 | `atencion` | `atencion` | W03, W09–W14 | S1–S5 | M02 |
 | 4 | [M07 Notificaciones y alertas](../modulos/M07-notificaciones-alertas/README.md) | CU-08.1 a CU-08.3 | `notificaciones` | `notificaciones-push/`, `reportes-bandeja` (W25) | W25, W31 (plazos) | S2, S4, S5 | M02, M03 |
-| 5 | [M04 Despacho y traslado](../modulos/M04-despacho-traslado/README.md) | CU-05.1 a CU-05.5 | `despachos` | `despachos` | W15–W18, W21 | S3, S5 | M03 |
+| 5 | [M04 Despacho y traslado](../modulos/M04-despacho-traslado/README.md) | CU-05.1 a CU-05.5 | `despachos`; `catalogos` para vehículos y choferes (CU-05.1, B8) | `despachos` | W15–W18, W21 | S3, S5 | M03 |
 | 6 | [M05 Recepción y faltantes](../modulos/M05-recepcion-faltantes/README.md) | CU-06.1 a CU-06.3 | `despachos` | `despachos` (`/recepcion`) | W19, W20 | S3, S5 | M04 |
 | 7 | [M06 Mantenimiento de equipos](../modulos/M06-mantenimiento-equipos/README.md) | CU-07.1 a CU-07.8 | `mantenimiento` (y `despachos` para CU-07.4) | `mantenimiento` | W22–W24 | S4, S5 | M01, M04 |
 | 8 | [M08 Auditoría e historial](../modulos/M08-auditoria-historial/README.md) | CU-09.2 a CU-09.4 (CU-09.1 ya en M01) | `auditoria` | `reportes-bandeja` | W26, W28 | S1, S3, S5 | M02, M03, M06 |
@@ -55,8 +55,8 @@ Primer módulo. Además de sus casos de uso, construye lo transversal que todos 
 | Caso de uso | RF | Sprint del D04 | Actor | Nota |
 |---|---|---|---|---|
 | [CU-01.1](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.1-iniciar-sesion-segun-el-perfil.md) Iniciar sesión según el perfil | RF01, RF02 | S1 | Usuario del sistema | Bloqueo al quinto intento, sesión por inactividad |
-| [CU-01.2](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.2-gestionar-usuarios-y-perfiles.md) Gestionar usuarios y perfiles | RF03 | S1 | Administrador | Sobre `public.usuario` de la tesis |
-| [CU-01.3](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.3-recuperar-la-contrasena.md) Recuperar la contraseña | RF04 | S1 | Usuario del sistema | Correo con el backend de consola en desarrollo |
+| [CU-01.2](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.2-gestionar-usuarios-y-perfiles.md) Gestionar usuarios y perfiles | RF03 | S1 | Administrador | Usuarios propios del sistema (ADR-18) |
+| [CU-01.3](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.3-recuperar-la-contrasena.md) Recuperar la contraseña | RF04 | S1 | Administrador | Sin correo: el Administrador restablece la contraseña (ADR-18); CA3.1 a CA3.3 retirados |
 | [CU-01.4](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.4-gestionar-los-catalogos-base.md) Gestionar los catálogos base | RF48 | S1 | Administrador | Valores iniciales del D03 §9.8 |
 | [CU-01.5](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.5-alimentar-el-catalogo-de-items-con-el-uso.md) Alimentar el catálogo de ítems con el uso | RF49 | S4 | Administrador | CA5.3 aquí; CA5.1 y CA5.2 en M02 |
 | [CU-01.6](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.6-configurar-los-parametros-de-operacion.md) Configurar los parámetros de operación | RF50 | S5 | Administrador | Plazos propuestos: 30 y 180 min, sesión de 480 min |
@@ -77,27 +77,25 @@ Primer módulo. Además de sus casos de uso, construye lo transversal que todos 
 
 ### Tablas
 
-`public.usuario` y `public.rol` (tesis, `managed=False`), `usuario_perfil`, `unidad_medida`, `categoria_item`, `item_catalogo`, `motivo_no_envio`, `frente_area`, `tipo_equipo`, `tipo_vehiculo`, `taller_externo`, `parametro_sistema` (D07 §14, [diseno-por-historia.md](../trazabilidad/diseno-por-historia.md)) y `evento_auditoria` (CU-09.1).
+`usuario` y `rol` (propios, ADR-18), `unidad_medida`, `categoria_item`, `item_catalogo`, `motivo_no_envio`, `frente_area`, `tipo_equipo`, `tipo_vehiculo`, `taller_externo`, `parametro_sistema` (D07 §14, [diseno-por-historia.md](../trazabilidad/diseno-por-historia.md)) y `evento_auditoria` (CU-09.1).
 
-### Pendientes que se resuelven en su F0
+### Decisiones de la F0 (17/12/2026)
 
-| Punto | Fuente | Qué se necesita |
-|---|---|---|
-| Estructura real de `usuario` y `rol` de la tesis | D07 §15 punto 1 | La copia de la base de la tesis, o confirmar las columnas simuladas del script 01 |
-| Crear y editar usuarios en la tabla de la tesis | D07 §15 punto 2 | Confirmar la propuesta (INSERT y UPDATE sin cambiar la estructura) |
-| Autenticación con sesión de Django, CSRF y bloqueo | ADR-09, propuesta | Confirmar el ADR |
-| Correo de recuperación | ADR-15, propuesta | En desarrollo, correo por consola; el proveedor se decide antes de producción |
-| Rutas de catálogos y parámetros | `docs/arquitectura/api/README.md`, nota final | Definirlas con sus pantallas (W30, W31) y registrarlas en la tabla de la API |
-| Plazos de alerta y sesión | D07 §15 punto 5 | Confirmar 30, 180 y 480 minutos como valores iniciales |
+Resueltas con el usuario; detalle en la [ficha de M01](../modulos/M01-acceso-usuarios-catalogos/ficha-de-implementacion.md):
+
+- Sistema independiente (RNF17, ADR-18): usuarios propios en `pedidos.usuario` y `pedidos.rol`, con los campos del sistema de ingresos de mineral.
+- Sin correo: el Administrador restablece la contraseña; RF04 modificado y CA3.1 a CA3.3 retirados.
+- Sesión de Django en cookie con CSRF (ADR-09); bloqueo al quinto intento con los campos del usuario, sin django-axes.
+- Rutas de sesión, usuarios, catálogos y parámetros aceptadas; parámetros iniciales de 30, 180 y 480 minutos, 5 intentos y 30 minutos de bloqueo.
 
 ### Fases de M01
 
 | Fase | Backend | Frontend |
 |---|---|---|
 | F0 | Fichas de CU-01.1 a CU-01.6 y CU-09.1; pendientes de arriba | Fichas de W01, W29, W30, W31 |
-| F1 | Modelos de `cuentas`, `catalogos` y `auditoria`; datos iniciales (06_datos_iniciales.sql); permisos con el `REVOKE` de auditoría | — |
+| F1 | Modelo de usuario propio (`cuentas.Usuario`, `AUTH_USER_MODEL`) y `Rol`; modelos de `catalogos` y `auditoria`; datos iniciales (06_datos_iniciales.sql); permisos con el `REVOKE` de auditoría | — |
 | F2 | `core/` transversal; casos de uso de sesión, usuarios, catálogos, parámetros y auditoría | — |
-| F3 | `/sesion/`, `/usuarios/`, `/catalogos/`, parámetros; OpenAPI; Postman «00 · Sesión» y «M01» | — |
+| F3 | `/sesion/`, `/usuarios/`, `/catalogos/`, `/catalogos/parametros/`; OpenAPI; Postman «00 · Sesión» y «M01» | — |
 | F4 | — | Armazón, W01, W29, W30, W31; interceptores, guards, `CrudServiceBase`, componentes compartidos |
 | F5 | Validación completa del módulo | Validación completa del módulo |
 | F6 | Docs, trazabilidad, rama `m01-acceso-usuarios-catalogos`, PR | Ídem |
@@ -107,7 +105,7 @@ Primer módulo. Además de sus casos de uso, construye lo transversal que todos 
 | Módulo | Rama | Estado | PR |
 |---|---|---|---|
 | HT01 Entorno y estándares | `ht01-entorno-y-estandares` | Terminado (17/12/2026) | Por abrir |
-| M01 | `m01-acceso-usuarios-catalogos` | Siguiente | — |
+| M01 | `m01-acceso-usuarios-catalogos` | F0 terminada y aprobada (17/12/2026); sigue la F1 · Datos | — |
 | M02 a M09 | `mNN-nombre` | Pendiente | — |
 
 Se actualiza al cerrar cada módulo (fase F6).

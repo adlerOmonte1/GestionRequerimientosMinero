@@ -1,5 +1,7 @@
 # D03 – Especificación de requerimientos (ERS)
 
+> **Aviso (17/12/2026).** Este documento es la copia del expediente firmado y no se edita. Hay decisiones posteriores que mandan sobre él (sistema independiente con usuarios propios y sin correo, RF22 retirado, vehículos en catálogos, decisiones del §13, §15, §17 y §11 cerradas). Detalle por documento en [pendientes](../pendientes.md#documentos-del-expediente-que-necesitan-una-versión-nueva); se consolidarán en una versión nueva.
+
 > Fuente: versión final del expediente técnico (DOCX del 16/12/2026), convertida a Markdown sin cambiar el contenido. Las imágenes están en `img/D03/`. Si este texto y el DOCX difieren, manda el DOCX.
 
 ## 1. DATOS GENERALES DEL DOCUMENTO

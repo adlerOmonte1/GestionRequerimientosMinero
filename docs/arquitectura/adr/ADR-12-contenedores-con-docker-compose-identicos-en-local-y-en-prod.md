@@ -1,8 +1,8 @@
 # ADR-12 · Contenedores con Docker Compose idénticos en local y en producción
 
-> Copia fiel del D06 §14. Índice: [README.md](README.md).
+> Copia del D06 §14, con su estado al 17/12/2026. Índice: [README.md](README.md).
 
-| **Estado**                 | Propuesta – pendiente de confirmar por el usuario                                                                                                                      |
+| **Estado**                 | Aceptada (17/12/2026) |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Contexto**               | El mismo código debe correr en local y en la nube cambiando solo variables de entorno (RNF16).                                                                         |
 | **Decisión**               | Imágenes Docker para nginx, web, tareas y db, definidas en docker-compose.yml; un archivo .env por entorno; política de reinicio automático.                           |

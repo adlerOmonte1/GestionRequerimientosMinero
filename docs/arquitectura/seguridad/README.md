@@ -1,6 +1,6 @@
 # Seguridad
 
-> Copia fiel de [D06 13. SEGURIDAD](../../expediente/D06-documento-arquitectura.md).
+> Copia de [D06 13. SEGURIDAD](../../expediente/D06-documento-arquitectura.md). **Ajuste del 17/12/2026 (ADR-18):** no hay recuperación por enlace ni correo; el Administrador restablece la contraseña con una clave temporal que el usuario cambia al ingresar. El bloqueo usa `intentos_fallidos` y `bloqueado_hasta` del propio usuario.
 
 ## 13. SEGURIDAD
 

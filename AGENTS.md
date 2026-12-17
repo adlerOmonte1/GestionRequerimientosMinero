@@ -102,7 +102,7 @@ Cada fase termina con su puerta verificada y los comandos git para copiar.
 - Cada caso de uso corre en `transaction.atomic()`, audita en la misma transacción y envía el push en `transaction.on_commit()`.
 - Concurrencia optimista con `version` (409 `ConflictoVersion`). Baja lógica, sin `DELETE` (RN19).
 - API: `/api/v1/`, rutas en español y plural, cambios de estado como `POST` con nombre, paginación de 20, mensajes de error en español.
-- Base: esquema `pedidos`, `search_path=pedidos,public`; la API se conecta como `pedidos_app` y las migraciones como `pedidos_propietario`; `public.usuario` y `public.rol` de la tesis con `managed=False`.
+- Base: esquema `pedidos`, `search_path=pedidos,public`; la API se conecta como `pedidos_app` y las migraciones como `pedidos_propietario`; usuarios propios en `pedidos.usuario` y `pedidos.rol`, con los campos del sistema de ingresos de mineral (ADR-18). El sistema es independiente: no lee ni escribe tablas de otro sistema. Sin correo.
 - Frontend: features con carga diferida, `CrudServiceBase<T>`, guards de sesión y perfil (solo ayuda de navegación), interceptores de credenciales, errores y conexión. Sin conexión solo se guardan borradores de pedidos con `uuid_cliente`.
 
 ## Código legible (resumen de `codigo-legible`)

@@ -1,8 +1,8 @@
 # ADR-13 · Hospedaje en un servidor virtual (VPS) de bajo costo
 
-> Copia fiel del D06 §14. Índice: [README.md](README.md).
+> Copia del D06 §14, con su estado al 17/12/2026. Índice: [README.md](README.md).
 
-| **Estado**                 | Propuesta – pendiente de confirmar por el usuario                                                                                                                                                                     |
+| **Estado**                 | Aceptada en lo técnico (17/12/2026); proveedor y plan pendientes del despliegue |
 |----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Contexto**               | El D03 descartó los planes gratuitos porque suspenden el servicio por inactividad, no incluyen respaldos ni tareas programadas o eliminan la base al vencer (C05).                                                    |
 | **Decisión**               | Un VPS Linux con Ubuntu 24.04 LTS. Recomendado: DigitalOcean Basic de 2 GiB (US\$12 al mes) en una región de Estados Unidos. Proveedor y plan pendientes de confirmar.                                                |

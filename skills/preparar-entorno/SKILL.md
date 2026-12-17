@@ -104,7 +104,7 @@ Servicios `db`, `api`, `web`, `cron` y volumen `media`, iguales en local y produ
 
 ### 5. Base local
 
-1. `00_esquema_y_roles.sql` → `01_tablas_publicas_desarrollo.sql` (solo desarrollo), automáticos al crear el contenedor `db`.
+1. `00_esquema_y_roles.sql` (esquema, roles y extensiones), automático al crear el contenedor `db`.
 2. Las tablas del esquema `pedidos` salen de las migraciones (skill `modelos-desde-er`), aplicadas con `pedidos_propietario`; después de cada `migrate` se reaplica `05_permisos.sql` (`make migrate` hace ambas cosas).
 3. `instalar.sh` arma una base de referencia para comparar.
 

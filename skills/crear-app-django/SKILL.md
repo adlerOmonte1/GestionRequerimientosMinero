@@ -42,7 +42,7 @@ Que todas las apps tengan la misma forma, de modo que cualquiera sepa dónde va 
 | `pedidos` | M02 | core, cuentas, catalogos | 2 |
 | `atencion` | M03 | core, pedidos | 3 |
 | `notificaciones` | M07 | solo core (se suscribe a eventos) | 4 |
-| `despachos` | M04, M05 | core, atencion, mantenimiento | 5 y 6 |
+| `despachos` | M04, M05 | core, atencion, mantenimiento, catalogos (vehículos y choferes, B8) | 5 y 6 |
 | `mantenimiento` | M06 | core, catalogos | 7 |
 | `reportes` | M09 | core, pedidos, despachos, mantenimiento | 9 |
 

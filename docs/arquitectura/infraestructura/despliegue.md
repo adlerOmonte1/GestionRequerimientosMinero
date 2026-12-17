@@ -24,7 +24,7 @@ Figura 5. Diagrama de despliegue: producción y entorno local.
 
 Por el volumen previsto, basta un servidor con 1 a 2 vCPU, 2 GB de memoria como mínimo, 25 GB de disco SSD, Ubuntu 24.04 LTS, IP pública fija y facturación mensual. Se reserva memoria de intercambio (swap) de 2 GB. El servidor no debe suspenderse por inactividad, porque las alertas por plazo (RF43) y el respaldo diario dependen de tareas programadas.
 
-### 10.3. Comparación de proveedores (pendiente de confirmar por el usuario)
+### 10.3. Comparación de proveedores (único punto abierto: se decide en el despliegue, HT03, según presupuesto)
 
 | **Opción**                                           | **Características y precio consultado**                                                                                                                                                  | **Evaluación**                                                                                                                               |
 |------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|

@@ -1,84 +1,81 @@
-# Puntos pendientes de confirmar
+# Pendientes y decisiones
 
-Nada de esta lista se da por decidido en el código. Cuando el usuario confirme un punto, se actualiza primero el documento del expediente y esta lista, y después el código.
+Registro de lo que falta decidir y de lo que ya se decidió fuera del expediente firmado. Al **17/12/2026 solo queda un punto abierto**: el despliegue en la nube.
 
-## Preguntas abiertas de esta base
+## Único punto abierto: despliegue en la nube
 
-| N.º | Punto | Qué se hizo mientras tanto |
+Se decide al ejecutar el despliegue (HT03, Sprint 5), según el presupuesto que asigne la empresa. Nada del desarrollo depende de esto: en local todo corre con Docker.
+
+| Punto | Fuente | Propuesta del expediente |
 |---|---|---|
-| B6 | Flujo paso a paso de los casos de uso. El expediente no lo tiene; cada caso de uso usa los criterios de aceptación como escenarios, y cada uno tiene su diagrama de secuencia. | Pendiente por decisión del usuario (16/12/2026): se escribirá más adelante, solo con información verídica del expediente. |
-| B8 | `vehiculo` tiene una llave foránea a `tipo_vehiculo` (D07). `vehiculo` y `chofer` son de HU05 (app `despachos`) y `tipo_vehiculo` es un catálogo base de HU01 (app `catalogos`), pero el D08 §4.1 no permite que `despachos` importe `catalogos`. | Se decide en la F0 de M04: mover `vehiculo` y `chofer` a `catalogos`, o agregar `catalogos` a las dependencias de `despachos` con un ADR. |
+| Proveedor y plan del servidor en la nube | D03 §13 punto 5, D06 §17 punto 1, ADR-13 | DigitalOcean Basic 2 GiB; alternativas en [despliegue.md](arquitectura/infraestructura/despliegue.md) §10.3 |
+| Dominio | D06 §17 punto 2 | Dominio .com propio de la empresa |
+| Destino de la copia externa de los respaldos | D06 §17 punto 3, ADR-14 | Carpeta de Google Drive de la empresa, con copia cifrada |
 
-## Decisiones de esta base ya resueltas
+## Cómo se trata lo que surja
 
-**17/12/2026.** Desarrollo módulo por módulo, con backend y frontend a la par, en fases F0 a F6 con puerta ([plan-de-desarrollo-por-modulo.md](plan-de-trabajo/plan-de-desarrollo-por-modulo.md)). Las nueve apps del backend y las seis features del frontend se crearon de una vez, vacías. El agente entrega los comandos git para copiar y el autor los ejecuta.
+| Tema | Regla (decidida el 17/12/2026) |
+|---|---|
+| Flujo paso a paso de los casos de uso (antes B6) | El expediente no lo tiene. Se escribe en la sección «Flujo paso a paso» de cada caso de uso **al implementarlo** (fase F0 o F2 de su módulo), solo con lo que el usuario y el personal confirman en el trabajo real. Nunca se inventa |
+| Ajustes que aparecen al programar junto al personal | Se registran en `docs/` en el momento (skill `actualizar-docs`) y se codifican. No hace falta esperar al expediente |
+| Expediente firmado | No se actualiza por cada cambio: se **consolida por lotes** cuando el autor lo decide, salvo un cambio grande. Mientras tanto manda `docs/` fuera de `docs/expediente/` |
+| Algo que la documentación no resuelve | Se anota en este archivo y se pregunta al usuario (AGENTS.md) |
 
-Confirmadas por el usuario el 16/12/2026. Criterio general: usar las mismas versiones y herramientas que la tesis LogisticaMinera, porque ambos sistemas se unirán más adelante.
+## Decisiones de esta base
 
 | N.º | Punto | Decisión | Dónde quedó |
 |---|---|---|---|
-| B1 | Versiones de Python, Node.js y Angular | Las de la tesis: Python 3.12, Node.js 20, Angular 17.3. Django se mantiene en 5.2 LTS (ADR-02); la tesis usa 5.0 y se alinea al unir los sistemas | [tecnologias.md](arquitectura/estructura/tecnologias.md) |
-| B2 | Biblioteca de componentes de interfaz | Angular Material 17.3 y Angular CDK, como la tesis, con un tema propio según el D05 §6 y §10. Componentes y pantallas documentados como base, no como techo | [interfaces-frontend.md](arquitectura/diseno/interfaces-frontend.md) |
-| B3 | Pruebas y estilo | Backend: pytest-django, pytest-cov, factory-boy y ruff. Frontend: Karma y Jasmine, ESLint (angular-eslint) y Prettier, como la tesis. El frontend se prueba con el mismo rigor que el backend | [tecnologias.md](arquitectura/estructura/tecnologias.md), skill `pruebas-desde-criterios` |
-| B4 | Exportar a Excel (RF53) | openpyxl 3.1, la de la tesis | [tecnologias.md](arquitectura/estructura/tecnologias.md) |
-| B5 | Contenido de `postman/` | Colección por historia con entorno local, archivos de prueba y pruebas de carga masiva con datos de iteración, ejecutable con Newman | [postman/README.md](../postman/README.md) |
-| B7 | Bibliotecas de apoyo y entornos | Se aplican: django-environ, django-filter, Pillow, idb (IndexedDB). Settings y requirements por entorno: desarrollo, preproducción, producción y pruebas | [guía del entorno](arquitectura/infraestructura/guia-entorno-desarrollo.md) |
+| B1 | Versiones | Python 3.12, Node.js 20, Angular 17.3 (las del sistema de ingresos de mineral, para una integración futura). Django 5.2 LTS (ADR-02) | [tecnologias.md](arquitectura/estructura/tecnologias.md) |
+| B2 | Biblioteca de componentes | Angular Material 17.3 y CDK con tema propio (D05 §6 y §10); componentes y pantallas como base, no como techo | [interfaces-frontend.md](arquitectura/diseno/interfaces-frontend.md) |
+| B3 | Pruebas y estilo | Backend: pytest-django, pytest-cov, factory-boy y ruff. Frontend: Karma y Jasmine, ESLint y Prettier | [tecnologias.md](arquitectura/estructura/tecnologias.md) |
+| B4 | Exportar a Excel (RF53) | openpyxl 3.1 | [tecnologias.md](arquitectura/estructura/tecnologias.md) |
+| B5 | Contenido de `postman/` | Colección por historia, entorno local, archivos de prueba y cargas masivas con Newman | [postman/README.md](../postman/README.md) |
+| B6 | Flujo paso a paso de los casos de uso | Ver «Cómo se trata lo que surja» | Esta página |
+| B7 | Bibliotecas de apoyo y entornos | django-environ, django-filter, Pillow, idb; settings y requirements por entorno | [guía del entorno](arquitectura/infraestructura/guia-entorno-desarrollo.md) |
+| B8 | Dónde viven vehículos y choferes | En la app `catalogos`: son información consolidada que no cambia de un día para otro. Se registran en el momento desde el propio despacho (CU-05.1 CA1.4, RN14), sin pasar por la pantalla de catálogos. `despachos` puede usar `catalogos` | [estructura-monorepo.md](arquitectura/estructura/estructura-monorepo.md) |
+| B9 | Usuarios, correo, autenticación y bloqueo | Sistema **independiente** (RNF17): usuarios propios en `pedidos.usuario` y `pedidos.rol`, con los campos del sistema de ingresos de mineral; sin correo (el Administrador restablece la contraseña); sesión de Django en cookie; bloqueo con los campos del usuario | [ADR-18](arquitectura/adr/ADR-18-usuarios-propios-del-sistema-sin-correo.md), [ficha de M01](modulos/M01-acceso-usuarios-catalogos/ficha-de-implementacion.md) |
+
+Forma de trabajo (17/12/2026): desarrollo módulo por módulo, con backend y frontend a la par, en fases F0 a F6 con puerta ([plan](plan-de-trabajo/plan-de-desarrollo-por-modulo.md)); el agente entrega los comandos git para copiar y el autor los ejecuta.
+
+## Decisiones del expediente cerradas (17/12/2026)
+
+| Origen | Punto | Decisión |
+|---|---|---|
+| D03 §13.1, D07 §15.6 | Monto de lo comprado (RF22) | **No se registra.** RF22 y CU-04.7 retirados; sin columna `monto_compra` |
+| D03 §13.2 | Costo de la reparación de un equipo | **No se registra** (el taller no lo informa) |
+| D03 §13.3, D06 §17.7, D07 §15.5 | Plazos de alerta y de sesión | 30 minutos para pedidos urgentes, 3 horas para regulares, 8 horas de inactividad de sesión; configurables (RF50) |
+| D03 §13.4 | Nombre legal de la empresa | **CONSTRUCCION Y MINERIA E.I.R.L.TDEA** (CONSMIN E.I.R.L.TDEA), como figura en el expediente; ver [glosario](glosario.md#razón-social) |
+| D06 §17.4 | Servicio de correo | No se usa (ADR-15 rechazada, ADR-18) |
+| D06 §17.5 | Autenticación | Sesión de Django en cookie con CSRF (ADR-09 aceptada) |
+| D06 §17.6 | Herramientas de operación | cron, Docker Compose, GitHub Actions y monitoreo externo gratuito (ADR-11, ADR-12 y ADR-17 aceptadas) |
+| D07 §15.1, §15.2 | Usuarios y roles | Tablas propias; el Administrador crea y edita los usuarios (ADR-18) |
+| D07 §15.3 | Clase de cada tipo de vehículo | Camioneta y Otro: MENOR; Volquete y Camión: MAYOR |
+| D07 §15.4 | Frentes o áreas | Campamento, Cocina, Frente de trabajo y Maquinaria; se completan al cargar los datos reales |
+| D07 §15.7 | Proveedor de una compra | Texto libre opcional; lo ya escrito se ofrece como sugerencia (CU-04.3 CA3.3), sin catálogo |
+| D08 §11.1 | Rutas de la API | Aceptadas, con el código como identificador de pedidos, despachos y órdenes; completadas el 17/12/2026 ([API](arquitectura/api/README.md)) |
+| D08 §11.2 | Reactivación de ítems postergados (RN10) | Comando `reactivar_postergados` a las 00:05 de Lima |
+| D08 §11.3 | Suscripción push | `POST /api/v1/suscripciones-push/` |
+| D08 §11.4 | Nombres de los eventos de las máquinas de estado | comprar, stock, postergar, no_enviar, despachar, recibir, faltar y demás del D08 |
+| D08 §11.5 | Ajuste de la salida (HU05 CA2.8) | Acción `confirmar-salida` mientras no haya recepciones |
+| D08 §11.6 | Puntos abiertos del D06 y el D07 | Cerrados, salvo el despliegue en la nube |
+
+## Documentos del expediente que necesitan una versión nueva
+
+Se actualizarán en un lote consolidado (ver «Cómo se trata lo que surja»). Mientras tanto, cada documento afectado lleva un aviso al inicio.
+
+| Documento | Qué cambia |
+|---|---|
+| D03 | RF04 sin recuperación por correo; RF22 retirado; §13 cerrado salvo el punto 5 |
+| D04 | HU01: CA2.1, CA2.2 y CA3.4 ajustados, CA3.1 a CA3.3 retirados. HU04: funcionalidad 7 (CU-04.7) retirada; totales 49 funcionalidades, 202 criterios y 186 puntos |
+| D06 | ADR-04 (base independiente), ADR-09 y ADR-11, 12, 13, 14 y 17 aceptadas, ADR-15 rechazada, ADR-18 nueva; §9, §13 y §17 |
+| D07 | Tablas `pedidos.usuario` y `pedidos.rol` propias; sin `usuario_perfil`, sin script 01 y sin columna `monto_compra`; §15 cerrado |
+| D08 | §4.1: `despachos` puede usar `catalogos` (B8); §6: rutas completadas; §10: clases `Usuario` y `Rol`; §11 cerrado |
 
 ## Deuda técnica registrada
 
+Se atiende más adelante; no bloquea el desarrollo.
+
 | N.º | Deuda | Por qué existe | Cuándo se paga |
 |---|---|---|---|
-| DT-01 | Angular 17 y Node.js 20 ya no tienen soporte oficial. | Se eligieron para coincidir con la tesis (B1). | Actualizar ambos proyectos juntos (Angular, Material, angular-eslint, TypeScript y Node) antes o durante la unión de los sistemas, con sus pruebas en verde. |
-| DT-02 | La tesis usa Django 5.0 (sin soporte) y este sistema Django 5.2 LTS. | ADR-02 fija 5.2. | La tesis sube a 5.2 al unir los sistemas. |
-
-## D03 §13 · Aspectos pendientes de definir
-
-| **N.º** | **Aspecto**                                                          | **Tratamiento previsto**                                                                                                                                                                                                                                                                              |
-|---------|----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1       | Registro del monto de lo comprado (RF22)                             | Requerimiento deseable; se decidirá con la Gerencia General antes del diseño de la base de datos                                                                                                                                                                                                      |
-| 2       | Registro del costo de la reparación de un equipo                     | Se mantiene fuera de la versión 1.0, pues el taller no entrega información                                                                                                                                                                                                                            |
-| 3       | Plazos de las alertas por pedidos no leídos o con ítems sin decisión | Se proponen 30 minutos para los pedidos urgentes y tres horas para los regulares, configurables por el Administrador (RF50)                                                                                                                                                                           |
-| 4       | Nombre legal de la empresa para los documentos                       | Se usará la razón social que figura en el RUC, confirmada por la Gerencia General                                                                                                                                                                                                                     |
-| 5       | Proveedor y plan del servidor en la nube                             | Se definirá en la arquitectura (D06). Los planes gratuitos evaluados suspenden el servicio por inactividad, no incluyen respaldos ni tareas programadas o eliminan la base de datos al vencer, por lo que no cumplen RNF07 ni RNF08 ni permiten las alertas (RF43); se requiere un plan de bajo costo |
-
-## D06 §17 · Decisiones de arquitectura (7)
-
-Las siguientes decisiones no constan en los documentos anteriores. Se presentan con una recomendación; la Gerencia y el responsable del proyecto deben confirmarlas antes del Sprint 1 para hacer la prueba temprana de despliegue.
-
-| **N.º** | **Decisión**                                       | **Recomendación**                                                | **Alternativas**                                                          | **Costo estimado**               |
-|---------|----------------------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------|----------------------------------|
-| 1       | Proveedor y plan del servidor (ADR-13)             | DigitalOcean Basic 2 GiB, región de Estados Unidos               | Hetzner CX23; DigitalOcean 1 GiB; Oracle Always Free solo para pruebas    | US\$12 al mes                    |
-| 2       | Dominio                                            | Dominio .com propio de la empresa                                | Dominio .pe; subdominio gratuito (por ejemplo, DuckDNS) solo para pruebas | US\$10 a 15 al año (a verificar) |
-| 3       | Destino de la copia externa de respaldos (ADR-14)  | Carpeta de Google Drive de la empresa con copia cifrada          | Respaldos del proveedor; Backblaze B2                                     | Gratuito hasta 15 GB             |
-| 4       | Servicio de correo (ADR-15)                        | Servicio transaccional con plan gratuito (por ejemplo, Brevo)    | Gmail con contraseña de aplicación                                        | Gratuito                         |
-| 5       | Autenticación (ADR-09)                             | Sesión de Django en cookie con CSRF                              | Tokens JWT                                                                | Sin costo                        |
-| 6       | Herramientas de operación (ADR-11, ADR-12, ADR-17) | cron, Docker Compose, GitHub Actions, monitoreo externo gratuito | Celery y Redis; instalación sin contenedores                              | Sin costo                        |
-| 7       | Plazos de alerta y vencimiento de sesión           | 30 min urgentes, 3 h regulares; sesión de 8 h por inactividad    | Otros valores configurables (RF50)                                        | Sin costo                        |
-
-## D07 §15 · Decisiones de base de datos (7)
-
-Los siguientes puntos no constan en los documentos anteriores o dependen de información que aún no se tiene. El diseño ya los contempla y su confirmación no cambia la estructura de las tablas, salvo donde se indica.
-
-| **N.º** | **Punto**                                                                  | **Propuesta**                                                                            | **Alternativa**                                      | **Efecto si cambia**                                                                 |
-|---------|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------|--------------------------------------------------------------------------------------|
-| 1       | Estructura real de las tablas usuario y rol de la tesis                    | Usar la copia de la base de la tesis para ajustar los modelos no administrados de Django | —                                                    | Ajustar el script 01 (solo desarrollo) y los modelos; el esquema «pedidos» no cambia |
-| 2       | Si el sistema puede crear y editar usuarios en la tabla de la tesis (RF03) | Permitirlo sin cambiar su estructura (INSERT y UPDATE)                                   | Crear los usuarios solo desde el sistema de la tesis | Quitar esos permisos a pedidos_app                                                   |
-| 3       | Clase de cada tipo de vehículo                                             | Camioneta y Otro: menor; Volquete y Camión: mayor                                        | La que indique la empresa                            | Solo datos iniciales                                                                 |
-| 4       | Frentes o áreas de la unidad minera                                        | Campamento, Cocina, Frente de trabajo, Maquinaria                                        | La lista que entregue la unidad minera               | Solo datos iniciales                                                                 |
-| 5       | Plazos de alerta y vencimiento de sesión                                   | 30 min urgente, 180 min regular, 480 min de sesión (D06)                                 | Otros valores (son configurables, RF50)              | Solo datos iniciales                                                                 |
-| 6       | Registrar el monto de compra (RF22, deseable)                              | Mantener la columna monto_compra opcional                                                | Quitarla si la Gerencia lo descarta (D03 §13)        | Quitar una columna                                                                   |
-| 7       | Proveedor como texto o como catálogo                                       | Texto libre opcional, porque el D03 no pide un catálogo de proveedores                   | Catálogo de proveedores                              | Agregar una tabla y una clave foránea                                                |
-
-## D08 §11 · Decisiones de diseño (5 propias más el punto 6)
-
-Los siguientes puntos no constan en los documentos anteriores. El diseño ya los contempla y ninguno cambia la estructura de capas ni las tablas del D07.
-
-| **N.º** | **Punto**                                        | **Propuesta**                                                                                                 | **Alternativa**                                                                                  | **Efecto si cambia**                                             |
-|---------|--------------------------------------------------|---------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
-| 1       | Rutas detalladas de la API                       | Las de la sección 6, con el código como identificador de pedidos, despachos y órdenes                         | Usar el id numérico en todas las rutas, como el ejemplo del D06 §7.4                             | Cambiar las rutas y los servicios Angular; las clases no cambian |
-| 2       | Reactivación de ítems postergados (RN10)         | Comando reactivar_postergados una vez al día, a las 00:05 de Lima                                             | Mostrar el ítem en la bandeja al consultarla, sin cambiar su estado hasta que alguien lo atienda | Quitar un comando y filtrar por fecha en la bandeja              |
-| 3       | Ruta para registrar la suscripción push          | POST /api/v1/suscripciones-push/                                                                              | Incluirla dentro de /notificaciones/                                                             | Solo el nombre de la ruta                                        |
-| 4       | Nombres de los eventos de las máquinas de estado | comprar, stock, postergar, no_enviar, despachar, recibir, faltar, etc.                                        | Otros nombres                                                                                    | Solo nombres internos del código                                 |
-| 5       | Hora del ajuste de salida (CA2.8)                | Acción confirmar-salida que solo cambia la fecha y hora mientras no haya recepciones                          | Permitir el cambio desde la edición del despacho                                                 | Una acción menos                                                 |
-| 6       | Puntos abiertos del D06 y del D07                | Se mantienen como están en esos documentos (servidor, dominio, correo, usuarios de la tesis, datos iniciales) | —                                                                                                | No afectan las clases de este documento                          |
-
+| DT-01 | Angular 17 y Node.js 20 ya no tienen soporte oficial | Se eligieron para coincidir con el sistema de ingresos de mineral (B1) | Al actualizar ambos sistemas juntos o al integrarlos |
+| DT-02 | El sistema de ingresos de mineral usa Django 5.0 y este, Django 5.2 LTS | ADR-02 fija 5.2 | Al integrarlos |

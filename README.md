@@ -1,6 +1,6 @@
 # Sistema web de pedidos y despachos mina–oficina · CONSMIN
 
-Sistema web para que la unidad minera registre sus pedidos (aun sin señal), la oficina administrativa los atienda ítem por ítem, se despachen con vehículo, conductor y guía, se confirme la recepción y se siga el mantenimiento de los equipos. Empresa: CONSMIN E.I.R.L. Patrocinador: Rubén Omonte Veramendi. Responsable: Adler Clin Omonte Sánchez.
+Sistema web para que la unidad minera registre sus pedidos (aun sin señal), la oficina administrativa los atienda ítem por ítem, se despachen con vehículo, conductor y guía, se confirme la recepción y se siga el mantenimiento de los equipos. Empresa: CONSTRUCCION Y MINERIA E.I.R.L.TDEA (CONSMIN E.I.R.L.TDEA). Patrocinador: Rubén Omonte Veramendi. Responsable: Adler Clin Omonte Sánchez.
 
 Monorepositorio: `backend/` (Django 5.2 LTS + DRF), `frontend/` (Angular PWA) y `docs/` (fuente de verdad).
 
@@ -28,7 +28,7 @@ Monorepositorio: `backend/` (Django 5.2 LTS + DRF), `frontend/` (Angular PWA) y 
 ├── packages/
 │   └── contratos-api/       # OpenAPI exportado y tipos TypeScript compartidos
 ├── infra/
-│   ├── postgres/initdb/     # roles y tablas de la tesis en la base local
+│   ├── postgres/initdb/     # esquema pedidos y sus roles en la base local
 │   ├── nginx/               # proxy inverso
 │   └── ci/                  # piezas reutilizables de CI
 ├── scripts/
@@ -43,7 +43,6 @@ Monorepositorio: `backend/` (Django 5.2 LTS + DRF), `frontend/` (Angular PWA) y 
 │   ├── plan-de-trabajo/     # sprints, backlog, definición de terminado
 │   ├── trazabilidad/        # matrices HU-CU-RF, pantallas
 │   ├── pruebas/             # verificación
-│   ├── tesis/               # documentos académicos
 │   └── adjuntos/            # evidencias de campo
 ├── mockups/                 # prototipo HTML (D05)
 ├── postman/                 # colección generada desde el OpenAPI

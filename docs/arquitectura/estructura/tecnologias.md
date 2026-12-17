@@ -14,7 +14,7 @@ Todo sale del D06 (contenedores §6, ADR §14) y del D08. Donde el expediente no
 | Web Push | pywebpush con claves VAPID | — | D06 ADR-06 |
 | Contraseñas | Hash PBKDF2 de Django (o Argon2) | — | D06 §13 |
 | Pruebas | pytest-django | — | D06 §10.4 |
-| Tareas programadas | cron + comandos de gestión de Django | — | D06 ADR-11 (propuesta) |
+| Tareas programadas | cron + comandos de gestión de Django | — | D06 ADR-11 |
 | Exportar a Excel (RF53) | openpyxl | 3.1 | B4 |
 | Variables de entorno | django-environ | 0.11 | B7 |
 | Filtros de la API | django-filter | 25 (la primera con soporte de Django 5.2; la tesis usa 24) | B7 |
@@ -29,7 +29,7 @@ Todo sale del D06 (contenedores §6, ADR §14) y del D08. Donde el expediente no
 |---|---|---|
 | Motor | PostgreSQL 16, esquema propio `pedidos`, `search_path=pedidos,public` | D06 ADR-04, D07 |
 | Extensiones | `unaccent` y `pg_trgm` (búsqueda sin tildes y por similitud, RF07 y RF46) | D07 script 00 |
-| Tablas de la tesis | `public.usuario` y `public.rol`, leídas con modelos `managed=False` | D06 §9 |
+| Usuarios | Tablas propias `pedidos.usuario` y `pedidos.rol`, con los campos del sistema de ingresos de mineral; modelo de usuario de Django en la app `cuentas` | ADR-18, RNF17 |
 | Roles | `pedidos_propietario` (migraciones) y `pedidos_app` (API, sin UPDATE ni DELETE en la auditoría) | D07 script 00 y 05 |
 
 ## Frontend
@@ -49,12 +49,12 @@ Todo sale del D06 (contenedores §6, ADR §14) y del D08. Donde el expediente no
 
 | Pieza | Tecnología | Fuente |
 |---|---|---|
-| Contenedores | Docker Compose, igual en local y en producción, `restart: unless-stopped` | D06 ADR-12 (propuesta), §10.6 |
+| Contenedores | Docker Compose, igual en local y en producción, `restart: unless-stopped` | D06 ADR-12, §10.6 |
 | Servidor web | Nginx: HTTPS (Let's Encrypt, HSTS), sirve la SPA, reenvía `/api` a Gunicorn, CSP | D06 §6, §13 |
-| Servidor | VPS Linux Ubuntu 24.04 LTS, 1 a 2 vCPU, 2 GB, 25 GB SSD, swap 2 GB. Proveedor pendiente | D06 §10.2, ADR-13 |
+| Servidor | VPS Linux Ubuntu 24.04 LTS, 1 a 2 vCPU, 2 GB, 25 GB SSD, swap 2 GB. Proveedor pendiente: único punto abierto, se decide en el despliegue (HT03) | D06 §10.2, ADR-13 |
 | CI/CD | GitHub Actions: pruebas y estilo en cada envío; despliegue por SSH al etiquetar v0.1.0 a v1.0.0 | D06 §10.4, ADR-17 |
 | Respaldos | `pg_dump` diario a las 02:00 de Lima, 7 días locales, copia cifrada externa (30 diarias, 12 mensuales) | D06 §10.5, ADR-14 |
-| Correo | SMTP de un servicio transaccional (proveedor pendiente) | D06 ADR-15 |
+| Correo | No se usa: el Administrador restablece las contraseñas | ADR-18 (ADR-15 rechazada) |
 | Monitoreo | Servicio externo gratuito que consulta `/api/salud/` cada 5 minutos | D06 §10.6 |
 
 ## Lo que no se usa

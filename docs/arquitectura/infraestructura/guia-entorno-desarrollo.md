@@ -91,7 +91,7 @@ monorepo-base/
 ├── docker-compose.yml        # desarrollo: db + api
 ├── Makefile
 ├── infra/
-│   └── postgres/initdb/00_roles_y_tesis.sh   # crea roles y tablas simuladas de la tesis
+│   └── postgres/initdb/00_esquema_y_roles.sh   # crea el esquema pedidos y sus roles
 ├── backend/
 │   ├── Dockerfile
 │   ├── .dockerignore
@@ -155,7 +155,7 @@ python3 -c "import secrets; print(secrets.token_urlsafe(50))"
 | `DB_NAME` | `consmin_pedidos_dev` | |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD` | `postgres`, una clave local | Solo el contenedor local los usa |
 | `DB_PASSWORD`, `DB_MIGRATION_PASSWORD` | claves locales | Roles `pedidos_app` y `pedidos_propietario` |
-| `VAPID_*`, `EMAIL_*` | vacías por ahora | Se llenan en el sprint de notificaciones y de recuperación |
+| `VAPID_*` | vacías por ahora | Se llenan en el módulo de notificaciones (M07) |
 
 `.env` ya está en `.gitignore`. Nunca lo subas (HT01 CA3).
 
@@ -570,22 +570,20 @@ En preproducción y producción la imagen de la API se construye con `REQUIREMEN
 
 ### 6.2 Inicialización de la base local
 
-El contenedor de PostgreSQL ejecuta los scripts de `/docker-entrypoint-initdb.d` **solo la primera vez** que crea su volumen. Este crea los roles, el esquema `pedidos` y las tablas simuladas de la tesis, con los scripts del D07. `infra/postgres/initdb/00_roles_y_tesis.sh`:
+El contenedor de PostgreSQL ejecuta los scripts de `/docker-entrypoint-initdb.d` **solo la primera vez** que crea su volumen. Este crea el esquema `pedidos`, sus roles y las extensiones con el script 00 del D07; las tablas las crean las migraciones de Django. `infra/postgres/initdb/00_esquema_y_roles.sh`:
 
 ```bash
 #!/bin/bash
-# Solo desarrollo. Crea el esquema pedidos, los roles y las tablas simuladas de la tesis
-# con los scripts del D07. Las tablas del esquema pedidos las crean las migraciones de Django.
+# Solo desarrollo. Crea el esquema pedidos, sus roles y las extensiones con el script 00 del D07.
+# Las tablas las crean las migraciones de Django (make migrate).
 set -euo pipefail
 psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
      -v clave_propietario="$DB_MIGRATION_PASSWORD" -v clave_app="$DB_PASSWORD" \
      -f /scripts-sql/00_esquema_y_roles.sql
-psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
-     -f /scripts-sql/01_tablas_publicas_desarrollo.sql
 ```
 
 ```bash
-chmod +x infra/postgres/initdb/00_roles_y_tesis.sh
+chmod +x infra/postgres/initdb/00_esquema_y_roles.sh
 ```
 
 ### 6.3 Compose de desarrollo
@@ -955,7 +953,6 @@ jobs:
           cache-dependency-path: backend/requirements/*.txt
       - run: pip install -r requirements/dev.txt
       - run: PGPASSWORD=ci psql -h localhost -U postgres -d consmin_ci -v ON_ERROR_STOP=1 -v clave_propietario=ci -v clave_app=ci -f ../docs/arquitectura/base-de-datos/scripts-sql/00_esquema_y_roles.sql
-      - run: PGPASSWORD=ci psql -h localhost -U postgres -d consmin_ci -v ON_ERROR_STOP=1 -f ../docs/arquitectura/base-de-datos/scripts-sql/01_tablas_publicas_desarrollo.sql
       - run: ruff format --check .
       - run: ruff check .
       - run: python manage.py makemigrations --check --dry-run
