@@ -6,18 +6,18 @@ Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo 
 
 ## 1. Estado general
 
-| N.º | Módulo | Parte B · Backend | Parte F · Frontend | Rama | PR | Hoja |
+| N.º | Módulo | Parte B · Backend | Parte F · Frontend | PR backend | PR frontend | Hoja |
 |---|---|---|---|---|---|---|
-| — | HT01 Entorno y estándares | Terminado (17/12/2026) | — | `ht01-entorno-y-estandares` | Por abrir | — |
-| 1 | `cuentas` | 🟡 B0 ✅ · B1 ✅ · B2 en curso · B3 · B4 | ⚪ | `modulo-01-cuentas` | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
-| 2 | `catalogos` | ⚪ B0 ✅ (ficha de M01) | ⚪ | `modulo-02-catalogos` | — | — |
-| 3 | `auditoria` | ⚪ B0 ✅ (ficha de M01, CU-09.1) | ⚪ | `modulo-03-auditoria` | — | — |
-| 4 | `pedidos` | ⚪ | ⚪ | `modulo-04-pedidos` | — | — |
-| 5 | `atencion` | ⚪ | ⚪ | `modulo-05-atencion` | — | — |
-| 6 | `notificaciones` | ⚪ | ⚪ | `modulo-06-notificaciones` | — | — |
-| 7 | `mantenimiento` | ⚪ | ⚪ | `modulo-07-mantenimiento` | — | — |
-| 8 | `despachos` | ⚪ | ⚪ | `modulo-08-despachos` | — | — |
-| 9 | `reportes` | ⚪ | ⚪ | `modulo-09-reportes` | — | — |
+| — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — | — |
+| 1 | `cuentas` | 🟡 B0 ✅ · B1 ✅ · B2 en curso · B3 · B4 | ⚪ | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
+| 2 | `catalogos` | ⚪ B0 ✅ (ficha de M01) | ⚪ | — | — | — |
+| 3 | `auditoria` | ⚪ B0 ✅ (ficha de M01, CU-09.1) | ⚪ | — | — | — |
+| 4 | `pedidos` | ⚪ | ⚪ | — | — | — |
+| 5 | `atencion` | ⚪ | ⚪ | — | — | — |
+| 6 | `notificaciones` | ⚪ | ⚪ | — | — | — |
+| 7 | `mantenimiento` | ⚪ | ⚪ | — | — | — |
+| 8 | `despachos` | ⚪ | ⚪ | — | — | — |
+| 9 | `reportes` | ⚪ | ⚪ | — | — | — |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · ✅ terminado.
 
@@ -52,17 +52,18 @@ Cada unidad B pasa por B0 a B4 y cada unidad F por F1 a F4 (plan, sección 2).
 
 - **Una hoja por módulo** (`modulo-NN-carpeta.md`), creada en su B0, con dos secciones: parte B y parte F. Cada paso anota qué se hizo, cómo se verificó y sus commits.
 - **Este README** se actualiza al cerrar cada paso: la fila del módulo, el backlog y la línea «En curso».
-- **La descripción del PR** de cada módulo va en `pr/modulo-NN-carpeta.md`, con la plantilla [.github/pull_request_template.md](../../../.github/pull_request_template.md), y se usa con `gh pr create --body-file`.
+- **La descripción de cada PR** va en `pr/backend-modulo-NN-carpeta.md` y `pr/frontend-modulo-NN-carpeta.md`, con la plantilla [.github/pull_request_template.md](../../../.github/pull_request_template.md), y se usa con `gh pr create --body-file`.
 
 ## 4. Convenciones de Git
 
 | Qué | Convención | Ejemplo |
 |---|---|---|
-| Rama | Una por módulo, desde `main` | `modulo-01-cuentas` |
+| Rama | Dos por módulo, una por parte, desde `main`; formato en [convenciones](../../arquitectura/estructura/convenciones.md#nombre-de-las-ramas) | `feat/backend/modulo-01-cuentas` y `feat/frontend/modulo-01-cuentas` |
 | Commit | Convencional, en español, con el alcance de la app y la historia o criterio | `feat(cuentas): bloquear al quinto intento fallido (HU01 CA1.3)` |
 | Tipos | `feat` funcionalidad · `fix` corrección · `test` pruebas · `refactor` · `docs` · `chore` herramientas | `test(cuentas): pruebas de los criterios de CU-01.1` |
 | Tamaño | Un commit por paso como mínimo; varios si el paso tiene partes que se entienden solas | B2: uno para `core/`, otro para los casos de uso |
-| PR | Uno por módulo, al cerrar su F4, con título «Módulo N · carpeta» | `Módulo 1 · cuentas: sesión, usuarios y contraseña` |
+| PR | Uno por rama: el del backend al cerrar B4 y el del frontend al cerrar F4 | `Módulo 1 · cuentas · backend: sesión, usuarios y contraseña` |
+| Autoría | Solo el autor: sin `Co-Authored-By` ni mención a Claude o a otra herramienta de IA, en commits y PR | `git commit -m "feat(cuentas): …"` |
 | Quién ejecuta | El agente prepara los comandos; el autor los ejecuta (skill `flujo-git-y-sprints`) | — |
 
 Nunca `git add .`, nunca secretos (`.env`), nunca `push --force` a `main`.

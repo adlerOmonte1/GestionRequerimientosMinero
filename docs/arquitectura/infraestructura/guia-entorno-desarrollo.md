@@ -1021,7 +1021,7 @@ git add .
 git status                      # comprueba que .env, .venv y node_modules NO aparecen
 git commit -m "chore(ht01): estructura del monorepo, entorno Docker y CI"
 gh repo create <usuario>/consmin-pedidos --private --source . --push   # o crea el repositorio en GitHub y haz git remote add + git push
-git switch -c ht01-entorno      # siguientes cambios de la HT01
+git switch -c chore/ht01-entorno   # siguientes cambios de la HT01 (nombres: convenciones.md)
 ```
 
 ## 12. Uso diario

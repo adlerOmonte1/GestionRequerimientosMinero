@@ -40,6 +40,23 @@ Cada regla cita su fuente. Las marcadas «propuesta de esta base» no están en 
 
 - Repositorio en GitHub, ramas por historia y solicitudes de cambio (D06 §10.4, RNF20).
 - Commits convencionales (D04 §4.6). Propuesta de esta base: citar la historia y el criterio en el mensaje, por ejemplo `feat(pedidos): registrar pedido con ítems (HU02 CA1.1)`.
-- Propuesta de esta base para ramas: `hu02-registrar-pedido`, `ht01-entorno`, `fix/hu04-ca2.3`.
+- Los commits los firma solo el autor: sin línea `Co-Authored-By` ni mención a Claude o a otra herramienta de IA (decisión del 17/12/2026).
+- Nombre de las ramas y de los PR: ver [Nombre de las ramas](#nombre-de-las-ramas), que es la única definición.
 - Versiones etiquetadas v0.1.0 a v1.0.0 según el D04; etiquetar dispara el despliegue (D06 §10.4).
 - Definición de terminado: [plan-de-trabajo/definicion-de-listo-y-terminado.md](../../plan-de-trabajo/definicion-de-listo-y-terminado.md).
+
+### Nombre de las ramas
+
+Única definición. Los demás documentos solo la citan (decisión del 17/12/2026).
+
+| Tipo | Forma | Ejemplo |
+|---|---|---|
+| Backend de un módulo (parte B) | `feat/backend/modulo-NN-carpeta` | `feat/backend/modulo-01-cuentas` |
+| Frontend de un módulo (parte F) | `feat/frontend/modulo-NN-carpeta` | `feat/frontend/modulo-01-cuentas` |
+| Historia técnica | `chore/htNN-descripcion` | `chore/ht03-despliegue` |
+| Corrección | `fix/descripcion` (con la historia y el criterio) | `fix/hu04-ca2-3-asignar-responsable` |
+| Solo documentación | `docs/descripcion` | `docs/plan-por-modulo` |
+
+- Todo en minúsculas, con guiones y sin tildes. `NN` son dos dígitos (el número del módulo en el [plan](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md)) y `carpeta` es el nombre de la app: `cuentas`, `catalogos`, `auditoria`…
+- Cada rama sale de `main` actualizado y tiene su propio PR. La rama del frontend se crea cuando el PR del backend del mismo módulo ya se integró.
+- La HT01 conserva su nombre original, `ht01-entorno-y-estandares`, por ser anterior a esta regla.

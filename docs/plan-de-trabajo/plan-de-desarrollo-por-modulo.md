@@ -58,7 +58,7 @@ Cada paso termina en su **puerta**: no se pasa al siguiente sin cumplirla. Cada 
 | **B1 · Datos** | Modelos, migraciones, datos iniciales y permisos de base | `modelos-desde-er` | Esquema igual al D07 (`scripts/db/comparar_con_d07.sh <tablas>`); `make migrate` en verde |
 | **B2 · Reglas** | Primero las pruebas de cada criterio, en rojo. Luego repositorios, dominio (estados, políticas), servicios (casos de uso) y eventos | `pruebas-desde-criterios`, `maquina-estados`, `caso-de-uso-backend`, `eventos-auditoria-notificaciones` | Pruebas de criterios (nivel servicio) en verde |
 | **B3 · API** | Serializers, vistas, rutas, permisos por perfil, OpenAPI y la colección de Postman de la app | `endpoint-api` | Pruebas de API (éxito, 400, 403, 409) en verde; `/api/docs/` describe las rutas |
-| **B4 · Validación** | Revisión de toda la carpeta contra la documentación y las reglas de escritura; recorrido de la colección de Postman | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` | Informe sin «No cumple»; `make check` en verde; **Postman en verde contra Docker** |
+| **B4 · Validación** | Revisión de toda la carpeta contra la documentación y las reglas de escritura; recorrido de la colección de Postman; documentación del módulo y descripción del PR | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs`, `actualizar-docs`, `flujo-git-y-sprints` | Informe sin «No cumple»; `make check` en verde; **Postman en verde contra Docker**; comandos de push y PR del backend entregados |
 
 ### N-F · Frontend
 
@@ -67,15 +67,13 @@ Cada paso termina en su **puerta**: no se pasa al siguiente sin cumplirla. Cada 
 | **F1 · Acceso a la API** | Interfaces desde el OpenAPI y servicios de `data-access/` | `feature-angular` | Pruebas de los servicios en verde |
 | **F2 · Pantallas** | `pages/` y piezas de `ui/`, con el tema y los componentes compartidos | `feature-angular` (+ `pedidos-sin-conexion` en el módulo 4) | Pruebas de componentes en verde |
 | **F3 · Recorrido** | Cada pantalla contra la API real de Docker, con cada perfil | `feature-angular` | Recorrido a 360, 768 y 1280 px sin errores |
-| **F4 · Validación y cierre** | Revisión del frontend; documentación y trazabilidad del módulo; push y PR | `codigo-legible`, `solid-buenas-practicas-frontend`, `validar-contra-docs`, `actualizar-docs`, `revisar-trazabilidad`, `flujo-git-y-sprints` | `make check` y `validar_docs.py` en verde; DoD y CG1–CG8; comandos de push y PR entregados |
-
-Un módulo sin pantallas propias cierra con B4 más el cierre de F4 (documentación, push y PR).
+| **F4 · Validación y cierre** | Revisión del frontend; documentación y trazabilidad del módulo; push y PR del frontend | `codigo-legible`, `solid-buenas-practicas-frontend`, `validar-contra-docs`, `actualizar-docs`, `revisar-trazabilidad`, `flujo-git-y-sprints` | `make check` y `validar_docs.py` en verde; DoD y CG1–CG8; comandos de push y PR entregados |
 
 `codigo-legible` y las skills de SOLID se aplican en **todos** los pasos donde se escribe código; en B4 y F4 se comprueban de punta a punta. Al terminar cada paso se explica al autor qué hace cada archivo nuevo.
 
 ### Ramas y PR
 
-Una rama por módulo, `modulo-NN-carpeta` (por ejemplo, `modulo-01-cuentas`), y un PR al terminar su N-F (o su B4 si no tiene pantallas).
+Dos ramas por módulo, una por parte, con su propio PR: `feat/backend/modulo-NN-carpeta` (PR al cerrar B4) y `feat/frontend/modulo-NN-carpeta` (PR al cerrar F4). El formato exacto está en [convenciones](../arquitectura/estructura/convenciones.md#nombre-de-las-ramas), que es la única definición; la rama del frontend se crea cuando el PR del backend ya se integró.
 
 ## 3. Módulo 1 · `cuentas`
 
@@ -99,12 +97,12 @@ Las fechas siguen siendo las de [sprints.md](sprints.md) (D04 §9). El orden por
 
 ## 5. Avance
 
-| Módulo | Rama | N-B | N-F | PR |
+| Módulo | N-B | N-F | PR backend | PR frontend |
 |---|---|---|---|---|
-| HT01 Entorno y estándares | `ht01-entorno-y-estandares` | Terminado (17/12/2026) | — | Por abrir |
-| 1 · `cuentas` | `modulo-01-cuentas` | B0 aprobado y B1 · Datos terminado (17/12/2026); sigue B2 · Reglas | — | — |
-| 2 · `catalogos` | `modulo-02-catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — |
-| 3 · `auditoria` | `modulo-03-auditoria` | — | — | — |
-| 4 a 9 | `modulo-NN-carpeta` | — | — | — |
+| HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — |
+| 1 · `cuentas` | B0 aprobado y B1 · Datos terminado (17/12/2026); sigue B2 · Reglas | — | — | — |
+| 2 · `catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — | — |
+| 3 · `auditoria` | — | — | — | — |
+| 4 a 9 | — | — | — | — |
 
 Se actualiza al cerrar cada paso.

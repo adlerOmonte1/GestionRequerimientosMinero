@@ -6,7 +6,7 @@
 | Frontend | `core/` (armazón, sesión, interceptores), `features/catalogos-usuarios` (W29) |
 | Casos de uso | CU-01.1 Iniciar sesión según el perfil · CU-01.2 Gestionar usuarios y perfiles · CU-01.3 Recuperar la contraseña (por el Administrador) |
 | Ficha | [ficha de implementación de M01](../../modulos/M01-acceso-usuarios-catalogos/ficha-de-implementacion.md) |
-| Rama | `modulo-01-cuentas` |
+| Ramas | `feat/backend/modulo-01-cuentas` (parte B) y `feat/frontend/modulo-01-cuentas` (parte F) |
 | Estado | 🟡 Parte B en curso: B2 · Reglas |
 
 ## Parte B · Backend
@@ -64,4 +64,4 @@ Pruebas de CU-01.1 a CU-01.3 primero. Luego `core/` (`CasoDeUso`, errores de neg
 
 ## PR
 
-Se escribe al cerrar F4, en `pr/modulo-01-cuentas.md`.
+Backend: `pr/backend-modulo-01-cuentas.md`, al cerrar B4. Frontend: `pr/frontend-modulo-01-cuentas.md`, al cerrar F4.

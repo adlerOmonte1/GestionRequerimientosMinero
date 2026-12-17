@@ -60,11 +60,11 @@ Un módulo es una carpeta de app con todo su backend y todo su frontend. El auto
 
 | Parte | Paso | Qué | Skills |
 |---|---|---|---|
-| **N-B** | B0 Preparación | Ficha del módulo, rama `modulo-NN-carpeta`, hoja de avance | `contexto-proyecto`, `leer-contexto-modulo`, `flujo-git-y-sprints` |
+| **N-B** | B0 Preparación | Ficha del módulo, rama de la parte B, hoja de avance | `contexto-proyecto`, `leer-contexto-modulo`, `flujo-git-y-sprints` |
 | | B1 Datos | Modelos, migraciones, permisos; esquema igual al D07 | `modelos-desde-er` |
 | | B2 Reglas | Pruebas primero, estados, casos de uso, eventos | `pruebas-desde-criterios`, `maquina-estados`, `caso-de-uso-backend`, `eventos-auditoria-notificaciones` |
 | | B3 API | Serializers, vistas, rutas, OpenAPI, colección de Postman | `endpoint-api` |
-| | B4 Validación | Legibilidad, SOLID, cumplimiento; Postman en verde | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` |
+| | B4 Validación | Legibilidad, SOLID, cumplimiento; Postman en verde; push y PR del backend | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` |
 | **N-F** | F1 Acceso a la API | `data-access/` e interfaces | `feature-angular` |
 | | F2 Pantallas | `pages/`, `ui/` y sus pruebas | `feature-angular`, `pedidos-sin-conexion` |
 | | F3 Recorrido | Pantallas contra la API real a 360, 768 y 1280 px | `feature-angular` |
@@ -130,7 +130,8 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 ## Git
 
 - El agente prepara y el autor ejecuta. Al cerrar cada fase, el agente entrega bloques listos para copiar: rama (la primera vez), un `git add` con rutas exactas y un `git commit` por cada commit, y al final `git push` y el PR. Formato en `flujo-git-y-sprints`.
-- Una rama por módulo: `modulo-01-cuentas`. Historias técnicas: `htNN-descripcion`. Un PR por módulo, con su descripción en `docs/plan-de-trabajo/avance/pr/`.
+- Dos ramas por módulo, una por parte: `feat/backend/modulo-01-cuentas` y `feat/frontend/modulo-01-cuentas`. El formato de todas las ramas está en `docs/arquitectura/estructura/convenciones.md` (única definición). Un PR por rama, con su descripción en `docs/plan-de-trabajo/avance/pr/`.
+- Los commits no llevan `Co-Authored-By` ni mención a Claude ni a otra IA: un solo `-m` con el mensaje convencional, firmado solo por el autor. Lo mismo vale para las descripciones de PR.
 - Commits convencionales que citan la historia y el criterio: `feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1)`.
 - Nunca `git add .`, nunca secretos (`.env`), nunca `push --force` a `main`.
 - La definición de terminado está en `docs/plan-de-trabajo/definicion-de-listo-y-terminado.md`.

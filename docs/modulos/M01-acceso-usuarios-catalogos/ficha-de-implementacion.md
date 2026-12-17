@@ -14,7 +14,7 @@ Resultado de la preparación (paso B0) de los módulos de construcción 1 · `cu
 | Backend | `core/`, `cuentas`, `catalogos`, `auditoria` (base) |
 | Frontend | `core/` (armazón, sesión, interceptores), `shared/`, `catalogos-usuarios` |
 | Pantallas | W01 Inicio de sesión, W29 Usuarios, W30 Catálogos, W31 Parámetros |
-| Ramas | `modulo-01-cuentas`, `modulo-02-catalogos`, `modulo-03-auditoria` |
+| Ramas | Dos por módulo, una por parte: `feat/backend/modulo-01-cuentas` y `feat/frontend/modulo-01-cuentas` (y lo mismo para `modulo-02-catalogos` y `modulo-03-auditoria`) |
 
 ## 1. Decisiones (17/12/2026)
 

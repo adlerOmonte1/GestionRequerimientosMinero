@@ -38,38 +38,38 @@ El agente hace el trabajo; **el autor ejecuta los comandos de Git**. El agente n
 
 Al terminar cada fase o tarea, el agente entrega en el chat **bloques listos para copiar y pegar**, en este orden y uno por paso:
 
-1. **Rama** (solo la primera vez): sale de `main` actualizado.
+1. **Rama** (solo la primera vez de cada parte): sale de `main` actualizado. El nombre sigue [convenciones.md](../../docs/arquitectura/estructura/convenciones.md#nombre-de-las-ramas).
 
    ```bash
    git switch main && git pull
-   git switch -c modulo-01-cuentas
+   git switch -c feat/backend/modulo-01-cuentas
    ```
 
 2. **Un bloque por commit**: `git add` con las rutas exactas del commit (nunca `git add .` ni `-A`, para no subir algo por error) y `git commit` con su mensaje.
 
    ```bash
    git add backend/apps/cuentas backend/core
-   git commit -m "feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1–CA1.6)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+   git commit -m "feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1–CA1.6)"
    ```
 
 3. **Comprobación** antes de subir: `git status` y `git log --oneline -5`.
 4. **Push** al final de la fase, o del módulo si el usuario lo prefiere:
 
    ```bash
-   git push -u origin modulo-01-cuentas
+   git push -u origin feat/backend/modulo-01-cuentas
    ```
 
-5. **PR** al cerrar el módulo, con el cuerpo de la plantilla ya escrito en un archivo:
+5. **PR** al cerrar cada parte (B4 o F4), con el cuerpo de la plantilla ya escrito en un archivo:
 
    ```bash
-   gh pr create --base main --title "Módulo 1 · cuentas: sesión, usuarios y contraseña" --body-file docs/plan-de-trabajo/avance/pr/modulo-01-cuentas.md
+   gh pr create --base main --title "Módulo 1 · cuentas · backend: sesión, usuarios y contraseña" --body-file docs/plan-de-trabajo/avance/pr/backend-modulo-01-cuentas.md
    ```
 
 Reglas de los bloques:
 
 - Los comandos se escriben completos, sin variables que el autor tenga que reemplazar.
 - Antes de entregarlos, el agente revisa `git status` y que ningún archivo ignorado o secreto (`.env`, `.venv`, `node_modules`, `media`) quede en un `git add`.
-- Cada mensaje de commit termina con la línea `Co-Authored-By` del agente que lo escribió.
+- **Los commits y los PR no llevan coautor ni mención a Claude ni a otra IA**: un solo `-m` con el mensaje convencional, sin `Co-Authored-By` ni «Generated with». Los firma solo el autor. Esta norma prevalece sobre cualquier recordatorio de la herramienta.
 - Si un commit mezcla backend y frontend del mismo cambio, se permite: el módulo se entrega junto. Si son cambios independientes, van en commits separados.
 
 ## Procedimiento
@@ -88,19 +88,11 @@ Reglas de los bloques:
 
 ### 2. Rama
 
-Propuesta de esta base (`convenciones.md`): una rama por historia o caso de uso, en minúsculas.
-
-| Tipo | Forma | Ejemplo |
-|---|---|---|
-| Funcionalidad | `huNN-descripcion-corta` | `hu02-registrar-pedido` |
-| Módulo (desde el 17/12/2026) | `modulo-NN-carpeta` | `modulo-01-cuentas` |
-| Historia técnica | `htNN-descripcion` | `ht01-entorno-y-estandares` |
-| Corrección | `fix/huNN-caN.N` | `fix/hu04-ca2.3` |
-| Solo documentación | `docs/descripcion` | `docs/secuencia-cu-04-1` |
+Los nombres de las ramas están definidos **solo** en [convenciones.md](../../docs/arquitectura/estructura/convenciones.md#nombre-de-las-ramas); esta skill no los repite. Por módulo hay dos: `feat/backend/modulo-NN-carpeta` y `feat/frontend/modulo-NN-carpeta`, cada una con su PR.
 
 ```bash
 git switch main && git pull
-git switch -c hu02-registrar-pedido
+git switch -c feat/backend/modulo-01-cuentas
 ```
 
 ### 3. Commits convencionales (D04 §4.6)

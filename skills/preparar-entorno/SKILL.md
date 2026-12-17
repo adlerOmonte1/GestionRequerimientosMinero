@@ -137,4 +137,4 @@ Actualiza «Levantar el entorno» del `README.md` raíz con los comandos exactos
 
 - Siguiente: `modelos-desde-er` (HT02), `crear-app-django`.
 - Para registrar un cambio de versión: `actualizar-docs`.
-- Para el issue y la rama `ht01-entorno`: `flujo-git-y-sprints`.
+- Para el issue y la rama de la HT01: `flujo-git-y-sprints` (nombres en `docs/arquitectura/estructura/convenciones.md`).
