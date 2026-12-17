@@ -6,7 +6,7 @@ Acceso y administración: el recorrido completo del módulo, con un carril por p
 flowchart TD
     subgraph USR["Usuario del sistema"]
         A1(["Inicio"]) --> A2["Ingresa usuario y contraseña"]
-        A9["Pide recuperar la contraseña"]
+        A9["Cambia la clave temporal"]
     end
     subgraph SIS["Sistema"]
         A3{"¿Cuenta bloqueada o desactivada?"}
@@ -15,7 +15,7 @@ flowchart TD
         A6{"¿5 intentos?"}
         A7["Bloquea temporalmente"]
         A8["Crea sesión y muestra el menú del perfil"]
-        A10["Envía enlace de uso único, mismo mensaje exista o no el correo"]
+        A10{"¿Debe cambiar la clave?"}
     end
     subgraph ADM["Administrador"]
         B1["Gestiona usuarios, catálogos y parámetros"]
@@ -27,8 +27,10 @@ flowchart TD
     A4 -- no --> A5 --> A6
     A6 -- sí --> A7 --> A2
     A6 -- no --> A2
-    A4 -- sí --> A8 --> Z(["Fin"])
-    A2 -. olvidó la clave .-> A9 --> A10
-    A10 -. no llega el correo .-> B2
+    A4 -- sí --> A10
+    A10 -- sí --> A9 --> A8
+    A10 -- no --> A8
+    A8 --> Z(["Fin"])
+    A2 -. olvidó la clave o está bloqueado .-> B2 -. clave temporal .-> A2
     A8 -. perfil Administrador .-> B1
 ```

@@ -12,5 +12,5 @@ Un caso de uso por funcionalidad del D04.
 | [CU-04.4](CU-04.4-atender-parcialmente-un-item.md) | Atender parcialmente un ítem | RF19 | Sprint 3 | 5 | 4 |
 | [CU-04.5](CU-04.5-marcar-un-item-como-no-enviado-y-reevaluarlo.md) | Marcar un ítem como no enviado y reevaluarlo | RF20 | Sprint 3 | 5 | 5 |
 | [CU-04.6](CU-04.6-postergar-un-item.md) | Postergar un ítem | RF21 | Sprint 4 | 3 | 4 |
-| [CU-04.7](CU-04.7-registrar-el-monto-de-lo-comprado.md) | Registrar el monto de lo comprado | RF22 | Sprint 5 | 2 | 2 |
+| [CU-04.7](CU-04.7-registrar-el-monto-de-lo-comprado.md) | ~~Registrar el monto de lo comprado~~ **Retirado** | RF22 | — | 0 | 0 |
 | [CU-04.8](CU-04.8-conocer-el-estado-calculado-del-pedido.md) | Conocer el estado calculado del pedido | RF23 | Sprint 2 | 5 | 5 |

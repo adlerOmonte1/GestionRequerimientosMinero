@@ -29,9 +29,9 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 - `GET /notificaciones/ · POST /notificaciones/{id}/leida/` → Bandeja de notificaciones (Todos)
 - `POST /suscripciones-push/` → Registrar la suscripción del navegador (Todos)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D08 §11.3: ruta de la suscripción push
-- D07 §15.5: plazos de alerta
+- Suscripción del navegador en `POST /suscripciones-push/` (D08 §11 punto 3).
+- Plazos de alerta: 30 minutos para urgentes y 180 para regulares, configurables en W31 (D07 §15 punto 5).
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

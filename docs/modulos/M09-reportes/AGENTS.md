@@ -24,9 +24,8 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 - Toda operación que cambie datos registra auditoría en la misma transacción (RF44, RNF12) y respeta el perfil (RNF11).
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D08 §6: rutas de reportes se definen con sus pantallas
-- B4: biblioteca para exportar a Excel (RF53)
+- Rutas de reportes e indicadores definidas el 17/12/2026; Excel con openpyxl 3.1 (B4).
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

@@ -27,7 +27,6 @@ Los diagramas que valen para todo el sistema están en [docs/diagramas/](../../.
 | [CU-04.4](secuencia/CU-04.4-atender-parcialmente-un-item.md) | Atender parcialmente un ítem |
 | [CU-04.5](secuencia/CU-04.5-marcar-un-item-como-no-enviado-y-reevaluarlo.md) | Marcar un ítem como no enviado y reevaluarlo |
 | [CU-04.6](secuencia/CU-04.6-postergar-un-item.md) | Postergar un ítem |
-| [CU-04.7](secuencia/CU-04.7-registrar-el-monto-de-lo-comprado.md) | Registrar el monto de lo comprado |
 | [CU-04.8](secuencia/CU-04.8-conocer-el-estado-calculado-del-pedido.md) | Conocer el estado calculado del pedido |
 
 ## Estados

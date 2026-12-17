@@ -6,7 +6,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 - HU03 Recibir y leer los pedidos en la oficina: 2 funcionalidades, 7 criterios.
 - HU04 Decidir y gestionar la atención de cada ítem: 8 funcionalidades, 36 criterios.
-- Requerimientos: RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF22, RF23.
+- Requerimientos: RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF23. RF22 (monto de lo comprado) y CU-04.7 están retirados: no se programan.
 - Nada fuera de esta lista se programa aquí. Si una funcionalidad necesita algo de otro módulo, se usa lo que ese módulo expone.
 
 ## Antes de escribir código
@@ -36,11 +36,11 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 - `POST /items/{id}/revertir/` → RevertirDecision (Oficina)
 - `POST /items/{id}/reevaluar/` → ReevaluarNoEnviado (Oficina)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D07 §15.6 y D03 §13.1: monto de compra (RF22, deseable)
-- D07 §15.7: proveedor como texto o catálogo
-- D08 §11.2: reactivación diaria de postergados (RN10)
-- D08 §11.4: nombres de eventos de las máquinas de estado
+- No se registra el monto de lo comprado: RF22 y CU-04.7 retirados, sin columna `monto_compra` (D03 §13 punto 1).
+- Proveedor como texto libre opcional; lo ya escrito se ofrece como sugerencia (CU-04.3 CA3.3), sin catálogo (D07 §15 punto 7).
+- Los ítems postergados se reactivan con el comando `reactivar_postergados` a las 00:05 de Lima (D08 §11 punto 2, RN10).
+- Nombres de los eventos de la máquina de estados: los del D08 §11 punto 4.
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

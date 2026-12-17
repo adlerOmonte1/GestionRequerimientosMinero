@@ -30,8 +30,8 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 - `POST /despachos/{codigo}/recepcion/` → ConfirmarRecepcion, GenerarReposicion (Sede de destino)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- Ninguno propio. Revisa igual `docs/pendientes.md`.
+- Ninguna propia.
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

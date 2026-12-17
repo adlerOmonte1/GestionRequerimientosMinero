@@ -24,3 +24,7 @@
 | MoSCoW                    | Técnica de priorización de requerimientos (aquí: Esencial, Importante y Deseable)                                                              |
 | BPMN                      | Business Process Model and Notation, notación para el modelado de procesos                                                                     |
 | API                       | Interfaz mediante la cual la aplicación se comunica con el servidor                                                                            |
+
+## Razón social
+
+**CONSTRUCCION Y MINERIA E.I.R.L.TDEA**, abreviada **CONSMIN E.I.R.L.TDEA**, tal como figura en el expediente (D01, D02). Se usa en la guía de despacho y en todo documento que emita el sistema (D03 §13 punto 4, cerrado el 17/12/2026).

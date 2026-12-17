@@ -2,7 +2,7 @@
 
 > Generado por `scripts/docs/generar_casos_de_uso.py` desde el título y el actor de cada caso de uso en `docs/modulos/`. Si cambia un caso de uso, se vuelve a generar.
 
-Un solo diagrama para todo el sistema: 50 casos de uso agrupados por módulo dentro del límite del sistema. Los tres perfiles heredan de «Usuario del sistema» (lo que hace el usuario del sistema lo puede hacer cualquier perfil). Cada columna es un módulo.
+Un solo diagrama para todo el sistema: 49 casos de uso agrupados por módulo dentro del límite del sistema. Los tres perfiles heredan de «Usuario del sistema» (lo que hace el usuario del sistema lo puede hacer cualquier perfil). Cada columna es un módulo.
 
 ```mermaid
 flowchart TB
@@ -42,7 +42,6 @@ flowchart TB
             CU04_4(["CU-04.4 Atender parcialmente un ítem"])
             CU04_5(["CU-04.5 Marcar un ítem como no enviado y reevaluarlo"])
             CU04_6(["CU-04.6 Postergar un ítem"])
-            CU04_7(["CU-04.7 Registrar el monto de lo comprado"])
             CU04_8(["CU-04.8 Conocer el estado calculado del pedido"])
         end
         subgraph M04["M04 · Despacho y traslado"]
@@ -86,7 +85,7 @@ flowchart TB
     end
     CU01_1 ~~~ CU01_2 ~~~ CU01_3 ~~~ CU01_4 ~~~ CU01_5 ~~~ CU01_6
     CU02_1 ~~~ CU02_2 ~~~ CU02_3 ~~~ CU02_4 ~~~ CU02_5 ~~~ CU02_6 ~~~ CU02_7 ~~~ CU02_8
-    CU03_1 ~~~ CU03_2 ~~~ CU04_1 ~~~ CU04_2 ~~~ CU04_3 ~~~ CU04_4 ~~~ CU04_5 ~~~ CU04_6 ~~~ CU04_7 ~~~ CU04_8
+    CU03_1 ~~~ CU03_2 ~~~ CU04_1 ~~~ CU04_2 ~~~ CU04_3 ~~~ CU04_4 ~~~ CU04_5 ~~~ CU04_6 ~~~ CU04_8
     CU05_1 ~~~ CU05_2 ~~~ CU05_3 ~~~ CU05_4 ~~~ CU05_5
     CU06_1 ~~~ CU06_2 ~~~ CU06_3
     CU07_1 ~~~ CU07_2 ~~~ CU07_3 ~~~ CU07_4 ~~~ CU07_5 ~~~ CU07_6 ~~~ CU07_7 ~~~ CU07_8
@@ -95,7 +94,7 @@ flowchart TB
     CU10_1 ~~~ CU10_2 ~~~ CU10_3
     USR --- CU01_1
     ADM --- CU01_2
-    USR --- CU01_3
+    ADM --- CU01_3
     ADM --- CU01_4
     ADM --- CU01_5
     ADM --- CU01_6
@@ -115,7 +114,6 @@ flowchart TB
     OFI --- CU04_4
     OFI --- CU04_5
     OFI --- CU04_6
-    OFI --- CU04_7
     USR --- CU04_8
     OFI --- CU05_1
     OFI --- CU05_2
@@ -153,7 +151,7 @@ flowchart TB
 |---|---|---|---|
 | [CU-01.1](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.1-iniciar-sesion-segun-el-perfil.md) | Iniciar sesión según el perfil | usuario del sistema | M01 |
 | [CU-01.2](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.2-gestionar-usuarios-y-perfiles.md) | Gestionar usuarios y perfiles | Administrador | M01 |
-| [CU-01.3](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.3-recuperar-la-contrasena.md) | Recuperar la contraseña | usuario del sistema | M01 |
+| [CU-01.3](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.3-recuperar-la-contrasena.md) | Recuperar la contraseña | Administrador | M01 |
 | [CU-01.4](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.4-gestionar-los-catalogos-base.md) | Gestionar los catálogos base | Administrador | M01 |
 | [CU-01.5](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.5-alimentar-el-catalogo-de-items-con-el-uso.md) | Alimentar el catálogo de ítems con el uso | Administrador | M01 |
 | [CU-01.6](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.6-configurar-los-parametros-de-operacion.md) | Configurar los parámetros de operación | Administrador | M01 |
@@ -173,7 +171,6 @@ flowchart TB
 | [CU-04.4](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.4-atender-parcialmente-un-item.md) | Atender parcialmente un ítem | Personal de Oficina | M03 |
 | [CU-04.5](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.5-marcar-un-item-como-no-enviado-y-reevaluarlo.md) | Marcar un ítem como no enviado y reevaluarlo | Personal de Oficina | M03 |
 | [CU-04.6](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.6-postergar-un-item.md) | Postergar un ítem | Personal de Oficina | M03 |
-| [CU-04.7](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) | Registrar el monto de lo comprado | Personal de Oficina | M03 |
 | [CU-04.8](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.8-conocer-el-estado-calculado-del-pedido.md) | Conocer el estado calculado del pedido | usuario del sistema | M03 |
 | [CU-05.1](../modulos/M04-despacho-traslado/casos-de-uso/CU-05.1-registrar-vehiculos-con-su-conductor-habitual.md) | Registrar vehículos con su conductor habitual | Personal de Oficina | M04 |
 | [CU-05.2](../modulos/M04-despacho-traslado/casos-de-uso/CU-05.2-registrar-un-despacho.md) | Registrar un despacho | Personal de Oficina | M04 |

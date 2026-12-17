@@ -34,8 +34,9 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 - `GET /ordenes/{codigo}/tiempos/` → ConsultarTiempos (Oficina, Administrador)
 - `GET y POST /equipos/ · GET /equipos/ubicacion/ · GET /equipos/{id}/historial/` → RegistrarEquipo y consultas (Oficina, Mina)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D07 §15.4: frentes o áreas de la unidad minera
+- Frentes o áreas iniciales: Campamento, Cocina, Frente de trabajo y Maquinaria; se completan al cargar los datos reales (D07 §15 punto 4).
+- No se registra el costo de la reparación (D03 §13 punto 2).
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

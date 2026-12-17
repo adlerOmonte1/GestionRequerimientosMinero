@@ -18,7 +18,7 @@ Mxx-nombre/
 |---|---|---|---|---|---|---|
 | [M01 Acceso, usuarios y catálogos](M01-acceso-usuarios-catalogos/README.md) | E01 | HU01 | RF01, RF02, RF03, RF04, RF48, RF49, RF50 | 6 | 17 | S1, S4, S5 |
 | [M02 Registro de pedidos](M02-registro-pedidos/README.md) | E02 | HU02 | RF05, RF06, RF07, RF08, RF09, RF10, RF11, RF12, RF13 | 8 | 33 | S1, S2, S3, S4 |
-| [M03 Atención en la oficina](M03-atencion-oficina/README.md) | E03 | HU03, HU04 | RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF22, RF23 | 10 | 40 | S1, S2, S3, S4, S5 |
+| [M03 Atención en la oficina](M03-atencion-oficina/README.md) | E03 | HU03, HU04 | RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF23 (RF22 retirado) | 9 | 38 | S1, S2, S3, S4, S5 |
 | [M04 Despacho y traslado](M04-despacho-traslado/README.md) | E04 | HU05 | RF24, RF25, RF26, RF27, RF28, RF54 | 5 | 20 | S3, S5 |
 | [M05 Recepción y faltantes](M05-recepcion-faltantes/README.md) | E05 | HU06 | RF29, RF30, RF31 | 3 | 10 | S3, S5 |
 | [M06 Mantenimiento de equipos](M06-mantenimiento-equipos/README.md) | E06 | HU07 | RF32, RF33, RF34, RF35, RF36, RF37, RF38, RF39, RF40 | 8 | 28 | S4, S5 |

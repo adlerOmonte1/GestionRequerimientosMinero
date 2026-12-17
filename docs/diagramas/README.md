@@ -4,7 +4,7 @@ Diagramas que valen para todo el sistema, en Mermaid dentro de Markdown. GitHub 
 
 | Diagrama | Qué muestra | Cómo se mantiene |
 |---|---|---|
-| [casos-de-uso.md](casos-de-uso.md) | Los 50 casos de uso de los 9 módulos y sus 4 actores, en un solo diagrama | Se genera con `python3 scripts/docs/generar_casos_de_uso.py` desde `docs/modulos/*/casos-de-uso/` |
+| [casos-de-uso.md](casos-de-uso.md) | Los 49 casos de uso vigentes de los 9 módulos y sus 4 actores, en un solo diagrama | Se genera con `python3 scripts/docs/generar_casos_de_uso.py` desde `docs/modulos/*/casos-de-uso/` |
 | [entidad-relacion.md](entidad-relacion.md) | Las 30 tablas con sus columnas y llaves: es el diagrama de clases de datos | Se genera con `python3 scripts/docs/generar_er.py` desde los scripts SQL del D07 |
 | [estados.md](estados.md) | Máquinas de estado del ítem, del pedido, del despacho y de la orden de mantenimiento (D03 §8) | Se edita a mano; manda el D03 |
 
