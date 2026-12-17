@@ -1,6 +1,6 @@
 ---
 name: flujo-git-y-sprints
-description: Planificación y entrega del trabajo con Git y GitHub siguiendo el D04 (Scrum con tablero Kanban): issues por historia y caso de uso con su definición de listo, ramas, commits convencionales que citan la HU y el CA, solicitudes de cambio (PR) con la definición de terminado, etiquetas de versión v0.1.0 a v1.0.0 y cierre de sprint. Prepara los comandos `git` y `gh` para que el autor los ejecute. Úsala cuando se hable de sprint, backlog, tablero, issue, tarea, rama, commit, PR, merge, versión, etiqueta, «qué toca ahora», «cierra el sprint» o «sube los cambios».
+description: Planificación y entrega del trabajo con Git y GitHub siguiendo el D04 (Scrum con tablero Kanban): issues por historia y caso de uso con su definición de listo, ramas, commits convencionales que citan la HU y el CA, solicitudes de cambio (PR) con la definición de terminado, etiquetas de versión v0.1.0 a v1.0.0 y cierre de sprint. El agente hace el trabajo y entrega en el chat los comandos `git` y `gh` listos para copiar y pegar (rama, `git add`, `git commit`, `git push`, PR), que el autor ejecuta. Úsala cuando se hable de sprint, backlog, tablero, issue, tarea, rama, commit, PR, merge, versión, etiqueta, «qué toca ahora», «cierra el sprint» o «sube los cambios».
 ---
 
 # Flujo de Git y sprints
@@ -32,9 +32,45 @@ Que cada cambio del repositorio se pueda rastrear hasta su historia y su criteri
 | Plantilla de PR | `.github/pull_request_template.md` |
 | Plantillas de issue | `.github/ISSUE_TEMPLATE/` |
 
-## Quién ejecuta
+## Quién ejecuta y cómo se entregan los comandos
 
-El agente **prepara** los comandos; el autor los **ejecuta**. El agente no hace `push`, no crea ni cierra issues o PR, ni etiqueta versiones sin que el usuario lo pida expresamente en ese momento.
+El agente hace el trabajo; **el autor ejecuta los comandos de Git**. El agente no hace `commit`, `push`, ni crea o cierra issues o PR, ni etiqueta versiones, salvo que el usuario lo pida expresamente en ese momento.
+
+Al terminar cada fase o tarea, el agente entrega en el chat **bloques listos para copiar y pegar**, en este orden y uno por paso:
+
+1. **Rama** (solo la primera vez): sale de `main` actualizado.
+
+   ```bash
+   git switch main && git pull
+   git switch -c m01-acceso-usuarios-catalogos
+   ```
+
+2. **Un bloque por commit**: `git add` con las rutas exactas del commit (nunca `git add .` ni `-A`, para no subir algo por error) y `git commit` con su mensaje.
+
+   ```bash
+   git add backend/apps/cuentas backend/core
+   git commit -m "feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1–CA1.6)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+   ```
+
+3. **Comprobación** antes de subir: `git status` y `git log --oneline -5`.
+4. **Push** al final de la fase, o del módulo si el usuario lo prefiere:
+
+   ```bash
+   git push -u origin m01-acceso-usuarios-catalogos
+   ```
+
+5. **PR** al cerrar el módulo, con el cuerpo de la plantilla ya escrito en un archivo:
+
+   ```bash
+   gh pr create --base main --title "M01 · Acceso, usuarios y catálogos" --body-file docs/plan-de-trabajo/pr/m01.md
+   ```
+
+Reglas de los bloques:
+
+- Los comandos se escriben completos, sin variables que el autor tenga que reemplazar.
+- Antes de entregarlos, el agente revisa `git status` y que ningún archivo ignorado o secreto (`.env`, `.venv`, `node_modules`, `media`) quede en un `git add`.
+- Cada mensaje de commit termina con la línea `Co-Authored-By` del agente que lo escribió.
+- Si un commit mezcla backend y frontend del mismo cambio, se permite: el módulo se entrega junto. Si son cambios independientes, van en commits separados.
 
 ## Procedimiento
 
@@ -57,7 +93,8 @@ Propuesta de esta base (`convenciones.md`): una rama por historia o caso de uso,
 | Tipo | Forma | Ejemplo |
 |---|---|---|
 | Funcionalidad | `huNN-descripcion-corta` | `hu02-registrar-pedido` |
-| Historia técnica | `htNN-descripcion` | `ht01-entorno` |
+| Módulo (desde el 17/12/2026) | `mNN-nombre-del-modulo` | `m01-acceso-usuarios-catalogos` |
+| Historia técnica | `htNN-descripcion` | `ht01-entorno-y-estandares` |
 | Corrección | `fix/huNN-caN.N` | `fix/hu04-ca2.3` |
 | Solo documentación | `docs/descripcion` | `docs/secuencia-cu-04-1` |
 

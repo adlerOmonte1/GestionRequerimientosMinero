@@ -34,11 +34,11 @@ Que cada pantalla sea la del prototipo, que consuma la API sin duplicar reglas d
 ## Procedimiento
 
 1. **Ubica la pantalla** en `pantallas.md` (ID, ruta, perfil), abre su prototipo y su fila en `interfaces-frontend.md` §6 (componente de página y compartidos).
-2. **Feature:** una de las seis del D06 §8.1, con su ruta de carga diferida. Si no existe, genérala:
+2. **Feature:** una de las seis del D06 §8.1, con su ruta de carga diferida. Cada una tiene `data-access/` (el único lugar que habla con la API), `pages/`, `ui/` y `domain/` (mapa en `frontend/src/app/LEEME.md`). Los comandos corren en el contenedor (`docker compose run --rm --no-deps web …`):
 
    ```bash
    npx ng generate component features/pedidos/pages/nuevo-pedido
-   npx ng generate service features/pedidos/data/pedidos
+   npx ng generate service features/pedidos/data-access/pedidos-api
    ```
 
 3. **Rutas:** protegidas con `sesionGuard` y `perfilGuard`. Son ayuda de navegación; el permiso real lo da la API (RNF11).

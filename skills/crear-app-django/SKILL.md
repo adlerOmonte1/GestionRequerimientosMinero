@@ -32,19 +32,21 @@ Que todas las apps tengan la misma forma, de modo que cualquiera sepa dónde va 
 
 ## Las nueve apps
 
-| App | Módulo | Puede importar de | Sprint en que aparece |
+**Estado (17/12/2026): las nueve ya existen**, generadas con `startapp`, con sus carpetas por capa, su `README.md` y registradas en `INSTALLED_APPS`. Esta skill sirve para revisar que una app siga la forma y para crear una décima, que solo se agrega con un ADR.
+
+| App | Módulo | Puede importar de | Orden en el plan por módulo |
 |---|---|---|---|
 | `cuentas` | M01 | core | 1 |
 | `catalogos` | M01 | core | 1 |
-| `pedidos` | M02 | core, cuentas, catalogos | 1 |
-| `auditoria` | M08 | solo core (se suscribe a eventos) | 1 |
-| `atencion` | M03 | core, pedidos | 1–2 |
-| `notificaciones` | M07 | solo core (se suscribe a eventos) | 2 |
-| `despachos` | M04, M05 | core, atencion, mantenimiento | 3 |
-| `mantenimiento` | M06 | core, catalogos | 4 |
-| `reportes` | M09 | core, pedidos, despachos, mantenimiento | 5 |
+| `auditoria` | M01 (CU-09.1) y M08 | solo core (se suscribe a eventos) | 1 y 8 |
+| `pedidos` | M02 | core, cuentas, catalogos | 2 |
+| `atencion` | M03 | core, pedidos | 3 |
+| `notificaciones` | M07 | solo core (se suscribe a eventos) | 4 |
+| `despachos` | M04, M05 | core, atencion, mantenimiento | 5 y 6 |
+| `mantenimiento` | M06 | core, catalogos | 7 |
+| `reportes` | M09 | core, pedidos, despachos, mantenimiento | 9 |
 
-El sprint sale de `docs/plan-de-trabajo/sprints.md`; si cambia el plan, manda ese archivo.
+El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La prueba `backend/core/tests/test_dependencias_entre_apps.py` falla si una app importa otra que la tabla no permite.
 
 ## Procedimiento
 
