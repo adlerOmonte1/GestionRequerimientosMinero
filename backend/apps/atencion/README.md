@@ -19,7 +19,7 @@
 | [CU-04.4](../../../docs/modulos/M03-atencion-oficina/casos-de-uso/CU-04.4-atender-parcialmente-un-item.md) | Atender parcialmente un ítem |
 | [CU-04.5](../../../docs/modulos/M03-atencion-oficina/casos-de-uso/CU-04.5-marcar-un-item-como-no-enviado-y-reevaluarlo.md) | Marcar un ítem como no enviado y reevaluarlo |
 | [CU-04.6](../../../docs/modulos/M03-atencion-oficina/casos-de-uso/CU-04.6-postergar-un-item.md) | Postergar un ítem |
-| [CU-04.7](../../../docs/modulos/M03-atencion-oficina/casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) | Registrar el monto de lo comprado |
+| [CU-04.7](../../../docs/modulos/M03-atencion-oficina/casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) | ~~Registrar el monto de lo comprado~~ Retirado (17/12/2026) |
 | [CU-04.8](../../../docs/modulos/M03-atencion-oficina/casos-de-uso/CU-04.8-conocer-el-estado-calculado-del-pedido.md) | Conocer el estado calculado del pedido |
 
 Cada uno tiene su diagrama de secuencia en `docs/modulos/<módulo>/diagramas/secuencia/`.

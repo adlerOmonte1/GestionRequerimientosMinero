@@ -17,7 +17,7 @@ DEPENDENCIAS_PERMITIDAS: dict[str, set[str]] = {
     "catalogos": set(),
     "pedidos": {"cuentas", "catalogos"},
     "atencion": {"pedidos"},
-    "despachos": {"atencion", "mantenimiento"},
+    "despachos": {"atencion", "mantenimiento", "catalogos"},  # vehículos y choferes (B8)
     "mantenimiento": {"catalogos"},
     "reportes": {"pedidos", "despachos", "mantenimiento"},
     "notificaciones": set(),  # se suscribe a eventos; nadie la importa

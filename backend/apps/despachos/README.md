@@ -4,7 +4,7 @@
 |---|---|
 | Módulo | [M04](../../../docs/modulos/M04-despacho-traslado/README.md), [M05](../../../docs/modulos/M05-recepcion-faltantes/README.md) |
 | Historias | HU05, HU06 |
-| Puede importar de | core, atencion, mantenimiento (D08 §4.1) |
+| Puede importar de | core, atencion, mantenimiento, catalogos (D08 §4.1, con la decisión B8: vehículos y choferes son catálogo) |
 | Tablas | Las de sus historias en [diseno-por-historia.md](../../../docs/trazabilidad/diseno-por-historia.md) y [entidad-relacion.md](../../../docs/diagramas/entidad-relacion.md); se crean con la skill `modelos-desde-er` |
 
 ## Casos de uso

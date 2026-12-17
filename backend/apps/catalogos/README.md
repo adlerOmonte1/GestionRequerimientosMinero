@@ -5,6 +5,7 @@
 | Módulo | [M01](../../../docs/modulos/M01-acceso-usuarios-catalogos/README.md) |
 | Historias | HU01 |
 | Puede importar de | core (D08 §4.1) |
+| Vehículos y choferes | Viven aquí (decisión B8, 17/12/2026): `vehiculo`, `chofer` y `tipo_vehiculo`. Su registro es CU-05.1 (M04), que la Oficina hace en el momento desde el propio despacho (CA1.4) o desde W21 Vehículos. El historial por vehículo (CU-05.4) consulta los despachos y vive en `despachos` |
 | Tablas | Las de sus historias en [diseno-por-historia.md](../../../docs/trazabilidad/diseno-por-historia.md) y [entidad-relacion.md](../../../docs/diagramas/entidad-relacion.md); se crean con la skill `modelos-desde-er` |
 
 ## Casos de uso

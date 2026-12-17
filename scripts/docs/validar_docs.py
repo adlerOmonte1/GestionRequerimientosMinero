@@ -34,6 +34,7 @@ MERMAID = re.compile(r'```mermaid\n(.*?)```', re.S)
 TIPOS_MERMAID = ('flowchart', 'graph', 'sequenceDiagram', 'stateDiagram-v2', 'stateDiagram',
                  'erDiagram', 'classDiagram')
 CA = re.compile(r'^- \*\*(CA\d+\.\d+)\.\*\*', re.M)
+RETIRADO = re.compile(r'^\| Estado \| Retirado \|', re.M)  # CU o RF retirado por decisión del usuario
 SECCIONES_SKILL = ['## Meta', '## Cuándo usarla', '## Fuentes de verdad', '## Procedimiento',
                    '## Reglas', '## Lista de verificación', '## Skills relacionadas']
 SECCIONES_SKILL_ALTERNAS = {'## Procedimiento': ['## 1.', '## Procedimiento']}
@@ -88,6 +89,7 @@ def revisar_trazabilidad():
     total_cu = total_ca = 0
     rf_archivos: dict[str, list[str]] = defaultdict(list)
     rf_citados: set[str] = set()
+    rf_retirados: set[str] = set()
 
     for m in modulos():
         base = os.path.join(MODULOS, m)
@@ -98,6 +100,8 @@ def revisar_trazabilidad():
 
         for f in glob.glob(os.path.join(base, 'requerimientos', 'RF*.md')):
             rf_archivos[os.path.basename(f)[:-3]].append(m)
+            if RETIRADO.search(leer(f)):
+                rf_retirados.add(os.path.basename(f)[:-3])
 
         readme_cu = leer(os.path.join(base, 'casos-de-uso', 'README.md'))
         for cu_path in sorted(glob.glob(os.path.join(base, 'casos-de-uso', 'CU-*.md'))):
@@ -105,9 +109,13 @@ def revisar_trazabilidad():
             codigo = re.match(r'(CU-\d+\.\d+)', archivo).group(1)
             t = leer(cu_path)
             cas = CA.findall(t)
-            total_cu += 1
+            retirado = bool(RETIRADO.search(t))
+            if retirado:
+                cas = []
+            else:
+                total_cu += 1
             total_ca += len(cas)
-            if not cas:
+            if not cas and not retirado:
                 problemas['casos'].append(f'{codigo}: no tiene criterios de aceptación')
 
             fila = next((l for l in matriz.splitlines() if f'casos-de-uso/{archivo})' in l), None)
@@ -130,6 +138,10 @@ def revisar_trazabilidad():
                 rf_citados.update(re.findall(r'RF\d\d', fila_rf.group(1)))
 
             seq = os.path.join(base, 'diagramas', 'secuencia', archivo)
+            if retirado:
+                if os.path.exists(seq):
+                    problemas['secuencias'].append(f'{codigo}: está retirado y todavía tiene diagrama de secuencia')
+                continue
             if not os.path.exists(seq):
                 problemas['secuencias'].append(f'{codigo}: falta diagrama de secuencia ({rel(seq)})')
                 continue
@@ -155,12 +167,12 @@ def revisar_trazabilidad():
             problemas['requerimientos'].append(f'{rf}: está en varios módulos ({", ".join(mods)})')
         if f'[{rf}]' not in tabla_rf:
             problemas['requerimientos'].append(f'{rf}: no está en trazabilidad/requerimientos-funcionales.md')
-        if rf not in rf_citados:
+        if rf not in rf_citados and rf not in rf_retirados:
             problemas['requerimientos'].append(f'{rf}: ningún caso de uso lo cita en su fila «Requerimientos»')
     for rf in sorted(rf_citados - set(rf_archivos)):
         problemas['requerimientos'].append(f'{rf}: lo cita un caso de uso pero no tiene archivo')
 
-    return total_cu, total_ca, len(rf_archivos)
+    return total_cu, total_ca, len(rf_archivos) - len(rf_retirados)
 
 
 def revisar_cifras(total_cu: int, total_ca: int, total_rf: int):

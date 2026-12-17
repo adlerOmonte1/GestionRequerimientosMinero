@@ -31,6 +31,8 @@ def leer():
             if not f.startswith('CU-'):
                 continue
             t = open(os.path.join(cu_dir, f), encoding='utf-8').read()
+            if re.search(r'^\| Estado \| Retirado \|', t, re.M):
+                continue  # retirado por decisión del usuario: no se dibuja
             codigo, _, nombre = t.splitlines()[0].lstrip('# ').partition(' · ')
             actor = re.search(r'^\| Actor \| ([^|]+)\|', t, re.M).group(1).strip()
             casos.append((codigo, nombre, actor, f'../modulos/{m}/casos-de-uso/{f}'))
