@@ -1,0 +1,7 @@
+# Desarrollo local y CI
+-r base.txt
+pytest==8.*
+pytest-django==4.8.*             # D06 §10.4
+pytest-cov==5.*                  # cobertura
+factory-boy==3.3.*               # datos de prueba
+ruff==0.4.*                      # formato y lint

@@ -1,0 +1,10 @@
+# Común a todos los entornos. Fuente: docs/arquitectura/estructura/tecnologias.md
+Django==5.2.*                    # ADR-02: 5.2 LTS
+djangorestframework==3.16.*      # ADR-02
+drf-spectacular==0.28.*          # ADR-17: OpenAPI en /api/docs/
+django-filter==25.*              # filters.py de cada app
+django-environ==0.11.*           # lee .env y variables de entorno
+psycopg[binary]==3.2.10          # ADR-04: controlador de PostgreSQL 16
+Pillow==12.*                     # verificación de fotos en el servidor (ADR-16)
+openpyxl==3.1.*                  # RF53: exportar a Excel
+pywebpush==2.5.0                        # ADR-06: Web Push con VAPID (se fija tras instalar)

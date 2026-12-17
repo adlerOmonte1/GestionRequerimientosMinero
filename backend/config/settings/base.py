@@ -1,0 +1,122 @@
+"""Configuración común a todos los entornos (D06 §7.3).
+
+Cada entorno (development, preproduction, production, test) importa esto y ajusta lo suyo.
+Todo valor que cambia entre entornos o es secreto se lee de variables de entorno (HT01 CA3, RNF16).
+"""
+
+from pathlib import Path
+
+import environ
+
+# backend/config/settings/base.py -> parents[2] es backend/, parents[3] es la raíz del monorepo
+BASE_DIR = Path(__file__).resolve().parents[2]
+RAIZ_MONOREPO = BASE_DIR.parent
+
+env = environ.Env()
+# En local fuera de Docker se lee el .env de la raíz; en Docker las variables ya vienen del entorno.
+if (RAIZ_MONOREPO / ".env").exists():
+    environ.Env.read_env(RAIZ_MONOREPO / ".env")
+
+SECRET_KEY = env("DJANGO_SECRET_KEY")
+DEBUG = env.bool("DJANGO_DEBUG", default=False)
+ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    # Terceros
+    "rest_framework",
+    "django_filters",
+    "drf_spectacular",
+    # Proyecto (las demás apps se agregan con la skill crear-app-django cuando toque su sprint)
+    "core",
+    "apps.cuentas",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+ASGI_APPLICATION = "config.asgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+# Base de datos: PostgreSQL 16, esquema propio «pedidos» (D06 §9, ADR-04)
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "HOST": env("DB_HOST"),
+        "PORT": env.int("DB_PORT", default=5432),
+        "NAME": env("DB_NAME"),
+        "USER": env("DB_USER"),
+        "PASSWORD": env("DB_PASSWORD"),
+        "OPTIONS": {"options": "-c search_path=pedidos,public"},
+    }
+}
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# Idioma y hora (D06 §7.4, CG7): se guarda en UTC y se muestra en hora de Lima
+LANGUAGE_CODE = "es-pe"  # propuesta de esta base: mensajes en español
+TIME_ZONE = "America/Lima"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"  # volumen media (ADR-16)
+
+# API REST (D06 §7.4, ADR-09)
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 20,
+    "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # Se activa al crear ManejadorErrores:
+    # "EXCEPTION_HANDLER": "core.errores.manejador.manejar_errores",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "API · Pedidos y despachos mina–oficina",
+    "VERSION": "0.1.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+}
+
+# Sesión y CSRF (D06 §13)
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"

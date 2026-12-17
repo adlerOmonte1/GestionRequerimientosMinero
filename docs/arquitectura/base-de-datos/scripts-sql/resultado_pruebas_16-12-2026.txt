@@ -1,0 +1,27 @@
+OK P01 correlativos consecutivos sin repetir: PED-2026-00001, PED-2026-00002
+OK P02 reinicio anual por hora de Lima: PED-2026-00003 y PED-2027-00001
+OK P03 series PED, DES y MAN independientes
+OK P04 UPDATE sobre la auditoría rechazado
+OK P05 DELETE sobre la auditoría rechazado
+OK P06 la aplicación no puede borrar pedidos (baja lógica)
+OK P07 un reenvío con el mismo identificador del dispositivo no duplica el pedido (RF08)
+OK P08 pedido urgente sin motivo rechazado
+OK P09 fecha necesaria anterior a la de creación rechazada
+OK P10 cantidad cero rechazada
+OK P11 No enviar sin motivo rechazado (RN09)
+OK P12 «PALA TIPO CUCHARA » se reconoce como duplicado
+OK P12 «UTILES» se reconoce como «Útiles»
+OK P13 ENVIADO → LEIDO → EN_ATENCION
+OK P14 DESPACHO_PARCIAL
+OK P15 ejemplo del D03 (5 recibidos, 1 no enviado, 2 postergados): RECIBIDO_CON_PENDIENTES
+OK P16 al anular los postergados, el pedido queda CERRADO
+OK P17 cantidad recibida mayor que la enviada rechazada
+OK P18 una fila de carga debe llevar un ítem o un equipo, no ninguno ni ambos
+OK P19 recepción dañada sin comentario rechazada
+OK P20 un equipo no puede tener dos órdenes abiertas (RN26)
+OK P21 EN_TALLER exige taller (RF37)
+OK P22 cerrada la orden, una nueva falla del mismo equipo genera otra orden (RN26)
+OK P23 el historial del ítem no admite cambios
+
+Concurrencia (prueba_concurrencia.sh): códigos: 40 · distintos: 40 · DES-2026-00001 a DES-2026-00040
+Propietario: UPDATE sobre evento_auditoria rechazado por el disparador tg_evento_auditoria_solo_insercion

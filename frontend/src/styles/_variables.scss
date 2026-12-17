@@ -1,0 +1,20 @@
+// Variables de diseño: D05 §6 con las correcciones de accesibilidad del D05 §10.
+// Fuente y razones: docs/arquitectura/diseno/interfaces-frontend.md §2.
+:root {
+  --fondo: #f2f1ee;
+  --superficie: #ffffff;
+  --texto-1: #1c1a17;
+  --texto-2: #5e5a53;
+  --texto-3: #6b665e; // antes #8b867d: sin contraste (H01)
+  --acento: #e4a844;
+  --acento-hover: #d39731;
+  --enlace: #8a5a12;
+  --borde-tarjeta: #e1ddd4;
+  --borde-campo: #8f887c; // antes #cfc9be: sin contraste (H02)
+  --estado-verde: #276a2b; // H06
+  --estado-naranja: #8a4f00; // H06
+  --estado-rojo: #b3261e;
+  --estado-azul: #1f5fa8;
+  --estado-cafe: #7a4f24;
+  --estado-gris: #5e5a53;
+}

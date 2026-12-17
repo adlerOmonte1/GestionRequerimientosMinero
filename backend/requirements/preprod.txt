@@ -1,0 +1,3 @@
+# Pruebas en la nube (D06 §10.1): idéntico a producción a propósito,
+# para que lo que se prueba sea exactamente lo que se publica.
+-r prod.txt

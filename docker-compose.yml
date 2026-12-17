@@ -1,0 +1,67 @@
+# Desarrollo local (D06 §10.1, ADR-12). Producción tiene su propio archivo (HT03).
+# Versiones: Python 3.12 en backend/Dockerfile y Node 20 en frontend/Dockerfile, sin depender
+# de lo que haya instalado en el equipo.
+name: consmin-pedidos
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD}
+      TZ: America/Lima
+      PGTZ: America/Lima
+    ports:
+      - "5433:5432"            # 5433 en el equipo para no chocar con un PostgreSQL local en el 5432; entre contenedores sigue siendo db:5432
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./infra/postgres/initdb:/docker-entrypoint-initdb.d:ro
+      - ./docs/arquitectura/base-de-datos/scripts-sql:/scripts-sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      args:
+        REQUIREMENTS: dev
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DB_HOST: db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+    # npm install es rápido cuando todo está al día; deja el contenedor listo tras cambiar package.json
+    command: sh -c "npm install --no-audit --no-fund && npx ng serve --host 0.0.0.0 --port 4200 --poll 2000"
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - web_node_modules:/app/node_modules     # node_modules de Linux, separado del que haya en el equipo
+    depends_on:
+      - api
+
+  # cron: misma imagen que api con los comandos alertas_por_plazo, reintentar_push,
+  # reactivar_postergados y respaldar_bd (entorno-desarrollo.md). Se agrega en el Sprint 2.
+  # Nginx con HTTPS para preproducción y producción: se agrega en la HT03.
+
+volumes:
+  db:
+  media:
+  web_node_modules:
