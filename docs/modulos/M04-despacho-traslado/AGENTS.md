@@ -17,7 +17,8 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Dónde va el código
 
-- Backend: `backend/apps/despachos/`. Puede importar de: despachos → core, atencion, mantenimiento (D08 §4.1).
+- Backend: `backend/apps/despachos/`. Puede importar de: despachos → core, atencion, mantenimiento, catalogos (D08 §4.1 y decisión B8).
+- Vehículos y choferes son catálogo: sus modelos y el registro (CU-05.1) van en `backend/apps/catalogos/`. Se registran en el momento desde el formulario del despacho (CA1.4), sin ir a la pantalla de catálogos; cualquier usuario de oficina puede hacerlo (RN14). El historial por vehículo (CU-05.4) va en `despachos`.
 - Frontend: Despachos.
 
 ## Reglas del módulo
@@ -34,9 +35,10 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 - `POST /despachos/{codigo}/anular/` → AnularDespacho (Quien registró, Oficina, Administrador)
 - `GET y POST /vehiculos/ · GET /vehiculos/{id}/historial/` → RegistrarVehiculoConConductor y consulta (Oficina)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D07 §15.3: clase de cada tipo de vehículo
-- D08 §11.5: acción confirmar-salida (CA2.8)
+- Vehículos y choferes son catálogo (app `catalogos`); se registran en el momento desde el despacho (CU-05.1 CA1.4, RN14). Decisión B8.
+- Clase de cada tipo de vehículo: Camioneta y Otro, MENOR; Volquete y Camión, MAYOR (D07 §15 punto 3).
+- Ajuste de la salida con la acción `confirmar-salida` mientras no haya recepciones (D08 §11 punto 5).
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

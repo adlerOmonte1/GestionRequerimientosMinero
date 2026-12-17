@@ -10,7 +10,7 @@
 | [RF19](RF19.md) | El sistema deberá dividir un ítem atendido de forma parcial en dos líneas ligadas al ítem original, cada una con su propia decisión y estado. | Esencial |
 | [RF20](RF20.md) | El sistema deberá permitir marcar un ítem como No enviado con un motivo de una lista y un comentario, mostrarlo en una Bandeja de no enviados y permitir reevaluarlo en cualquier momento, con comentario obligatorio, para devolverlo al estado REGISTRADO; si el pedido estaba cerrado, la reevaluación lo reabre. | Esencial |
 | [RF21](RF21.md) | El sistema deberá permitir postergar un ítem con motivo y fecha prevista, y hacerlo reaparecer en la bandeja de pendientes en esa fecha. | Esencial |
-| [RF22](RF22.md) | El sistema deberá permitir registrar el monto de lo comprado en cada ítem. | Deseable |
+| [RF22](RF22.md) | ~~El sistema deberá permitir registrar el monto de lo comprado en cada ítem.~~ **Retirado (17/12/2026)** | Deseable |
 | [RF23](RF23.md) | El sistema deberá calcular automáticamente el estado del pedido a partir de los estados de sus ítems, según las reglas del numeral 8.3, y mostrar un resumen de ítems por estado. | Esencial |
 
 Además: [no funcionales](no-funcionales.md) y [reglas de negocio](reglas-negocio.md).

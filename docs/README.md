@@ -16,7 +16,7 @@ Esta carpeta es la fuente de verdad del proyecto. El código se valida contra el
 
 ## Cifras de control
 
-10 historias de usuario, 50 funcionalidades (una por caso de uso), 207 criterios de aceptación, 188 puntos, 54 requerimientos funcionales, 22 no funcionales, 26 reglas de negocio, 33 pantallas, 28 tablas en el esquema `pedidos`, 17 ADR, 50 diagramas de secuencia, 9 de actividad, 1 de casos de uso y 1 entidad-relación. Historias técnicas: HT01, HT02 y HT03.
+10 historias de usuario, 49 funcionalidades vigentes (una por caso de uso; CU-04.7 retirada), 202 criterios de aceptación, 186 puntos, 53 requerimientos funcionales vigentes (RF22 retirado), 22 no funcionales, 26 reglas de negocio, 33 pantallas, 29 tablas en el esquema `pedidos`, 17 ADR, 49 diagramas de secuencia, 9 de actividad, 1 de casos de uso y 1 entidad-relación. Historias técnicas: HT01, HT02 y HT03.
 
 ## Origen
 

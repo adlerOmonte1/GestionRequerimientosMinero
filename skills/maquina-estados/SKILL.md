@@ -26,7 +26,7 @@ Que el sistema permita **exactamente** las transiciones del D03 §8, ni una más
 | Texto original (manda si difiere) | `docs/expediente/D03-especificacion-requerimientos.md` §8 |
 | Diagramas originales | D08 §8, figuras 14 a 17 en `docs/expediente/img/D08/` |
 | Patrón State y errores | `docs/arquitectura/diseno/diseno-detallado.md` (D08 §3.2, §3.3) |
-| Nombres de eventos (propuesta pendiente) | `docs/expediente/D08-diseno-detallado-uml.md` §11 punto 4 |
+| Nombres de eventos (aceptados el 17/12/2026) | `docs/expediente/D08-diseno-detallado-uml.md` §11 punto 4 |
 | Función del estado del pedido en la base | `calcular_estado_pedido` en `docs/arquitectura/base-de-datos/scripts-sql/03_funciones_y_disparadores.sql` |
 
 ## Las cuatro piezas
@@ -67,7 +67,7 @@ Que el sistema permita **exactamente** las transiciones del D03 §8, ni una más
 
 - La máquina no conoce HTTP, ORM ni usuarios: recibe estado y evento, devuelve estado.
 - Una vista nunca cambia `estado`; un serializer nunca lo acepta como dato de entrada (CU-04.8 CA8.5).
-- Los nombres de los eventos del D08 §11 punto 4 son propuesta: úsalos y márcalos `# PENDIENTE: D08 §11-4`.
+- Los nombres de los eventos son los del D08 §11 punto 4 (comprar, stock, postergar, no_enviar, despachar, recibir, faltar…), aceptados el 17/12/2026.
 - Si `estados.md` y el D03 difieren, manda el D03 y se corrige `estados.md` con `diagramas-mermaid`.
 
 ## Lista de verificación

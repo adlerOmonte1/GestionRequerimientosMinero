@@ -46,6 +46,125 @@
           {
             "argsIgnorePattern": "^_"
           }
+        ],
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "target": "./src/app/features/pedidos",
+                "from": "./src/app/features",
+                "except": [
+                  "./pedidos"
+                ],
+                "message": "Un feature no importa de otro feature: lo compartido sube a shared/ y entre features se navega por URL."
+              },
+              {
+                "target": "./src/app/features/atencion",
+                "from": "./src/app/features",
+                "except": [
+                  "./atencion"
+                ],
+                "message": "Un feature no importa de otro feature: lo compartido sube a shared/ y entre features se navega por URL."
+              },
+              {
+                "target": "./src/app/features/despachos",
+                "from": "./src/app/features",
+                "except": [
+                  "./despachos"
+                ],
+                "message": "Un feature no importa de otro feature: lo compartido sube a shared/ y entre features se navega por URL."
+              },
+              {
+                "target": "./src/app/features/mantenimiento",
+                "from": "./src/app/features",
+                "except": [
+                  "./mantenimiento"
+                ],
+                "message": "Un feature no importa de otro feature: lo compartido sube a shared/ y entre features se navega por URL."
+              },
+              {
+                "target": "./src/app/features/catalogos-usuarios",
+                "from": "./src/app/features",
+                "except": [
+                  "./catalogos-usuarios"
+                ],
+                "message": "Un feature no importa de otro feature: lo compartido sube a shared/ y entre features se navega por URL."
+              },
+              {
+                "target": "./src/app/features/reportes-bandeja",
+                "from": "./src/app/features",
+                "except": [
+                  "./reportes-bandeja"
+                ],
+                "message": "Un feature no importa de otro feature: lo compartido sube a shared/ y entre features se navega por URL."
+              },
+              {
+                "target": "./src/app/shared",
+                "from": [
+                  "./src/app/features",
+                  "./src/app/core"
+                ],
+                "message": "shared/ no depende de core/ ni de features/."
+              },
+              {
+                "target": "./src/app/core",
+                "from": "./src/app/features",
+                "message": "core/ no depende de ningún feature."
+              }
+            ]
+          }
+        ],
+        "max-lines": [
+          "warn",
+          {
+            "max": 250,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "max-lines-per-function": [
+          "warn",
+          {
+            "max": 30,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ],
+        "complexity": [
+          "warn",
+          10
+        ],
+        "no-nested-ternary": "error"
+      },
+      "plugins": [
+        "import"
+      ],
+      "settings": {
+        "import/resolver": {
+          "typescript": {
+            "project": "./tsconfig.json"
+          }
+        }
+      }
+    },
+    {
+      "files": [
+        "src/app/features/*/pages/**/*.ts",
+        "src/app/features/*/ui/**/*.ts",
+        "src/app/shared/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@angular/common/http",
+                "message": "Solo data-access/ (y el núcleo HTTP de core/) habla con HttpClient."
+              }
+            ]
+          }
         ]
       }
     },
@@ -58,6 +177,15 @@
         "plugin:@angular-eslint/template/accessibility"
       ],
       "rules": {}
+    },
+    {
+      "files": [
+        "src/app/**/*.spec.ts"
+      ],
+      "rules": {
+        "max-lines-per-function": "off",
+        "max-lines": "off"
+      }
     }
   ]
 }

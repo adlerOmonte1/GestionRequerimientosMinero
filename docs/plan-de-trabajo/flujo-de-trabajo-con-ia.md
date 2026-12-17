@@ -2,6 +2,10 @@
 
 La regla de oro: **la documentación manda**. La IA programa a partir de lo que está en `docs/` y nada más. Si algo falta o se contradice, se detiene, lo anota en `docs/pendientes.md` y pregunta.
 
+## Para cada módulo
+
+Se sigue la skill `desarrollar-modulo` y el [plan por módulo](plan-de-desarrollo-por-modulo.md): un módulo (carpeta de app) a la vez, primero su backend hasta Postman (parte B, pasos B0 a B4) y luego su frontend (parte F, pasos F1 a F4), cada paso con su puerta. Dentro de cada paso, para cada funcionalidad:
+
 ## Para cada funcionalidad
 
 1. **Elegir** el caso de uso del sprint en curso ([sprints.md](sprints.md) y [matriz](../trazabilidad/matriz-hu-cu-rf.md)).

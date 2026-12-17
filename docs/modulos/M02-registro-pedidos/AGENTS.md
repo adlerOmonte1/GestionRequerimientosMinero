@@ -36,8 +36,8 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 - `POST /items/{id}/responder/` → Responder la consulta (Mina)
 - `POST /items/{id}/anular/` → AnularItem (Solicitante, quien registró, Administrador)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D08 §11.1: rutas con código como identificador
+- Pedidos, despachos y órdenes se identifican por su código en la ruta (D08 §11 punto 1).
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

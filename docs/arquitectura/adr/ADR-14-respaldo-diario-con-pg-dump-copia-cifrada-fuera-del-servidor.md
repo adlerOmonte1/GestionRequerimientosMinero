@@ -1,8 +1,8 @@
 # ADR-14 · Respaldo diario con pg_dump, copia cifrada fuera del servidor y prueba de restauración
 
-> Copia fiel del D06 §14. Índice: [README.md](README.md).
+> Copia del D06 §14, con su estado al 17/12/2026. Índice: [README.md](README.md).
 
-| **Estado**                 | Propuesta – pendiente de confirmar por el usuario                                                                                                                                                                       |
+| **Estado**                 | Aceptada (17/12/2026); destino de la copia externa pendiente del despliegue |
 |----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Contexto**               | Se exige respaldo diario restaurable y el servidor es un punto único de falla (RNF07).                                                                                                                                  |
 | **Decisión**               | pg_dump diario a las 02:00, copia local de 7 días y copia cifrada con rclone en una carpeta de Google Drive de la empresa (gratuito hasta 15 GB); restauración de prueba mensual. Destino pendiente de confirmar.       |

@@ -21,7 +21,7 @@ Que la API sea una capa delgada y predecible: recibe, valida formato, comprueba 
 
 | Qué | Dónde |
 |---|---|
-| Rutas, casos de uso, perfiles y módulo | `docs/arquitectura/api/README.md` (D08 §6, propuesta pendiente §11 punto 1) |
+| Rutas, casos de uso, perfiles y módulo | `docs/arquitectura/api/README.md` (D08 §6, aceptadas el 17/12/2026) |
 | Errores de negocio | `docs/arquitectura/api/README.md` §Errores (D08 §3.3) |
 | Convenciones de la API | `docs/arquitectura/estructura/convenciones.md` §API |
 | Respuestas esperadas de cada caso de uso | `docs/modulos/Mxx-*/diagramas/secuencia/CU-xx.y-*.md` |
@@ -29,7 +29,7 @@ Que la API sea una capa delgada y predecible: recibe, valida formato, comprueba 
 
 ## Procedimiento
 
-1. **Busca la ruta** en la tabla de la API. Si no está, no la inventes: anótala en `docs/pendientes.md` y pregunta. Las rutas de catálogos, auditoría y reportes se definen con sus pantallas.
+1. **Busca la ruta** en la tabla de la API. Si no está, no la inventes: anótala en `docs/pendientes.md` y pregunta. Todas las rutas del sistema ya están en la tabla; una ruta nueva se agrega ahí primero (skill `actualizar-docs`).
 2. **ViewSet** en `apps/<app>/views/`:
    - Lectura: `list` y `retrieve` con el repositorio, `filters.py` y paginación de 20.
    - Escritura: una acción `@action(detail=True, methods=["post"], url_path="anular")` por cada cambio de estado. Nunca `PATCH` del campo `estado`, nunca `destroy`.

@@ -11,10 +11,10 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SQL = os.path.join(ROOT, 'docs', 'arquitectura', 'base-de-datos', 'scripts-sql')
 SALIDA = os.path.join(ROOT, 'docs', 'diagramas', 'entidad-relacion.md')
-ARCHIVOS = ['01_tablas_publicas_desarrollo.sql', '02_tablas.sql']
+ARCHIVOS = ['02_tablas.sql']
 
 GRUPOS = [
-    ('Cuentas (tesis) y perfiles', ['usuario', 'rol', 'usuario_perfil', 'suscripcion_push']),
+    ('Usuarios y perfiles', ['rol', 'usuario', 'suscripcion_push']),
     ('Catálogos', ['unidad_medida', 'categoria_item', 'item_catalogo', 'motivo_no_envio', 'frente_area',
                    'tipo_equipo', 'tipo_vehiculo', 'taller_externo', 'parametro_sistema', 'chofer', 'vehiculo']),
     ('Pedidos y atención', ['pedido', 'pedido_lectura', 'historial_estado_pedido', 'pedido_item', 'consulta_item',
@@ -93,7 +93,7 @@ def construir():
 
 > Generado por `scripts/docs/generar_er.py` desde `docs/arquitectura/base-de-datos/scripts-sql/` ({", ".join(ARCHIVOS)}). No se edita a mano: se cambia el SQL o las migraciones y se vuelve a generar.
 
-Es el único diagrama de clases de datos del sistema: {len(tablas)} tablas y {len(fks)} llaves foráneas. Las tablas `usuario` y `rol` son de la base de la tesis (esquema `public`, solo lectura); el resto está en el esquema `pedidos`. Las clases del código (modelos de Django) deben coincidir con este diagrama; las demás clases (servicios, vistas) pueden cambiar sin tocarlo.
+Es el único diagrama de clases de datos del sistema: {len(tablas)} tablas y {len(fks)} llaves foráneas. Todas las tablas son propias del sistema y están en el esquema `pedidos`; `usuario` y `rol` usan los mismos campos que el sistema de ingresos de mineral para una integración futura (RNF17, ADR-18). Las clases del código (modelos de Django) deben coincidir con este diagrama; las demás clases (servicios, vistas) pueden cambiar sin tocarlo.
 
 Notación: `||` uno obligatorio, `|o` cero o uno, `o{{` cero o muchos. La etiqueta de cada relación es la columna FK.
 

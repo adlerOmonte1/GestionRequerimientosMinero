@@ -13,7 +13,7 @@ Un solo repositorio con backend y frontend. La raíz sigue la forma del otro pro
 ├── packages/
 │   └── contratos-api/       # OpenAPI exportado y tipos TypeScript compartidos
 ├── infra/
-│   ├── postgres/initdb/     # roles y tablas de la tesis en la base local
+│   ├── postgres/initdb/     # esquema pedidos y sus roles en la base local
 │   ├── nginx/               # proxy inverso
 │   └── ci/                  # piezas reutilizables de CI
 ├── scripts/
@@ -28,7 +28,6 @@ Un solo repositorio con backend y frontend. La raíz sigue la forma del otro pro
 │   ├── plan-de-trabajo/     # sprints, backlog, definición de terminado
 │   ├── trazabilidad/        # matrices HU-CU-RF, pantallas
 │   ├── pruebas/             # verificación
-│   ├── tesis/               # documentos académicos
 │   └── adjuntos/            # evidencias de campo
 ├── mockups/                 # prototipo HTML (D05)
 ├── postman/                 # colección generada desde el OpenAPI
@@ -46,7 +45,7 @@ Un solo repositorio con backend y frontend. La raíz sigue la forma del otro pro
 
 ## Backend
 
-Estructura objetivo. El entorno ya generó `config/` (con `settings/` por entorno), `core/` y la app `cuentas`; las demás apps se crean con la skill `crear-app-django` cuando toque su sprint.
+Estructura del backend. Ya existen `config/` (con `settings/` por entorno), `core/` y las nueve apps con sus carpetas por capa, vacías (17/12/2026); se llenan módulo por módulo según el [plan](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md).
 
 La estructura por carpetas de cada app es la que el usuario ya usa (carpeta por capa, aplicando SOLID). Refina el D06 §7.3, que listaba archivos sueltos (`models.py`, `services.py`…): aquí cada capa es una carpeta con un archivo por clase o por agregado.
 
@@ -94,7 +93,7 @@ backend/
 | todas | core |
 | pedidos | cuentas, catalogos |
 | atencion | pedidos |
-| despachos | atencion, mantenimiento |
+| despachos | atencion, mantenimiento, catalogos (vehículos y choferes; decisión B8 del 17/12/2026) |
 | mantenimiento | catalogos |
 | reportes | pedidos, despachos, mantenimiento |
 | notificaciones, auditoria | solo core; se suscriben a eventos y nadie las llama directamente |
@@ -130,7 +129,7 @@ frontend/
 | [M01](../../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | cuentas, catalogos | catalogos-usuarios, core/auth |
 | [M02](../../modulos/M02-registro-pedidos/README.md) | HU02 | pedidos | pedidos, offline |
 | [M03](../../modulos/M03-atencion-oficina/README.md) | HU03, HU04 | atencion (y pedidos para la lectura) | atencion, pedidos |
-| [M04](../../modulos/M04-despacho-traslado/README.md) | HU05 | despachos | despachos |
+| [M04](../../modulos/M04-despacho-traslado/README.md) | HU05 | despachos; catalogos para vehículos y choferes (CU-05.1) | despachos |
 | [M05](../../modulos/M05-recepcion-faltantes/README.md) | HU06 | despachos | despachos (/recepcion) |
 | [M06](../../modulos/M06-mantenimiento-equipos/README.md) | HU07 | mantenimiento | mantenimiento |
 | [M07](../../modulos/M07-notificaciones-alertas/README.md) | HU08 | notificaciones | reportes-bandeja, notificaciones-push |

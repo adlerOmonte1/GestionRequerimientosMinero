@@ -4,7 +4,7 @@ Pruebas manuales y automáticas de la API, caso de uso por caso de uso, con la m
 
 | Archivo o carpeta | Contenido |
 |---|---|
-| `consmin-pedidos.postman_collection.json` | La colección (se crea con la primera ruta de la API): «00 · Sesión» y una carpeta por módulo, M01 a M09 |
+| `consmin-pedidos.postman_collection.json` | La colección (se crea con la primera ruta de la API): «00 · Sesión» y una carpeta por módulo de construcción, de «01 · cuentas» a «09 · reportes» (plan por módulo) |
 | `entornos/local.postman_environment.json` | Variables del backend local; sin claves reales |
 | `datos/` | Archivos de iteración (CSV o JSON) para cargas masivas con el Runner o Newman |
 | `archivos/` | Fotos de prueba para los casos con imágenes (RNF05, ADR-16) |

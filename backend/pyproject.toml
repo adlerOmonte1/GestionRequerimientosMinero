@@ -4,7 +4,14 @@ target-version = "py312"
 extend-exclude = ["migrations", ".venv"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "N", "UP", "B", "DJ", "SIM"]   # pycodestyle, pyflakes, isort, nombres PEP 8, Django…
+select = ["E", "F", "W", "I", "N", "UP", "B", "DJ", "SIM", "C90"]   # …, C90: complejidad (skill codigo-legible)
+
+[tool.ruff.lint.per-file-ignores]
+# DJ001: el D07 define los textos opcionales como NULL (teléfono, cargo, motivo…); los modelos lo copian.
+"apps/*/models/*.py" = ["DJ001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 [tool.ruff.format]
 quote-style = "double"

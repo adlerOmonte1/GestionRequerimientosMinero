@@ -36,7 +36,7 @@ Que cualquier agente o persona entienda en pocos minutos qué se construye, dón
 
 - **Qué:** sistema web para que la unidad minera registre pedidos (aun sin señal), la oficina los atienda ítem por ítem, se despachen con vehículo, conductor y guía, la mina confirme la recepción y se siga el mantenimiento de los equipos (D01, D03).
 - **Usuarios:** tres perfiles, Personal de Unidad Minera, Personal de Oficina y Administrador (RF02).
-- **Alcance:** 10 historias, 50 funcionalidades (un caso de uso cada una), 207 criterios de aceptación, 54 RF, 22 RNF, 26 reglas de negocio, 3 historias técnicas (`docs/README.md`).
+- **Alcance:** 10 historias, 49 funcionalidades vigentes (un caso de uso cada una), 202 criterios de aceptación, 53 RF vigentes, 22 RNF, 26 reglas de negocio, 3 historias técnicas (`docs/README.md`).
 - **Arquitectura:** monolito modular. Angular SPA/PWA, API Django 5.2 LTS + DRF en capas, PostgreSQL 16 con esquema `pedidos`, Docker Compose en un VPS (ADR-01 a ADR-04, ADR-12, ADR-13).
 - **Estado:** diseño cerrado (Sprint 0, D01 a D08). `backend/` y `frontend/` están vacíos hasta la HT01.
 

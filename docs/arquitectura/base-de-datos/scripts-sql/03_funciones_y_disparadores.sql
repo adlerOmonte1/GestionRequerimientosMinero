@@ -9,7 +9,7 @@
 SET search_path = pedidos, public;
 
 -- ---------------------------------------------------------------------
--- normalizar: minúsculas, sin tildes y con espacios simples (HT01 CA4.3, CA5.2; RF07)
+-- normalizar: minúsculas, sin tildes y con espacios simples (HU01 CA4.3, CA5.2; RF07)
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION pedidos.normalizar(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT AS $$

@@ -1,8 +1,8 @@
 # ADR-17 · Calidad y documentación: OpenAPI con drf-spectacular y CI con GitHub Actions
 
-> Copia fiel del D06 §14. Índice: [README.md](README.md).
+> Copia del D06 §14, con su estado al 17/12/2026. Índice: [README.md](README.md).
 
-| **Estado**                 | Propuesta – pendiente de confirmar por el usuario                                                                                             |
+| **Estado**                 | Aceptada (17/12/2026) |
 |----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | **Contexto**               | Se exige documentar la API (RNF21) y gestionar el código con Git y registro de incidentes (RNF20).                                            |
 | **Decisión**               | Esquema OpenAPI 3 generado con drf-spectacular; repositorio en GitHub con incidencias; GitHub Actions para pruebas y despliegue por etiqueta. |

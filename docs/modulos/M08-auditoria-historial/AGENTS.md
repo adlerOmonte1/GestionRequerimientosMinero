@@ -28,8 +28,8 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 - `GET /pedidos/ · GET /pedidos/{codigo}/` → Consulta (solo lectura) (Mina, Oficina, Administrador)
 
-## Pendientes que afectan a este módulo
+## Decisiones que aplican (cerradas el 17/12/2026)
 
-- D08 §6: rutas de auditoría y búsqueda se definen con sus pantallas
+- Rutas de historial y auditoría definidas el 17/12/2026 en la tabla de la API.
 
-Mientras un punto siga pendiente, usa la propuesta del documento y deja un comentario `# PENDIENTE: <referencia>` en el código.
+Si aparece algo que la documentación no resuelve, se anota en `docs/pendientes.md` y se pregunta (AGENTS.md raíz).

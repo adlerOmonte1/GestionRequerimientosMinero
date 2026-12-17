@@ -6,7 +6,7 @@ Historia → funcionalidad (caso de uso) → requerimientos → criterios → sp
 |---|---|---|---|---|---|---|
 | [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.1 Iniciar sesión según el perfil](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.1-iniciar-sesion-segun-el-perfil.md) | RF01, RF02 | CA1.1 a CA1.6 (6) | 3 | Sprint 1 |
 | [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.2 Gestionar usuarios y perfiles](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.2-gestionar-usuarios-y-perfiles.md) | RF03 | CA2.1 a CA2.5 (5) | 3 | Sprint 1 |
-| [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.3 Recuperar la contraseña](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.3-recuperar-la-contrasena.md) | RF04 | CA3.1 a CA3.4 (4) | 3 | Sprint 1 |
+| [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.3 Recuperar la contraseña](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.3-recuperar-la-contrasena.md) | RF04 | CA3.4 (1) | 3 | Sprint 1 |
 | [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.4 Gestionar los catálogos base](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.4-gestionar-los-catalogos-base.md) | RF48 | CA4.1 a CA4.4 (4) | 3 | Sprint 1 |
 | [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.5 Alimentar el catálogo de ítems con el uso](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.5-alimentar-el-catalogo-de-items-con-el-uso.md) | RF49 | CA5.1 a CA5.3 (3) | 3 | Sprint 4 |
 | [M01](../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | [CU-01.6 Configurar los parámetros de operación](../modulos/M01-acceso-usuarios-catalogos/casos-de-uso/CU-01.6-configurar-los-parametros-de-operacion.md) | RF50 | CA6.1 a CA6.3 (3) | 2 | Sprint 5 |
@@ -26,7 +26,7 @@ Historia → funcionalidad (caso de uso) → requerimientos → criterios → sp
 | [M03](../modulos/M03-atencion-oficina/README.md) | HU04 | [CU-04.4 Atender parcialmente un ítem](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.4-atender-parcialmente-un-item.md) | RF19 | CA4.1 a CA4.4 (4) | 5 | Sprint 3 |
 | [M03](../modulos/M03-atencion-oficina/README.md) | HU04 | [CU-04.5 Marcar un ítem como no enviado y reevaluarlo](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.5-marcar-un-item-como-no-enviado-y-reevaluarlo.md) | RF20 | CA5.1 a CA5.5 (5) | 5 | Sprint 3 |
 | [M03](../modulos/M03-atencion-oficina/README.md) | HU04 | [CU-04.6 Postergar un ítem](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.6-postergar-un-item.md) | RF21 | CA6.1 a CA6.4 (4) | 3 | Sprint 4 |
-| [M03](../modulos/M03-atencion-oficina/README.md) | HU04 | [CU-04.7 Registrar el monto de lo comprado](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) | RF22 | CA7.1 a CA7.2 (2) | 2 | Sprint 5 |
+| [M03](../modulos/M03-atencion-oficina/README.md) | HU04 | [CU-04.7 ~~Registrar el monto de lo comprado~~ Retirado](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) | RF22 | Retirado el 17/12/2026 (0) | 0 | — |
 | [M03](../modulos/M03-atencion-oficina/README.md) | HU04 | [CU-04.8 Conocer el estado calculado del pedido](../modulos/M03-atencion-oficina/casos-de-uso/CU-04.8-conocer-el-estado-calculado-del-pedido.md) | RF23 | CA8.1 a CA8.5 (5) | 5 | Sprint 2 |
 | [M04](../modulos/M04-despacho-traslado/README.md) | HU05 | [CU-05.1 Registrar vehículos con su conductor habitual](../modulos/M04-despacho-traslado/casos-de-uso/CU-05.1-registrar-vehiculos-con-su-conductor-habitual.md) | RF27 | CA1.1 a CA1.5 (5) | 3 | Sprint 3 |
 | [M04](../modulos/M04-despacho-traslado/README.md) | HU05 | [CU-05.2 Registrar un despacho](../modulos/M04-despacho-traslado/casos-de-uso/CU-05.2-registrar-un-despacho.md) | RF24, RF25 | CA2.1 a CA2.8 (8) | 8 | Sprint 3 |
@@ -55,4 +55,4 @@ Historia → funcionalidad (caso de uso) → requerimientos → criterios → sp
 | [M09](../modulos/M09-reportes/README.md) | HU10 | [CU-10.2 Calcular los indicadores de seguimiento](../modulos/M09-reportes/casos-de-uso/CU-10.2-calcular-los-indicadores-de-seguimiento.md) | RF52 | CA2.1 a CA2.3 (3) | 3 | Sprint 5 |
 | [M09](../modulos/M09-reportes/README.md) | HU10 | [CU-10.3 Exportar a Excel](../modulos/M09-reportes/casos-de-uso/CU-10.3-exportar-a-excel.md) | RF53 | CA3.1 a CA3.3 (3) | 2 | Sprint 5 |
 
-Total: 10 historias, 50 funcionalidades, 207 criterios, 188 puntos.
+Total: 10 historias, 49 funcionalidades vigentes, 202 criterios, 186 puntos (CU-04.7 y CU-01.3 CA3.1 a CA3.3 retirados el 17/12/2026).

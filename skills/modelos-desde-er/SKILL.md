@@ -1,6 +1,6 @@
 ---
 name: modelos-desde-er
-description: Escribe los modelos de Django y sus migraciones exactamente como el diseño de la base de datos (D07): mismos nombres de tabla y columna en el esquema `pedidos`, tipos, nulos, únicos, llaves foráneas, campo `version`, baja lógica, `public.usuario` y `public.rol` como modelos no administrados, y compara el resultado con los scripts SQL de referencia. Cubre la historia técnica HT02. Úsala cuando el usuario diga «crea los modelos», «migraciones», «HT02», «agrega la tabla…», «el modelo no coincide con la base», o al crear la primera tabla de una app.
+description: Escribe los modelos de Django y sus migraciones exactamente como el diseño de la base de datos (D07): mismos nombres de tabla y columna en el esquema `pedidos`, tipos, nulos, únicos, llaves foráneas, campo `version`, baja lógica, `usuario` y `rol` propios con el modelo de usuario de Django, y compara el resultado con los scripts SQL de referencia. Cubre la historia técnica HT02. Úsala cuando el usuario diga «crea los modelos», «migraciones», «HT02», «agrega la tabla…», «el modelo no coincide con la base», o al crear la primera tabla de una app.
 ---
 
 # Modelos desde el diagrama entidad-relación (HT02)
@@ -54,7 +54,7 @@ Que la base que crean las migraciones de Django sea **la misma** que la diseñad
 4. **Nombres exactos:** `Meta.db_table = 'pedidos"."<tabla>'` o, si se usa `search_path`, `db_table = "<tabla>"`; `db_column` cuando el nombre de Django difiera. Elige una forma en la primera app y anótala en `docs/arquitectura/estructura/convenciones.md`.
 5. **Restricciones:** cada `UNIQUE` y `CHECK` del SQL como `UniqueConstraint` y `CheckConstraint` con el mismo nombre (`uq_…`, `ck_…`).
 6. **Campo `version`** en `pedido`, `pedido_item`, `despacho` y `orden_mantenimiento` (RN22, ADR-08).
-7. **Tablas de la tesis:** `public.usuario` y `public.rol` como modelos con `managed = False` en `cuentas` (D06 §9).
+7. **Usuarios (ADR-18):** `usuario` y `rol` son tablas propias del esquema `pedidos`, en la app `cuentas`. `usuario` es el modelo de usuario de Django (`AUTH_USER_MODEL = "cuentas.Usuario"`, sobre `AbstractBaseUser` y `PermissionsMixin`) con los campos de `02_tablas.sql`. Ningún modelo apunta a tablas de otro sistema ni usa `managed = False`.
 8. **Funciones y disparadores del D07** (`siguiente_correlativo`, `calcular_estado_pedido`, protección de la auditoría): en migraciones `RunSQL` copiadas de `03_funciones_y_disparadores.sql`, sin cambiar su lógica.
 9. **Permisos:** la migración de permisos aplica `05_permisos.sql`; `pedidos_app` sin `UPDATE` ni `DELETE` en `evento_auditoria` (HT02 CA4, RNF12).
 10. **Datos iniciales:** migración de datos con `06_datos_iniciales.sql` (catálogos del D03 §9.8, CU-01.4 CA4.1).

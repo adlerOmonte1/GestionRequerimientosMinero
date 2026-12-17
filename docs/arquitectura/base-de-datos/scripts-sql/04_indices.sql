@@ -9,6 +9,7 @@
 SET search_path = pedidos, public;
 
 -- Índices de claves foráneas (PostgreSQL no los crea solo).
+CREATE INDEX ix_usuario_rol ON pedidos.usuario (rol_id);
 CREATE INDEX ix_suscripcion_push_usuario ON pedidos.suscripcion_push (usuario_id);
 CREATE INDEX ix_item_catalogo_unidad_medida ON pedidos.item_catalogo (unidad_medida_id);
 CREATE INDEX ix_item_catalogo_categoria_item ON pedidos.item_catalogo (categoria_item_id);
@@ -64,7 +65,7 @@ CREATE INDEX ix_notificacion_pedido ON pedidos.notificacion (pedido_id);
 CREATE INDEX ix_notificacion_despacho ON pedidos.notificacion (despacho_id);
 CREATE INDEX ix_notificacion_orden_mantenimiento ON pedidos.notificacion (orden_mantenimiento_id);
 
--- Nombres únicos de catálogo sin distinguir mayúsculas, tildes ni espacios (HT01 CA4.3, CA5.2).
+-- Nombres únicos de catálogo sin distinguir mayúsculas, tildes ni espacios (HU01 CA4.3, CA5.2).
 CREATE UNIQUE INDEX ux_unidad_medida_nombre ON pedidos.unidad_medida (pedidos.normalizar(nombre));
 CREATE UNIQUE INDEX ux_categoria_item_nombre ON pedidos.categoria_item (pedidos.normalizar(nombre));
 CREATE UNIQUE INDEX ux_item_catalogo_nombre ON pedidos.item_catalogo (pedidos.normalizar(nombre));

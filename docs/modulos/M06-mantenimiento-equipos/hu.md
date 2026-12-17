@@ -1,6 +1,6 @@
 # M06 · Historias de usuario
 
-> Copia fiel del D04 §7 (versión final de 10 historias y 188 puntos). Los criterios de aceptación (CA) son la base de las pruebas. No los cambies aquí: un cambio se hace primero en el expediente.
+> Copia del D04 §7 (versión final de 10 historias y 188 puntos). Los criterios de aceptación (CA) son la base de las pruebas. Un cambio decidido por el usuario se hace aquí con la skill `actualizar-docs`, marcado en el texto, y el D04 se actualiza después en un lote consolidado ([pendientes](../../pendientes.md)).
 
 ## HU07. Seguir los equipos en mantenimiento (épica E06)
 

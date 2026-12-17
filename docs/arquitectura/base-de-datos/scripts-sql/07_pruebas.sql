@@ -13,10 +13,10 @@ SET search_path = pedidos, public;
 BEGIN;
 
 -- Datos mínimos de apoyo
-INSERT INTO public.usuario (id, nombre_usuario, correo, nombres, apellidos, clave) OVERRIDING SYSTEM VALUE VALUES
- (9001, 'mina1', 'mina1@prueba.pe', 'Usuario', 'Mina', 'x'), (9002, 'ofi1', 'ofi1@prueba.pe', 'Usuario', 'Oficina', 'x'),
- (9003, 'adm1', 'adm1@prueba.pe', 'Usuario', 'Admin', 'x');
-INSERT INTO usuario_perfil (usuario_id, perfil) VALUES (9001, 'UNIDAD_MINERA'), (9002, 'OFICINA'), (9003, 'ADMINISTRADOR');
+INSERT INTO usuario (id, username, nombres, apellidos, password, rol_id) OVERRIDING SYSTEM VALUE VALUES
+ (9001, 'mina1', 'Usuario', 'Mina', 'x', (SELECT id FROM rol WHERE nombre = 'UNIDAD_MINERA')),
+ (9002, 'ofi1', 'Usuario', 'Oficina', 'x', (SELECT id FROM rol WHERE nombre = 'OFICINA')),
+ (9003, 'adm1', 'Usuario', 'Admin', 'x', (SELECT id FROM rol WHERE nombre = 'ADMINISTRADOR'));
 
 CREATE TEMP TABLE ctx AS SELECT
   (SELECT id FROM unidad_medida WHERE nombre = 'unidad') AS um,
@@ -81,7 +81,7 @@ BEGIN
   EXCEPTION WHEN check_violation THEN RAISE NOTICE 'OK P11 No enviar sin motivo rechazado (RN09)'; END;
 END $$;
 
--- P12 · Catálogo sin duplicados por mayúsculas, tildes ni espacios (HT01 CA4.3, CA5.2)
+-- P12 · Catálogo sin duplicados por mayúsculas, tildes ni espacios (HU01 CA4.3, CA5.2)
 DO $$ BEGIN
   INSERT INTO item_catalogo (nombre) VALUES ('Pala  tipo cuchara');
   BEGIN INSERT INTO item_catalogo (nombre) VALUES ('PALA TIPO CUCHARA '); RAISE EXCEPTION 'P12 falló';

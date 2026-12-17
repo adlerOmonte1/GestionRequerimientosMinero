@@ -3,7 +3,9 @@
 | Archivo | Contenido |
 |---|---|
 | [epicas-y-backlog.md](epicas-y-backlog.md) | Épicas E01 a E09 y backlog priorizado (D04 §5 y §6) |
-| [sprints.md](sprints.md) | Sprints 0 a 5 y qué entra en cada uno (D04 §9) |
+| [plan-de-desarrollo-por-modulo.md](plan-de-desarrollo-por-modulo.md) | **Cómo se construye:** los nueve módulos (una carpeta de app cada uno), parte B (backend hasta Postman) y parte F (frontend), pasos con puerta y detalle del Módulo 1 |
+| [avance/](avance/README.md) | **Qué se hizo y qué sigue:** estado de cada módulo, backlog de construcción, una hoja por módulo con sus commits y la descripción de cada PR |
+| [sprints.md](sprints.md) | Sprints 0 a 5 y qué entra en cada uno (D04 §9): fechas de referencia |
 | [historias-tecnicas.md](historias-tecnicas.md) | HT01 entorno, HT02 esquema de base de datos, HT03 despliegue |
 | [definicion-de-listo-y-terminado.md](definicion-de-listo-y-terminado.md) | DoR, DoD y criterios generales CG (D04 §4.5 a §4.7) |
 | [gestion-del-backlog.md](gestion-del-backlog.md) | Cómo se cambia el backlog (D04 §11) |

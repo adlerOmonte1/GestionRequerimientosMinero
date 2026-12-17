@@ -5,7 +5,7 @@
 | Épica | E03 |
 | Historias | HU03 Recibir y leer los pedidos en la oficina, HU04 Decidir y gestionar la atención de cada ítem |
 | Puntos | 40 |
-| Requerimientos | RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF22, RF23 |
+| Requerimientos | RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF21, RF23 (RF22 retirado) |
 | Reglas de negocio citadas | RN02, RN07, RN08, RN22, RN25 |
 | App del backend | `backend/apps/atencion`, `backend/apps/pedidos` (lectura) |
 | Módulo del frontend | Atención |
@@ -30,7 +30,7 @@
 | [CU-04.4](casos-de-uso/CU-04.4-atender-parcialmente-un-item.md) Atender parcialmente un ítem | RF19 | ver historia | `POST /items/{id}/decidir/` | Sprint 3 |
 | [CU-04.5](casos-de-uso/CU-04.5-marcar-un-item-como-no-enviado-y-reevaluarlo.md) Marcar un ítem como no enviado y reevaluarlo | RF20 | ver historia | `POST /items/{id}/decidir/`<br>`POST /items/{id}/reevaluar/` | Sprint 3 |
 | [CU-04.6](casos-de-uso/CU-04.6-postergar-un-item.md) Postergar un ítem | RF21 | ver historia | `POST /items/{id}/decidir/`<br>`POST /items/{id}/revertir/` | Sprint 4 |
-| [CU-04.7](casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) Registrar el monto de lo comprado | RF22 | ver historia | pendiente | Sprint 5 |
+| [CU-04.7](casos-de-uso/CU-04.7-registrar-el-monto-de-lo-comprado.md) ~~Registrar el monto de lo comprado~~ **Retirado** | RF22 (retirado) | — | — | — |
 | [CU-04.8](casos-de-uso/CU-04.8-conocer-el-estado-calculado-del-pedido.md) Conocer el estado calculado del pedido | RF23 | ver historia | pendiente | Sprint 2 |
 
 ### Pantallas (D05)

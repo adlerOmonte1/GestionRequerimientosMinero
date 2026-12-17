@@ -149,7 +149,7 @@ Figura 5. Diagrama de clases del módulo mantenimiento
 
 ### 5.5. Notificaciones, auditoría, cuentas y tareas programadas (HU01, HU08, HU09)
 
-SuscriptorNotificaciones recibe cada evento, decide los destinatarios con ResolutorDestinatarios, arma el mensaje con FabricaMensajes y lo envía por los canales: primero la bandeja interna (RF42) y luego Web Push (RF41). SuscriptorAuditoria guarda cada evento en la auditoría de solo inserción (RF44) y ReceptorSesion registra los inicios de sesión correctos y fallidos. Las cuentas usan las tablas usuario y rol de la tesis como modelos no administrados. Las tareas programadas son comandos de Django que ejecuta cron.
+SuscriptorNotificaciones recibe cada evento, decide los destinatarios con ResolutorDestinatarios, arma el mensaje con FabricaMensajes y lo envía por los canales: primero la bandeja interna (RF42) y luego Web Push (RF41). SuscriptorAuditoria guarda cada evento en la auditoría de solo inserción (RF44) y ReceptorSesion registra los inicios de sesión correctos y fallidos. Las cuentas usan las tablas propias `usuario` y `rol` del esquema «pedidos» (corregido el 17/12/2026 por el ADR-18; la versión del D08 leía las tablas de otro sistema). Las tareas programadas son comandos de Django que ejecuta cron.
 
 ![Figura 6. Diagrama de clases de notificaciones, auditoría, cuentas y tareas programadas](../../expediente/img/D08/figura-06-diagrama-de-clases-de-notificaciones-auditoria-cuen.png)
 

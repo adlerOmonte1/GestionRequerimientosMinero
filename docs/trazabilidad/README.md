@@ -9,4 +9,4 @@
 | [rnf-verificacion.md](rnf-verificacion.md) | ADR → RNF → historias, y cómo se verifica cada RNF (D06 §15) |
 | [problemas-a-requerimientos.md](problemas-a-requerimientos.md) | Problemas del diagnóstico → RF y RF → épicas (D03 §11) |
 
-Los 54 RF están cubiertos por al menos una historia (D04 §10.1).
+Los 53 RF vigentes están cubiertos por al menos una historia (D04 §10.1); RF22 está retirado (17/12/2026).

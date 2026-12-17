@@ -1,8 +1,8 @@
 # ADR-11 · Tareas programadas con cron y comandos de gestión de Django
 
-> Copia fiel del D06 §14. Índice: [README.md](README.md).
+> Copia del D06 §14, con su estado al 17/12/2026. Índice: [README.md](README.md).
 
-| **Estado**                 | Propuesta – pendiente de confirmar por el usuario                                                                                                        |
+| **Estado**                 | Aceptada (17/12/2026) |
 |----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Contexto**               | Hay que revisar plazos cada 5 minutos (RF43), reintentar push y respaldar la base cada día.                                                              |
 | **Decisión**               | Un contenedor «tareas» con cron que ejecuta comandos de Django (alertas_por_plazo, reintentar_push, respaldar_bd), registrando cada ejecución.           |

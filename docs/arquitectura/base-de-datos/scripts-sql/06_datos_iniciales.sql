@@ -7,7 +7,11 @@
 -- =====================================================================
 
 SET search_path = pedidos, public;
--- Valores iniciales de D03 §9.8 (HT01 CA4.1). El Administrador puede ampliarlos y desactivarlos.
+-- Valores iniciales de D03 §9.8 (HU01 CA4.1). El Administrador puede ampliarlos y desactivarlos.
+
+-- Perfiles del sistema (RF02). El primer Administrador se crea con el comando de Django
+-- «crear_administrador», porque su contraseña debe cifrarse con el algoritmo de Django.
+INSERT INTO pedidos.rol (nombre) VALUES ('UNIDAD_MINERA'), ('OFICINA'), ('ADMINISTRADOR');
 
 INSERT INTO pedidos.unidad_medida (nombre, grupo, orden) VALUES
     ('unidad', 'CONTEO', 1),
@@ -74,25 +78,25 @@ INSERT INTO pedidos.tipo_equipo (nombre) VALUES
     ('Generador'),
     ('Otro');
 
--- Clase de cada tipo: PROPUESTA pendiente de confirmar por el usuario (D03 §9.5 dice «menor o mayor, según el tipo»
--- sin fijar la tabla de correspondencia).
+-- Clase de cada tipo (D03 §9.5; tabla de correspondencia decidida el 17/12/2026, D07 §15 punto 3).
 INSERT INTO pedidos.tipo_vehiculo (nombre, clase) VALUES
     ('Camioneta', 'MENOR'),
     ('Volquete', 'MAYOR'),
     ('Camión', 'MAYOR'),
     ('Otro', 'MENOR');
 
--- Frentes o áreas: ejemplos que da el D03 §9.1; PROPUESTA pendiente de confirmar con la unidad minera.
+-- Frentes o áreas iniciales (D03 §9.1; decididos el 17/12/2026, D07 §15 punto 4). Se completan al cargar los datos reales.
 INSERT INTO pedidos.frente_area (nombre) VALUES
     ('Campamento'),
     ('Cocina'),
     ('Frente de trabajo'),
     ('Maquinaria');
 
--- Parámetros (RF50). Los plazos de alerta y la inactividad de sesión son PROPUESTAS del D06 pendientes de confirmar.
+-- Parámetros (RF50), decididos el 17/12/2026. El Administrador los cambia desde W31.
 INSERT INTO pedidos.parametro_sistema (clave, valor, tipo_dato, descripcion) VALUES
-    ('plazo_alerta_urgente_min', '30', 'ENTERO', 'Minutos sin lectura o sin decisión tras los que se alerta un pedido urgente (RF43). Propuesta.'),
-    ('plazo_alerta_regular_min', '180', 'ENTERO', 'Minutos sin lectura o sin decisión tras los que se alerta un pedido regular o semanal (RF43). Propuesta.'),
-    ('sesion_inactividad_min', '480', 'ENTERO', 'Minutos de inactividad tras los que vence la sesión (RNF22). Propuesta.'),
-    ('intentos_fallidos_bloqueo', '5', 'ENTERO', 'Intentos fallidos consecutivos que bloquean la cuenta (RNF22, HT01 CA1.3).'),
+    ('plazo_alerta_urgente_min', '30', 'ENTERO', 'Minutos sin lectura o sin decisión tras los que se alerta un pedido urgente (RF43).'),
+    ('plazo_alerta_regular_min', '180', 'ENTERO', 'Minutos sin lectura o sin decisión tras los que se alerta un pedido regular o semanal (RF43).'),
+    ('sesion_inactividad_min', '480', 'ENTERO', 'Minutos de inactividad tras los que vence la sesión (RNF22).'),
+    ('intentos_fallidos_bloqueo', '5', 'ENTERO', 'Intentos fallidos consecutivos que bloquean la cuenta (RNF22, HU01 CA1.3).'),
+    ('bloqueo_duracion_min', '30', 'ENTERO', 'Minutos que dura el bloqueo temporal tras los intentos fallidos; el Administrador también puede desbloquear (RNF22, D06 §13).'),
     ('foto_tamano_max_kb', '1024', 'ENTERO', 'Tamaño máximo de una fotografía comprimida (RNF05).');

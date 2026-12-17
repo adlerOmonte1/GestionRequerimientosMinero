@@ -9,6 +9,7 @@ Las skills **no son documentación del sistema**: no definen requerimientos, est
 | Fase | Skill | Para qué | Salida |
 |---|---|---|---|
 | Contexto | [contexto-proyecto](contexto-proyecto/SKILL.md) | Punto de entrada: qué es el sistema, reglas de oro y qué skill usar | Orientación y skill siguiente |
+| Construcción | [desarrollar-modulo](desarrollar-modulo/SKILL.md) | Construir un módulo (carpeta de app) completo: parte B hasta Postman y parte F en Angular, en pasos con puerta | Módulo en su rama con PR listo |
 | Contexto | [leer-contexto-modulo](leer-contexto-modulo/SKILL.md) | Juntar todo lo documentado de un caso de uso antes de programar | Ficha de contexto |
 | Planificación | [flujo-git-y-sprints](flujo-git-y-sprints/SKILL.md) | Issues, ramas, commits y PR por historia, con DoR y DoD | Issue, rama, PR |
 | Entorno | [preparar-entorno](preparar-entorno/SKILL.md) | HT01: generar Django y Angular con sus herramientas y llevarlos a la estructura | Proyecto que corre en local |
@@ -20,6 +21,7 @@ Las skills **no son documentación del sistema**: no definen requerimientos, est
 | Backend | [endpoint-api](endpoint-api/SKILL.md) | Exponer un caso de uso en `/api/v1/` | Vista, ruta y OpenAPI |
 | Frontend | [feature-angular](feature-angular/SKILL.md) | Una feature con sus pantallas del D05 | Componentes y servicios |
 | Frontend | [pedidos-sin-conexion](pedidos-sin-conexion/SKILL.md) | Borradores en IndexedDB y envío idempotente | Flujo offline probado |
+| Calidad | [codigo-legible](codigo-legible/SKILL.md) | Que el código se entienda al leerlo: nombres, orden, recetas, vistas que no calculan (backend y frontend) | Código legible |
 | Calidad | [solid-buenas-practicas-backend](solid-buenas-practicas-backend/SKILL.md) | SOLID, patrones (Strategy, Template Method, State…) y convenciones en Python/Django | Código revisado |
 | Calidad | [solid-buenas-practicas-frontend](solid-buenas-practicas-frontend/SKILL.md) | SOLID, patrones y convenciones en Angular/TypeScript | Código revisado |
 | Calidad | [pruebas-desde-criterios](pruebas-desde-criterios/SKILL.md) | Una prueba por criterio de aceptación | Pruebas en rojo, luego en verde |
@@ -32,12 +34,13 @@ Las skills **no son documentación del sistema**: no definen requerimientos, est
 
 ```mermaid
 flowchart LR
-    A["contexto-proyecto"] --> B["flujo-git-y-sprints<br/>issue y rama"]
+    A["contexto-proyecto"] --> M["desarrollar-modulo<br/>partes B y F"]
+    M --> B["flujo-git-y-sprints<br/>issue y rama"]
     B --> C["leer-contexto-modulo"]
     C --> D["pruebas-desde-criterios<br/>pruebas en rojo"]
     D --> E["modelos-desde-er<br/>maquina-estados"]
     E --> F["caso-de-uso-backend<br/>eventos-auditoria-notificaciones"]
-    S["solid-buenas-practicas<br/>backend y frontend"] -. se aplica en .-> F
+    S["codigo-legible<br/>solid-buenas-practicas"] -. se aplica en .-> F
     S -. se aplica en .-> H
     F --> G["endpoint-api"]
     G --> H["feature-angular<br/>pedidos-sin-conexion"]
