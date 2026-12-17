@@ -63,7 +63,7 @@ Monorepositorio: `backend/` (Django 5.2 LTS + DRF), `frontend/` (Angular PWA) y 
 - Diseño terminado (Sprint 0, hasta el 16/12/2026): D01 a D08.
 - Siguiente: HT01 (entorno y repositorio) y Sprint 1 (17 al 23/12/2026).
 - Entorno de desarrollo creado (HT01, 17/12/2026): `db`, `api` y `web` corren en Docker. Solo hay estructura y configuración, sin lógica de negocio.
-- En curso: **Módulo 1 · `cuentas`**, parte B (backend hasta Postman), paso B2. Cada módulo es una carpeta de app, completa: primero su backend (parte B) y luego su frontend (parte F), según el [plan de desarrollo por módulo](docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md). Avance al día en [docs/plan-de-trabajo/avance/](docs/plan-de-trabajo/avance/README.md).
+- Listo para probar: **Módulo 1-B · `cuentas`** (backend completo, con su colección de Postman). Sigue el 1-F. Cada módulo es una carpeta de app, completa: primero su backend (parte B) y luego su frontend (parte F), según el [plan de desarrollo por módulo](docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md). Avance al día en [docs/plan-de-trabajo/avance/](docs/plan-de-trabajo/avance/README.md).
 
 ## Levantar el entorno
 

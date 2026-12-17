@@ -100,7 +100,7 @@ Las fechas siguen siendo las de [sprints.md](sprints.md) (D04 §9). El orden por
 | Módulo | N-B | N-F | PR backend | PR frontend |
 |---|---|---|---|---|
 | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — |
-| 1 · `cuentas` | B0 aprobado y B1 · Datos terminado (17/12/2026); sigue B2 · Reglas | — | — | — |
+| 1 · `cuentas` | B0 a B4 terminados (17/12/2026); a la espera de la prueba del autor y de su PR | — | — | — |
 | 2 · `catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — | — |
 | 3 · `auditoria` | — | — | — | — |
 | 4 a 9 | — | — | — | — |

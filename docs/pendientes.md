@@ -71,6 +71,14 @@ Se actualizarán en un lote consolidado (ver «Cómo se trata lo que surja»). M
 | D07 | Tablas `pedidos.usuario` y `pedidos.rol` propias; sin `usuario_perfil`, sin script 01 y sin columna `monto_compra`; §15 cerrado |
 | D08 | §4.1: `despachos` puede usar `catalogos` (B8); §6: rutas completadas; §10: clases `Usuario` y `Rol`; §11 cerrado |
 
+## Pendientes que quedaron marcados en el código (`# PENDIENTE`)
+
+| N.º | Dónde | Qué falta | Cuándo |
+|---|---|---|---|
+| P-01 | `config/settings/base.py`, `PoliticaDeBloqueo` | Los 5 intentos, los 30 minutos de bloqueo y los 480 de sesión están fijos en la configuración. El D06 §13 los pone en `parametro_sistema` | Módulo 2 · `catalogos` (CU-01.6) |
+| P-02 | `core/utilidades/red.py` | La IP de la auditoría sale de `REMOTE_ADDR`. Detrás del proxy del servidor hay que leer `X-Forwarded-For`, solo de proxies de confianza | HT03 · despliegue |
+| P-03 | `IniciarSesion` | Un intento con un usuario que no existe publica `InicioSesionFallido` con `entidad_id` vacío; `evento_auditoria.entidad_id` es obligatorio. El módulo 3 decide cómo guardarlo (por ejemplo, solo el nombre intentado en `valores_nuevos`) | Módulo 3 · `auditoria` |
+
 ## Deuda técnica registrada
 
 Se atiende más adelante; no bloquea el desarrollo.

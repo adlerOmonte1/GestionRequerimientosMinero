@@ -10,4 +10,4 @@ gh pr create --base main --title "Módulo 1 · cuentas · backend: sesión, usua
 
 | Módulo | PR backend | PR frontend |
 |---|---|---|
-| 1 · `cuentas` | Se escribe al cerrar 1-B | Se escribe al cerrar 1-F |
+| 1 · `cuentas` | [backend-modulo-01-cuentas.md](backend-modulo-01-cuentas.md) | Se escribe al cerrar 1-F |

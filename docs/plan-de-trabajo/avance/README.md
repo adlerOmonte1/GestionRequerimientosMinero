@@ -2,14 +2,14 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 17/12/2026 · **En curso:** Módulo 1 · `cuentas`, parte B, paso B2 · Reglas.
+**Última actualización:** 17/12/2026 · **Listo para probar:** Módulo 1-B · `cuentas`, backend completo (B0 a B4). Sigue el 1-F, el frontend.
 
 ## 1. Estado general
 
 | N.º | Módulo | Parte B · Backend | Parte F · Frontend | PR backend | PR frontend | Hoja |
 |---|---|---|---|---|---|---|
 | — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — | — |
-| 1 | `cuentas` | 🟡 B0 ✅ · B1 ✅ · B2 en curso · B3 · B4 | ⚪ | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
+| 1 | `cuentas` | ✅ B0 a B4 (listo para probar en Postman) | ⚪ | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
 | 2 | `catalogos` | ⚪ B0 ✅ (ficha de M01) | ⚪ | — | — | — |
 | 3 | `auditoria` | ⚪ B0 ✅ (ficha de M01, CU-09.1) | ⚪ | — | — | — |
 | 4 | `pedidos` | ⚪ | ⚪ | — | — | — |
@@ -27,7 +27,7 @@ Lista de trabajo por módulo y parte, en orden. El backlog del producto (épicas
 
 | Unidad | Qué se entrega | Casos de uso | Estado |
 |---|---|---|---|
-| **1-B** | `backend/apps/cuentas/` completa y `core/` base; Postman «01 · Sesión» y «01 · Usuarios» | CU-01.1, CU-01.2, CU-01.3 | 🟡 |
+| **1-B** | `backend/apps/cuentas/` completa y `core/` base; Postman «01 · cuentas» | CU-01.1, CU-01.2, CU-01.3 | ✅ |
 | **1-F** | Armazón, sesión, guards e interceptores; W01, cambio de clave, W29 | CU-01.1, CU-01.2, CU-01.3 | ⚪ |
 | **2-B** | `backend/apps/catalogos/` completa; Postman «02 · Catálogos», «02 · Parámetros», «02 · Vehículos» | CU-01.4, CU-01.5 (CA5.3), CU-01.6, CU-05.1, CU-07.5 | ⚪ |
 | **2-F** | W30 Catálogos, W31 Parámetros | CU-01.4, CU-01.6 | ⚪ |
@@ -52,6 +52,7 @@ Cada unidad B pasa por B0 a B4 y cada unidad F por F1 a F4 (plan, sección 2).
 
 - **Una hoja por módulo** (`modulo-NN-carpeta.md`), creada en su B0, con dos secciones: parte B y parte F. Cada paso anota qué se hizo, cómo se verificó y sus commits.
 - **Este README** se actualiza al cerrar cada paso: la fila del módulo, el backlog y la línea «En curso».
+- **El tablero de GitHub** ([Project](https://github.com/users/adlerOmonte1/projects/3)) tiene las mismas unidades como issues: un módulo, su parte B y su parte F. El Project es el tablero; esta carpeta es el detalle.
 - **La descripción de cada PR** va en `pr/backend-modulo-NN-carpeta.md` y `pr/frontend-modulo-NN-carpeta.md`, con la plantilla [.github/pull_request_template.md](../../../.github/pull_request_template.md), y se usa con `gh pr create --body-file`.
 
 ## 4. Convenciones de Git
