@@ -1,6 +1,6 @@
 """Observer (D08 §3.2): los casos de uso publican eventos y los suscriptores reaccionan."""
 
-from core.eventos import EventoDominio, PublicadorEventos
+from common.eventos import EventoDominio, PublicadorEventos
 
 
 def _evento(nombre="UsuarioCreado"):

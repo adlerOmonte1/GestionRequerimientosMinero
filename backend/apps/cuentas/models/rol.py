@@ -2,7 +2,7 @@
 
 from django.db import models
 
-from core.utilidades.base_de_datos import clave_primaria
+from common.base_de_datos import clave_primaria
 
 
 class Rol(models.Model):

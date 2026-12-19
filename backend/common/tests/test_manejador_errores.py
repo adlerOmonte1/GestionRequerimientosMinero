@@ -4,13 +4,13 @@ import pytest
 from django.core.exceptions import ObjectDoesNotExist
 from rest_framework import exceptions
 
-from core.errores import (
+from common.excepciones import (
     ConflictoVersion,
     SinPermiso,
     TransicionNoPermitida,
     ValidacionNegocio,
 )
-from core.errores.manejador import manejar_errores
+from common.manejador_errores import manejar_errores
 
 
 @pytest.mark.parametrize(

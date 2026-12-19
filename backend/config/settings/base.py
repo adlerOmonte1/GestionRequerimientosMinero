@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Proyecto: núcleo y una app por módulo (docs/arquitectura/estructura/estructura-monorepo.md)
-    "core",
+    "common",
     "apps.cuentas",
     "apps.catalogos",
     "apps.pedidos",
@@ -110,18 +110,18 @@ MEDIA_ROOT = BASE_DIR / "media"  # volumen media (ADR-16)
 # API REST (D06 §7.4, ADR-09)
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "core.permisos.SesionConCookie"
+        "common.permisos.SesionConCookie"
     ],  # sesión en cookie; 401 sin sesión
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
-        "core.permisos.ClaveDefinitiva",  # con clave temporal solo se puede cambiarla (CA3.4)
+        "common.permisos.ClaveDefinitiva",  # con clave temporal solo se puede cambiarla (CA3.4)
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # respuestas de error uniformes (D08 §3.3)
-    "EXCEPTION_HANDLER": "core.errores.manejador.manejar_errores",
+    "EXCEPTION_HANDLER": "common.manejador_errores.manejar_errores",
 }
 
 SPECTACULAR_SETTINGS = {

@@ -1,4 +1,4 @@
-.PHONY: up down logs ps build migrate shell test lint format front-install front-test front-lint front-format check docs
+.PHONY: up down logs ps build migrate shell test lint format front-install front-test front-lint front-format check docs legibilidad
 
 up:              ## Levanta base, API y frontend
 	docker compose up -d
@@ -18,7 +18,7 @@ shell:           ## Consola de Django
 	docker compose exec api python manage.py shell
 test:            ## Pruebas del backend con cobertura (crean su propia base de prueba con el superusuario local)
 	set -a; . ./.env; set +a; \
-	docker compose exec -e DB_USER=$$POSTGRES_USER -e DB_PASSWORD=$$POSTGRES_PASSWORD api pytest --cov=core --cov=apps
+	docker compose exec -e DB_USER=$$POSTGRES_USER -e DB_PASSWORD=$$POSTGRES_PASSWORD api pytest --cov=common --cov=apps
 lint:            ## Estilo y formato del backend
 	docker compose exec api ruff check .
 	docker compose exec api ruff format --check .
@@ -33,6 +33,8 @@ front-lint:      ## ESLint y Prettier del frontend
 	docker compose run --rm --no-deps web npm run format:check
 front-format:    ## Aplica Prettier al frontend
 	docker compose run --rm --no-deps web npm run format
-check: lint test front-lint front-test docs   ## Todo lo que corre el CI
+check: lint test front-lint front-test legibilidad docs   ## Todo lo que corre el CI
+legibilidad:     ## Comprueba las reglas mecánicas de la skill codigo-legible (nombres, plantillas, vistas, pruebas)
+	python3 scripts/dev/validar_legibilidad.py
 docs:            ## Valida la documentación y la trazabilidad
 	python3 scripts/docs/validar_docs.py

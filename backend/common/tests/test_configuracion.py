@@ -17,7 +17,7 @@ def test_paginacion_de_20_y_sesion_de_django():
     assert settings.REST_FRAMEWORK["PAGE_SIZE"] == 20
     # Sesión de Django en cookie (ADR-09); es SessionAuthentication, pero responde 401 sin sesión
     assert settings.REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] == [
-        "core.permisos.SesionConCookie"
+        "common.permisos.SesionConCookie"
     ]
 
 

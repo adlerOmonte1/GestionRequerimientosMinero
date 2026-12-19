@@ -1,4 +1,8 @@
-"""Errores de negocio (D08 §3.3). Los lanzan los casos de uso y los traduce ManejadorErrores."""
+"""Errores de negocio (D08 §3.3).
+
+Los servicios lanzan estas excepciones y nunca las de `rest_framework`: las reglas no saben nada de
+HTTP. `manejador_errores.py` las traduce a la respuesta de la API.
+"""
 
 
 class ErrorNegocio(Exception):  # noqa: N818 (el nombre viene del D08 §3.3)

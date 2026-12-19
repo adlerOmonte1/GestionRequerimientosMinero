@@ -6,7 +6,7 @@ import pytest
 from rest_framework.test import APIClient
 
 from apps.cuentas.models import Rol, Usuario
-from core.eventos import PublicadorEventos
+from common.eventos import PublicadorEventos
 
 CLAVE = "Clave-segura-123"
 
