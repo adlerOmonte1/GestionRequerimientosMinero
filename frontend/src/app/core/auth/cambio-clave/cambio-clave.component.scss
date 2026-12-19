@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 48px 16px;
+  box-sizing: border-box;
+  background: var(--fondo);
+}
+
+.tarjeta {
+  box-sizing: border-box;
+  width: min(440px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--borde-tarjeta);
+  border-radius: 12px;
+
+  h1 {
+    margin-top: 0;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.error {
+  margin: 0 0 12px;
+  color: var(--estado-rojo);
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+}

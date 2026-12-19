@@ -1,29 +1,27 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
 import { AppComponent } from './app.component';
+import { ConexionService } from './core/data/conexion.service';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter([])] });
   });
 
-  it('should create the app', () => {
+  it('no muestra la franja cuando hay conexión', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'frontend' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('frontend');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    TestBed.inject(ConexionService).marcar(true);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, frontend');
+
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Sin conexión');
+  });
+
+  it('muestra la franja «Sin conexión» en cualquier pantalla (D05 §8.6)', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    TestBed.inject(ConexionService).marcar(false);
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Sin conexión');
   });
 });

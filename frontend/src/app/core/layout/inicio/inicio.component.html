@@ -1,0 +1,11 @@
+@if (usuario(); as u) {
+  <h1>Hola, {{ u.nombres }}</h1>
+  <p>Ingresó como {{ etiquetaPerfil() }}.</p>
+  <p>
+    Las pantallas de su perfil se habilitan módulo por módulo; las que aún no están se ven apagadas en el
+    menú.
+  </p>
+  @if (esAdministrador()) {
+    <p><a routerLink="/usuarios">Administrar usuarios</a></p>
+  }
+}

@@ -1,0 +1,17 @@
+<div class="contenedor">
+  <table mat-table class="tabla-adaptable" [dataSource]="filas()">
+    <tr mat-header-row *matHeaderRowDef="columnas()"></tr>
+    <tr mat-row *matRowDef="let fila; columns: columnas()"></tr>
+  </table>
+  @if (noHayFilas()) {
+    <ng-content select="[vacio]" />
+  }
+  <mat-paginator
+    [length]="total()"
+    [pageSize]="filasPorPagina"
+    [pageIndex]="indice()"
+    [hidePageSize]="true"
+    showFirstLastButtons
+    (page)="pagina.emit($event.pageIndex)"
+  />
+</div>

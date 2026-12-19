@@ -13,8 +13,9 @@
 // Define the palettes for your theme using the Material Design palettes available in palette.scss
 // (imported above). For each palette, you can optionally specify a default, lighter, and darker
 // hue. Available color palettes: https://material.io/design/color/
-$frontend-primary: mat.define-palette(mat.$indigo-palette);
-$frontend-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+// Colores del D05 §6: acento ámbar sobre fondo cálido; el texto de los botones es oscuro para tener contraste.
+$frontend-primary: mat.define-palette(mat.$amber-palette, 600);
+$frontend-accent: mat.define-palette(mat.$blue-grey-palette, 700);
 
 // The warn palette is optional (defaults to red).
 $frontend-warn: mat.define-palette(mat.$red-palette);
@@ -47,4 +48,75 @@ body {
 body {
   margin: 0;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+  color: var(--texto-1);
+  background: var(--fondo);
+}
+
+// Foco visible y doble (D05 §10, prioridad 3)
+:focus-visible {
+  outline: 2px solid var(--enlace);
+  outline-offset: 2px;
+}
+
+// Controles táctiles de al menos 44 px en el teléfono (D05 §8.5, RNF02)
+@media (max-width: 760px) {
+  .mat-mdc-button-base {
+    min-height: 44px;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+// Tablas en teléfono y tableta (hasta 1100 px, con el menú lateral abierto no caben seis columnas):
+// cada fila es una tarjeta y cada celda lleva su etiqueta (D05 §8.5).
+// Las celdas declaran `data-etiqueta="…"`; la primera y las que no la declaran no la muestran.
+@media (max-width: 1100px) {
+  .tabla-adaptable {
+    display: block;
+
+    thead,
+    .mat-mdc-header-row {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+    }
+
+    .mat-mdc-row {
+      display: block;
+      height: auto;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--borde-tarjeta);
+    }
+
+    .mat-mdc-cell {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      padding: 2px 0;
+      border: 0;
+
+      &[data-etiqueta]::before {
+        content: attr(data-etiqueta);
+        flex: none;
+        color: var(--texto-2);
+        font-size: 0.8125rem;
+      }
+    }
+  }
 }

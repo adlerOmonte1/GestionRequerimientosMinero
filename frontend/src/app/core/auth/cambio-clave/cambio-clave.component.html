@@ -1,0 +1,38 @@
+<main class="tarjeta">
+  <h1>Defina su contraseña</h1>
+  <p>Ingresó con una contraseña temporal. Debe cambiarla antes de continuar.</p>
+
+  <form [formGroup]="formulario" (ngSubmit)="enviarCambioDeClave()" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña temporal</mat-label>
+      <input matInput type="password" formControlName="clave_actual" autocomplete="current-password" />
+      <mat-error>{{ mensajeDelCampo(formulario.controls.clave_actual, mensajesDeFormato.clave_actual) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña nueva</mat-label>
+      <input matInput type="password" formControlName="clave_nueva" autocomplete="new-password" />
+      <mat-hint>Al menos {{ largoMinimo }} caracteres, que no sea común ni solo números.</mat-hint>
+      <mat-error>{{ mensajeDelCampo(formulario.controls.clave_nueva, mensajesDeFormato.clave_nueva) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Repita la contraseña nueva</mat-label>
+      <input matInput type="password" formControlName="confirmacion" autocomplete="new-password" />
+    </mat-form-field>
+    @if (confirmacionNoCoincide()) {
+      <p class="error" role="alert">Las contraseñas no coinciden.</p>
+    }
+
+    @if (errorGeneral(); as mensaje) {
+      <p class="error" role="alert">{{ mensaje }}</p>
+    }
+
+    <div class="acciones">
+      <button mat-button type="button" (click)="cerrarSesionSinCambiarLaClave()">Cerrar sesión</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="estaEnviando()">
+        Guardar contraseña
+      </button>
+    </div>
+  </form>
+</main>
