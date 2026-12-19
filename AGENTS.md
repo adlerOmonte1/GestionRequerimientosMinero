@@ -26,7 +26,7 @@ Corrige primero la documentación y después el código, nunca al revés. No cam
 
 ## Skills: cuál usar en cada situación
 
-Procedimientos en `skills/` (un `SKILL.md` por carpeta; si tu herramienta no los carga sola, lee el archivo). Catálogo y recorrido: `skills/README.md`.
+Procedimientos en `skills/` (un `SKILL.md` por carpeta). Claude Code los carga por `.claude/skills`, un enlace a `skills/`; si tu herramienta no los carga sola, lee el archivo completo antes de escribir código. Catálogo y recorrido: `skills/README.md`.
 
 | Situación | Skill |
 |---|---|
@@ -99,11 +99,11 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 
 ## Arquitectura en corto
 
-- Monolito modular. Backend en capas: `views → services → domain → repositories → models`. Cada capa llama solo a la de abajo. Las vistas no tienen reglas de negocio ni cambian el campo `estado`.
-- Apps (ya creadas, vacías): `cuentas`, `catalogos`, `pedidos`, `atencion`, `despachos`, `mantenimiento`, `notificaciones`, `auditoria`, `reportes`, más `core`. Las dependencias entre apps son las del D08 §4.1 y las comprueba `backend/core/tests/test_dependencias_entre_apps.py`.
-- Cada app tiene carpetas por capa: `migrations/ models/ repositories/ domain/ services/ serializers/ views/ tests/` y `apps.py filters.py permissions.py urls.py README.md`.
-- Frontend: `core/`, `shared/`, `offline/`, `notificaciones-push/` y seis features con `data-access/ pages/ ui/ domain/`. Un feature no importa de otro; solo `data-access/` habla con la API (lo comprueba ESLint).
-- Patrones (D06 §7.2, D08 §3.2): Template Method (`CasoDeUso.ejecutar`), Observer (eventos → auditoría y notificaciones), State (máquinas de estado), Strategy (7 decisiones de atención), Factory (códigos PED/DES/MAN-AAAA-NNNNN), Repository, Service Layer. SOLID en todo.
+- Monolito modular. Backend en capas: `views → services → reglas / repositories → models`. Los servicios son funciones agrupadas por tema (ADR-19); las `reglas/` son funciones puras. Cada capa llama solo a la de abajo. Las vistas no tienen reglas de negocio ni cambian el campo `estado`.
+- Apps (ya creadas, vacías): `cuentas`, `catalogos`, `pedidos`, `atencion`, `despachos`, `mantenimiento`, `notificaciones`, `auditoria`, `reportes`, más `common` (lo transversal). Las dependencias entre apps son las del D08 §4.1 y las comprueba `backend/common/tests/test_dependencias_entre_apps.py`.
+- Cada app tiene carpetas por capa: `migrations/ models/ repositories/ reglas/ services/ serializers/ views/ tests/` y `apps.py filters.py permissions.py urls.py README.md`.
+- Frontend: `core/`, `shared/`, `offline/`, `notificaciones-push/` y seis features con `data-access/ pages/ ui/ reglas/`. Un feature no importa de otro; solo `data-access/` habla con la API (lo comprueba ESLint).
+- Patrones (D06 §7.2, D08 §3.2): Observer (eventos → auditoría y notificaciones), State (máquinas de estado), Strategy (7 decisiones de atención), Factory (códigos PED/DES/MAN-AAAA-NNNNN), Repository, Service Layer (servicios como funciones por tema, ADR-19). SOLID en todo.
 - Cada caso de uso corre en `transaction.atomic()`, audita en la misma transacción y envía el push en `transaction.on_commit()`.
 - Concurrencia optimista con `version` (409 `ConflictoVersion`). Baja lógica, sin `DELETE` (RN19).
 - API: `/api/v1/`, rutas en español y plural, cambios de estado como `POST` con nombre, paginación de 20, mensajes de error en español.
@@ -116,8 +116,9 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 - Cada clase en el mismo orden, con comentarios numerados por bloque.
 - Fórmulas como receta: un paso por línea y un ejemplo de valores; sin `reduce`, `flatMap`, comprensiones ni ternarios anidados.
 - Ni las plantillas ni las vistas de DRF calculan. Cada componente en `.ts`, `.html` y `.scss`; estilos con las variables globales.
-- Lo que se repite va a `core/` (backend) o `shared/` (frontend) en el mismo cambio.
-- Funciones de ~30 líneas y complejidad 10 como máximo (lo avisan ruff y ESLint).
+- Lo que se repite va a `common/` (backend) o `shared/` (frontend) en el mismo cambio.
+- Funciones de ~30 líneas y complejidad 10 como máximo (lo avisan ruff y ESLint); un proceso lineal como el inicio de sesión puede ser una función larga con pasos numerados (ADR-19).
+- `make legibilidad` comprueba lo mecánico (nombres vagos, cálculos en plantillas, vistas de más de 5 líneas, criterio como docstring en cada prueba). Lo demás se revisa leyendo la skill completa antes de escribir.
 
 ## Pruebas
 

@@ -110,9 +110,9 @@ monorepo-base/
 │   │   │   ├── production.py
 │   │   │   └── test.py            # pytest y CI
 │   │   ├── urls.py  wsgi.py  asgi.py
-│   ├── core/                 # transversal (D08 §5.1)
-│   │   ├── casos_de_uso/  eventos/  estados/  codigos/
-│   │   ├── repositorios/  permisos/  errores/  utilidades/
+│   ├── common/               # transversal, módulos planos como en la tesis (ADR-19)
+│   │   ├── excepciones.py  manejador_errores.py  eventos.py  reloj.py
+│   │   ├── red.py  serializadores.py  permisos.py  base_de_datos.py
 │   └── apps/                 # se crean una a una con la skill crear-app-django
 └── frontend/
     ├── proxy.conf.json
@@ -126,11 +126,12 @@ Equivalencias con la tesis LogisticaMinera, para orientarse:
 
 | Tesis | Aquí | Contenido |
 |---|---|---|
-| `common/correlativo.py` | `core/codigos/` | `GeneradorCodigo` (PED, DES, MAN) |
-| `common/eventos.py` | `core/eventos/` | `EventoDominio`, `PublicadorEventos` |
-| `common/excepciones.py` y `utils/manejador_errores.py` | `core/errores/` | `ErrorNegocio`, sus 4 subclases y `ManejadorErrores` |
-| `common/reloj.py` | `core/utilidades/` | `HoraLima` |
-| — | `core/casos_de_uso/`, `core/estados/`, `core/repositorios/`, `core/permisos/` | `CasoDeUso`, `MaquinaEstados`, `RepositorioBase`, `PermisoPorPerfil` |
+| `common/correlativo.py` | `common/correlativo.py` (cuando un módulo lo necesite) | `GeneradorCodigo` (PED, DES, MAN) |
+| `common/eventos.py` | `common/eventos.py` | `EventoDominio`, `PublicadorEventos` |
+| `common/excepciones.py` y `utils/manejador_errores.py` | `common/excepciones.py` y `common/manejador_errores.py` | `ErrorNegocio`, sus 4 subclases y el manejador |
+| `common/reloj.py` | `common/reloj.py` | `Reloj`, `HoraLima` |
+| `common/red.py` | `common/red.py` | `direccion_ip` |
+| — | `common/permisos.py` y, cuando se necesite, `common/estados.py` | `PermisoPorPerfil`, `MaquinaEstados` |
 | `config/settings/*` | igual | Un archivo por entorno |
 | `requirements/base, dev, prod` | más `preprod` | Un archivo por entorno |
 
@@ -292,7 +293,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Proyecto (las demás apps se agregan con la skill crear-app-django cuando toque su sprint)
-    "core",
+    "common",
     "apps.cuentas",
 ]
 
@@ -366,7 +367,7 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # Se activa al crear ManejadorErrores:
-    # "EXCEPTION_HANDLER": "core.errores.manejador.manejar_errores",
+    # "EXCEPTION_HANDLER": "common.manejador_errores.manejar_errores",
 }
 
 SPECTACULAR_SETTINGS = {
@@ -440,19 +441,20 @@ Puntos que hay que respetar:
 ### 5.5 Estructura transversal y apps
 
 ```bash
-mkdir -p core/{casos_de_uso,eventos,estados,codigos,repositorios,permisos,errores,utilidades} apps
-touch core/__init__.py apps/__init__.py core/{casos_de_uso,eventos,estados,codigos,repositorios,permisos,errores,utilidades}/__init__.py
-cat > core/apps.py <<'EOF'
+mkdir -p common apps
+touch common/__init__.py apps/__init__.py
+cat > common/apps.py <<'EOF'
 from django.apps import AppConfig
 
 
-class CoreConfig(AppConfig):
-    name = "core"
-    verbose_name = "Núcleo"
+class CommonConfig(AppConfig):
+    name = "common"
+    label = "core"  # conserva el historial de migraciones del paquete que se llamó core
+    verbose_name = "Común"
 EOF
 ```
 
-Las clases de `core/` (`CasoDeUso`, `MaquinaEstados`, `GeneradorCodigo`, `ErrorNegocio`…) se escriben con las skills `caso-de-uso-backend`, `maquina-estados` y `solid-buenas-practicas-backend`. Las apps se crean **cuando su sprint las necesite**, una por una:
+Las piezas de `common/` (`MaquinaEstados`, `GeneradorCodigo`, `ErrorNegocio`…) se escriben con las skills `caso-de-uso-backend`, `maquina-estados` y `solid-buenas-practicas-backend`. Las apps se crean **cuando su sprint las necesite**, una por una:
 
 ```bash
 mkdir -p apps/cuentas && python manage.py startapp cuentas apps/cuentas
@@ -956,7 +958,7 @@ jobs:
       - run: ruff format --check .
       - run: ruff check .
       - run: python manage.py makemigrations --check --dry-run
-      - run: pytest --cov=core --cov=apps
+      - run: pytest --cov=common --cov=apps
 EOF
 
 cat > .github/workflows/frontend.yml <<'EOF'

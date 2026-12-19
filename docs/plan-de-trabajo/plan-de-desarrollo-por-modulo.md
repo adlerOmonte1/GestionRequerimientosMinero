@@ -15,7 +15,7 @@ El autor lo pide así: «haz el módulo 1-B», y cuando está probado en Postman
 
 ## 1. Los nueve módulos
 
-El orden sigue las dependencias entre apps del D08 §4.1, que comprueba `backend/core/tests/test_dependencias_entre_apps.py`: una app solo usa las que ya están construidas.
+El orden sigue las dependencias entre apps del D08 §4.1, que comprueba `backend/common/tests/test_dependencias_entre_apps.py`: una app solo usa las que ya están construidas.
 
 | N.º | Módulo (carpeta) | Casos de uso | Tablas | Rutas `/api/v1/` | Pantallas (N-F) | Documentación | Necesita |
 |---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Notas del reparto:
 - Las tablas de cada módulo se confirman en su paso B0 con `docs/trazabilidad/diseno-por-historia.md` y el D07. Si una tabla resulta de otra app, se corrige esta tabla antes de seguir.
 - Un criterio que necesita otra app se prueba en el módulo que la trae. Ejemplos: CU-07.5 CA5.2 (taller obligatorio en `EN_TALLER`) se prueba en el módulo 7, y CU-05.1 CA1.4 (registrar el vehículo desde el despacho) en el módulo 8.
 - W21 Vehículos usa la API del módulo 2, pero vive en el feature `despachos` (interfaces-frontend.md), así que se hace en 8-F.
-- El código común (`core/` en el backend, `core/` y `shared/` en el frontend) se crea **cuando un módulo lo necesita por primera vez**, en ese mismo módulo.
+- El código común (`common/` en el backend, `core/` y `shared/` en el frontend) se crea **cuando un módulo lo necesita por primera vez**, en ese mismo módulo.
 
 ### Lo que cruza módulos
 
@@ -85,7 +85,7 @@ Primer módulo. Además de sus casos de uso, crea lo común que necesita, **solo
 | Requerimientos | RF01, RF02, RF03, RF04 (modificado); RNF10, RNF11, RNF22 |
 | Decisiones | Usuarios propios sin correo (ADR-18); sesión en cookie con CSRF y bloqueo al quinto intento (ADR-09); desactivar en vez de borrar (RN19) |
 | Tablas (B1) | `rol`, `usuario` (`AUTH_USER_MODEL = "cuentas.Usuario"`) |
-| `core/` que estrena (B2 y B3) | `CasoDeUso` (Template Method), errores de negocio y `ManejadorErrores`, `PermisoPorPerfil`, `RepositorioBase`, `HoraLima`, `EventoDominio` y `PublicadorEventos` |
+| `common/` que estrena (B2 y B3) | Errores de negocio y `manejador_errores`, `PermisoPorPerfil`, `HoraLima`, `EventoDominio` y `PublicadorEventos` (ADR-19) |
 | Rutas (B3) | `GET /sesion/csrf/`, `POST /sesion/iniciar/`, `POST /sesion/cerrar/`, `GET /sesion/actual/`, `POST /sesion/cambiar-clave/`; `GET, POST /usuarios/`, `PATCH /usuarios/{id}/`, `POST /usuarios/{id}/desactivar/`, `…/activar/`, `…/restablecer-clave/` |
 | Postman (B3, B4) | «01 · Sesión» y «01 · Usuarios», con las variables de entorno de la colección |
 | Eventos que publica | Sesión iniciada, sesión fallida, usuario creado, editado, desactivado o activado, clave restablecida (los guarda el módulo 3) |
@@ -100,7 +100,7 @@ Las fechas siguen siendo las de [sprints.md](sprints.md) (D04 §9). El orden por
 | Módulo | N-B | N-F | PR backend | PR frontend |
 |---|---|---|---|---|
 | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — |
-| 1 · `cuentas` | B0 a B4 terminados (17/12/2026); a la espera de la prueba del autor y de su PR | — | — | — |
+| 1 · `cuentas` | B0 a B4 terminados y probados (17/12/2026) | F1 a F4 terminados (17/12/2026); a la espera del recorrido del autor | — | — |
 | 2 · `catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — | — |
 | 3 · `auditoria` | — | — | — | — |
 | 4 a 9 | — | — | — | — |

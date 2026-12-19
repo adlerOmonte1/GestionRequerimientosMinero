@@ -17,7 +17,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Dónde va el código
 
-- Backend: `backend/apps/despachos/`. Puede importar de: despachos → core, atencion, mantenimiento, catalogos (D08 §4.1 y decisión B8).
+- Backend: `backend/apps/despachos/`. Puede importar de: despachos → common, atencion, mantenimiento, catalogos (D08 §4.1 y decisión B8).
 - Vehículos y choferes son catálogo: sus modelos y el registro (CU-05.1) van en `backend/apps/catalogos/`. Se registran en el momento desde el formulario del despacho (CA1.4), sin ir a la pantalla de catálogos; cualquier usuario de oficina puede hacerlo (RN14). El historial por vehículo (CU-05.4) va en `despachos`.
 - Frontend: Despachos.
 

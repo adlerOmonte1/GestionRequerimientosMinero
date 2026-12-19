@@ -33,7 +33,7 @@ Que la API sea una capa delgada y predecible: recibe, valida formato, comprueba 
 2. **ViewSet** en `apps/<app>/views/`:
    - Lectura: `list` y `retrieve` con el repositorio, `filters.py` y paginación de 20.
    - Escritura: una acción `@action(detail=True, methods=["post"], url_path="anular")` por cada cambio de estado. Nunca `PATCH` del campo `estado`, nunca `destroy`.
-   - La vista: valida formato con el serializer, construye los datos y llama a `CasoDeUso.ejecutar()`. Nada más.
+   - La vista: valida formato con el serializer, y llama a la función del servicio con el diccionario validado. Nada más.
 3. **Identificadores:** pedidos, despachos y órdenes por `codigo`; ítems, vehículos, equipos y usuarios por `id` (D08 §6, propuesta).
 4. **Serializers:** solo formato y tipos. Ocultan lo que el perfil no debe ver, por ejemplo DNI y teléfono del conductor a la unidad minera (RNF13, CU-05.1 CA1.5). Ninguno acepta `estado`.
 5. **Permisos:** `PermisoPorPerfil` con los perfiles de la tabla, más permiso por objeto cuando el criterio lo exige («solicitante, quien registró o Administrador», CU-02.6 CA6.5).

@@ -86,7 +86,10 @@ En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin serv
 | `app-linea-tiempo` | `mat-list` | `eventos` | W08, W09, W18, W24 | CU-09.2 |
 | `app-resumen-items` | — | `items` | W07, W08, W09 | CU-04.8 CA8.1 |
 | `app-campo-sugerencias` | `mat-autocomplete` | `texto` → `seleccion` | W05, W14, W33 | CU-02.2 |
+| `app-dialogo-confirmacion` | `MatDialog` | `titulo`, `mensaje`, `textoConfirmar` → `true` | Desactivar, activar y restablecer (W29); cada módulo lo reutiliza | D05 §8.6 (dice la consecuencia, no «¿está seguro?») |
 | Pipe `fechaLima` | — | `fecha` → `dd/mm/aaaa hh:mm` | Todas | CG7 |
+
+*`app-tabla-paginada` recibe `datos`, `columnas`, `total` e `indice` y emite `pagina`; las columnas (`matColumnDef`) las declara quien la usa, dentro de la etiqueta. Hasta 1100 px de ancho cada fila se muestra como tarjeta: las celdas declaran `data-etiqueta`. Construidos en el módulo 1: `app-etiqueta-estado`, `app-estado-vacio`, `app-franja-conexion`, `app-tabla-paginada`, `app-dialogo-confirmacion` y el pipe `fechaLima`.*
 
 ## 6. Pantallas y sus componentes de página (propuesta)
 

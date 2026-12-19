@@ -2,14 +2,14 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 17/12/2026 · **Listo para probar:** Módulo 1-B · `cuentas`, backend completo (B0 a B4). Sigue el 1-F, el frontend.
+**Última actualización:** 17/12/2026 · **Listo para recorrer:** Módulo 1-F · `cuentas`, frontend completo (F1 a F4). Sigue el módulo 2 · `catalogos`.
 
 ## 1. Estado general
 
 | N.º | Módulo | Parte B · Backend | Parte F · Frontend | PR backend | PR frontend | Hoja |
 |---|---|---|---|---|---|---|
 | — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — | — |
-| 1 | `cuentas` | ✅ B0 a B4 (listo para probar en Postman) | ⚪ | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
+| 1 | `cuentas` | ✅ B0 a B4 | ✅ F1 a F4 (listo para recorrer) | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
 | 2 | `catalogos` | ⚪ B0 ✅ (ficha de M01) | ⚪ | — | — | — |
 | 3 | `auditoria` | ⚪ B0 ✅ (ficha de M01, CU-09.1) | ⚪ | — | — | — |
 | 4 | `pedidos` | ⚪ | ⚪ | — | — | — |
@@ -28,7 +28,7 @@ Lista de trabajo por módulo y parte, en orden. El backlog del producto (épicas
 | Unidad | Qué se entrega | Casos de uso | Estado |
 |---|---|---|---|
 | **1-B** | `backend/apps/cuentas/` completa y `core/` base; Postman «01 · cuentas» | CU-01.1, CU-01.2, CU-01.3 | ✅ |
-| **1-F** | Armazón, sesión, guards e interceptores; W01, cambio de clave, W29 | CU-01.1, CU-01.2, CU-01.3 | ⚪ |
+| **1-F** | Armazón, sesión, guards e interceptores; W01, cambio de clave, W29 | CU-01.1, CU-01.2, CU-01.3 | ✅ |
 | **2-B** | `backend/apps/catalogos/` completa; Postman «02 · Catálogos», «02 · Parámetros», «02 · Vehículos» | CU-01.4, CU-01.5 (CA5.3), CU-01.6, CU-05.1, CU-07.5 | ⚪ |
 | **2-F** | W30 Catálogos, W31 Parámetros | CU-01.4, CU-01.6 | ⚪ |
 | **3-B** | `backend/apps/auditoria/` completa; audita lo que publican 1 y 2; Postman «03 · Auditoría» | CU-09.1, CU-09.4 | ⚪ |

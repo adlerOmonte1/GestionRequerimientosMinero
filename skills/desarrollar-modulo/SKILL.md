@@ -37,11 +37,12 @@ Entregar cada módulo completo (backend y frontend) antes de empezar el siguient
 1. Lee la fila del módulo en el plan (sección 1) y su hoja en `docs/plan-de-trabajo/avance/`.
 2. Confirma la rama: `git branch --show-current`. Debe ser `feat/backend/modulo-NN-carpeta` en la parte B o `feat/frontend/modulo-NN-carpeta` en la parte F (única definición: `docs/arquitectura/estructura/convenciones.md`); si no, prepara los comandos para crearla.
 3. Comprueba el entorno: `docker compose ps` con `db`, `api` y `web` arriba, y `make check` en verde **antes** de tocar nada (línea base). Si algo ya falla, avísalo y no lo mezcles con el trabajo nuevo.
-4. Di al autor en qué paso empiezas y qué vas a entregar.
+4. **Verifica que las skills están conectadas** a la herramienta (en Claude Code, `.claude/skills` apunta a `skills/`; si falta, créalo y avisa antes de empezar) y **lee completo cada `SKILL.md` que cita el paso**, no solo su resumen de `AGENTS.md`. `codigo-legible` y la skill de SOLID de la capa se leen en **todos** los pasos que escriben código. Un módulo hecho sin haberlas leído se rehace.
+5. Di al autor en qué paso empiezas y qué vas a entregar.
 
 ### Primera parte · N-B · Backend, hasta Postman
 
-Se trabaja **solo en la carpeta de la app** y en lo de `core/` que esa app necesita por primera vez. Nunca se crea código de otra app por adelantado. Si se necesita algo de una app que todavía no existe, se publica como evento y esa app lo escuchará en su propio módulo.
+Se trabaja **solo en la carpeta de la app** y en lo de `common/` que esa app necesita por primera vez. Nunca se crea código de otra app por adelantado. Si se necesita algo de una app que todavía no existe, se publica como evento y esa app lo escuchará en su propio módulo.
 
 | Paso | Skills en orden | Qué | Puerta |
 |---|---|---|---|
@@ -58,7 +59,7 @@ Al terminar B4, el autor prueba en Postman. El N-F empieza cuando él lo pide, e
 | Paso | Skills en orden | Qué | Puerta |
 |---|---|---|---|
 | **F1 Acceso a la API** | `feature-angular` + `solid-buenas-practicas-frontend` + `codigo-legible` | Interfaces desde el OpenAPI; servicios de `data-access/` | Pruebas de los servicios en verde |
-| **F2 Pantallas** | `feature-angular` (+ `pedidos-sin-conexion` en el módulo 4) | `pages/` y `ui/`, más lo de `core/` y `shared/` que se usa por primera vez | Pruebas de componentes en verde |
+| **F2 Pantallas** | `feature-angular` (+ `pedidos-sin-conexion` en el módulo 4) | `pages/` y `ui/`, más lo de `core/` y `shared/` (del frontend) que se usa por primera vez | Pruebas de componentes en verde |
 | **F3 Recorrido** | `feature-angular` | Cada pantalla contra la API de Docker, con cada perfil | Sin errores a 360, 768 y 1280 px |
 | **F4 Validación y cierre** | `codigo-legible` → `solid-buenas-practicas-frontend` → `validar-contra-docs` → `actualizar-docs` → `revisar-trazabilidad` → `flujo-git-y-sprints` | Revisión, documentación, trazabilidad y descripción del PR | `make check` y `make docs` en verde; DoD y CG1–CG8; push y PR entregados |
 
@@ -66,7 +67,7 @@ Un módulo sin pantallas propias hace solo el cierre de F4 después de B4.
 
 ### Al cerrar cada paso
 
-1. Corre lo que corresponde (`make test`, `make lint`, `make front-test`, `make front-lint`, `make docs`) y muestra el resultado.
+1. Corre lo que corresponde (`make test`, `make lint`, `make front-test`, `make front-lint`, `make legibilidad`, `make docs`) y muestra el resultado. `make legibilidad` (`scripts/dev/validar_legibilidad.py`) comprueba las reglas mecánicas de `codigo-legible`: debe dar 0 problemas.
 2. **Explica al autor cada archivo nuevo**: qué hace, de qué capa es y por qué está ahí, con su fragmento clave. El autor tiene que entender el código, no solo recibirlo.
 3. Actualiza la hoja del módulo en `docs/plan-de-trabajo/avance/` (paso terminado, verificación, commits) y la tabla de `avance/README.md`.
 4. Entrega los comandos git del paso, con el formato de `flujo-git-y-sprints`: un bloque por commit, listos para copiar, y el de la hoja de avance incluido.
@@ -81,7 +82,7 @@ Un módulo sin pantallas propias hace solo el cierre de F4 después de B4.
 ## Reglas
 
 - **Pruebas antes que código** en B2, B3, F1 y F2: se escriben, se ven fallar por la razón correcta y luego se implementa.
-- **Un módulo a la vez.** No se toca otra app del backend ni otro feature, salvo `core/` y `shared/` cuando el módulo los necesita por primera vez.
+- **Un módulo a la vez.** No se toca otra app del backend ni otro feature, salvo `common/` y `shared/` cuando el módulo los necesita por primera vez.
 - **N-F consume la API real** del módulo (Docker), no datos inventados.
 - **Si un paso descubre un hueco en la documentación**, se detiene, se usa `actualizar-docs` con la decisión del autor y luego se sigue.
 - **La documentación es la base, no el techo:** si aparece una forma mejor, se propone, se registra y se aplica (AGENTS.md).
@@ -105,8 +106,9 @@ Un módulo sin pantallas propias hace solo el cierre de F4 después de B4.
 ## Lista de verificación
 
 - [ ] Línea base en verde antes de empezar.
-- [ ] Solo se tocó la carpeta del módulo (y `core/` o `shared/` cuando hacía falta).
-- [ ] Se aplicaron las skills del paso, en su orden.
+- [ ] Solo se tocó la carpeta del módulo (y `common/` o `shared/` cuando hacía falta).
+- [ ] Se leyeron completas las skills del paso y se aplicaron en su orden (con `codigo-legible` y SOLID desde la primera línea, no al final).
+- [ ] `make legibilidad` da 0 problemas y se revisó a mano lo que no puede revisar (nombres que dicen qué hacen, comentarios con el porqué, ejemplos en las fórmulas).
 - [ ] La puerta del paso se cumple y se mostró su evidencia.
 - [ ] Cada archivo nuevo quedó explicado al autor.
 - [ ] Hoja del módulo y `avance/README.md` al día.

@@ -76,8 +76,11 @@ Se actualizarán en un lote consolidado (ver «Cómo se trata lo que surja»). M
 | N.º | Dónde | Qué falta | Cuándo |
 |---|---|---|---|
 | P-01 | `config/settings/base.py`, `PoliticaDeBloqueo` | Los 5 intentos, los 30 minutos de bloqueo y los 480 de sesión están fijos en la configuración. El D06 §13 los pone en `parametro_sistema` | Módulo 2 · `catalogos` (CU-01.6) |
-| P-02 | `core/utilidades/red.py` | La IP de la auditoría sale de `REMOTE_ADDR`. Detrás del proxy del servidor hay que leer `X-Forwarded-For`, solo de proxies de confianza | HT03 · despliegue |
+| P-02 | `common/red.py` | La IP de la auditoría sale de `REMOTE_ADDR`. Detrás del proxy del servidor hay que leer `X-Forwarded-For`, solo de proxies de confianza | HT03 · despliegue |
 | P-03 | `IniciarSesion` | Un intento con un usuario que no existe publica `InicioSesionFallido` con `entidad_id` vacío; `evento_auditoria.entidad_id` es obligatorio. El módulo 3 decide cómo guardarlo (por ejemplo, solo el nombre intentado en `valores_nuevos`) | Módulo 3 · `auditoria` |
+| P-04 | `frontend/src/app/core/data/modelos-api.ts` y los `*.modelos.ts` | Las interfaces TypeScript se escriben a mano; el D06 §8.3 las quiere generadas del OpenAPI. Falta elegir un generador y agregarlo a `tecnologias.md` | Antes del módulo 4, cuando haya muchos modelos |
+| P-05 | `frontend/src/app/core/auth/intentos.ts` | «Le quedan N intentos» (D05 W01) se cuenta en el navegador. Si el servidor devolviera los intentos restantes sería exacto; hoy no los devuelve para no revelar si el usuario existe | Si el autor lo pide |
+| P-06 | `frontend/angular.json` | La carga inicial pesa 540 kB (128 kB transferidos) y el presupuesto de aviso es de 500 kB | Al cerrar el módulo 4, con medidas reales |
 
 ## Deuda técnica registrada
 

@@ -17,7 +17,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Dónde va el código
 
-- Backend: `backend/apps/cuentas/`, `backend/apps/catalogos/`. Puede importar de: cuentas → core; catalogos → core (D08 §4.1).
+- Backend: `backend/apps/cuentas/`, `backend/apps/catalogos/`. Puede importar de: cuentas → common; catalogos → common (D08 §4.1).
 - Frontend: Catálogos y usuarios (más el inicio de sesión).
 
 ## Reglas del módulo

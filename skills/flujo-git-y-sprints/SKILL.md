@@ -48,7 +48,7 @@ Al terminar cada fase o tarea, el agente entrega en el chat **bloques listos par
 2. **Un bloque por commit**: `git add` con las rutas exactas del commit (nunca `git add .` ni `-A`, para no subir algo por error) y `git commit` con su mensaje.
 
    ```bash
-   git add backend/apps/cuentas backend/core
+   git add backend/apps/cuentas backend/common
    git commit -m "feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1–CA1.6)"
    ```
 
