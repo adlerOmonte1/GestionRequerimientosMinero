@@ -3,11 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Carpeta del backend | `backend/apps/auditoria/` |
-| Frontend | W28 Auditoría (parte 3-F, todavía no) |
+| Frontend | W28 Auditoría en `frontend/src/app/features/reportes-bandeja/` (parte 3-F) |
 | Casos de uso | CU-09.1 Auditar cada operación · CU-09.4 Consultar la auditoría |
 | Ficha | La de abajo. CU-09.2 (línea de tiempo) es de los módulos 4 y 7 y CU-09.3 (búsqueda) del 9, según el plan por módulo |
 | Ramas | `feat/backend/modulo-03-auditoria` (parte B) y `feat/frontend/modulo-03-auditoria` (parte F) |
-| Estado | ✅ Parte B verificada en Docker con Newman (21/12/2026) |
+| Estado | ✅ Partes B y F verificadas en Docker (21/12/2026) |
 
 ## Parte B · Backend
 
@@ -79,6 +79,45 @@
 | Tabla frente a los scripts del D07 | Solo las dos diferencias aceptadas (ADR-20): sin comentarios y `statement_timestamp()` |
 | Colección de Postman completa (Newman contra Docker, instalación desde cero) | 98 solicitudes y 159 comprobaciones, 0 fallos |
 | Permisos de `pedidos_app` en Docker | `UPDATE` sobre la auditoría: `permission denied` |
+
+## Parte F · Frontend (W28 · Auditoría)
+
+| Paso | Estado | Fecha |
+|---|---|---|
+| F1 · Acceso a la API | ✅ `AuditoriaApiService` y `models/evento.model.ts` | 21/12/2026 |
+| F2 · Pantalla | ✅ Página, tabla, diálogo de detalle y `cambios-evento` | 21/12/2026 |
+| F3 · Recorrido | ✅ Contra la API en Docker, a 360, 768 y 1280 px | 21/12/2026 |
+| F4 · Validación | ✅ ESLint, Prettier, Karma, legibilidad y estilos en verde | 21/12/2026 |
+
+### Qué hay en cada archivo (3-F)
+
+| Archivo | Qué hace |
+|---|---|
+| `models/evento.model.ts` | La forma de un registro, las acciones con su nombre y los filtros |
+| `features/reportes-bandeja/data-access/auditoria-api.service.ts` | `listarEventosDeAuditoria` y `listarUsuariosParaElFiltro` (todas las páginas) |
+| `features/reportes-bandeja/reglas/auditoria.ts` | Entidad, autor, referencia y la columna «Detalle» («180 → 240 min») |
+| `features/reportes-bandeja/ui/tabla-eventos` | La tabla del prototipo; el número abre el detalle |
+| `features/reportes-bandeja/ui/dialogo-evento` | Quién, cuándo, desde dónde y lo anterior y lo nuevo |
+| `features/reportes-bandeja/pages/auditoria` | La barra de filtros y la coordinación |
+| `shared/components/cambios-evento`, `shared/utils/presentacion-evento.ts` | «Antes / Después» y cómo se escribe cada dato |
+
+Además, en el backend: `usuario_nombre_corto` («M. Vásquez»), el usuario afectado como referencia, el nombre del catálogo en sus eventos y el valor anterior en los cambios de contraseña.
+
+### Recorrido en Docker (instalación desde cero)
+
+- Iniciar sesión, W29 (crear un usuario), W30 (agregar un frente), W31 (plazo regular a 4 horas) y W28 con todo registrado.
+- Con el usuario de Oficina: la clave temporal obliga a cambiarla, no ve «Auditoría» y por dirección llega a «Sin acceso».
+- Se corrigió de paso el formulario de cambio de contraseña (tres campos en fila; ahora en una columna).
+
+### Comprobaciones de todo el proyecto (21/12/2026)
+
+| Qué | Resultado |
+|---|---|
+| Backend en Docker | 221 pruebas, 97 % de cobertura, ruff limpio |
+| Frontend en Docker | 170 pruebas, 89,7 % de líneas, ESLint y Prettier limpios, compilación de 383 kB |
+| Postman con Newman | 98 solicitudes, 159 comprobaciones, 0 fallos |
+
+Prettier se aplicó a todo el frontend (41 archivos, solo formato) y `navegacion.ts` se partió en dos porque pasaba de 250 líneas.
 
 ### Decisiones que tomé y conviene que revises
 
