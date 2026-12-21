@@ -60,3 +60,8 @@
     }
   }
 }
+
+// Una tabla ancha se desplaza dentro de su tarjeta, no la página entera (W28).
+.tabla-desplazable {
+  overflow-x: auto;
+}

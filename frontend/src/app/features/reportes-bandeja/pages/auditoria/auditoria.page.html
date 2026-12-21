@@ -1,0 +1,97 @@
+<app-encabezado-pagina
+  titulo="Auditoría"
+  subtitulo="Registro de cada acción con fecha, hora y usuario. No se puede editar ni borrar."
+/>
+
+<app-marco-listado
+  [cargando]="eventos.cargando()"
+  [vacio]="eventos.vacio()"
+  [error]="eventos.error()"
+  [total]="eventos.total()"
+  [pagina]="eventos.pagina()"
+  mensajeVacio="No hay eventos con estos filtros"
+  iconoVacio="manage_search"
+  (cambioPagina)="eventos.irAPagina($event)"
+>
+  <app-barra-filtros filtros [activos]="filtrosActivos()" [columnas]="4" (limpiar)="limpiarFiltros()">
+    <label class="campo-filtro campo-filtro--ancho">
+      <span class="campo-filtro__etiqueta">Buscar</span>
+      <span class="entrada-con-icono">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <input
+          class="entrada"
+          type="search"
+          [value]="eventos.filtro().buscar"
+          (change)="filtrarPorTexto($event)"
+          placeholder="Código, usuario o detalle"
+          autocomplete="off"
+          data-prueba="buscar"
+        />
+      </span>
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Usuario</span>
+      <select
+        class="entrada"
+        [ngModel]="eventos.filtro().usuario"
+        (ngModelChange)="filtrarPorUsuario($event)"
+        data-prueba="usuario"
+      >
+        <option [ngValue]="null">Todos</option>
+        @for (usuario of usuariosDelFiltro(); track usuario.id) {
+          <option [ngValue]="usuario.id">{{ usuario.nombres }} {{ usuario.apellidos }}</option>
+        }
+      </select>
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Entidad</span>
+      <select
+        class="entrada"
+        [ngModel]="eventos.filtro().entidad"
+        (ngModelChange)="filtrarPorEntidad($event)"
+        data-prueba="entidad"
+      >
+        <option ngValue="">Todas</option>
+        @for (entidad of entidadesDelFiltro; track entidad) {
+          <option [ngValue]="entidad">{{ etiquetaEntidad[entidad] }}</option>
+        }
+      </select>
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Acción</span>
+      <select
+        class="entrada"
+        [ngModel]="eventos.filtro().accion"
+        (ngModelChange)="filtrarPorAccion($event)"
+        data-prueba="accion"
+      >
+        <option [ngValue]="null">Todas</option>
+        @for (accion of accionesDelFiltro; track accion) {
+          <option [ngValue]="accion">{{ etiquetaAccion[accion] }}</option>
+        }
+      </select>
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Desde</span>
+      <input
+        class="entrada"
+        type="date"
+        [value]="eventos.filtro().desde"
+        (change)="filtrarDesde($event)"
+        data-prueba="desde"
+      />
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Hasta</span>
+      <input
+        class="entrada"
+        type="date"
+        [value]="eventos.filtro().hasta"
+        (change)="filtrarHasta($event)"
+        data-prueba="hasta"
+      />
+    </label>
+  </app-barra-filtros>
+
+  <app-tabla-eventos [eventos]="eventos.filas()" (abrirEvento)="abrirDetalle($event)" />
+</app-marco-listado>

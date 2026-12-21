@@ -18,11 +18,20 @@ interface PantallaPendiente {
  * completo.
  */
 const PANTALLAS_PENDIENTES: readonly PantallaPendiente[] = [
-  { ruta: 'auditoria', titulo: 'Auditoría', modulo: 'módulo 3 · auditoria', permiso: 'CONSULTAR_AUDITORIA' },
   { ruta: 'pedidos', titulo: 'Pedidos', modulo: 'módulo 4 · pedidos', permiso: 'VER_PEDIDOS' },
   { ruta: 'nuevo', titulo: 'Nuevo pedido', modulo: 'módulo 4 · pedidos', permiso: 'REGISTRAR_PEDIDO' },
-  { ruta: 'borradores', titulo: 'Borradores', modulo: 'módulo 4 · pedidos', permiso: 'REGISTRAR_PEDIDO_EN_MINA' },
-  { ruta: 'bandeja', titulo: 'Bandeja de pendientes', modulo: 'módulo 5 · atencion', permiso: 'ATENDER_PEDIDOS' },
+  {
+    ruta: 'borradores',
+    titulo: 'Borradores',
+    modulo: 'módulo 4 · pedidos',
+    permiso: 'REGISTRAR_PEDIDO_EN_MINA',
+  },
+  {
+    ruta: 'bandeja',
+    titulo: 'Bandeja de pendientes',
+    modulo: 'módulo 5 · atencion',
+    permiso: 'ATENDER_PEDIDOS',
+  },
   { ruta: 'compras', titulo: 'Mis encargos', modulo: 'módulo 5 · atencion', permiso: 'ATENDER_PEDIDOS' },
   { ruta: 'noenviados', titulo: 'No enviados', modulo: 'módulo 5 · atencion', permiso: 'ATENDER_PEDIDOS' },
   {
@@ -31,13 +40,28 @@ const PANTALLAS_PENDIENTES: readonly PantallaPendiente[] = [
     modulo: 'módulo 6 · notificaciones',
     permiso: 'VER_NOTIFICACIONES',
   },
-  { ruta: 'mantenimiento', titulo: 'Mantenimiento', modulo: 'módulo 7 · mantenimiento', permiso: 'VER_MANTENIMIENTO' },
+  {
+    ruta: 'mantenimiento',
+    titulo: 'Mantenimiento',
+    modulo: 'módulo 7 · mantenimiento',
+    permiso: 'VER_MANTENIMIENTO',
+  },
   { ruta: 'despachos', titulo: 'Despachos', modulo: 'módulo 8 · despachos', permiso: 'VER_DESPACHOS' },
-  { ruta: 'despachos/nuevo', titulo: 'Nuevo despacho', modulo: 'módulo 8 · despachos', permiso: 'REGISTRAR_DESPACHO' },
+  {
+    ruta: 'despachos/nuevo',
+    titulo: 'Nuevo despacho',
+    modulo: 'módulo 8 · despachos',
+    permiso: 'REGISTRAR_DESPACHO',
+  },
   { ruta: 'recepcion', titulo: 'Recepción', modulo: 'módulo 8 · despachos', permiso: 'CONFIRMAR_RECEPCION' },
   // W21 usa la API del módulo 2, pero vive en el feature despachos (plan por módulo, §1)
   { ruta: 'vehiculos', titulo: 'Vehículos', modulo: 'módulo 8 · despachos', permiso: 'GESTIONAR_VEHICULOS' },
-  { ruta: 'reportes', titulo: 'Reportes e indicadores', modulo: 'módulo 9 · reportes', permiso: 'VER_REPORTES' },
+  {
+    ruta: 'reportes',
+    titulo: 'Reportes e indicadores',
+    modulo: 'módulo 9 · reportes',
+    permiso: 'VER_REPORTES',
+  },
 ];
 
 /**
