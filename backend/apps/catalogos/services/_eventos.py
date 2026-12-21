@@ -29,10 +29,12 @@ def registrar_creacion(registro, autor, nuevos: dict, publicador: PublicadorEven
 
 
 def registrar_edicion(registro, autor, antes: dict, despues: dict, publicador: PublicadorEventos):
-    """CU-01.4 CA4.2: solo los campos que cambiaron, con ambos valores. Sin cambios no hay
-    evento."""
+    """CU-01.4 CA4.2: solo los campos que cambiaron, con ambos valores, más el nombre para saber
+    de qué registro se trata (CU-09.4). Sin cambios no hay evento."""
     anteriores, nuevos = diferencias(antes, despues)
     if nuevos:
+        anteriores = {"nombre": antes["nombre"], **anteriores}
+        nuevos = {"nombre": despues["nombre"], **nuevos}
         _publicar(
             publicador, Accion.MODIFICAR, registro, autor, anteriores=anteriores, nuevos=nuevos
         )
@@ -48,6 +50,6 @@ def cambiar_estado(registro, autor, activo: bool, publicador: PublicadorEventos)
         accion,
         registro,
         autor,
-        anteriores={"activo": not activo},
-        nuevos={"activo": activo},
+        anteriores={"nombre": registro.nombre, "activo": not activo},
+        nuevos={"nombre": registro.nombre, "activo": activo},
     )

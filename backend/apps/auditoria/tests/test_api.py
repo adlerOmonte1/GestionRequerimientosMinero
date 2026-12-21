@@ -208,6 +208,36 @@ def test_hu09_ca4_2_cada_registro_dice_a_que_se_refiere(
     assert evento["referencia"] == referencia
 
 
+def test_hu09_ca4_2_el_usuario_se_muestra_con_su_inicial_y_primer_apellido(
+    api_como, administrador, oficina
+):
+    """HU09 CA4.2 · Dado un registro con usuario, cuando se consulta, entonces trae además su
+    nombre corto, como lo muestra la pantalla: «M. Vásquez»."""
+    oficina.nombres, oficina.apellidos = "Milagros Rosa", "Vásquez Soto"
+    oficina.save()
+    EventoAuditoriaFactory(usuario=oficina)
+    EventoAuditoriaFactory(usuario=None, accion="SESION_FALLIDA")
+
+    eventos = listar_eventos(api_como(administrador))
+
+    assert sorted(evento["usuario_nombre_corto"] or "" for evento in eventos) == ["", "M. Vásquez"]
+
+
+def test_hu09_ca4_2_un_registro_de_usuario_o_catalogo_dice_cual_es(api_como, administrador):
+    """HU09 CA4.2 · Dado el cambio de un usuario o de un catálogo, cuando se lista, entonces se
+    ve cuál es: el nombre de usuario o el nombre del valor."""
+    cliente = api_como(administrador)
+    creado = cliente.post(
+        "/api/v1/catalogos/frentes-area/", {"nombre": "Bocamina 3"}, format="json"
+    )
+    cliente.post(f"/api/v1/catalogos/frentes-area/{creado.data['id']}/desactivar/")
+    EventoAuditoriaFactory(accion="INICIAR_SESION", entidad_id=administrador.pk)
+
+    referencias = [evento["referencia"] for evento in listar_eventos(cliente)]
+
+    assert sorted(referencias) == ["Bocamina 3", "Bocamina 3", "admin"]
+
+
 def test_hu09_ca4_3_solo_el_administrador_consulta_la_auditoria(api, api_como, oficina, mina):
     """HU09 CA4.3 · Dado un usuario que no es Administrador, cuando intenta acceder a la
     auditoría, entonces el sistema se lo impide."""

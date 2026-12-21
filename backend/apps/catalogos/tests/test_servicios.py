@@ -126,8 +126,8 @@ def test_hu01_ca4_2_desactivar_un_valor_no_altera_los_registros_que_lo_usan(
     item.refresh_from_db()
     assert caja not in UnidadMedidaRepositorio.vigentes()
     assert item.unidad_medida == caja
-    assert eventos[0].valores_anteriores == {"activo": True}
-    assert eventos[0].valores_nuevos == {"activo": False}
+    assert eventos[0].valores_anteriores == {"nombre": caja.nombre, "activo": True}
+    assert eventos[0].valores_nuevos == {"nombre": caja.nombre, "activo": False}
 
 
 def test_hu01_ca4_2_un_valor_desactivado_se_puede_volver_a_activar(
@@ -141,7 +141,7 @@ def test_hu01_ca4_2_un_valor_desactivado_se_puede_volver_a_activar(
     catalogos.activar_valor(caja, administrador, publicador=publicador)
 
     assert caja in UnidadMedidaRepositorio.vigentes()
-    assert [evento.valores_nuevos for evento in eventos] == [{"activo": False}, {"activo": True}]
+    assert [evento.valores_nuevos["activo"] for evento in eventos] == [False, True]
     assert _rechazo(catalogos.activar_valor, caja, administrador, publicador=publicador)
 
 
