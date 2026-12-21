@@ -54,10 +54,10 @@ def configurar_parametro(
                 accion=Accion.MODIFICAR,
                 entidad="parametro_sistema",
                 entidad_id=parametro.pk,
-                codigo_entidad=parametro.clave,
                 usuario_id=autor.pk,
-                valores_anteriores={"valor": anterior},
-                valores_nuevos={"valor": valor_nuevo},
+                # La clave va en los valores: `codigo_entidad` admite 20 caracteres y no le cabe.
+                valores_anteriores={"parametro": parametro.clave, "valor": anterior},
+                valores_nuevos={"parametro": parametro.clave, "valor": valor_nuevo},
             )
         )
     return parametro

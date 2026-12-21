@@ -15,7 +15,11 @@ from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 
 from apps.cuentas.models import Rol, Usuario
-from apps.cuentas.services.usuarios import normalizar_username, validar_username
+from apps.cuentas.services.usuarios import (
+    crear_primer_administrador,
+    normalizar_username,
+    validar_username,
+)
 from common.excepciones import ValidacionNegocio
 
 
@@ -50,7 +54,5 @@ class Command(BaseCommand):
             raise CommandError(" ".join(error.messages)) from error
 
         # 3. Creación
-        Usuario.objects.create_user(
-            username, clave, opciones["nombres"], opciones["apellidos"], rol
-        )
+        crear_primer_administrador(rol, username, opciones["nombres"], opciones["apellidos"], clave)
         self.stdout.write(self.style.SUCCESS(f"Administrador «{username}» creado."))

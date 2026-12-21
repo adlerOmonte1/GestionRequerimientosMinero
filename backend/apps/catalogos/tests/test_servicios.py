@@ -322,9 +322,10 @@ def test_hu01_ca6_3_el_cambio_queda_con_el_valor_anterior_y_el_nuevo(
     assert (evento.nombre, evento.accion, evento.codigo_entidad) == (
         "ParametroModificado",
         "MODIFICAR",
-        PLAZO_URGENTE,
+        None,
     )
-    assert (evento.valores_anteriores, evento.valores_nuevos) == ({"valor": "30"}, {"valor": "45"})
+    assert evento.valores_anteriores == {"parametro": PLAZO_URGENTE, "valor": "30"}
+    assert evento.valores_nuevos == {"parametro": PLAZO_URGENTE, "valor": "45"}
     plazo.refresh_from_db()
     assert (plazo.usuario_actualizacion, plazo.fecha_actualizacion) == (
         administrador,
