@@ -1,0 +1,81 @@
+@use 'puntos-de-corte' as *;
+
+// Tarjeta de contenido, como `.card` del prototipo del D05: esquinas de 6 px y 20 px de relleno.
+.tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radio-tarjeta);
+  padding: var(--espacio-amplio);
+
+  @include telefono {
+    padding: var(--espacio-normal);
+  }
+}
+
+// Tarjeta sin relleno, para una tabla que llega hasta el borde (`.card.flush`).
+.tarjeta--plana {
+  padding: 0;
+  overflow: hidden;
+
+  @include telefono {
+    padding: 0;
+  }
+}
+
+// Tarjeta con cabecera, como la de W30 y W31 del D05: el título arriba, separado del contenido por un
+// filete que llega a los bordes. Se escribe así:
+//
+//   <section class="tarjeta tarjeta--con-cabecera">
+//     <header class="tarjeta__cabecera">
+//       <h2 class="tarjeta__titulo">Plazos de alerta</h2>
+//       <span class="tarjeta__referencia">RF43</span>
+//     </header>
+//     <div class="tarjeta__cuerpo">…</div>
+//   </section>
+.tarjeta--con-cabecera {
+  padding: 0;
+
+  @include telefono {
+    padding: 0;
+  }
+}
+
+.tarjeta__cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-medio);
+  padding: var(--espacio-normal) var(--espacio-amplio);
+  border-bottom: 1px solid var(--sep);
+
+  @include telefono {
+    padding: var(--espacio-medio) var(--espacio-normal);
+  }
+}
+
+.tarjeta__titulo {
+  margin: 0;
+  font-size: var(--letra-subtitulo);
+  font-weight: 700;
+  color: var(--label);
+}
+
+// Referencia al requisito junto al título («RF43»): el D05 la muestra tenue.
+.tarjeta__referencia {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+}
+
+.tarjeta__cuerpo {
+  display: grid;
+  gap: var(--espacio-normal);
+  padding: var(--espacio-normal) var(--espacio-amplio) var(--espacio-amplio);
+
+  @include telefono {
+    padding: var(--espacio-medio) var(--espacio-normal) var(--espacio-normal);
+  }
+}
+
+// Tarjeta de un formulario corto, como la de W31: no se estira a todo el ancho de la pantalla.
+.tarjeta--angosta {
+  max-width: 720px;
+}

@@ -4,7 +4,7 @@
 |---|---|
 | Módulo | [M09](../../../docs/modulos/M09-reportes/README.md) |
 | Historias | HU10 |
-| Puede importar de | core, pedidos, despachos, mantenimiento (D08 §4.1) |
+| Puede importar de | common, pedidos, despachos, mantenimiento (D08 §4.1) |
 | Tablas | Las de sus historias en [diseno-por-historia.md](../../../docs/trazabilidad/diseno-por-historia.md) y [entidad-relacion.md](../../../docs/diagramas/entidad-relacion.md); se crean con la skill `modelos-desde-er` |
 
 ## Casos de uso
@@ -22,11 +22,11 @@ Cada uno tiene su diagrama de secuencia en `docs/modulos/<módulo>/diagramas/sec
 ```text
 models/        tablas del D07 (un archivo por agregado)
 repositories/  consultas y bloqueo con version
-domain/        reglas, estados y estrategias, sin HTTP ni ORM
-services/      casos de uso (CasoDeUso)
+reglas/        reglas, estados y estrategias, sin HTTP ni ORM
+services/      casos de uso: funciones agrupadas por tema (ADR-19)
 serializers/   formato JSON
 views/         ViewSets: entrada y salida HTTP
 tests/         una prueba por criterio de aceptación
 ```
 
-`views → services → domain → repositories → models`. Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-backend`.
+`views → services → reglas / repositories → models`. Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-backend`.

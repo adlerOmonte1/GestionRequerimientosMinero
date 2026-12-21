@@ -1,0 +1,21 @@
+<app-encabezado-pagina titulo="Parámetros" subtitulo="Valores que usa el sistema para las alertas." />
+
+<app-aviso-error [error]="parametros.error()" />
+
+<section class="tarjeta tarjeta--con-cabecera tarjeta--angosta" [attr.aria-busy]="parametros.cargando()">
+  <header class="tarjeta__cabecera">
+    <h2 class="tarjeta__titulo">Plazos de alerta</h2>
+    <span class="tarjeta__referencia">RF43</span>
+  </header>
+  @if (parametros.cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  <div class="tarjeta__cuerpo">
+    <app-formulario-plazos
+      [parametros]="parametrosRecibidos()"
+      [error]="envio.error()"
+      [enviando]="envio.enviando()"
+      (guardar)="guardarPlazos($event)"
+    />
+  </div>
+</section>

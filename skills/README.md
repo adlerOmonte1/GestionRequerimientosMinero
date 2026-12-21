@@ -1,6 +1,6 @@
 # Skills del proyecto
 
-Procedimientos reutilizables para cualquier agente de IA (Codex, Cursor, Copilot, Gemini, Claude Code) y para las personas que trabajan en el repositorio. Cada carpeta tiene un `SKILL.md` en Markdown plano, con una cabecera `name` y `description`: si una herramienta no carga skills por sí sola, basta con pedirle que lea el archivo.
+Procedimientos reutilizables para cualquier agente de IA (Codex, Cursor, Copilot, Gemini, Claude Code) y para las personas que trabajan en el repositorio. Cada carpeta tiene un `SKILL.md` en Markdown plano, con una cabecera `name` y `description`: si una herramienta no carga skills por sí sola, basta con pedirle que lea el archivo completo. Claude Code las encuentra por `.claude/skills`, un enlace a esta carpeta (se carga al abrir una sesión nueva).
 
 Las skills **no son documentación del sistema**: no definen requerimientos, estados, tablas ni rutas. Dicen **cómo trabajar** con lo que ya está en `docs/`, que es la fuente de verdad. Si una skill y un documento de `docs/` se contradicen, manda `docs/`, y la skill se corrige.
 
@@ -16,13 +16,13 @@ Las skills **no son documentación del sistema**: no definen requerimientos, est
 | Backend | [crear-app-django](crear-app-django/SKILL.md) | Crear una de las 9 apps con sus capas | App vacía y registrada |
 | Backend | [modelos-desde-er](modelos-desde-er/SKILL.md) | HT02: modelos y migraciones iguales al D07 | Migraciones verificadas |
 | Backend | [maquina-estados](maquina-estados/SKILL.md) | Transiciones exactas del D03 §8 | Máquina y sus pruebas |
-| Backend | [caso-de-uso-backend](caso-de-uso-backend/SKILL.md) | Implementar un caso de uso (Template Method) | Servicio con pruebas |
+| Backend | [caso-de-uso-backend](caso-de-uso-backend/SKILL.md) | Implementar un caso de uso (función de un servicio por tema) | Servicio con pruebas |
 | Backend | [eventos-auditoria-notificaciones](eventos-auditoria-notificaciones/SKILL.md) | Observer: auditoría, bandeja y Web Push | Eventos y suscriptores |
 | Backend | [endpoint-api](endpoint-api/SKILL.md) | Exponer un caso de uso en `/api/v1/` | Vista, ruta y OpenAPI |
 | Frontend | [feature-angular](feature-angular/SKILL.md) | Una feature con sus pantallas del D05 | Componentes y servicios |
 | Frontend | [pedidos-sin-conexion](pedidos-sin-conexion/SKILL.md) | Borradores en IndexedDB y envío idempotente | Flujo offline probado |
 | Calidad | [codigo-legible](codigo-legible/SKILL.md) | Que el código se entienda al leerlo: nombres, orden, recetas, vistas que no calculan (backend y frontend) | Código legible |
-| Calidad | [solid-buenas-practicas-backend](solid-buenas-practicas-backend/SKILL.md) | SOLID, patrones (Strategy, Template Method, State…) y convenciones en Python/Django | Código revisado |
+| Calidad | [solid-buenas-practicas-backend](solid-buenas-practicas-backend/SKILL.md) | SOLID, patrones (Strategy, State, Observer…) y convenciones en Python/Django | Código revisado |
 | Calidad | [solid-buenas-practicas-frontend](solid-buenas-practicas-frontend/SKILL.md) | SOLID, patrones y convenciones en Angular/TypeScript | Código revisado |
 | Calidad | [pruebas-desde-criterios](pruebas-desde-criterios/SKILL.md) | Una prueba por criterio de aceptación | Pruebas en rojo, luego en verde |
 | Calidad | [validar-contra-docs](validar-contra-docs/SKILL.md) | Comparar el código con la documentación | Informe de diferencias |

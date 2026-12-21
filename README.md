@@ -23,7 +23,7 @@ Monorepositorio: `backend/` (Django 5.2 LTS + DRF), `frontend/` (Angular PWA) y 
 │   ├── ISSUE_TEMPLATE/      # historia de usuario, historia técnica
 │   ├── workflows/           # CI: backend, frontend, docs (se crean en la HT01)
 │   └── pull_request_template.md
-├── backend/                 # API Django 5.2 + DRF: config/, core/, apps/ (estructura inicial)
+├── backend/                 # API Django 5.2 + DRF: config/, common/, apps/ (estructura inicial)
 ├── frontend/                # Angular 17 PWA con Material: core/, shared/, offline/, features/ (estructura inicial)
 ├── packages/
 │   └── contratos-api/       # OpenAPI exportado y tipos TypeScript compartidos
@@ -63,7 +63,7 @@ Monorepositorio: `backend/` (Django 5.2 LTS + DRF), `frontend/` (Angular PWA) y 
 - Diseño terminado (Sprint 0, hasta el 16/12/2026): D01 a D08.
 - Siguiente: HT01 (entorno y repositorio) y Sprint 1 (17 al 23/12/2026).
 - Entorno de desarrollo creado (HT01, 17/12/2026): `db`, `api` y `web` corren en Docker. Solo hay estructura y configuración, sin lógica de negocio.
-- En curso: **Módulo 1 · `cuentas`**, parte B (backend hasta Postman), paso B2. Cada módulo es una carpeta de app, completa: primero su backend (parte B) y luego su frontend (parte F), según el [plan de desarrollo por módulo](docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md). Avance al día en [docs/plan-de-trabajo/avance/](docs/plan-de-trabajo/avance/README.md).
+- Listo para recorrer: **Módulo 1 · `cuentas`**, completo (backend y frontend: inicio de sesión, cambio de clave y usuarios). Sigue el módulo 2 · `catalogos`.
 
 ## Levantar el entorno
 

@@ -53,3 +53,22 @@
 
 *ManejadorErrores convierte cada error de negocio en una respuesta JSON con un mensaje en español, como pide el D06 §7.4. Los errores 401 (sesión vencida) y 404 los produce Django REST Framework.*
 
+## Formato de las respuestas (implementado en el módulo 1 · cuentas)
+
+Toda respuesta de error tiene la misma forma, en español:
+
+```json
+{"error": "ValidacionNegocio", "mensaje": "El nombre de usuario ya está registrado.", "campo": "username"}
+```
+
+| Caso | HTTP | `error` | Notas |
+|---|---|---|---|
+| Regla de negocio | 400 | `ValidacionNegocio` | `campo` indica el campo del formulario, si lo hay |
+| Formato del cuerpo (serializer) | 400 | `ValidacionNegocio` | `campos`: lista de problemas de cada campo |
+| Sin sesión o sesión vencida | 401 | `NoAutenticado` | El frontend pide iniciar sesión |
+| Perfil sin permiso, CSRF inválido o clave temporal sin cambiar | 403 | `SinPermiso` | |
+| No existe | 404 | `NoEncontrado` | |
+| Método no admitido (por ejemplo, `DELETE` de un usuario) | 405 | `MetodoNoPermitido` | |
+| Transición o versión | 409 | `TransicionNoPermitida`, `ConflictoVersion` | |
+
+Las rutas terminan en «/». Con una contraseña temporal (`debe_cambiar_clave`), la API solo admite `GET /sesion/actual/`, `POST /sesion/cambiar-clave/` y `POST /sesion/cerrar/` (CA3.4). `POST /usuarios/` y `POST /usuarios/{id}/restablecer-clave/` devuelven `clave_temporal` una sola vez.

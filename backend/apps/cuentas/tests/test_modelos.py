@@ -28,6 +28,11 @@ def test_rf02_la_base_rechaza_un_perfil_que_no_existe():
 
 
 def test_hu01_ca2_2_la_base_impide_dos_usuarios_con_el_mismo_nombre(rol_oficina):
+    """CA2.2. Dado un nombre de usuario ya registrado, cuando se intenta registrar otro usuario con
+    él,
+    entonces el sistema lo impide.
+    """
+
     Usuario.objects.create_user("jperez", "clave-segura-1", "Juan", "Pérez", rol_oficina)
 
     with pytest.raises(IntegrityError), transaction.atomic():

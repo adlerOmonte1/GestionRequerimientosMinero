@@ -26,7 +26,7 @@ Corrige primero la documentación y después el código, nunca al revés. No cam
 
 ## Skills: cuál usar en cada situación
 
-Procedimientos en `skills/` (un `SKILL.md` por carpeta; si tu herramienta no los carga sola, lee el archivo). Catálogo y recorrido: `skills/README.md`.
+Procedimientos en `skills/` (un `SKILL.md` por carpeta). Claude Code los carga por `.claude/skills`, un enlace a `skills/`; si tu herramienta no los carga sola, lee el archivo completo antes de escribir código. Catálogo y recorrido: `skills/README.md`.
 
 | Situación | Skill |
 |---|---|
@@ -60,11 +60,11 @@ Un módulo es una carpeta de app con todo su backend y todo su frontend. El auto
 
 | Parte | Paso | Qué | Skills |
 |---|---|---|---|
-| **N-B** | B0 Preparación | Ficha del módulo, rama `modulo-NN-carpeta`, hoja de avance | `contexto-proyecto`, `leer-contexto-modulo`, `flujo-git-y-sprints` |
+| **N-B** | B0 Preparación | Ficha del módulo, rama de la parte B, hoja de avance | `contexto-proyecto`, `leer-contexto-modulo`, `flujo-git-y-sprints` |
 | | B1 Datos | Modelos, migraciones, permisos; esquema igual al D07 | `modelos-desde-er` |
 | | B2 Reglas | Pruebas primero, estados, casos de uso, eventos | `pruebas-desde-criterios`, `maquina-estados`, `caso-de-uso-backend`, `eventos-auditoria-notificaciones` |
 | | B3 API | Serializers, vistas, rutas, OpenAPI, colección de Postman | `endpoint-api` |
-| | B4 Validación | Legibilidad, SOLID, cumplimiento; Postman en verde | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` |
+| | B4 Validación | Legibilidad, SOLID, cumplimiento; Postman en verde; push y PR del backend | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` |
 | **N-F** | F1 Acceso a la API | `data-access/` e interfaces | `feature-angular` |
 | | F2 Pantallas | `pages/`, `ui/` y sus pruebas | `feature-angular`, `pedidos-sin-conexion` |
 | | F3 Recorrido | Pantallas contra la API real a 360, 768 y 1280 px | `feature-angular` |
@@ -99,16 +99,16 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 
 ## Arquitectura en corto
 
-- Monolito modular. Backend en capas: `views → services → domain → repositories → models`. Cada capa llama solo a la de abajo. Las vistas no tienen reglas de negocio ni cambian el campo `estado`.
-- Apps (ya creadas, vacías): `cuentas`, `catalogos`, `pedidos`, `atencion`, `despachos`, `mantenimiento`, `notificaciones`, `auditoria`, `reportes`, más `core`. Las dependencias entre apps son las del D08 §4.1 y las comprueba `backend/core/tests/test_dependencias_entre_apps.py`.
-- Cada app tiene carpetas por capa: `migrations/ models/ repositories/ domain/ services/ serializers/ views/ tests/` y `apps.py filters.py permissions.py urls.py README.md`.
-- Frontend: `core/`, `shared/`, `offline/`, `notificaciones-push/` y seis features con `data-access/ pages/ ui/ domain/`. Un feature no importa de otro; solo `data-access/` habla con la API (lo comprueba ESLint).
-- Patrones (D06 §7.2, D08 §3.2): Template Method (`CasoDeUso.ejecutar`), Observer (eventos → auditoría y notificaciones), State (máquinas de estado), Strategy (7 decisiones de atención), Factory (códigos PED/DES/MAN-AAAA-NNNNN), Repository, Service Layer. SOLID en todo.
+- Monolito modular. Backend en capas: `views → services → reglas / repositories → models`. Los servicios son funciones agrupadas por tema (ADR-19); las `reglas/` son funciones puras. Cada capa llama solo a la de abajo. Las vistas no tienen reglas de negocio ni cambian el campo `estado`.
+- Apps (ya creadas, vacías): `cuentas`, `catalogos`, `pedidos`, `atencion`, `despachos`, `mantenimiento`, `notificaciones`, `auditoria`, `reportes`, más `common` (lo transversal). Las dependencias entre apps son las del D08 §4.1 y las comprueba `backend/common/tests/test_dependencias_entre_apps.py`.
+- Cada app tiene carpetas por capa: `migrations/ models/ repositories/ reglas/ services/ serializers/ views/ tests/` y `apps.py filters.py permissions.py urls.py README.md`.
+- Frontend con la estructura del frontend de la tesis minera (ADR-21): `core/` por responsabilidad (autorizacion, errores, guards, http, layout, sesion…), `models/` con los tipos de la API, `shared/` (components, dialogos, formularios, listados, pipes, utils) y features con `data-access/ pages/ ui/` (y `reglas/` si hace falta): `auth`, `catalogos`, `pedidos`, `atencion`, `despachos`, `mantenimiento`, `reportes-bandeja`. Un feature no importa de otro; solo `data-access/` habla con la API (lo comprueba ESLint).
+- Patrones (D06 §7.2, D08 §3.2): Observer (eventos → auditoría y notificaciones), State (máquinas de estado), Strategy (7 decisiones de atención), Factory (códigos PED/DES/MAN-AAAA-NNNNN), Repository, Service Layer (servicios como funciones por tema, ADR-19). SOLID en todo.
 - Cada caso de uso corre en `transaction.atomic()`, audita en la misma transacción y envía el push en `transaction.on_commit()`.
 - Concurrencia optimista con `version` (409 `ConflictoVersion`). Baja lógica, sin `DELETE` (RN19).
 - API: `/api/v1/`, rutas en español y plural, cambios de estado como `POST` con nombre, paginación de 20, mensajes de error en español.
 - Base: esquema `pedidos`, `search_path=pedidos,public`; la API se conecta como `pedidos_app` y las migraciones como `pedidos_propietario`; usuarios propios en `pedidos.usuario` y `pedidos.rol`, con los campos del sistema de ingresos de mineral (ADR-18). El sistema es independiente: no lee ni escribe tablas de otro sistema. Sin correo.
-- Frontend: features con carga diferida, `CrudServiceBase<T>`, guards de sesión y perfil (solo ayuda de navegación), interceptores de credenciales, errores y conexión. Sin conexión solo se guardan borradores de pedidos con `uuid_cliente`.
+- Frontend: features con carga diferida, servicios de datos por recurso, menú y guards que salen de la matriz de permisos (solo ayuda de navegación), interceptores de credenciales, errores y tiempo de espera, y el sistema de estilos de la tesis en `src/styles/`. Sin conexión solo se guardan borradores de pedidos con `uuid_cliente`.
 
 ## Código legible (resumen de `codigo-legible`)
 
@@ -116,8 +116,9 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 - Cada clase en el mismo orden, con comentarios numerados por bloque.
 - Fórmulas como receta: un paso por línea y un ejemplo de valores; sin `reduce`, `flatMap`, comprensiones ni ternarios anidados.
 - Ni las plantillas ni las vistas de DRF calculan. Cada componente en `.ts`, `.html` y `.scss`; estilos con las variables globales.
-- Lo que se repite va a `core/` (backend) o `shared/` (frontend) en el mismo cambio.
-- Funciones de ~30 líneas y complejidad 10 como máximo (lo avisan ruff y ESLint).
+- Lo que se repite va a `common/` (backend) o `shared/` (frontend) en el mismo cambio.
+- Funciones de ~30 líneas y complejidad 10 como máximo (lo avisan ruff y ESLint); un proceso lineal como el inicio de sesión puede ser una función larga con pasos numerados (ADR-19).
+- `make legibilidad` comprueba lo mecánico (nombres vagos, cálculos en plantillas, vistas de más de 5 líneas, criterio como docstring en cada prueba). Lo demás se revisa leyendo la skill completa antes de escribir.
 
 ## Pruebas
 
@@ -130,7 +131,8 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 ## Git
 
 - El agente prepara y el autor ejecuta. Al cerrar cada fase, el agente entrega bloques listos para copiar: rama (la primera vez), un `git add` con rutas exactas y un `git commit` por cada commit, y al final `git push` y el PR. Formato en `flujo-git-y-sprints`.
-- Una rama por módulo: `modulo-01-cuentas`. Historias técnicas: `htNN-descripcion`. Un PR por módulo, con su descripción en `docs/plan-de-trabajo/avance/pr/`.
+- Dos ramas por módulo, una por parte: `feat/backend/modulo-01-cuentas` y `feat/frontend/modulo-01-cuentas`. El formato de todas las ramas está en `docs/arquitectura/estructura/convenciones.md` (única definición). Un PR por rama, con su descripción en `docs/plan-de-trabajo/avance/pr/`.
+- Los commits no llevan `Co-Authored-By` ni mención a Claude ni a otra IA: un solo `-m` con el mensaje convencional, firmado solo por el autor. Lo mismo vale para las descripciones de PR.
 - Commits convencionales que citan la historia y el criterio: `feat(cuentas): iniciar sesión según el perfil (HU01 CA1.1)`.
 - Nunca `git add .`, nunca secretos (`.env`), nunca `push --force` a `main`.
 - La definición de terminado está en `docs/plan-de-trabajo/definicion-de-listo-y-terminado.md`.

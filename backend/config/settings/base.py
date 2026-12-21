@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Proyecto: núcleo y una app por módulo (docs/arquitectura/estructura/estructura-monorepo.md)
-    "core",
+    "common",
     "apps.cuentas",
     "apps.catalogos",
     "apps.pedidos",
@@ -109,14 +109,19 @@ MEDIA_ROOT = BASE_DIR / "media"  # volumen media (ADR-16)
 
 # API REST (D06 §7.4, ADR-09)
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "common.permisos.SesionConCookie"
+    ],  # sesión en cookie; 401 sin sesión
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+        "common.permisos.ClaveDefinitiva",  # con clave temporal solo se puede cambiarla (CA3.4)
+    ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    # Se activa al crear ManejadorErrores:
-    # "EXCEPTION_HANDLER": "core.errores.manejador.manejar_errores",
+    # respuestas de error uniformes (D08 §3.3)
+    "EXCEPTION_HANDLER": "common.manejador_errores.manejar_errores",
 }
 
 SPECTACULAR_SETTINGS = {
@@ -129,3 +134,13 @@ SPECTACULAR_SETTINGS = {
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_AGE = 480 * 60  # la sesión vence tras 480 minutos sin actividad (RNF22, CA1.5)
+SESSION_SAVE_EVERY_REQUEST = (
+    True  # cada petición renueva el plazo: es inactividad, no duración total
+)
+
+# Bloqueo por intentos fallidos (RNF22, CA1.3).
+# PENDIENTE: pasan a parametro_sistema (intentos_fallidos_bloqueo y bloqueo_duracion_min)
+# en el módulo 2.
+INTENTOS_FALLIDOS_BLOQUEO = 5
+BLOQUEO_DURACION_MIN = 30

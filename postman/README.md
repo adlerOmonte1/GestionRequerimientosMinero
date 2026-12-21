@@ -4,25 +4,40 @@ Pruebas manuales y automáticas de la API, caso de uso por caso de uso, con la m
 
 | Archivo o carpeta | Contenido |
 |---|---|
-| `consmin-pedidos.postman_collection.json` | La colección (se crea con la primera ruta de la API): «00 · Sesión» y una carpeta por módulo de construcción, de «01 · cuentas» a «09 · reportes» (plan por módulo) |
+| `consmin-pedidos.postman_collection.json` | La colección: una carpeta por módulo de construcción, de «01 · cuentas» a «09 · reportes» (plan por módulo). Hoy tiene «01 · cuentas» (37 solicitudes) |
 | `entornos/local.postman_environment.json` | Variables del backend local; sin claves reales |
 | `datos/` | Archivos de iteración (CSV o JSON) para cargas masivas con el Runner o Newman |
 | `archivos/` | Fotos de prueba para los casos con imágenes (RNF05, ADR-16) |
 
 ## Autenticación: sesión de Django con CSRF
 
-Este sistema no usa JWT (ADR-09). La carpeta «00 · Sesión» hace, en orden:
+Este sistema no usa JWT (ADR-09). La colección lo resuelve sola:
 
-1. `GET {{base_url}}/api/v1/sesion/csrf/` → el script de pruebas guarda la cookie `csrftoken` en la variable `csrf`.
-2. `POST {{base_url}}/api/v1/sesion/iniciar/` con el encabezado `X-CSRFToken: {{csrf}}` y el usuario del perfil (`{{usuario_mina}}`, `{{usuario_oficina}}` o `{{usuario_admin}}`).
-3. Postman y Newman conservan la cookie de sesión durante la ejecución. Toda solicitud que modifica datos envía `X-CSRFToken: {{csrf}}`.
+1. **Token CSRF.** El script de pruebas de la colección guarda en la variable `csrf` el token que Django entrega (o renueva) en la cabecera `Set-Cookie` de cada respuesta. Django lo renueva al iniciar sesión.
+2. **Cada solicitud** lleva `X-CSRFToken: {{csrf}}`, que pone el script previo de la colección.
+3. **Sesión.** La cookie `sessionid` (httpOnly) la conservan Postman y Newman durante la ejecución.
+4. **Rutas con «/» final.** Django las exige; una solicitud sin ella a un `POST` falla.
 
-Script de pruebas de la solicitud 1:
+El primer paso de la carpeta es `GET {{base_url}}/api/v1/sesion/csrf/`.
 
-```javascript
-pm.test('CSRF entregado', () => pm.response.to.have.status(200));
-pm.environment.set('csrf', pm.cookies.get('csrftoken'));
+## Preparar y ejecutar «01 · cuentas»
+
+Una sola vez por base de datos, crea el Administrador (el entorno `local` usa `admin.prueba` y la clave de prueba de `clave_admin`):
+
+```bash
+docker compose exec -e CLAVE_ADMINISTRADOR='Admin-prueba-2026' api python manage.py crear_administrador --username admin.prueba --nombres Admin --apellidos Prueba
 ```
+
+Luego importa en Postman la colección y el entorno `local` y ejecuta la carpeta «01 · cuentas» con el Runner, **en orden**: las solicitudes se encadenan (el Administrador crea usuarios, los desactiva, restablece claves y comprueba el bloqueo). Cada ejecución usa un sufijo nuevo en los usuarios de prueba, así que se puede repetir.
+
+Con Newman, desde la red de Docker (sin instalar nada en el equipo):
+
+```bash
+docker compose cp postman web:/tmp/
+docker compose exec web sh -c 'cd /tmp/postman && npx --yes newman run consmin-pedidos.postman_collection.json -e entornos/local.postman_environment.json --env-var base_url=http://api:8000'
+```
+
+Resultado esperado: 37 solicitudes y 69 comprobaciones, sin fallos.
 
 ## Convenciones
 

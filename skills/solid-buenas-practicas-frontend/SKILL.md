@@ -1,6 +1,6 @@
 ---
 name: solid-buenas-practicas-frontend
-description: Aplica y verifica en el frontend Angular/TypeScript las buenas prácticas del proyecto: nombres (kebab-case en archivos, PascalCase en clases, camelCase en variables y métodos, UPPER_SNAKE_CASE en constantes), guía de estilo de Angular, TypeScript estricto, componentes contenedores y de presentación, los principios SOLID adaptados a Angular (servicios por feature, inyección con inject() y InjectionToken, CrudServiceBase), patrones (Strategy para formularios de decisión y compresión de fotos, Template Method en CrudServiceBase, cadena de interceptores, Facade por feature, Observer con RxJS o signals) y rendimiento. Úsala al escribir o revisar cualquier archivo de frontend/, cuando el usuario diga «SOLID en Angular», «buenas prácticas del front», «componente», «servicio», «patrón Strategy en el front», «camelCase», «refactoriza el componente», o antes de cerrar una pantalla.
+description: Aplica y verifica en el frontend Angular/TypeScript las buenas prácticas del proyecto: nombres (kebab-case en archivos, PascalCase en clases, camelCase en variables y métodos, UPPER_SNAKE_CASE en constantes), guía de estilo de Angular, TypeScript estricto, componentes contenedores y de presentación, los principios SOLID adaptados a Angular (servicios por recurso, inyección con inject() y InjectionToken), la forma del frontend de la tesis LogisticaMinera (ADR-21), patrones (Strategy para formularios de decisión y compresión de fotos, Template Method en DialogoEnvioBase, cadena de interceptores, Observer con RxJS o signals) y rendimiento. Úsala al escribir o revisar cualquier archivo de frontend/, cuando el usuario diga «SOLID en Angular», «buenas prácticas del front», «componente», «servicio», «patrón Strategy en el front», «camelCase», «refactoriza el componente», o antes de cerrar una pantalla.
 ---
 
 # SOLID y buenas prácticas del frontend
@@ -40,9 +40,9 @@ Que cada pantalla sea delgada y predecible: los componentes muestran, los servic
 | Selector de componente | prefijo de la app + `kebab-case` | `app-tarjeta-pedido` (prefijo: propuesta de esta base) |
 | Interfaces | sin prefijo `I` | `Pedido`, no `IPedido` |
 
-- **Dominio en español, framework en inglés:** `PedidosService`, `NuevoPedidoComponent`, `sesionGuard`.
+- **Dominio en español, framework en inglés:** `PedidosApiService`, `NuevoPedidoPage`, `TablaPedidosComponent`, `sesionGuard`. Las páginas terminan en `Page` y viven en `pages/`; los componentes presentacionales terminan en `Component` y viven en `ui/` (como en la tesis, ADR-21).
 - Los nombres de los estados y campos vienen tal cual de la API (`POR_COMPRAR`, `fecha_prevista` → interfaz generada del OpenAPI). No se renombran en el frontend.
-- Nombres del D08 sin traducir: `CrudServiceBase<T>`, `BorradoresService`, `SincronizacionService`.
+- Nombres del D08 sin traducir: `BorradoresService`, `SincronizacionService`. `CrudServiceBase<T>` del D08 se reemplazó por servicios por recurso (ADR-21).
 
 ## 2. Estilo y TypeScript
 
@@ -71,10 +71,10 @@ Que cada pantalla sea delgada y predecible: los componentes muestran, los servic
 |---|---|
 | Componente de página | Coordinar una pantalla |
 | Componente de presentación | Dibujar una parte |
-| Servicio de datos (`CrudServiceBase<T>`) | Hablar con un recurso de la API |
-| Facade de la feature (propuesta de esta base) | Exponer el estado de la pantalla a los componentes |
+| Servicio de datos (`data-access/…-api.service.ts`) | Hablar con un recurso de la API |
+| Estado de la pantalla (`crearListadoPaginado`, `crearPedidoAlServidor`, `EnvioFormulario`) | Traer y enviar datos sin carreras, con carga y error |
 | Guard | Permitir o no la navegación (ayuda, no seguridad) |
-| Interceptor | Un aspecto transversal: credenciales, errores o conexión |
+| Interceptor | Un aspecto transversal: credenciales, errores o tiempo de espera |
 
 ### O · Abierto/cerrado · Strategy
 
@@ -96,7 +96,7 @@ Las **reglas** de cada decisión siguen en el backend; la estrategia del fronten
 
 ### L · Sustitución de Liskov
 
-Todo servicio que hereda de `CrudServiceBase<T>` respeta los métodos base (listar, obtener, crear) con la misma forma de respuesta y de error. Si un recurso no admite una operación, no la hereda a la fuerza: se compone.
+Todo servicio de datos responde con la misma forma (`Pagina<T>` en los listados) y, ante un rechazo, entrega siempre un `ErrorApi` (lo garantiza el interceptor de errores). Una pantalla nunca necesita un `try` especial para un servicio en particular.
 
 ### I · Segregación de interfaces
 
@@ -112,12 +112,12 @@ Todo servicio que hereda de `CrudServiceBase<T>` respeta los métodos base (list
 
 | Patrón | Dónde | Para qué |
 |---|---|---|
-| Template Method | `CrudServiceBase<T>` | Operaciones comunes; cada servicio agrega sus acciones POST |
+| Template Method | `DialogoEnvioBase` | El diálogo presenta y envía; la página decide qué se guarda |
 | Strategy | Formularios de decisión, compresión de fotos | Variantes sin `if/else` |
-| Chain of Responsibility | Interceptores de credenciales, errores y conexión (D06 §8.2) | Un aspecto por interceptor, en orden |
-| Facade | Una por feature (propuesta de esta base) | Las páginas no conocen varios servicios |
+| Chain of Responsibility | Interceptores de credenciales, errores y tiempo de espera (D06 §8.2) | Un aspecto por interceptor, en orden |
+| Facade | `AutenticacionService` | El ciclo de la sesión en un solo lugar |
 | Observer | RxJS o signals | Estado reactivo de la pantalla |
-| Guard | `sesionGuard`, `perfilGuard` | Navegación por perfil |
+| Guard | `sesionGuard`, `claveTemporalGuard`, `permisoGuard('…')` | Navegación por perfil, desde la matriz de permisos |
 
 ## 6. Rendimiento y calidad
 
@@ -150,7 +150,7 @@ Todo servicio que hereda de `CrudServiceBase<T>` respeta los métodos base (list
 - [ ] Nombres según la tabla; archivos en `kebab-case`.
 - [ ] TypeScript estricto, sin `any`.
 - [ ] Páginas y componentes de presentación separados; `OnPush` en presentación.
-- [ ] Servicios por recurso sobre `CrudServiceBase<T>`.
+- [ ] Servicios por recurso en `data-access/`, con sus tipos en `models/`.
 - [ ] Variantes con Strategy; dependencias con `inject()` y tokens.
 - [ ] Errores en interceptores; sin reglas de negocio como única barrera.
 

@@ -15,7 +15,7 @@ El autor lo pide así: «haz el módulo 1-B», y cuando está probado en Postman
 
 ## 1. Los nueve módulos
 
-El orden sigue las dependencias entre apps del D08 §4.1, que comprueba `backend/core/tests/test_dependencias_entre_apps.py`: una app solo usa las que ya están construidas.
+El orden sigue las dependencias entre apps del D08 §4.1, que comprueba `backend/common/tests/test_dependencias_entre_apps.py`: una app solo usa las que ya están construidas.
 
 | N.º | Módulo (carpeta) | Casos de uso | Tablas | Rutas `/api/v1/` | Pantallas (N-F) | Documentación | Necesita |
 |---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Notas del reparto:
 - Las tablas de cada módulo se confirman en su paso B0 con `docs/trazabilidad/diseno-por-historia.md` y el D07. Si una tabla resulta de otra app, se corrige esta tabla antes de seguir.
 - Un criterio que necesita otra app se prueba en el módulo que la trae. Ejemplos: CU-07.5 CA5.2 (taller obligatorio en `EN_TALLER`) se prueba en el módulo 7, y CU-05.1 CA1.4 (registrar el vehículo desde el despacho) en el módulo 8.
 - W21 Vehículos usa la API del módulo 2, pero vive en el feature `despachos` (interfaces-frontend.md), así que se hace en 8-F.
-- El código común (`core/` en el backend, `core/` y `shared/` en el frontend) se crea **cuando un módulo lo necesita por primera vez**, en ese mismo módulo.
+- El código común (`common/` en el backend, `core/` y `shared/` en el frontend) se crea **cuando un módulo lo necesita por primera vez**, en ese mismo módulo.
 
 ### Lo que cruza módulos
 
@@ -58,7 +58,7 @@ Cada paso termina en su **puerta**: no se pasa al siguiente sin cumplirla. Cada 
 | **B1 · Datos** | Modelos, migraciones, datos iniciales y permisos de base | `modelos-desde-er` | Esquema igual al D07 (`scripts/db/comparar_con_d07.sh <tablas>`); `make migrate` en verde |
 | **B2 · Reglas** | Primero las pruebas de cada criterio, en rojo. Luego repositorios, dominio (estados, políticas), servicios (casos de uso) y eventos | `pruebas-desde-criterios`, `maquina-estados`, `caso-de-uso-backend`, `eventos-auditoria-notificaciones` | Pruebas de criterios (nivel servicio) en verde |
 | **B3 · API** | Serializers, vistas, rutas, permisos por perfil, OpenAPI y la colección de Postman de la app | `endpoint-api` | Pruebas de API (éxito, 400, 403, 409) en verde; `/api/docs/` describe las rutas |
-| **B4 · Validación** | Revisión de toda la carpeta contra la documentación y las reglas de escritura; recorrido de la colección de Postman | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs` | Informe sin «No cumple»; `make check` en verde; **Postman en verde contra Docker** |
+| **B4 · Validación** | Revisión de toda la carpeta contra la documentación y las reglas de escritura; recorrido de la colección de Postman; documentación del módulo y descripción del PR | `codigo-legible`, `solid-buenas-practicas-backend`, `validar-contra-docs`, `actualizar-docs`, `flujo-git-y-sprints` | Informe sin «No cumple»; `make check` en verde; **Postman en verde contra Docker**; comandos de push y PR del backend entregados |
 
 ### N-F · Frontend
 
@@ -67,15 +67,13 @@ Cada paso termina en su **puerta**: no se pasa al siguiente sin cumplirla. Cada 
 | **F1 · Acceso a la API** | Interfaces desde el OpenAPI y servicios de `data-access/` | `feature-angular` | Pruebas de los servicios en verde |
 | **F2 · Pantallas** | `pages/` y piezas de `ui/`, con el tema y los componentes compartidos | `feature-angular` (+ `pedidos-sin-conexion` en el módulo 4) | Pruebas de componentes en verde |
 | **F3 · Recorrido** | Cada pantalla contra la API real de Docker, con cada perfil | `feature-angular` | Recorrido a 360, 768 y 1280 px sin errores |
-| **F4 · Validación y cierre** | Revisión del frontend; documentación y trazabilidad del módulo; push y PR | `codigo-legible`, `solid-buenas-practicas-frontend`, `validar-contra-docs`, `actualizar-docs`, `revisar-trazabilidad`, `flujo-git-y-sprints` | `make check` y `validar_docs.py` en verde; DoD y CG1–CG8; comandos de push y PR entregados |
-
-Un módulo sin pantallas propias cierra con B4 más el cierre de F4 (documentación, push y PR).
+| **F4 · Validación y cierre** | Revisión del frontend; documentación y trazabilidad del módulo; push y PR del frontend | `codigo-legible`, `solid-buenas-practicas-frontend`, `validar-contra-docs`, `actualizar-docs`, `revisar-trazabilidad`, `flujo-git-y-sprints` | `make check` y `validar_docs.py` en verde; DoD y CG1–CG8; comandos de push y PR entregados |
 
 `codigo-legible` y las skills de SOLID se aplican en **todos** los pasos donde se escribe código; en B4 y F4 se comprueban de punta a punta. Al terminar cada paso se explica al autor qué hace cada archivo nuevo.
 
 ### Ramas y PR
 
-Una rama por módulo, `modulo-NN-carpeta` (por ejemplo, `modulo-01-cuentas`), y un PR al terminar su N-F (o su B4 si no tiene pantallas).
+Dos ramas por módulo, una por parte, con su propio PR: `feat/backend/modulo-NN-carpeta` (PR al cerrar B4) y `feat/frontend/modulo-NN-carpeta` (PR al cerrar F4). El formato exacto está en [convenciones](../arquitectura/estructura/convenciones.md#nombre-de-las-ramas), que es la única definición; la rama del frontend se crea cuando el PR del backend ya se integró.
 
 ## 3. Módulo 1 · `cuentas`
 
@@ -87,11 +85,11 @@ Primer módulo. Además de sus casos de uso, crea lo común que necesita, **solo
 | Requerimientos | RF01, RF02, RF03, RF04 (modificado); RNF10, RNF11, RNF22 |
 | Decisiones | Usuarios propios sin correo (ADR-18); sesión en cookie con CSRF y bloqueo al quinto intento (ADR-09); desactivar en vez de borrar (RN19) |
 | Tablas (B1) | `rol`, `usuario` (`AUTH_USER_MODEL = "cuentas.Usuario"`) |
-| `core/` que estrena (B2 y B3) | `CasoDeUso` (Template Method), errores de negocio y `ManejadorErrores`, `PermisoPorPerfil`, `RepositorioBase`, `HoraLima`, `EventoDominio` y `PublicadorEventos` |
+| `common/` que estrena (B2 y B3) | Errores de negocio y `manejador_errores`, `PermisoPorPerfil`, `HoraLima`, `EventoDominio` y `PublicadorEventos` (ADR-19) |
 | Rutas (B3) | `GET /sesion/csrf/`, `POST /sesion/iniciar/`, `POST /sesion/cerrar/`, `GET /sesion/actual/`, `POST /sesion/cambiar-clave/`; `GET, POST /usuarios/`, `PATCH /usuarios/{id}/`, `POST /usuarios/{id}/desactivar/`, `…/activar/`, `…/restablecer-clave/` |
 | Postman (B3, B4) | «01 · Sesión» y «01 · Usuarios», con las variables de entorno de la colección |
 | Eventos que publica | Sesión iniciada, sesión fallida, usuario creado, editado, desactivado o activado, clave restablecida (los guarda el módulo 3) |
-| Frontend (1-F) | `core/`: armazón con menú por perfil, `AuthService`, `sesionGuard`, `perfilGuard`, interceptores de credenciales, errores y conexión, `CrudServiceBase<T>`; W01, cambio de clave obligatorio; `features/catalogos-usuarios`: W29 Usuarios |
+| Frontend (1-F) | Con la estructura del frontend de la tesis (ADR-21): `core/` (armazón con menú por perfil, `AutenticacionService`, guards de sesión y permiso, interceptores de credenciales, errores y tiempo de espera), `models/`, `shared/` y el sistema de estilos; `features/auth`: W01, cambio de clave obligatorio y W29 Usuarios |
 
 ## 4. Fechas de referencia
 
@@ -99,12 +97,12 @@ Las fechas siguen siendo las de [sprints.md](sprints.md) (D04 §9). El orden por
 
 ## 5. Avance
 
-| Módulo | Rama | N-B | N-F | PR |
+| Módulo | N-B | N-F | PR backend | PR frontend |
 |---|---|---|---|---|
-| HT01 Entorno y estándares | `ht01-entorno-y-estandares` | Terminado (17/12/2026) | — | Por abrir |
-| 1 · `cuentas` | `modulo-01-cuentas` | B0 aprobado y B1 · Datos terminado (17/12/2026); sigue B2 · Reglas | — | — |
-| 2 · `catalogos` | `modulo-02-catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — |
-| 3 · `auditoria` | `modulo-03-auditoria` | — | — | — |
-| 4 a 9 | `modulo-NN-carpeta` | — | — | — |
+| HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — |
+| 1 · `cuentas` | B0 a B4 terminados y probados (17/12/2026) | F1 a F4 terminados (17/12/2026); a la espera del recorrido del autor | — | — |
+| 2 · `catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — | — |
+| 3 · `auditoria` | — | — | — | — |
+| 4 a 9 | — | — | — | — |
 
 Se actualiza al cerrar cada paso.

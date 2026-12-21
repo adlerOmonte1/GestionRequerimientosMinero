@@ -11,22 +11,22 @@ El diseño detallado aplica las decisiones del D06 sin cambiarlas. Esta sección
 | **Capa**       | **Clases típicas**                                             | **Responsabilidad**                                                               | **No debe**                   |
 |----------------|----------------------------------------------------------------|-----------------------------------------------------------------------------------|-------------------------------|
 | Presentación   | ViewSet, serializer, PermisoPorPerfil                          | Recibir la petición, validar el formato, comprobar el perfil y responder en JSON. | Contener reglas de negocio    |
-| Servicios      | Subclases de CasoDeUso                                         | Abrir la transacción, aplicar la regla y publicar los eventos.                    | Armar consultas SQL           |
+| Servicios      | Funciones por tema (`services/`, ADR-19)                       | Abrir la transacción, aplicar la regla y publicar los eventos.                    | Armar consultas SQL           |
 | Dominio        | Máquinas de estado, estrategias, eventos, generador de códigos | Decidir qué transición vale y qué datos exige cada decisión.                      | Depender de HTTP o de la base |
 | Acceso a datos | Repositorios y modelos ORM                                     | Leer y guardar; bloquear la fila y comparar la versión (RN22).                    | Decidir estados               |
 
-*Regla de capas (D06 §7.1): cada capa solo llama a la de abajo. Por eso una vista nunca cambia el campo estado de un modelo; siempre lo hace un caso de uso con su máquina de estados.*
+*Regla de capas (D06 §7.1): cada capa solo llama a la de abajo. Por eso una vista nunca cambia el campo estado de un modelo; siempre lo hace un servicio con su máquina de estados.*
 
 ### 3.2. Patrones de diseño aplicados
 
 | **Patrón**      | **Clases**                                                                                                  | **Problema que resuelve**                                                                       | **Figura** |
 |-----------------|-------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|------------|
-| Template Method | CasoDeUso.ejecutar() con validar(), aplicar(), eventos() y despues_de_confirmar()                           | Todos los casos de uso corren en una transacción, auditan y notifican igual; ninguno lo olvida. | 2          |
+| ~~Template Method~~ | ~~CasoDeUso.ejecutar()~~ | Retirado por el [ADR-19](../adr/ADR-19-servicios-por-tema-en-funciones-y-carpeta-common.md): cada servicio abre su `transaction.atomic()` y publica su evento a la vista, en una función. | 2 |
 | Observer        | PublicadorEventos, Suscriptor, SuscriptorAuditoria, SuscriptorNotificaciones                                | Los módulos de negocio no conocen a la auditoría ni a las notificaciones.                       | 2, 6       |
 | State           | MaquinaEstados y sus subclases de ítem, orden y despacho                                                    | Una transición que el D03 no permite se rechaza con TransicionNoPermitida (409).                | 2, 14–17   |
 | Strategy        | EstrategiaDecision y sus 7 decisiones (Comprar, Stock, Parcial, Reemplazo, Postergar, Consultar, No enviar) | Cada decisión valida sus propios datos; agregar una nueva no cambia las demás.                  | 3          |
 | Factory         | GeneradorCodigo y FabricaMensajes                                                                           | Códigos PED, DES y MAN sin huecos ni duplicados; un mensaje por tipo de evento.                 | 2, 6       |
-| Repository      | RepositorioBase\[T\] y un repositorio por agregado                                                          | Consultas reutilizables y bloqueo optimista en un solo lugar.                                   | 2–6        |
+| Repository      | ~~RepositorioBase\[T\]~~       | retirado        | Cada repositorio es una clase de métodos estáticos; el que modifica una fila la lee con `bloquear(id)` (ADR-19).                                     |
 | Service Layer   | Casos de uso por módulo llamados desde los ViewSet                                                          | Las reglas se prueban sin HTTP.                                                                 | 3–6        |
 | Value Object    | Responsable (usuario o tercero)                                                                             | Valida que haya exactamente uno de los dos (RF35, RN16).                                        | 5          |
 
@@ -64,13 +64,13 @@ Figura 1. Diagrama de paquetes del frontend y del backend
 
 | **App**                   | **Depende de**                    | **Motivo**                                                                     |
 |---------------------------|-----------------------------------|--------------------------------------------------------------------------------|
-| Todas                     | core                              | Usan CasoDeUso, MaquinaEstados, RepositorioBase, errores y PermisoPorPerfil.   |
+| Todas                     | common                            | Usan eventos, MaquinaEstados, errores y PermisoPorPerfil (ADR-19).             |
 | pedidos                   | cuentas, catalogos                | El solicitante, las unidades de medida, las categorías y los ítems frecuentes. |
 | atencion                  | pedidos                           | Decide sobre los ítems de un pedido y recalcula su estado.                     |
 | despachos                 | atencion, mantenimiento           | Despacha ítems EN_ALMACEN y equipos con orden abierta (RF36).                  |
 | mantenimiento             | catalogos                         | Tipos de equipo y talleres externos.                                           |
 | reportes                  | pedidos, despachos, mantenimiento | Lee las vistas y los historiales del D07.                                      |
-| notificaciones, auditoria | core                              | Se suscriben a los eventos de dominio; nadie las llama directamente.           |
+| notificaciones, auditoria | common                            | Se suscriben a los eventos de dominio; nadie las llama directamente.           |
 
 ## 5. DIAGRAMAS DE CLASES
 
@@ -78,13 +78,13 @@ Figura 1. Diagrama de paquetes del frontend y del backend
 
 Las figuras 2 a 7 muestran las clases por módulo. Cada figura incluye las clases de las cuatro capas para que se lea un módulo completo de arriba abajo: la vista que recibe la petición, el caso de uso que la atiende, las clases de dominio que aplican la regla y el repositorio con su modelo. Las clases de otros módulos aparecen como referencia con el número de la figura donde se detallan.
 
-### 5.1. Núcleo (core)
+### 5.1. Núcleo (`common/`)
 
 El núcleo define las clases base que usan todos los módulos. Es la parte del diseño donde se aplican los patrones del D06 §7.2.
 
 | **Clase**                      | **Estereotipo** | **Responsabilidad**                                                                                                                                  |
 |--------------------------------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CasoDeUso                      | abstract        | Método plantilla ejecutar(): abre la transacción, llama a validar() y aplicar(), publica los eventos y deja el envío push para después de confirmar. |
+| ~~CasoDeUso~~                  | retirado        | Reemplazado por funciones de servicio (ADR-19): cada una abre la transacción, aplica la regla y publica el evento.                                  |
 | PublicadorEventos              | —               | Entrega cada EventoDominio a los suscriptores registrados para su tipo.                                                                              |
 | Suscriptor                     | interface       | Contrato manejar(evento) de la auditoría y las notificaciones.                                                                                       |
 | EventoDominio                  | dataclass       | Tipo de evento, entidad, identificador, código, usuario, fecha y valores anterior y nuevo.                                                           |

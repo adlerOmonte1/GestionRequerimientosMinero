@@ -19,28 +19,29 @@ Fuentes: D05 §4 a §10 (`docs/expediente/D05-mockups-evaluacion-heuristica.md`)
 
 ## 2. Variables de diseño
 
-Valores del D05 §6 **con las correcciones de accesibilidad del D05 §10** ya aplicadas. Se declaran una vez como variables CSS en `src/styles/_variables.scss` (propuesta) y el tema de Material las usa.
+El sistema visual es el del frontend de la tesis LogisticaMinera (ADR-21), en `src/styles/`: colores, fuentes alojadas (Barlow y Material Icons en `src/assets/fuentes/`), escala de letra, espacios, radios, sombras, puntos de corte y piezas comunes (`componentes/`). Su paleta sale del mismo prototipo que el D05 §6. Ningún componente escribe un color, una letra o un radio a mano: usa la variable.
 
-| Variable (propuesta) | Valor | Uso | Fuente |
+| Variable | Valor | Uso | Fuente |
 |---|---|---|---|
-| `--fondo` | `#F2F1EE` | Fondo de página | D05 §6 |
-| `--superficie` | `#FFFFFF` | Tarjetas | D05 §6 |
-| `--texto-1` | `#1C1A17` | Títulos y cuerpo | D05 §6 |
-| `--texto-2` | `#5E5A53` | Apoyo | D05 §6 |
-| `--texto-3` | `#6B665E` | Textos tenues (antes `#8B867D`, sin contraste) | D05 §10 prioridad 1, H01 |
-| `--acento` / `--acento-hover` | `#E4A844` / `#D39731` | Botón primario con texto oscuro, botón central | D05 §6 |
-| `--enlace` | `#8A5A12` | Enlaces, pestaña activa y foco | D05 §6, §10 prioridad 3 |
-| `--borde-tarjeta` | `#E1DDD4` | Tarjetas | D05 §6 |
-| `--borde-campo` | `#8F887C` | Campos (antes `#CFC9BE`, sin contraste) | D05 §10 prioridad 1, H02 |
-| `--estado-verde` | `#276A2B` | Estados conformes | D05 §10 prioridad 1, H06 |
-| `--estado-naranja` | `#8A4F00` | Estados de espera | D05 §10 prioridad 1, H06 |
-| `--estado-rojo` | `#B3261E` | Rechazos, faltantes | D05 §6 |
-| `--estado-azul` | `#1F5FA8` | En curso | D05 §6 |
-| `--estado-cafe` | `#7A4F24` | Mantenimiento | D05 §6 |
-| `--estado-gris` | `#5E5A53` | Anulado, cerrado | D05 §6 |
-| Tipografía | 15 px en campos, 13 y 12 px de apoyo, 26 px en títulos; mínimo 12 px en la barra inferior y 13 px en apoyos de móvil | Jerarquía | D05 §6, §10 prioridad 5 |
+| `--bg` | `#F2F1EE` | Fondo de página | D05 §6 |
+| `--surface` | `#FFFFFF` | Tarjetas, tablas, diálogos | D05 §6 |
+| `--label` | `#1C1A17` | Títulos y cuerpo | D05 §6 |
+| `--label-2` | `#5E5A53` | Apoyo | D05 §6 |
+| `--label-3` | `#6B665E` | Textos tenues (la tesis usa `#8B867D`, sin contraste) | D05 §10 prioridad 1, H01 |
+| `--gold` / `--gold-h` | `#E4A844` / `#D39731` | Botón primario con texto oscuro, botón central | D05 §6 |
+| `--link` | `#8A5A12` | Enlaces, pestaña activa y foco | D05 §6, §10 prioridad 3 |
+| `--border` | `#E1DDD4` | Tarjetas | D05 §6 |
+| `--stroke` | `#8F887C` | Campos (la tesis usa `#CFC9BE`, sin contraste) | D05 §10 prioridad 1, H02 |
+| `--green` | `#276A2B` | Estados conformes | D05 §10 prioridad 1, H06 |
+| `--orange` | `#8A4F00` | Estados de espera | D05 §10 prioridad 1, H06 |
+| `--red` | `#B3261E` | Rechazos, faltantes | D05 §6 |
+| `--blue` | `#1F5FA8` | En curso | D05 §6 |
+| `--purple` | `#7A4F24` | Mantenimiento | D05 §6 |
+| `--gray` | `#5E5A53` | Anulado, cerrado | D05 §6 |
+| `--sidebar` | `#1C1A17` | Menú lateral y cabecera del teléfono | Tesis, D05 §5.1 |
+| Tipografía | `--letra-…` de `_tipografia.scss` (Barlow; cifras en Barlow Semi Condensed) | Jerarquía | D05 §6, §10 prioridad 5 |
 
-La asignación de cada estado del D03 §8 a un color es **propuesta**: se fija en el componente `app-etiqueta-estado` y se documenta aquí al programarlo.
+La asignación de cada estado del D03 §8 a un tono de `app-insignia-estado` (`exito`, `aviso`, `error`, `informativo`, `neutro`) se documenta aquí al programar cada módulo.
 
 ## 3. Tamaños y accesibilidad
 
@@ -59,7 +60,9 @@ La asignación de cada estado del D03 §8 a un color es **propuesta**: se fija e
 
 ## 4. Navegación por perfil (armazón)
 
-Componente `app-armazon` (propuesta) en `core/layout/`: menú lateral en escritorio y barra inferior de 5 pestañas en el teléfono, según el D05 §5.1.
+Componente `app-armazon` en `core/layout/armazon/`, como el de la tesis (ADR-21): menú lateral en escritorio (riel de íconos hasta 1100 px) y, en el teléfono, botón de menú y barra inferior, según el D05 §5.1. El menú de cada perfil sale de la matriz de permisos (`core/autorizacion/permisos.ts`): cada entrada de `core/layout/navegacion.ts` lleva el permiso que la habilita.
+
+Diferencias con el D05 que trae el armazón de la tesis: los títulos de sección son fijos para todos los perfiles (**Operación**, **Gestión** y **Ayuda**); la barra inferior no tiene «Más», porque el menú completo se abre con el botón de la cabecera; y el Administrador también tiene barra inferior en el teléfono (Inicio y Pedidos). Las pantallas de módulos que aún no se construyen abren «Esta pantalla se construye en el módulo N» (`core/layout/rutas-pendientes.ts`).
 
 | Perfil | Menú lateral | Barra inferior |
 |---|---|---|
@@ -69,32 +72,40 @@ Componente `app-armazon` (propuesta) en `core/layout/`: menú lateral en escrito
 
 Reglas: insignia en «Más» cuando tiene avisos (D05 §10 prioridad 7); búsqueda global con «Ctrl K», no «⌘K» (H07); franja visible de «Sin conexión» (D05 §8.6); sin usuarios de demostración ni «Restablecer datos» (H08).
 
-## 5. Componentes compartidos (propuesta)
+## 5. Componentes compartidos
 
-En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin servicios de datos). Se crean cuando la primera pantalla los necesita, no antes.
+En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin servicios de datos), copiados del frontend de la tesis (ADR-21).
 
-| Componente | Base de Material | Entradas → salidas | Pantallas | Fuente |
-|---|---|---|---|---|
-| `app-etiqueta-estado` | — (span con tinte) | `estado` | Todas las listas y detalles | D05 §6, §8.6; D03 §8 |
-| `app-tabla-paginada` | `mat-table`, `mat-paginator`, `mat-sort` | `columnas`, `datos`, `total` → `pagina` | W07, W11–W13, W15, W21, W22, W26, W28 | D06 §7.4 |
-| `app-barra-filtros` | `mat-form-field`, `mat-select`, `mat-datepicker` | `filtros` → `cambio` | W07, W15, W22, W26, W27, W28 | CU-09.3 |
-| `app-estado-vacio` | — | `mensaje`, `accion` | Todas las listas | D05 §8.6 |
-| `app-franja-conexion` | — | `enLinea` | Todas | D05 §8.6, ADR-05 |
-| `app-dialogo-motivo` | `MatDialog` | `titulo`, `opciones` → `motivo` | Anular ítem, pedido o despacho; no enviar; postergar | D05 §8.6 (motivo obligatorio, sin confirmaciones genéricas) |
-| `app-selector-responsables` | `mat-autocomplete`, `mat-chip-grid` | `usuarios` → `seleccion` | W10, W12, W24 | CU-04.2 |
-| `app-campo-foto` | `input type=file` | → `archivo` comprimido a 1 MB | W05, W20, W23, W33 | ADR-16, RNF05 |
-| `app-linea-tiempo` | `mat-list` | `eventos` | W08, W09, W18, W24 | CU-09.2 |
-| `app-resumen-items` | — | `items` | W07, W08, W09 | CU-04.8 CA8.1 |
-| `app-campo-sugerencias` | `mat-autocomplete` | `texto` → `seleccion` | W05, W14, W33 | CU-02.2 |
-| Pipe `fechaLima` | — | `fecha` → `dd/mm/aaaa hh:mm` | Todas | CG7 |
+| Pieza | Qué hace | Pantallas | Fuente |
+|---|---|---|---|
+| `app-aviso-error` | Mensaje literal de un rechazo del servidor sobre un formulario o una lista | Todas | D08 §3.3 |
+| `app-marco-listado` | Filtros (`[filtros]`), error, progreso, estado vacío, tabla y paginador de 20 | Todas las listas | D06 §7.4 |
+| `app-barra-filtros` | Barra de filtros única, con «Limpiar filtros» y cuántos hay activos | W07, W15, W22, W26, W27, W28 | CU-09.3 |
+| `app-control-segmentado` | Opciones excluyentes en una pieza (filtro de estado) | W07, W11, W15 | D05 §6 |
+| `app-selector-periodo` | Mes y año con flechas | W27 | CU-10.1 |
+| `app-insignia-estado` | Estado con ícono y texto, nunca solo color | Todas las listas y detalles | D05 §10 prioridad 7, D03 §8 |
+| `app-acciones-registro` | Menú de una fila: editar, desactivar o activar y acciones propias. Nunca eliminar | W29, W30, W21 | RN19 |
+| `app-encabezado-pagina` | Título, subtítulo, enlace para volver y acciones de la pantalla | Todas | D05 §6 |
+| `app-pestanas-ruta` | Pestañas que son rutas hijas | W09, W24 | D05 §6 |
+| `app-estado-vacio` | Lista sin resultados, con su mensaje | Todas las listas | D05 §8.6 |
+| `app-dialogo-confirmacion` | Confirmación que dice la consecuencia | Desactivar, activar, restablecer | D05 §8.6 |
+| `app-visor-imagen` | Foto con ampliación | W08, W18, W20, W24 | ADR-16 |
+| `DialogoEnvioBase` | Diálogo que envía un formulario; la página decide qué se guarda | W29, W30 | — |
+| `EnvioFormulario`, `crearListadoPaginado`, `crearPedidoAlServidor` | Las tres formas de enviar y traer datos | Todas | skill `codigo-legible` |
+| Pipes `fechaLima`, `etiquetaRol`, `errorCampo` | Fecha en hora de Lima, perfil y error de un campo | Todas | CG7 |
+| `reducirImagen` (`shared/utils/`) | Foto comprimida antes de enviarla | W05, W20, W23, W33 | ADR-16, RNF05 |
+
+Las pantallas no tienen estilos propios (ADR-21): además de estos componentes, usan las piezas de `src/styles/componentes/` (tarjeta con cabecera, índice lateral, lista de valores, alta en línea, banda, formulario). Catálogo con ejemplos: `skills/codigo-legible/references/sistema-visual.md`.
+
+Quedan para su módulo: la línea de tiempo y los cambios de un evento (módulo 3, cuando exista la API de auditoría), el diálogo de motivo, el selector de responsables, el campo de sugerencias y el resumen de ítems (módulos 4 y 5).
 
 ## 6. Pantallas y sus componentes de página (propuesta)
 
-Una página por pantalla en `features/<feature>/pages/`, salvo los modales, que viven en `features/<feature>/ui/` y se abren con `MatDialog`. Rutas y perfiles: `docs/trazabilidad/pantallas.md`.
+Una página por pantalla en `features/<feature>/pages/` (clase `…Page`), salvo los modales, que viven en `features/<feature>/ui/` y se abren con `DialogosService`. Los nombres de página de las filas sin construir son propuesta. Rutas y perfiles: `docs/trazabilidad/pantallas.md`.
 
 | Pantalla | Feature | Componente de página | Compartidos que usa |
 |---|---|---|---|
-| W01 Inicio de sesión | core/auth | `InicioSesionComponent` | — |
+| W01 Inicio de sesión | auth | `LoginPage` | aviso-error |
 | W02 / W32 Inicio · Unidad minera | pedidos | `InicioMinaComponent` (adaptable ≤760 px) | etiqueta-estado, resumen-items |
 | W03 Inicio · Oficina | atencion | `InicioOficinaComponent` | etiqueta-estado |
 | W04 Inicio · Administrador | reportes-bandeja | `InicioAdministradorComponent` | — |
@@ -114,7 +125,7 @@ Una página por pantalla en `features/<feature>/pages/`, salvo los modales, que 
 | W18 Despacho en tránsito | despachos | `DetalleDespachoComponent` | linea-tiempo, dialogo-motivo |
 | W19 Recepción | despachos | `RecepcionComponent` | etiqueta-estado |
 | W20 Confirmar la recepción | despachos | `DialogoRecepcionComponent` | campo-foto |
-| W21 Vehículos | despachos | `VehiculosComponent` | tabla-paginada |
+| W21 Vehículos | despachos (módulo 8; usa la API del módulo 2) | `VehiculosPage` | marco-listado, insignia-estado |
 | W22 Mantenimiento | mantenimiento | `ListaOrdenesComponent` | tabla-paginada, barra-filtros |
 | W23 Reportar falla | mantenimiento | `ReportarFallaComponent` | campo-foto |
 | W24 Orden de mantenimiento | mantenimiento | `DetalleOrdenComponent` | linea-tiempo, selector-responsables |
@@ -122,9 +133,9 @@ Una página por pantalla en `features/<feature>/pages/`, salvo los modales, que 
 | W26 Búsqueda | reportes-bandeja | `BusquedaComponent` | tabla-paginada, barra-filtros |
 | W27 Reportes e indicadores | reportes-bandeja | `ReportesComponent` | barra-filtros |
 | W28 Auditoría | reportes-bandeja | `AuditoriaComponent` | tabla-paginada, barra-filtros |
-| W29 Usuarios | catalogos-usuarios | `UsuariosComponent` | tabla-paginada |
-| W30 Catálogos | catalogos-usuarios | `CatalogosComponent` | tabla-paginada |
-| W31 Parámetros | catalogos-usuarios | `ParametrosComponent` | — |
+| W29 Usuarios | auth | `UsuariosPage`, `TablaUsuariosComponent`, `DialogoUsuarioComponent`, `DialogoClaveTemporalComponent` | marco-listado, insignia-estado, acciones-registro, encabezado-pagina |
+| W30 Catálogos | catalogos | `CatalogosPage` (`/catalogos/:catalogo`), `IndiceCatalogosComponent`, `AltaValorComponent`, `ListaValoresComponent`, `DialogoValorComponent` | encabezado-pagina, insignia-estado, aviso-error, estado-vacio; piezas `.indice`, `.lista-valores`, `.alta-en-linea` |
+| W31 Parámetros | catalogos | `ParametrosPage`, `FormularioPlazosComponent` | encabezado-pagina, aviso-error; piezas `.tarjeta--con-cabecera`, `.banda--neutro` |
 
 ## 7. Cómo se mantiene este documento
 

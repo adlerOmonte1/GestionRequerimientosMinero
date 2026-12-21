@@ -1,6 +1,6 @@
 ## Módulo
 
-- Módulo: N · `carpeta` (parte B, parte F o ambas)
+- Módulo: N · `carpeta` (parte B · backend, o parte F · frontend)
 - Historias: HU__
 - Casos de uso: CU-__.__ …
 - Criterios cubiertos: CA__._ …

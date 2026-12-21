@@ -33,15 +33,15 @@ Que el sistema permita **exactamente** las transiciones del D03 §8, ni una más
 
 | Pieza | Tipo | App · capa | Fuente |
 |---|---|---|---|
-| `MaquinaEstadoItem` | Máquina | `atencion/domain/` | D03 §8.1, figura 14 |
-| Estado del pedido | **Calculado**, no máquina: `CalculadoraEstadoPedido` | `atencion/domain/` | D03 §8.3, figura 15, RN02 |
-| `MaquinaEstadoOrden` | Máquina | `mantenimiento/domain/` | D03 §8.2, figura 16 |
-| `MaquinaEstadoDespacho` | Máquina | `despachos/domain/` | D03 §8.4, figura 17 |
+| `MaquinaEstadoItem` | Máquina | `atencion/reglas/` | D03 §8.1, figura 14 |
+| Estado del pedido | **Calculado**, no máquina: `CalculadoraEstadoPedido` | `atencion/reglas/` | D03 §8.3, figura 15, RN02 |
+| `MaquinaEstadoOrden` | Máquina | `mantenimiento/reglas/` | D03 §8.2, figura 16 |
+| `MaquinaEstadoDespacho` | Máquina | `despachos/reglas/` | D03 §8.4, figura 17 |
 
 ## Procedimiento
 
 1. Abre la sección de la entidad en `docs/diagramas/estados.md` y su tabla en el D03 §8.
-2. Crea la subclase de `core.estados.MaquinaEstados` y escribe **una fila por transición**: estado origen, evento, estado destino y perfil que la realiza.
+2. Crea la subclase de `common.estados.MaquinaEstados` (se crea con el primer módulo que la necesite) y escribe **una fila por transición**: estado origen, evento, estado destino y perfil que la realiza.
 
    ```python
    class MaquinaEstadoDespacho(MaquinaEstados):

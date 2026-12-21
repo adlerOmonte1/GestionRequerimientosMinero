@@ -71,7 +71,7 @@ Después, a mano y solo lo documentado (`estructura-monorepo.md`):
 2. Base: `search_path=pedidos,public`, usuario `pedidos_app`; las migraciones con `pedidos_propietario` (`entorno-desarrollo.md`).
 3. `TIME_ZONE = "America/Lima"` y `USE_TZ = True` (CG7, D06 §7.4); idioma español para los mensajes (propuesta de esta base: `LANGUAGE_CODE = "es-pe"`).
 4. DRF: paginación de 20, `ManejadorErrores` como manejador de excepciones, sesión + CSRF (ADR-09).
-5. `core/` con las clases base del D08 §5.1 (en la tesis eran `common/` y `utils/`; equivalencias en la guía, §3). Las apps se crean una por una con la skill `crear-app-django` cuando su sprint las necesite, no todas de golpe.
+5. `common/` con los módulos planos transversales (igual que `common/` de la tesis; equivalencias en la guía, §3, y ADR-19). Las apps se crean una por una con la skill `crear-app-django` cuando su sprint las necesite, no todas de golpe.
 6. Dependencias fijadas en un archivo de requisitos con versiones exactas.
 
 ### 2. Frontend, generado por Angular CLI
@@ -137,4 +137,4 @@ Actualiza «Levantar el entorno» del `README.md` raíz con los comandos exactos
 
 - Siguiente: `modelos-desde-er` (HT02), `crear-app-django`.
 - Para registrar un cambio de versión: `actualizar-docs`.
-- Para el issue y la rama `ht01-entorno`: `flujo-git-y-sprints`.
+- Para el issue y la rama de la HT01: `flujo-git-y-sprints` (nombres en `docs/arquitectura/estructura/convenciones.md`).

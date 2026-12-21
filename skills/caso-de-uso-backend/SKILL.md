@@ -1,6 +1,6 @@
 ---
 name: caso-de-uso-backend
-description: Implementa un caso de uso del backend como servicio que hereda de CasoDeUso (Template Method del D08): validar, aplicar con repositorio, bloqueo y versión, máquina de estados, eventos de auditoría y bandeja en la misma transacción y Web Push con transaction.on_commit, siguiendo paso a paso su diagrama de secuencia y cubriendo cada criterio de aceptación. Úsala cuando el usuario diga «implementa el CU…», «programa el servicio de…», «la lógica de negocio de…», «RegistrarPedido», «DecidirAtencionItem» o cualquier operación que cree, modifique, cambie de estado o anule datos.
+description: Implementa un caso de uso del backend como una función de un servicio por tema (ADR-19): validar, aplicar con repositorio, bloqueo y versión, máquina de estados, eventos de auditoría y bandeja en la misma transacción y Web Push con transaction.on_commit, siguiendo paso a paso su diagrama de secuencia y cubriendo cada criterio de aceptación. Úsala cuando el usuario diga «implementa el CU…», «programa el servicio de…», «la lógica de negocio de…», «RegistrarPedido», «DecidirAtencionItem» o cualquier operación que cree, modifique, cambie de estado o anule datos.
 ---
 
 # Caso de uso del backend
@@ -27,53 +27,69 @@ Que cada operación del sistema haga lo mismo que dice su diagrama de secuencia,
 |---|---|
 | Criterios | `docs/modulos/Mxx-*/casos-de-uso/CU-xx.y-*.md` |
 | Pasos y ramas | `docs/modulos/Mxx-*/diagramas/secuencia/CU-xx.y-*.md` |
-| Plantilla, capas, errores, transacción | `docs/arquitectura/diseno/diseno-detallado.md` (D08 §3.1 a §3.4, §5.1) |
+| Capas, errores, transacción | `docs/arquitectura/diseno/diseno-detallado.md` (D08 §3.1 a §3.4) y `docs/arquitectura/adr/ADR-19-*.md` |
 | Estrategias de decisión (HU04) | `docs/arquitectura/diseno/diseno-detallado.md` §5.2 |
 | Reglas de negocio | `docs/arquitectura/calidad/reglas-negocio.md` |
 | Clases sugeridas por historia | `docs/trazabilidad/diseno-por-historia.md` |
 | Códigos PED/DES/MAN | `siguiente_correlativo` (D07 §7.5, RN18) |
 
-## La plantilla (D08 §3.2, §3.4, §5.1)
+## La forma: una función por caso de uso, un archivo por tema (ADR-19)
 
-`CasoDeUso.ejecutar()` abre `transaction.atomic()` y llama, en orden:
+`apps/<app>/services/` tiene **pocos archivos, uno por tema** (cuentas: `autenticacion.py` y `usuarios.py`). Cada caso de uso es una **función** de ese archivo. Sin clase base, sin dataclasses de entrada y salida, sin métodos de una línea.
 
-| Método | Hace | Falla con |
+Cada función hace lo mismo, en este orden:
+
+| Paso | Hace | Falla con |
 |---|---|---|
-| `validar()` | Datos obligatorios y reglas del D03 que no dependen del estado guardado | `ValidacionNegocio` 400, `SinPermiso` 403 |
-| `aplicar()` | Obtiene la entidad con el repositorio (bloqueo + `version`), pide la transición a la máquina, guarda, recalcula el pedido si aplica | `ConflictoVersion` 409, `TransicionNoPermitida` 409 |
-| `eventos()` | Devuelve los `EventoDominio`; los suscriptores escriben auditoría y bandeja **dentro** de la transacción | — |
-| `despues_de_confirmar()` | Web Push con `transaction.on_commit()` | Nunca revierte la operación |
+| 1. Validar | Datos obligatorios y reglas del D03 que no dependen del estado guardado, **antes** de abrir la transacción | `ValidacionNegocio` 400, `SinPermiso` 403 |
+| 2. `with transaction.atomic()` | Abre la transacción | — |
+| 3. Leer y bloquear | `Repositorio.bloquear(id)` (`select_for_update`) y, si hay `version`, compararla | `ConflictoVersion` 409, `DoesNotExist` 404 |
+| 4. Aplicar | Reglas de `reglas/`, transición de la máquina, guardar con el repositorio | `TransicionNoPermitida` 409, `ValidacionNegocio` |
+| 5. Publicar | `publicador.publicar(EventoDominio(...))` **dentro** de la transacción: los suscriptores escriben auditoría y bandeja | — |
+| 6. Push | `transaction.on_commit(...)` para el Web Push, después de confirmar | Nunca revierte |
 
 ```python
-class AnularDespacho(CasoDeUso):
+def anular_despacho(
+    codigo: str,
+    motivo: str,
+    version: int,
+    autor: Usuario,
+    *,
+    ip: str | None = None,
+    publicador: PublicadorEventos = publicador_global,
+) -> Despacho:
     """HU05 · CU-05.5 · RF54 · RN19, RN22
     Secuencia: docs/modulos/M04-despacho-traslado/diagramas/secuencia/CU-05.5-anular-un-despacho.md
     """
+    if not motivo:
+        raise ValidacionNegocio(MENSAJE_FALTA_MOTIVO, campo="motivo")
 
-    def validar(self):
-        if not self.datos.motivo:
-            raise ValidacionNegocio("Indique el motivo de la anulación.")
-
-    def aplicar(self):
-        despacho = self.repos.despachos.bloquear(self.codigo, self.datos.version)  # 409 si la versión cambió
+    with transaction.atomic():
+        despacho = DespachoRepositorio.bloquear(codigo, version)  # 409 si la versión cambió
         if despacho.tiene_recepciones():
-            raise TransicionNoPermitida("El despacho ya tiene recepciones.")        # CA5.2
+            raise TransicionNoPermitida(MENSAJE_CON_RECEPCIONES)  # CA5.2
         despacho.estado = MaquinaEstadoDespacho().siguiente(despacho.estado, "anular")
-        # … ítems a EN_ALMACEN, equipos al estado previo, recalcular pedidos (CA5.1, CA5.4)
-
-    def eventos(self):
-        return [EventoDominio("DespachoAnulado", ...)]
+        DespachoRepositorio.guardar(despacho)
+        publicador.publicar(EventoDominio("DespachoAnulado", ...))
+    return despacho
 ```
 
-El ejemplo muestra la forma; las firmas exactas de `core` se fijan al programarlo en la HT01 y se documentan.
+Reglas de escritura:
+
+- **Los mensajes del caso de uso son constantes al inicio del archivo**, con el texto exacto del criterio; las pruebas los comparan tal cual.
+- **Las dependencias que una prueba necesita cambiar** (`publicador`, `reloj`) son parámetros con valor por defecto (`publicador_global`, `hora_lima`).
+- **Un error por situación**: se lanza la excepción de `common/excepciones.py` que corresponde, nunca una de `rest_framework`.
+- **Si el rechazo debe conservar lo que se escribió** (el intento fallido de ingreso, CA1.3), el error se lanza **después** del `with transaction.atomic()`.
+- **Una función larga es válida** cuando es un proceso lineal que se lee mejor de corrido (el inicio de sesión, `services/autenticacion.py`): se numeran los pasos con comentarios. Si la función hace dos cosas distintas, se separa en dos.
+- Lo que no necesita la base va a `reglas/` como función pura; las funciones privadas de apoyo van al final del archivo con `_`.
 
 ## Procedimiento
 
 1. Abre la ficha de contexto y el diagrama de secuencia. **Cada `alt` es una rama del código y cada CA citado una prueba.**
 2. Confirma que las pruebas del caso de uso existen y fallan (`pruebas-desde-criterios`).
-3. Crea la clase en `apps/<app>/services/` con el nombre del D08 si existe (`RegistrarPedido`, `DecidirAtencionItem`…). Si el D08 no lo nombra, usa verbo + objeto en español y anótalo en la ficha.
+3. Agrega la función al servicio de su tema en `apps/<app>/services/` (o crea el archivo del tema si es el primero). Nombre: verbo + objeto en español (`registrar_pedido`, `anular_despacho`), traducción del nombre del D08 si existe.
 4. Docstring con historia, CU, RF, reglas y ruta del diagrama de secuencia.
-5. Implementa `validar()`, `aplicar()`, `eventos()` y, si notifica, `despues_de_confirmar()`, en el orden de la secuencia.
+5. Escribe los pasos de la tabla de arriba en el orden de la secuencia.
 6. Repositorio: las consultas viven en `repositories/`; el servicio no arma querysets.
 7. Si genera un código PED, DES o MAN, pídelo a `GeneradorCodigo` **dentro** de la transacción.
 8. Si cambia un ítem, recalcula el pedido con `CalculadoraEstadoPedido` en la misma transacción (CU-04.8 CA8.2).
@@ -92,7 +108,7 @@ El ejemplo muestra la forma; las firmas exactas de `core` se fijan al programarl
 
 - [ ] Una rama por cada `alt` del diagrama de secuencia.
 - [ ] Cada CA del caso de uso con su prueba en verde.
-- [ ] Transacción, versión, máquina de estados, eventos y push en el orden de la plantilla.
+- [ ] Transacción, versión, máquina de estados, eventos y push en el orden de la tabla.
 - [ ] CG1 a CG6 cumplidos.
 - [ ] Docstring con la trazabilidad.
 

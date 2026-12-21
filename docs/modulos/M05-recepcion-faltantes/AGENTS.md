@@ -17,7 +17,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Dónde va el código
 
-- Backend: `backend/apps/despachos/`. Puede importar de: despachos → core, atencion, mantenimiento (D08 §4.1).
+- Backend: `backend/apps/despachos/`. Puede importar de: despachos → common, atencion, mantenimiento (D08 §4.1).
 - Frontend: Despachos (ruta /recepcion).
 
 ## Reglas del módulo

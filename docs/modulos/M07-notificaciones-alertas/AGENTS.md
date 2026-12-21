@@ -17,7 +17,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Dónde va el código
 
-- Backend: `backend/apps/notificaciones/`. Puede importar de: notificaciones → solo core (se suscribe a eventos) (D08 §4.1).
+- Backend: `backend/apps/notificaciones/`. Puede importar de: notificaciones → solo common (se suscribe a eventos) (D08 §4.1).
 - Frontend: Reportes y bandeja (ruta /notificaciones).
 
 ## Reglas del módulo
