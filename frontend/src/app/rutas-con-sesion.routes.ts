@@ -38,6 +38,18 @@ export const RUTAS_CON_SESION: Routes = [
             loadChildren: () => import('./features/auth/auth.routes').then((modulo) => modulo.USUARIOS_ROUTES),
           },
           {
+            path: 'catalogos',
+            canActivate: [permisoGuard('GESTIONAR_CATALOGOS')],
+            loadChildren: () =>
+              import('./features/catalogos/catalogos.routes').then((modulo) => modulo.CATALOGOS_ROUTES),
+          },
+          {
+            path: 'parametros',
+            canActivate: [permisoGuard('CONFIGURAR_PARAMETROS')],
+            loadChildren: () =>
+              import('./features/catalogos/catalogos.routes').then((modulo) => modulo.PARAMETROS_ROUTES),
+          },
+          {
             path: 'acceso-denegado',
             title: 'Sin acceso',
             loadComponent: () =>

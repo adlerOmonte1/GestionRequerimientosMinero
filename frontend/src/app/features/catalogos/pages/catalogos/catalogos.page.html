@@ -1,0 +1,43 @@
+<app-encabezado-pagina
+  titulo="Catálogos"
+  subtitulo="Listas que alimentan los formularios. Un valor inactivo deja de ofrecerse pero se conserva en los registros antiguos."
+/>
+
+<div class="indice-y-contenido">
+  <app-indice-catalogos [catalogos]="catalogos" />
+
+  <section class="tarjeta tarjeta--con-cabecera" [attr.aria-busy]="listado.cargando()">
+    <header class="tarjeta__cabecera">
+      <h2 class="tarjeta__titulo">{{ definicion().titulo }}</h2>
+    </header>
+
+    <div class="tarjeta__cuerpo">
+      <app-alta-valor
+        [definicion]="definicion()"
+        [guardar]="agregarAlCatalogo"
+        (agregado)="mostrarValorAgregado($event)"
+      />
+
+      <app-aviso-error [error]="listado.error()" />
+      @if (listado.cargando()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+
+      @if (listado.vacio()) {
+        <app-estado-vacio icono="list" mensaje="Este catálogo todavía no tiene valores" />
+      } @else {
+        <app-lista-valores [valores]="listado.filas()" (editar)="editar($event)" />
+      }
+
+      @if (hayVariasPaginas()) {
+        <mat-paginator
+          [length]="listado.total()"
+          [pageSize]="tamanoPagina"
+          [pageIndex]="indiceDePagina()"
+          [hidePageSize]="true"
+          (page)="cambiarPagina($event)"
+        />
+      }
+    </div>
+  </section>
+</div>
