@@ -47,7 +47,7 @@ grep -rn "America/Lima\|Intl.DateTimeFormat\|=== 1 ?" frontend/src/app --include
 |---|---|---|
 | Es universal (hora, plurales, formatos, códigos) | `common/reloj.py`, `common/correlativo.py`… | `shared/utils/`, `shared/pipes/` |
 | La usan dos o más apps o features | `common/` | `shared/` |
-| Es regla de un solo módulo | `apps/<app>/reglas/` | `features/<feature>/reglas/` |
+| Es regla de un solo módulo | `apps/<app>/services/validadores.py` (ADR-20) | `features/<feature>/reglas/` |
 | Solo tiene sentido en un archivo | Arriba del archivo, con comentario | Arriba del archivo, con comentario |
 
 Cuando una fórmula que vivía en un lugar hace falta en un segundo, **se mueve a `common/` o `shared/` en ese mismo cambio**, con su prueba. Copiarla es lo que se quiere evitar.

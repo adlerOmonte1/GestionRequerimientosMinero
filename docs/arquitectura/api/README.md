@@ -32,7 +32,7 @@
 | `POST /suscripciones-push/` | Registrar la suscripción del navegador | Todos | RF41 | M07 |
 | `GET /sesion/csrf/ · POST /sesion/iniciar/ · POST /sesion/cerrar/ · GET /sesion/actual/ · POST /sesion/cambiar-clave/` | Sesión, usuario actual y cambio de la clave temporal | Todos | RF01, RF02, RF04 | M01 |
 | `GET, POST y PATCH /usuarios/ · POST /usuarios/{id}/desactivar/ · POST /usuarios/{id}/activar/ · POST /usuarios/{id}/restablecer-clave/` | Administración de usuarios | Administrador | RF03, RF04 | M01 |
-| `GET y POST /catalogos/{catalogo}/ · PATCH /catalogos/{catalogo}/{id}/ · POST /catalogos/{catalogo}/{id}/desactivar/ · POST /catalogos/{catalogo}/{id}/activar/` | Catálogos base: `unidades-medida`, `categorias-item`, `items`, `motivos-no-envio`, `frentes-area`, `tipos-equipo`, `tipos-vehiculo`, `talleres` | Todos leen; Administrador escribe | RF48, RF49 | M01 |
+| `GET y POST /catalogos/{catalogo}/ · PATCH /catalogos/{catalogo}/{id}/ · POST /catalogos/{catalogo}/{id}/desactivar/ · POST /catalogos/{catalogo}/{id}/activar/` | Catálogos base: `unidades-medida`, `categorias-item`, `items`, `motivos-no-envio`, `frentes-area`, `tipos-equipo`, `tipos-vehiculo`, `talleres` | Todos leen; Administrador escribe (los talleres también los agrega la Oficina, CU-07.5 CA5.1). Lista los vigentes; `?incluir_inactivos=true` muestra también los desactivados y `?buscar=` busca sin mayúsculas ni tildes | RF48, RF49 | M01 |
 | `GET /catalogos/parametros/ · PATCH /catalogos/parametros/{clave}/` | Parámetros de operación | Administrador | RF50 | M01 |
 | `GET /pedidos/bandeja/` | Bandeja de pendientes de la oficina | Oficina | RF14 | M03 |
 | `GET /items/?estado=NO_ENVIADO` | Bandeja de no enviados (filtro del listado de ítems) | Oficina | RF20 | M03 |

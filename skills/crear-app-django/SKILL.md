@@ -64,25 +64,24 @@ El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La pru
    ```text
    apps/pedidos/
    ├── migrations/
-   ├── models/            __init__.py exporta los modelos; un archivo por agregado
-   ├── repositories/      clases de métodos estáticos; el que modifica una fila la lee con bloquear(id)
-   ├── reglas/            reglas puras, máquinas de estado y estrategias (sin HTTP ni ORM)
-   ├── services/          casos de uso: funciones, un archivo por tema (2 o 3 en total, ADR-19)
-   ├── serializers/       solo formato
-   ├── views/             ViewSets de DRF, sin reglas de negocio
+   ├── models/            __init__.py exporta los modelos; un archivo por tabla, con verbose_name
+   ├── repositories/      solo lectura: vigentes(), todos(), existe_…() (ADR-20)
+   ├── services/          casos de uso: funciones por tema; validadores.py y _eventos.py (ADR-20)
+   ├── serializers/       XSerializer (salida) y XCreateSerializer / XUpdateSerializer (entrada)
+   ├── views/             vistas genéricas o ViewSets de DRF, sin reglas de negocio
    ├── management/commands/   solo si la app tiene tareas de cron
    ├── tests/
    ├── __init__.py  apps.py  filters.py  permissions.py  urls.py
    ```
 
-   `reglas/` es la capa de dominio del D08 §3.1 (antes `domain/`, ADR-19).
+   Sin carpeta `reglas/` (ADR-20): las validaciones van en `services/validadores.py`; las máquinas de estado de los módulos 5, 7 y 8, en un archivo propio dentro de `services/`. Las pruebas usan `tests/factories.py` (factory-boy).
 4. Registra la app en `INSTALLED_APPS` y sus rutas en el `urls.py` de `config` bajo `/api/v1/`.
 5. Las apps `auditoria` y `notificaciones` registran sus suscriptores en `ready()` (skill `eventos-auditoria-notificaciones`).
 6. Corre `python manage.py check` y las pruebas.
 
 ## Reglas
 
-- Regla de capas: `views → services → reglas / repositories → models`. Cada capa solo llama a la de abajo.
+- Regla de capas: `views → services → repositories → models` (ADR-20). Cada capa solo llama a la de abajo.
 - Una importación entre apps que no está en la tabla es un error de diseño: se corrige el código o se registra un ADR.
 - Nadie importa `auditoria` ni `notificaciones`: se comunican por eventos de `common.eventos`.
 - Sin borrado físico: ni `delete()` en servicios ni `DELETE` en vistas (RN19).

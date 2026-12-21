@@ -99,9 +99,9 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 
 ## Arquitectura en corto
 
-- Monolito modular. Backend en capas: `views → services → reglas / repositories → models`. Los servicios son funciones agrupadas por tema (ADR-19); las `reglas/` son funciones puras. Cada capa llama solo a la de abajo. Las vistas no tienen reglas de negocio ni cambian el campo `estado`.
+- Monolito modular. Backend en capas: `views → services → repositories → models`, al estilo del sistema de la tesis minera (ADR-20). Los servicios son funciones agrupadas por tema que reciben el objeto ya resuelto por la vista; las validaciones de formato van en `services/validadores.py`. Los repositorios solo leen. Cada capa llama solo a la de abajo. Las vistas no tienen reglas de negocio ni cambian el campo `estado`.
 - Apps (ya creadas, vacías): `cuentas`, `catalogos`, `pedidos`, `atencion`, `despachos`, `mantenimiento`, `notificaciones`, `auditoria`, `reportes`, más `common` (lo transversal). Las dependencias entre apps son las del D08 §4.1 y las comprueba `backend/common/tests/test_dependencias_entre_apps.py`.
-- Cada app tiene carpetas por capa: `migrations/ models/ repositories/ reglas/ services/ serializers/ views/ tests/` y `apps.py filters.py permissions.py urls.py README.md`.
+- Cada app tiene carpetas por capa: `migrations/ models/ repositories/ services/ serializers/ views/ tests/` y `apps.py filters.py permissions.py urls.py README.md`. Modelos con `verbose_name` y constantes de opciones; permisos con una clase por operación en `common/permisos.py`; pruebas con factory-boy y los clientes `api` y `api_como`.
 - Frontend: `core/`, `shared/`, `offline/`, `notificaciones-push/` y seis features con `data-access/ pages/ ui/ reglas/`. Un feature no importa de otro; solo `data-access/` habla con la API (lo comprueba ESLint).
 - Patrones (D06 §7.2, D08 §3.2): Observer (eventos → auditoría y notificaciones), State (máquinas de estado), Strategy (7 decisiones de atención), Factory (códigos PED/DES/MAN-AAAA-NNNNN), Repository, Service Layer (servicios como funciones por tema, ADR-19). SOLID en todo.
 - Cada caso de uso corre en `transaction.atomic()`, audita en la misma transacción y envía el push en `transaction.on_commit()`.

@@ -30,4 +30,5 @@ Un archivo por decisión. Para una nueva, copia el formato (Estado, Contexto, De
 | [ADR-16](ADR-16-fotos-comprimidas-en-el-navegador-y-guardadas-en-un-volumen.md) | Fotos comprimidas en el navegador y guardadas en un volumen del servidor | Aceptada |
 | [ADR-17](ADR-17-calidad-y-documentacion-openapi-con-drf-spectacular-y-ci-con.md) | Calidad y documentación: OpenAPI con drf-spectacular y CI con GitHub Actions | Aceptada (17/12/2026) |
 | [ADR-18](ADR-18-usuarios-propios-del-sistema-sin-correo.md) | Usuarios propios del sistema, sin correo | Aceptada (17/12/2026) |
-| [ADR-19](ADR-19-servicios-por-tema-en-funciones-y-carpeta-common.md) | Servicios por tema en funciones, carpeta `reglas/` y carpeta `common/` | Aceptada (19/12/2026) |
+| [ADR-19](ADR-19-servicios-por-tema-en-funciones-y-carpeta-common.md) | Servicios por tema en funciones, carpeta `reglas/` y carpeta `common/` | Aceptada (19/12/2026); ajustada por ADR-20 |
+| [ADR-20](ADR-20-backend-al-estilo-de-la-tesis-minera.md) | Backend al estilo del sistema de la tesis minera | Aceptada (19/12/2026) |

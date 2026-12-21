@@ -112,7 +112,7 @@ monorepo-base/
 │   │   ├── urls.py  wsgi.py  asgi.py
 │   ├── common/               # transversal, módulos planos como en la tesis (ADR-19)
 │   │   ├── excepciones.py  manejador_errores.py  eventos.py  reloj.py
-│   │   ├── red.py  serializadores.py  permisos.py  base_de_datos.py
+│   │   ├── red.py  permisos.py
 │   └── apps/                 # se crean una a una con la skill crear-app-django
 └── frontend/
     ├── proxy.conf.json

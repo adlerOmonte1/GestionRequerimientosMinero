@@ -33,12 +33,14 @@ Que la base que crean las migraciones de Django sea **la misma** que la diseñad
 ## Procedimiento
 
 1. **Lista las tablas de la app** en el grupo correspondiente de `docs/diagramas/entidad-relacion.md`.
-2. **Un archivo por agregado** en `apps/<app>/models/`, exportados en `models/__init__.py`.
+2. **Un archivo por tabla** en `apps/<app>/models/`, exportados en `models/__init__.py`, con el estilo de la tesis minera (ADR-20): todos los campos a la vista, sin clase base abstracta; `verbose_name` en cada campo y en `Meta` (con `verbose_name_plural`); las opciones como constantes de la clase (`PROPIO = "PROPIO"`, `TITULARIDADES = [(PROPIO, "Propio"), …]`). No se copia el comentario del D07 en `db_comment`. Dentro de `Meta` las constantes de la clase no se ven: los `CheckConstraint` llevan los valores como texto.
 3. **Mapea cada columna** del `CREATE TABLE` de `02_tablas.sql`:
 
    | SQL | Django |
    |---|---|
-   | `bigint` PK identidad | `BigAutoField(primary_key=True)` |
+   | `bigint` PK identidad | el `id` automático (`default_auto_field = BigAutoField`) |
+   | `DEFAULT now()` | `db_default=Now()` (`django.db.models.functions.Now`) |
+   | `DEFAULT true/0` | `default=…` y `db_default=…` |
    | `varchar(n)` | `CharField(max_length=n)` |
    | `text` | `TextField` |
    | `numeric(p,s)` | `DecimalField(max_digits=p, decimal_places=s)` |
@@ -49,10 +51,10 @@ Que la base que crean las migraciones de Django sea **la misma** que la diseñad
    | `jsonb` | `JSONField` |
    | `inet` | `GenericIPAddressField` |
    | `NULL` permitido | `null=True` (y `blank=True` solo si el formulario lo admite) |
-   | FK `ON DELETE RESTRICT` | `ForeignKey(..., on_delete=models.PROTECT, db_column="<columna>")` |
+   | FK `ON DELETE RESTRICT` | `ForeignKey(..., on_delete=models.PROTECT, related_name=…, verbose_name=…)`; si el D07 nombra su índice (`ix_…`), `db_index=False` y el índice en `Meta.indexes` |
 
 4. **Nombres exactos:** `Meta.db_table = 'pedidos"."<tabla>'` o, si se usa `search_path`, `db_table = "<tabla>"`; `db_column` cuando el nombre de Django difiera. Elige una forma en la primera app y anótala en `docs/arquitectura/estructura/convenciones.md`.
-5. **Restricciones:** cada `UNIQUE` y `CHECK` del SQL como `UniqueConstraint` y `CheckConstraint` con el mismo nombre (`uq_…`, `ck_…`).
+5. **Restricciones:** cada `UNIQUE` y `CHECK` del SQL como `UniqueConstraint` y `CheckConstraint` con el mismo nombre (`uq_…`, `ck_…`). Los nombres únicos sin mayúsculas ni tildes (`ux_…`) usan `Normalizar("nombre")` de `apps/catalogos/models/normalizar.py`.
 6. **Campo `version`** en `pedido`, `pedido_item`, `despacho` y `orden_mantenimiento` (RN22, ADR-08).
 7. **Usuarios (ADR-18):** `usuario` y `rol` son tablas propias del esquema `pedidos`, en la app `cuentas`. `usuario` es el modelo de usuario de Django (`AUTH_USER_MODEL = "cuentas.Usuario"`, sobre `AbstractBaseUser` y `PermissionsMixin`) con los campos de `02_tablas.sql`. Ningún modelo apunta a tablas de otro sistema ni usa `managed = False`.
 8. **Funciones y disparadores del D07** (`siguiente_correlativo`, `calcular_estado_pedido`, protección de la auditoría): en migraciones `RunSQL` copiadas de `03_funciones_y_disparadores.sql`, sin cambiar su lógica.
@@ -66,7 +68,7 @@ Que la base que crean las migraciones de Django sea **la misma** que la diseñad
     diff /tmp/referencia.sql /tmp/migraciones.sql
     ```
 
-    Toda diferencia se corrige en el modelo o se documenta con `actualizar-docs`.
+    Toda diferencia se corrige en el modelo o se documenta con `actualizar-docs`. Diferencias ya aceptadas (ADR-20): sin comentarios de tabla y columna, `statement_timestamp()` en lugar de `now()`, `chofer.dni` como `varchar(8)` y la forma en que PostgreSQL escribe algunos `CHECK` equivalentes.
 12. **Pruebas:** corre `07_pruebas.sql` (P01–P23) contra la base de las migraciones, y escribe las pruebas de la HT02 (correlativo concurrente, reinicio anual, auditoría protegida).
 
 ## Reglas

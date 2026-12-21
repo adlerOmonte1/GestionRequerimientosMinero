@@ -70,8 +70,8 @@ Que el backend se lea igual en cualquier app, que cada clase tenga un solo motiv
 | Capa | Su única responsabilidad | No hace |
 |---|---|---|
 | `models/` | Mapear la tabla del D07 y sus restricciones | Orquestar, saber de HTTP |
-| `repositories/` | Consultar y bloquear (`select_for_update`, `version`) | Reglas de negocio |
-| `reglas/` | Reglas, estados y estrategias, sin ORM ni HTTP | Guardar |
+| `repositories/` | Consultar (solo lectura: `vigentes()`, `todos()`, `existe_…()`, ADR-20) | Guardar, reglas de negocio |
+| `services/validadores.py` | Formatos y reglas sin estado guardado (placa, DNI, valores) | Guardar |
 | `services/` | Funciones por tema; cada una orquesta un caso de uso en una transacción | Armar querysets, traducir JSON |
 | `serializers/` | Traducir JSON ↔ datos, validar formato | Reglas de negocio |
 | `views/` | Entrada y salida HTTP, permiso | Todo lo demás |
@@ -122,7 +122,7 @@ Toda estrategia, canal o repositorio cumple el contrato completo: mismas excepci
 
 ### I · Segregación de interfaces
 
-- Permisos por acción y por objeto, no un permiso gigante: `PermisoPorPerfil` con los perfiles de cada ruta, más clases como `EsSolicitanteOQuienRegistro` (CU-02.6 CA6.5).
+- Permisos por acción y por objeto, no un permiso gigante: una clase por operación en `common/permisos.py` (`PuedeGestionarCatalogos`, `PuedeRegistrarVehiculos`…, ADR-20), más clases como `EsSolicitanteOQuienRegistro` (CU-02.6 CA6.5).
 - Repositorios con los métodos que su app usa, no un repositorio genérico con cincuenta consultas.
 - Serializers distintos para lectura y escritura cuando exponen campos distintos (por ejemplo, el del conductor sin DNI para la mina, RNF13).
 
@@ -136,7 +136,7 @@ def registrar_pedido(
     autor: Usuario,
     *,
     publicador: PublicadorEventos = publicador_global,
-    reloj: Reloj = hora_lima,
+    reloj: Reloj = reloj_del_sistema,
 ) -> Pedido:
     ...
 ```
@@ -177,7 +177,7 @@ No se agrega otro patrón sin una razón documentada en el diseño o en un ADR.
 
 - SOLID se aplica para poder probar y extender, no por ceremonia: ninguna abstracción sin una segunda implementación o una prueba que la exija.
 - Variantes de comportamiento con Strategy; estados con State; la orquestación, en funciones de servicio escritas de corrido.
-- Ninguna regla de negocio fuera de `reglas/` y `services/`.
+- Ninguna regla de negocio fuera de `services/` (ADR-20: el backend no tiene carpeta `reglas/`).
 - Las convenciones de nombres de este archivo son obligatorias; los nombres del D08 no se cambian.
 
 ## Errores frecuentes
