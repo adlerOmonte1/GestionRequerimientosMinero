@@ -102,7 +102,7 @@ Las fechas siguen siendo las de [sprints.md](sprints.md) (D04 §9). El orden por
 | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — |
 | 1 · `cuentas` | B0 a B4 terminados y probados (17/12/2026) | F1 a F4 terminados (17/12/2026); a la espera del recorrido del autor | — | — |
 | 2 · `catalogos` | B0 aprobado dentro de la ficha de M01 (17/12/2026) | — | — | — |
-| 3 · `auditoria` | — | — | — | — |
+| 3 · `auditoria` | B0 a B4 terminados y verificados en Docker (21/12/2026) | — | [descripción](avance/pr/backend-modulo-03-auditoria.md) | — |
 | 4 a 9 | — | — | — | — |
 
 Se actualiza al cerrar cada paso.
