@@ -4,7 +4,7 @@ import { Subject, of, throwError } from 'rxjs';
 import { ErrorApi } from '@models/error-api.model';
 import { EnvioFormulario } from './envio-formulario';
 import { ERROR_SERVIDOR, aplicarErrorEnFormulario, textoDeError } from './errores-formulario';
-import { decimalPositivo, igualAlCampo, normalizarDecimal } from './validadores';
+import { decimalPositivo, enteroPositivo, igualAlCampo, normalizarDecimal } from './validadores';
 
 describe('aplicarErrorEnFormulario', () => {
   it('marca en cada control el texto que mandó el servidor para su campo', () => {
@@ -127,5 +127,23 @@ describe('igualAlCampo', () => {
 
     formulario.controls.confirmacion.setValue('Abc-12345');
     expect(formulario.controls.confirmacion.errors).toBeNull();
+  });
+});
+
+describe('enteroPositivo', () => {
+  const validarEntero = (numeroEscrito: string) => enteroPositivo()(new FormControl(numeroEscrito));
+
+  it('acepta un entero mayor que cero, como 30 minutos', () => {
+    expect(validarEntero('30')).toBeNull();
+    expect(validarEntero(' 45 ')).toBeNull();
+    expect(validarEntero('')).toBeNull();
+  });
+
+  it('rechaza cero, negativos, decimales y texto (HU01 CA6.2)', () => {
+    expect(validarEntero('0')).toEqual({ entero: true });
+    expect(validarEntero('-5')).toEqual({ entero: true });
+    expect(validarEntero('2.5')).toEqual({ entero: true });
+    expect(validarEntero('media hora')).toEqual({ entero: true });
+    expect(textoDeError({ entero: true })).toBe('Ingrese un número entero mayor que cero');
   });
 });

@@ -1,0 +1,66 @@
+@use 'puntos-de-corte' as *;
+
+// Índice lateral y su contenido, como W30 del D05: a la izquierda, una tarjeta con la lista de
+// opciones (la elegida, con fondo y en negrita); a la derecha, lo que corresponde a la opción. En el
+// teléfono, el índice queda arriba y el contenido debajo. Se escribe así:
+//
+//   <div class="indice-y-contenido">
+//     <nav class="tarjeta indice" aria-label="Catálogos">
+//       <a class="indice__opcion" routerLinkActive="indice__opcion--activa" …>Unidades de medida</a>
+//     </nav>
+//     <section class="tarjeta tarjeta--con-cabecera">…</section>
+//   </div>
+.indice-y-contenido {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espacio-normal);
+
+  @include telefono {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.indice {
+  display: grid;
+  gap: 2px;
+  padding: var(--espacio-chico);
+
+  @include telefono {
+    padding: var(--espacio-chico);
+  }
+}
+
+.indice__opcion {
+  display: flex;
+  align-items: center;
+  min-height: var(--altura-campo);
+  padding: 0 var(--espacio-medio);
+  border-radius: var(--radio-control);
+  font-size: var(--letra-destacada);
+  color: var(--label-2);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+  }
+
+  @include telefono {
+    min-height: var(--altura-toque);
+  }
+}
+
+.indice__opcion--activa {
+  background: var(--fill);
+  color: var(--label);
+  font-weight: 700;
+
+  &:hover {
+    background: var(--fill);
+  }
+}

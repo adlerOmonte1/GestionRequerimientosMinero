@@ -1,6 +1,7 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 const DECIMAL_DOS_CIFRAS = /^\d+(\.\d{1,2})?$/;
+const SOLO_CIFRAS = /^\d+$/;
 
 /**
  * Número positivo con hasta dos decimales, escrito con punto. Es ayuda de experiencia: el
@@ -13,6 +14,20 @@ export function decimalPositivo(): ValidatorFn {
       return null;
     }
     return DECIMAL_DOS_CIFRAS.test(numeroEscrito) && Number(numeroEscrito) > 0 ? null : { decimal: true };
+  };
+}
+
+/**
+ * Número entero mayor que cero, como un plazo en minutos. Ejemplo: '30' → válido; '0', '-5' o
+ * '2.5' → `{ entero: true }`. Es ayuda de experiencia: el servidor vuelve a validar (CU-01.6 CA6.2).
+ */
+export function enteroPositivo(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const numeroEscrito = String(control.value ?? '').trim();
+    if (numeroEscrito === '') {
+      return null;
+    }
+    return SOLO_CIFRAS.test(numeroEscrito) && Number(numeroEscrito) > 0 ? null : { entero: true };
   };
 }
 

@@ -53,6 +53,9 @@ export function textoDeError(errores: ValidationErrors | null): string | null {
   if (errores['noCoincide']) {
     return 'Las contraseñas no coinciden';
   }
+  if (errores['entero']) {
+    return 'Ingrese un número entero mayor que cero';
+  }
   if (errores['decimal']) {
     return 'Ingrese un número con hasta dos decimales';
   }

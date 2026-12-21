@@ -30,3 +30,39 @@
   --mdc-outlined-text-field-outline-width: 2px;
   --mdc-outlined-text-field-label-text-color: var(--orange);
 }
+
+// Pie de un formulario dentro de una tarjeta, como «Guardar parámetros» de W31: la acción a la izquierda.
+.acciones-formulario--al-inicio {
+  justify-content: flex-start;
+}
+
+// Alta en una línea, como «Nuevo motivo · Agregar» de W30: el campo ocupa lo que queda y el botón va
+// a su derecha, a la altura del campo. En el teléfono, el botón baja y ocupa todo el ancho.
+.alta-en-linea {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-medio);
+
+  .alta-en-linea__campo {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .alta-en-linea__boton {
+    flex: none;
+    height: var(--altura-campo-material); // botón y campo de Material quedan a la misma altura
+  }
+
+  @include telefono {
+    flex-wrap: wrap;
+
+    .mat-mdc-form-field {
+      width: 100%;
+    }
+
+    .alta-en-linea__boton {
+      width: 100%;
+      height: var(--altura-toque);
+    }
+  }
+}
