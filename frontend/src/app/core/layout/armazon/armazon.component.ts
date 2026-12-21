@@ -1,83 +1,127 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { finalize, map } from 'rxjs';
+import { MatDrawerMode, MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { Router, RouterOutlet } from '@angular/router';
+import { map } from 'rxjs';
 
-import { AuthService } from '../../auth/auth.service';
-import { etiquetaDePerfil } from '../../auth/perfiles';
-import { unirNombreCompleto } from '../../../shared/utils/texto';
-import { EntradaMenu, barraInferiorDelPerfil, menuDelPerfil } from '../menu-por-perfil';
+import { AutorizacionService } from '../../autorizacion/autorizacion.service';
+import { ConectividadService } from '../../conectividad/conectividad.service';
+import { AutenticacionService, RUTA_CAMBIO_CLAVE } from '../../sesion/autenticacion.service';
+import { SesionService } from '../../sesion/sesion.service';
+import { BarraInferiorComponent } from '../barra-inferior/barra-inferior.component';
+import { FranjaConexionComponent } from '../franja-conexion/franja-conexion.component';
+import { MenuLateralComponent } from '../menu-lateral/menu-lateral.component';
+import { MenuUsuarioComponent } from '../menu-usuario/menu-usuario.component';
+import {
+  NAVEGACION,
+  agruparPorSeccion,
+  elegirEntradasDeLaBarraInferior,
+  filtrarEntradasPermitidas,
+  obtenerAccionPrincipalPermitida,
+} from '../navegacion';
+import { NOMBRE_SISTEMA } from '../titulo-pagina.strategy';
 
-const PANTALLA_DE_TELEFONO = '(max-width: 760px)';
-const ACTIVA_SOLO_EN_LA_RUTA_IDENTICA = { exact: true };
-const ACTIVA_TAMBIEN_EN_SUBRUTAS = { exact: false };
+/**
+ * Hasta este ancho la pantalla es de teléfono: el menú lateral se oculta (se abre con su botón) y
+ * aparece la barra inferior. Es el ancho del mixin `telefono` de `src/styles/_puntos-de-corte.scss`:
+ * si cambia allí, cambia aquí. Entre 760 y 1100 px el menú es un riel de íconos, y eso lo resuelve
+ * solo el CSS.
+ */
+const CONSULTA_DEL_TELEFONO = '(max-width: 760px)';
 
-/** Armazón de toda pantalla con sesión: menú lateral en escritorio y barra inferior en el teléfono (D05 §5.1). */
+/**
+ * Armazón de toda pantalla con sesión. Construye el menú con el rol de la sesión
+ * y lo oculta mientras la contraseña temporal esté pendiente (CA09).
+ */
 @Component({
   selector: 'app-armazon',
   standalone: true,
+  imports: [
+    RouterOutlet,
+    MatSidenavModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    MenuLateralComponent,
+    MenuUsuarioComponent,
+    BarraInferiorComponent,
+    FranjaConexionComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatSidenavModule, MatIconModule, MatButtonModule],
   templateUrl: './armazon.component.html',
   styleUrl: './armazon.component.scss',
 })
 export class ArmazonComponent {
-  // Piezas que usa el armazón
-  private readonly auth = inject(AuthService);
+  private readonly sesion = inject(SesionService);
+  private readonly autorizacion = inject(AutorizacionService);
+  private readonly autenticacion = inject(AutenticacionService);
   private readonly router = inject(Router);
+  private readonly menuLateral = viewChild(MatSidenav);
 
-  // 1. Datos que muestra
-  protected readonly usuario = this.auth.usuario;
+  // 1. Datos que muestra la pantalla
+  protected readonly nombreDelSistema = NOMBRE_SISTEMA;
+  protected readonly usuario = this.sesion.usuario;
+  protected readonly enLinea = inject(ConectividadService).enLinea;
+  /**
+   * Si la pantalla es de teléfono. El ancho cambia sin que nadie toque la aplicación (se gira el
+   * teléfono, se achica la ventana) y `BreakpointObserver` lo avisa como observable: `toSignal` lo
+   * convierte en un dato de la pantalla, que se actualiza solo.
+   */
   protected readonly esTelefono = toSignal(
     inject(BreakpointObserver)
-      .observe(PANTALLA_DE_TELEFONO)
+      .observe(CONSULTA_DEL_TELEFONO)
       .pipe(map((estado) => estado.matches)),
     { initialValue: false },
   );
 
-  // 2. Valores calculados
-  protected readonly menu = computed(() => {
-    const perfil = this.auth.perfil();
-    return perfil ? menuDelPerfil(perfil) : [];
-  });
-  protected readonly barraInferior = computed(() => {
-    const perfil = this.auth.perfil();
-    return perfil ? barraInferiorDelPerfil(perfil) : [];
-  });
-  protected readonly etiquetaPerfil = computed(() => {
-    const perfil = this.auth.perfil();
-    return perfil ? etiquetaDePerfil(perfil) : '';
-  });
-  /** Ejemplo: usuario Ana Pérez → 'Ana Pérez'; sin usuario → ''. */
-  protected readonly nombreDelUsuario = computed(() => {
-    const usuario = this.usuario();
-    return usuario ? unirNombreCompleto(usuario.nombres, usuario.apellidos) : '';
-  });
-  /** En el teléfono el menú se abre sobre la pantalla; en escritorio queda fijo al lado. */
-  protected readonly modoDelMenu = computed<'over' | 'side'>(() => (this.esTelefono() ? 'over' : 'side'));
-  protected readonly menuAbiertoAlInicio = computed(() => !this.esTelefono());
-  protected readonly hayBarraInferior = computed(() => this.esTelefono() && this.barraInferior().length > 0);
-
-  // 4. Acciones del usuario
-  protected cerrarMenuEnTelefono(menu: MatSidenav): void {
+  // 2. Valores calculados: se vuelven a calcular solos cuando cambian sus datos
+  /** Con la contraseña temporal pendiente no hay menú, búsqueda ni avisos. */
+  protected readonly mostrarNavegacion = computed(() => !this.sesion.debeCambiarClave());
+  /** El botón del menú y la barra inferior: solo en el teléfono, y solo si hay navegación. */
+  protected readonly mostrarNavegacionDelTelefono = computed(
+    () => this.mostrarNavegacion() && this.esTelefono(),
+  );
+  private readonly entradasPermitidas = computed(() =>
+    filtrarEntradasPermitidas(NAVEGACION, (permiso) => this.autorizacion.puede(permiso)),
+  );
+  protected readonly gruposDelMenu = computed(() => agruparPorSeccion(this.entradasPermitidas()));
+  protected readonly accionPrincipal = computed(() =>
+    obtenerAccionPrincipalPermitida((permiso) => this.autorizacion.puede(permiso)),
+  );
+  protected readonly entradasDeLaBarraInferior = computed(() =>
+    elegirEntradasDeLaBarraInferior(this.entradasPermitidas(), this.accionPrincipal()),
+  );
+  /** En el teléfono el menú flota sobre la pantalla; en tableta y escritorio queda fijo al lado. */
+  protected readonly modoDelMenuLateral = computed<MatDrawerMode>(() => {
     if (this.esTelefono()) {
-      void menu.close();
+      return 'over';
+    }
+    return 'side';
+  });
+  /** Fijo al lado, el menú está siempre abierto; en el teléfono empieza cerrado. */
+  protected readonly menuLateralAbierto = computed(() => !this.esTelefono());
+
+  // 4. Acciones del usuario, en el orden en que aparecen en pantalla
+  abrirOCerrarMenuLateral(): void {
+    void this.menuLateral()?.toggle();
+  }
+
+  /** Al elegir una entrada en el teléfono, el menú se cierra para dejar ver la pantalla. */
+  cerrarMenuLateralEnElTelefono(): void {
+    if (this.esTelefono()) {
+      void this.menuLateral()?.close();
     }
   }
 
-  protected cerrarSesion(): void {
-    this.auth
-      .cerrarSesion()
-      .pipe(finalize(() => void this.router.navigateByUrl('/acceso')))
-      .subscribe({ error: () => this.auth.limpiarSesion() });
+  irACambioDeClave(): void {
+    void this.router.navigateByUrl(RUTA_CAMBIO_CLAVE);
   }
 
-  // 5. Textos y decisiones de las plantillas
-  protected opcionesDelEnlace(entrada: EntradaMenu): { exact: boolean } {
-    return entrada.coincidenciaExacta ? ACTIVA_SOLO_EN_LA_RUTA_IDENTICA : ACTIVA_TAMBIEN_EN_SUBRUTAS;
+  cerrarSesion(): void {
+    this.autenticacion.cerrarSesion().subscribe();
   }
 }

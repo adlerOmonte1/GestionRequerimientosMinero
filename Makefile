@@ -34,7 +34,8 @@ front-lint:      ## ESLint y Prettier del frontend
 front-format:    ## Aplica Prettier al frontend
 	docker compose run --rm --no-deps web npm run format
 check: lint test front-lint front-test legibilidad docs   ## Todo lo que corre el CI
-legibilidad:     ## Comprueba las reglas mecánicas de la skill codigo-legible (nombres, plantillas, vistas, pruebas)
+legibilidad:     ## Comprueba las reglas mecánicas de la skill codigo-legible (nombres, plantillas, vistas, pruebas y estilos)
 	python3 scripts/dev/validar_legibilidad.py
+	python3 scripts/dev/validar_estilos.py
 docs:            ## Valida la documentación y la trazabilidad
 	python3 scripts/docs/validar_docs.py

@@ -1,0 +1,18 @@
+<div class="segmentos" role="tablist" [attr.aria-label]="etiqueta()">
+  @for (segmento of segmentos(); track segmento.opcion) {
+    <button
+      type="button"
+      role="tab"
+      class="segmentos__opcion"
+      [class.segmentos__opcion--activa]="segmento.activa"
+      [attr.aria-selected]="segmento.activa"
+      [attr.data-prueba]="segmento.idDePrueba"
+      (click)="cambio.emit(segmento.opcion)"
+    >
+      {{ segmento.texto }}
+      @if (segmento.tieneCantidad) {
+        <span class="segmentos__cantidad">{{ segmento.cantidad }}</span>
+      }
+    </button>
+  }
+</div>

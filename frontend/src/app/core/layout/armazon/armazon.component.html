@@ -1,77 +1,47 @@
-<mat-sidenav-container class="contenedor">
-  <mat-sidenav #lateral class="lateral" [mode]="modoDelMenu()" [opened]="menuAbiertoAlInicio()">
-    <div class="marca">
-      <strong>CONSMIN</strong>
-      <span>Pedidos y despachos</span>
-    </div>
-    <nav aria-label="Menú principal">
-      @for (grupo of menu(); track $index) {
-        @if (grupo.titulo) {
-          <p class="grupo">{{ grupo.titulo }}</p>
-        }
-        @for (entrada of grupo.entradas; track entrada.etiqueta) {
-          @if (entrada.disponible) {
-            <a
-              class="entrada"
-              [routerLink]="entrada.ruta"
-              routerLinkActive="activa"
-              [routerLinkActiveOptions]="opcionesDelEnlace(entrada)"
-              (click)="cerrarMenuEnTelefono(lateral)"
-            >
-              <mat-icon aria-hidden="true">{{ entrada.icono }}</mat-icon> {{ entrada.etiqueta }}
-            </a>
-          } @else {
-            <span class="entrada apagada" aria-disabled="true" title="Disponible en un próximo módulo">
-              <mat-icon aria-hidden="true">{{ entrada.icono }}</mat-icon> {{ entrada.etiqueta }}
-            </span>
-          }
-        }
-      }
-    </nav>
-  </mat-sidenav>
+<mat-sidenav-container class="armazon">
+  @if (mostrarNavegacion()) {
+    <mat-sidenav
+      class="armazon__menu-lateral"
+      [mode]="modoDelMenuLateral()"
+      [opened]="menuLateralAbierto()"
+      [fixedInViewport]="esTelefono()"
+    >
+      <app-menu-lateral
+        [grupos]="gruposDelMenu()"
+        [accionPrincipal]="accionPrincipal()"
+        [fijoAlLado]="menuLateralAbierto()"
+        (navego)="cerrarMenuLateralEnElTelefono()"
+      />
+    </mat-sidenav>
+  }
 
-  <mat-sidenav-content class="principal">
-    <header class="barra">
-      @if (esTelefono()) {
-        <button mat-icon-button type="button" aria-label="Abrir el menú" (click)="lateral.toggle()">
+  <mat-sidenav-content class="armazon__cuerpo">
+    <mat-toolbar class="armazon__cabecera">
+      @if (mostrarNavegacionDelTelefono()) {
+        <button mat-icon-button type="button" aria-label="Abrir el menú" (click)="abrirOCerrarMenuLateral()">
           <mat-icon>menu</mat-icon>
         </button>
       }
-      <span class="espacio"></span>
-      @if (usuario()) {
-        <span class="sesion">
-          <strong>{{ nombreDelUsuario() }}</strong>
-          <small>{{ etiquetaPerfil() }}</small>
-        </span>
+      <span class="armazon__titulo">{{ nombreDelSistema }}</span>
+      <span class="armazon__espaciador"></span>
+      @if (usuario(); as usuario) {
+        <app-menu-usuario
+          [usuario]="usuario"
+          [puedeCambiarClave]="mostrarNavegacion()"
+          (cambiarClave)="irACambioDeClave()"
+          (cerrarSesion)="cerrarSesion()"
+        />
       }
-      <button mat-stroked-button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
-    </header>
+    </mat-toolbar>
 
-    <main class="contenido"><router-outlet /></main>
+    <app-franja-conexion [enLinea]="enLinea()" />
 
-    @if (hayBarraInferior()) {
-      <nav class="inferior" aria-label="Navegación rápida">
-        @for (entrada of barraInferior(); track entrada.etiqueta) {
-          @if (entrada.disponible) {
-            <a
-              [routerLink]="entrada.ruta"
-              routerLinkActive="activa"
-              [routerLinkActiveOptions]="opcionesDelEnlace(entrada)"
-            >
-              <mat-icon aria-hidden="true">{{ entrada.icono }}</mat-icon
-              >{{ entrada.etiqueta }}
-            </a>
-          } @else {
-            <span class="apagada" aria-disabled="true"
-              ><mat-icon aria-hidden="true">{{ entrada.icono }}</mat-icon
-              >{{ entrada.etiqueta }}</span
-            >
-          }
-        }
-        <button type="button" (click)="lateral.open()">
-          <mat-icon aria-hidden="true">more_horiz</mat-icon>Más
-        </button>
-      </nav>
+    <main class="armazon__contenido">
+      <router-outlet />
+    </main>
+
+    @if (mostrarNavegacionDelTelefono()) {
+      <app-barra-inferior [entradas]="entradasDeLaBarraInferior()" />
     }
   </mat-sidenav-content>
 </mat-sidenav-container>
