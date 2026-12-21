@@ -1,0 +1,27 @@
+<form [formGroup]="formulario" (ngSubmit)="guardarPlazos()" novalidate>
+  <app-aviso-error [error]="error()" />
+
+  <div class="formulario">
+    @for (plazo of plazos; track plazo.clave) {
+      <mat-form-field>
+        <mat-label>{{ plazo.etiqueta }}</mat-label>
+        <input matInput required inputmode="decimal" autocomplete="off" [formControlName]="plazo.clave" />
+        <span matTextSuffix>{{ plazo.unidad }}</span>
+        <mat-hint>{{ plazo.ayuda }}</mat-hint>
+        <mat-error>{{ formulario.controls[plazo.clave] | errorCampo }}</mat-error>
+      </mat-form-field>
+    }
+  </div>
+
+  <p class="banda banda--neutro">
+    <mat-icon>info</mat-icon>
+    Valores pendientes de confirmación con la gerencia. Los cambios quedan en la auditoría.
+  </p>
+
+  <div class="acciones-formulario acciones-formulario--al-inicio">
+    <button mat-flat-button color="primary" type="submit" [disabled]="enviando()">
+      <mat-icon>save</mat-icon>
+      Guardar parámetros
+    </button>
+  </div>
+</form>

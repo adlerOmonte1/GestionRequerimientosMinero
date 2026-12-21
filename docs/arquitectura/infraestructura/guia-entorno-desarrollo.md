@@ -110,27 +110,28 @@ monorepo-base/
 │   │   │   ├── production.py
 │   │   │   └── test.py            # pytest y CI
 │   │   ├── urls.py  wsgi.py  asgi.py
-│   ├── core/                 # transversal (D08 §5.1)
-│   │   ├── casos_de_uso/  eventos/  estados/  codigos/
-│   │   ├── repositorios/  permisos/  errores/  utilidades/
+│   ├── common/               # transversal, módulos planos como en la tesis (ADR-19)
+│   │   ├── excepciones.py  manejador_errores.py  eventos.py  reloj.py
+│   │   ├── red.py  serializadores.py  permisos.py  base_de_datos.py
 │   └── apps/                 # se crean una a una con la skill crear-app-django
 └── frontend/
     ├── proxy.conf.json
     └── src/app/
-        ├── core/{auth,interceptors,data}/
-        ├── shared/  offline/  notificaciones-push/
-        └── features/{pedidos,atencion,despachos,mantenimiento,catalogos-usuarios,reportes-bandeja}/
+        ├── core/{autorizacion,errores,guards,http,layout,sesion…}/   # como la tesis (ADR-21)
+        ├── models/  shared/  testing/  offline/  notificaciones-push/
+        └── features/{auth,catalogos,pedidos,atencion,despachos,mantenimiento,reportes-bandeja}/
 ```
 
 Equivalencias con la tesis LogisticaMinera, para orientarse:
 
 | Tesis | Aquí | Contenido |
 |---|---|---|
-| `common/correlativo.py` | `core/codigos/` | `GeneradorCodigo` (PED, DES, MAN) |
-| `common/eventos.py` | `core/eventos/` | `EventoDominio`, `PublicadorEventos` |
-| `common/excepciones.py` y `utils/manejador_errores.py` | `core/errores/` | `ErrorNegocio`, sus 4 subclases y `ManejadorErrores` |
-| `common/reloj.py` | `core/utilidades/` | `HoraLima` |
-| — | `core/casos_de_uso/`, `core/estados/`, `core/repositorios/`, `core/permisos/` | `CasoDeUso`, `MaquinaEstados`, `RepositorioBase`, `PermisoPorPerfil` |
+| `common/correlativo.py` | `common/correlativo.py` (cuando un módulo lo necesite) | `GeneradorCodigo` (PED, DES, MAN) |
+| `common/eventos.py` | `common/eventos.py` | `EventoDominio`, `PublicadorEventos` |
+| `common/excepciones.py` y `utils/manejador_errores.py` | `common/excepciones.py` y `common/manejador_errores.py` | `ErrorNegocio`, sus 4 subclases y el manejador |
+| `common/reloj.py` | `common/reloj.py` | `Reloj`, `HoraLima` |
+| `common/red.py` | `common/red.py` | `direccion_ip` |
+| — | `common/permisos.py` y, cuando se necesite, `common/estados.py` | `PermisoPorPerfil`, `MaquinaEstados` |
 | `config/settings/*` | igual | Un archivo por entorno |
 | `requirements/base, dev, prod` | más `preprod` | Un archivo por entorno |
 
@@ -292,7 +293,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Proyecto (las demás apps se agregan con la skill crear-app-django cuando toque su sprint)
-    "core",
+    "common",
     "apps.cuentas",
 ]
 
@@ -366,7 +367,7 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # Se activa al crear ManejadorErrores:
-    # "EXCEPTION_HANDLER": "core.errores.manejador.manejar_errores",
+    # "EXCEPTION_HANDLER": "common.manejador_errores.manejar_errores",
 }
 
 SPECTACULAR_SETTINGS = {
@@ -440,19 +441,20 @@ Puntos que hay que respetar:
 ### 5.5 Estructura transversal y apps
 
 ```bash
-mkdir -p core/{casos_de_uso,eventos,estados,codigos,repositorios,permisos,errores,utilidades} apps
-touch core/__init__.py apps/__init__.py core/{casos_de_uso,eventos,estados,codigos,repositorios,permisos,errores,utilidades}/__init__.py
-cat > core/apps.py <<'EOF'
+mkdir -p common apps
+touch common/__init__.py apps/__init__.py
+cat > common/apps.py <<'EOF'
 from django.apps import AppConfig
 
 
-class CoreConfig(AppConfig):
-    name = "core"
-    verbose_name = "Núcleo"
+class CommonConfig(AppConfig):
+    name = "common"
+    label = "core"  # conserva el historial de migraciones del paquete que se llamó core
+    verbose_name = "Común"
 EOF
 ```
 
-Las clases de `core/` (`CasoDeUso`, `MaquinaEstados`, `GeneradorCodigo`, `ErrorNegocio`…) se escriben con las skills `caso-de-uso-backend`, `maquina-estados` y `solid-buenas-practicas-backend`. Las apps se crean **cuando su sprint las necesite**, una por una:
+Las piezas de `common/` (`MaquinaEstados`, `GeneradorCodigo`, `ErrorNegocio`…) se escriben con las skills `caso-de-uso-backend`, `maquina-estados` y `solid-buenas-practicas-backend`. Las apps se crean **cuando su sprint las necesite**, una por una:
 
 ```bash
 mkdir -p apps/cuentas && python manage.py startapp cuentas apps/cuentas
@@ -855,25 +857,21 @@ Por eso `DJANGO_ALLOWED_HOSTS` del `.env` incluye `api`.
 ### 8.5 Estructura (D06 §8)
 
 ```bash
-mkdir -p frontend/src/app/core/{auth,interceptors,data,layout} frontend/src/app/{shared,offline,notificaciones-push} \
-         frontend/src/app/features/{pedidos,atencion,despachos,mantenimiento,catalogos-usuarios,reportes-bandeja} \
+mkdir -p frontend/src/app/core/{autorizacion,errores,guards,http,layout,sesion} \
+         frontend/src/app/{models,shared,testing,offline,notificaciones-push} \
+         frontend/src/app/features/{auth,catalogos,pedidos,atencion,despachos,mantenimiento,reportes-bandeja} \
          frontend/src/styles
 ```
 
-Piezas de `core` generadas por el CLI (D06 §8.2), una por una:
+Las piezas de `core/`, `shared/` y `src/styles/` se tomaron del frontend de la tesis LogisticaMinera y se adaptaron (ADR-21); el mapa de cada carpeta está en `frontend/src/app/LEEME.md`. Una pieza nueva se genera con el CLI en su carpeta, por ejemplo:
 
 ```bash
-dcw npx ng generate service core/auth/auth
-dcw npx ng generate guard core/auth/sesion --functional
-dcw npx ng generate guard core/auth/perfil --functional
-dcw npx ng generate interceptor core/interceptors/credenciales --functional
-dcw npx ng generate interceptor core/interceptors/errores --functional
-dcw npx ng generate interceptor core/interceptors/conexion --functional
+dcw npx ng generate interceptor core/http/nombre-del-interceptor --functional
 ```
 
 Los guards generados traen `(route, state) =>` sin usar; con la regla `no-unused-vars` fallan el lint, así que déjalos como `() => true` hasta implementarlos. El componente raíz (`app.component.ts`) necesita `changeDetection: ChangeDetectionStrategy.OnPush`.
 
-Las variables de diseño (D05 §6 con las correcciones de §10) están en `frontend/src/styles/_variables.scss` y se cargan con `@use './styles/variables';` al inicio de `styles.scss`. Detalle en `docs/arquitectura/diseno/interfaces-frontend.md` §2.
+El sistema visual (colores del D05 §6 con las correcciones de §10, fuentes, letra, espacios y piezas comunes) está en `frontend/src/styles/`, dividido por tema, y lo reúne `styles.scss`. Detalle en `docs/arquitectura/diseno/interfaces-frontend.md` §2.
 
 Los componentes de cada pantalla se generan cuando su caso de uso entra al sprint (skill `feature-angular`):
 
@@ -956,7 +954,7 @@ jobs:
       - run: ruff format --check .
       - run: ruff check .
       - run: python manage.py makemigrations --check --dry-run
-      - run: pytest --cov=core --cov=apps
+      - run: pytest --cov=common --cov=apps
 EOF
 
 cat > .github/workflows/frontend.yml <<'EOF'

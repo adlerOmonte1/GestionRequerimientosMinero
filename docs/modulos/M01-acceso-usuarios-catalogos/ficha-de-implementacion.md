@@ -11,7 +11,7 @@ Resultado de la preparación (paso B0) de los módulos de construcción 1 · `cu
 | Requerimientos | RF01, RF02, RF03, RF04 (modificado), RF48, RF49, RF50 y RF44 |
 | RNF citados | RNF10 (contraseñas), RNF11 (permiso en el servidor), RNF12 (auditoría inalterable), RNF17 (base independiente), RNF22 (sesión y bloqueo) |
 | Criterios generales | CG1 a CG8 en todas las operaciones |
-| Backend | `core/`, `cuentas`, `catalogos`, `auditoria` (base) |
+| Backend | `common/`, `cuentas`, `catalogos`, `auditoria` (base) |
 | Frontend | `core/` (armazón, sesión, interceptores), `shared/`, `catalogos-usuarios` |
 | Pantallas | W01 Inicio de sesión, W29 Usuarios, W30 Catálogos, W31 Parámetros |
 | Ramas | Dos por módulo, una por parte: `feat/backend/modulo-01-cuentas` y `feat/frontend/modulo-01-cuentas` (y lo mismo para `modulo-02-catalogos` y `modulo-03-auditoria`) |
@@ -48,14 +48,14 @@ El primer Administrador se crea con un comando de gestión (`crear_administrador
 
 ### 3.1 Backend
 
-| Capa | `core/` | `cuentas` | `catalogos` | `auditoria` |
+| Capa | `common/` | `cuentas` | `catalogos` | `auditoria` |
 |---|---|---|---|---|
 | models | — | `Usuario`, `Rol` | Los ocho catálogos y `ParametroSistema` | `EventoAuditoria` |
-| repositories | `RepositorioBase[T]` | Usuarios con su rol; administradores activos | Catálogo por nombre normalizado; ítems para sugerir | Inserción |
-| domain | `HoraLima`, errores de negocio | `PoliticaDeBloqueo`; regla del único Administrador | Validación de parámetros | — |
-| services | `CasoDeUso`, `PublicadorEventos` | `IniciarSesion`, `CerrarSesion`, `CambiarClave`, `CrearUsuario`, `EditarUsuario`, `DesactivarUsuario`, `ActivarUsuario`, `RestablecerClavePorAdministrador` | `AgregarValorDeCatalogo`, `EditarValorDeCatalogo`, `DesactivarValorDeCatalogo`, `ActivarValorDeCatalogo`, `ConfigurarParametro` | `SuscriptorAuditoria`, `ReceptorSesion` |
+| repositories | — | `UsuarioRepositorio` y `RolRepositorio` (métodos estáticos, `bloquear(id)`) | Catálogo por nombre normalizado; ítems para sugerir | Inserción |
+| reglas | `HoraLima`, errores de negocio | `reglas/usuarios.py`: nombre de usuario, clave temporal, regla del único Administrador | Validación de parámetros | — |
+| services | `PublicadorEventos` | `autenticacion.py` (`iniciar_sesion`) y `usuarios.py` (`crear_usuario`, `editar_usuario`, `desactivar_usuario`, `activar_usuario`, `restablecer_clave`, `cambiar_clave`); cerrar sesión no tiene regla ni evento y lo hace la vista | `AgregarValorDeCatalogo`, `EditarValorDeCatalogo`, `DesactivarValorDeCatalogo`, `ActivarValorDeCatalogo`, `ConfigurarParametro` | `SuscriptorAuditoria`, `ReceptorSesion` |
 | serializers | — | Usuario para listar y para escribir (sin `password`) | Un serializer por catálogo; parámetro | — |
-| views | `ManejadorErrores` | `SesionViewSet`, `UsuarioViewSet` | `CatalogoViewSet`, `ParametroViewSet` | — |
+| views | `manejador_errores` | `SesionViewSet`, `UsuarioViewSet` | `CatalogoViewSet`, `ParametroViewSet` | — |
 | permissions | `PermisoPorPerfil` | Solo Administrador para `/usuarios/` | Solo Administrador para escribir | — |
 | management/commands | — | `crear_administrador` | — | — |
 
@@ -64,13 +64,13 @@ El primer Administrador se crea con un comando de gestión (`crear_administrador
 | Ruta | Caso de uso |
 |---|---|
 | `GET /api/v1/sesion/csrf/` | Token CSRF |
-| `POST /api/v1/sesion/iniciar/` | `IniciarSesion` |
-| `POST /api/v1/sesion/cerrar/` | `CerrarSesion` |
+| `POST /api/v1/sesion/iniciar/` | `iniciar_sesion` |
+| `POST /api/v1/sesion/cerrar/` | Cierra la cookie de sesión (sin regla ni evento) |
 | `GET /api/v1/sesion/actual/` | Usuario, perfil y si debe cambiar la clave (para los guards y el menú) |
-| `POST /api/v1/sesion/cambiar-clave/` | `CambiarClave` (obligatorio tras un restablecimiento) |
-| `GET, POST /api/v1/usuarios/` · `PATCH /api/v1/usuarios/{id}/` | Listar, `CrearUsuario`, `EditarUsuario` |
-| `POST /api/v1/usuarios/{id}/desactivar/` · `.../activar/` | `DesactivarUsuario`, `ActivarUsuario` |
-| `POST /api/v1/usuarios/{id}/restablecer-clave/` | `RestablecerClavePorAdministrador` |
+| `POST /api/v1/sesion/cambiar-clave/` | `cambiar_clave` (obligatorio tras un restablecimiento) |
+| `GET, POST /api/v1/usuarios/` · `PATCH /api/v1/usuarios/{id}/` | Listar, `crear_usuario`, `editar_usuario` |
+| `POST /api/v1/usuarios/{id}/desactivar/` · `.../activar/` | `desactivar_usuario`, `activar_usuario` |
+| `POST /api/v1/usuarios/{id}/restablecer-clave/` | `restablecer_clave` |
 | `GET, POST /api/v1/catalogos/{catalogo}/` · `PATCH /api/v1/catalogos/{catalogo}/{id}/` | Listar, agregar, editar |
 | `POST /api/v1/catalogos/{catalogo}/{id}/desactivar/` · `.../activar/` | Desactivar y activar un valor |
 | `GET /api/v1/catalogos/parametros/` · `PATCH /api/v1/catalogos/parametros/{clave}/` | Listar y `ConfigurarParametro` |

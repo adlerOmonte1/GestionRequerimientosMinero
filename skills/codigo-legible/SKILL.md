@@ -45,12 +45,12 @@ grep -rn "America/Lima\|Intl.DateTimeFormat\|=== 1 ?" frontend/src/app --include
 
 | Si la constante o la fórmula… | Backend | Frontend |
 |---|---|---|
-| Es universal (hora, plurales, formatos, códigos) | `core/utilidades/`, `core/codigos/` | `shared/utils/`, `shared/pipes/` |
-| La usan dos o más apps o features | `core/` | `shared/` |
-| Es regla de un solo módulo | `apps/<app>/domain/` | `features/<feature>/domain/` |
+| Es universal (hora, plurales, formatos, códigos) | `common/reloj.py`, `common/correlativo.py`… | `shared/utils/`, `shared/pipes/` |
+| La usan dos o más apps o features | `common/` | `shared/` |
+| Es regla de un solo módulo | `apps/<app>/reglas/` | `features/<feature>/reglas/` |
 | Solo tiene sentido en un archivo | Arriba del archivo, con comentario | Arriba del archivo, con comentario |
 
-Cuando una fórmula que vivía en un lugar hace falta en un segundo, **se mueve a `core/` o `shared/` en ese mismo cambio**, con su prueba. Copiarla es lo que se quiere evitar.
+Cuando una fórmula que vivía en un lugar hace falta en un segundo, **se mueve a `common/` o `shared/` en ese mismo cambio**, con su prueba. Copiarla es lo que se quiere evitar.
 
 ### Regla 2. Los nombres dicen exactamente qué hacen
 
@@ -58,9 +58,9 @@ La regla más importante. `cargar()` obliga a leer el cuerpo para saber qué car
 
 | Qué es | Backend (snake_case) | Frontend (camelCase) |
 |---|---|---|
-| Caso de uso | Verbo + objeto, nombre del D08: `RegistrarPedido`, `AnularDespacho` | — |
+| Caso de uso (función de `services/`) | Verbo + objeto en español, el nombre del D08 en minúsculas: `registrar_pedido`, `anular_despacho` | — |
 | Acción del usuario | — | Verbo + lo que se ve después: `abrirDialogoDeAnulacion(item)` |
-| Comunicación con el servidor | Repositorio: `buscar_pedido_por_codigo`, `bloquear_item_con_version` | Página: `pedirPedidoAlServidor()`; `data-access/`: `obtenerDetalleDelPedido(codigo)` |
+| Comunicación con el servidor | Repositorio: `buscar_pedido_por_codigo`, `bloquear_item_con_version` | Página: `pedirPedidoAlServidor()`; `data-access/`: verbo + recurso + precisión, nunca `listar()` ni `crear()` solos: `listarValoresDelCatalogo(catalogo, filtro, pagina)`, `obtenerDetalleDelPedido(codigo)`, `restablecerClaveDelUsuario(id)` |
 | Pregunta de sí o no | `es_`, `tiene_`, `hay_`, `puede_`: `tiene_recepciones()` | `es…`, `tiene…`, `hay…`, `puede…`: `puedeAnularElItem()` |
 | Cálculo | Verbo de la operación + qué: `calcular_estado_del_pedido` | `calcularTotalDeItems(items)` |
 | Texto para mostrar | `escribir_mensaje_de_…` | `escribirCantidadDeItems(3)` |
@@ -68,7 +68,7 @@ La regla más importante. `cargar()` obliga a leer el cuerpo para saber qué car
 | Constante | `MAYUSCULAS_CON_CONTENIDO`: `PLAZO_DE_ALERTA_URGENTE_EN_MINUTOS` | Igual |
 | Servicio inyectado | Por su rol: `pedidos`, `reloj`, `publicador` | Sin la palabra `Service`: `pedidosApi`, `notificacion` |
 
-**Nombres que no se usan solos:** `cargar`, `datos`, `data`, `info`, `item` (salvo el ítem del pedido), `res`, `resp`, `obj`, `valor`, `procesar`, `manejar`, `hacer`, `ejecutar` (salvo `CasoDeUso.ejecutar` del D08), `actualizar` sin decir qué, `aux`, `temp`, `base`, `helper`, `utils` como nombre de función, y las letras sueltas (`x`, `p`, `e`, `i`), también en lambdas y funciones flecha: `(l) => l.estado` pasa a `(linea) => linea.estado`.
+**Nombres que no se usan solos:** `cargar`, `datos`, `data`, `info`, `item` (salvo el ítem del pedido), `res`, `resp`, `obj`, `valor`, `procesar`, `manejar`, `hacer`, `ejecutar`, `actualizar` sin decir qué, `aux`, `temp`, `base`, `helper`, `utils` como nombre de función, y las letras sueltas (`x`, `p`, `e`, `i`), también en lambdas y funciones flecha: `(l) => l.estado` pasa a `(linea) => linea.estado`.
 
 Más reglas:
 
@@ -81,18 +81,16 @@ Más reglas:
 
 Con un comentario numerado por bloque, que sirve de índice. Un bloque vacío se omite.
 
-**Caso de uso (backend):**
+**Servicio (backend):** un archivo por tema; cada caso de uso es una función.
 
 ```python
-class AnularDespacho(CasoDeUso):
-    """HU05 · CU-05.5 · RF54 · secuencia: docs/modulos/M04-despacho-traslado/diagramas/secuencia/CU-05.5-anular-un-despacho.md"""
+"""Despachos · HU05 · CU-05.1 a CU-05.5 · secuencia: docs/modulos/M04-.../diagramas/secuencia/"""
 
-    # 1. Dependencias (llegan por el constructor)
-    # 2. validar(): datos obligatorios y reglas que no dependen de lo guardado
-    # 3. aplicar(): bloquear, transicionar, guardar, recalcular
-    # 4. eventos(): lo que se audita y notifica
-    # 5. despues_de_confirmar(): push
-    # 6. Pasos privados, en el orden en que aplicar() los llama
+# 1. Mensajes literales de los criterios (constantes)
+# 2. Funciones públicas, una por caso de uso, en el orden de los CU:
+#    validar -> with transaction.atomic(): bloquear, aplicar, guardar, publicar el evento
+#    (dependencias de prueba como parámetros: publicador=..., reloj=...)
+# 3. Funciones privadas de apoyo (_nombre), en el orden en que se las llama
 ```
 
 **Página (frontend):**
@@ -109,6 +107,28 @@ export class BandejaPendientesPage implements OnInit {
   // 6. Comunicación con el servidor
 }
 // Fórmulas de apoyo que no usan Angular: fuera de la clase, exportadas y con su prueba
+```
+
+**Servicio de datos (frontend, `data-access/`):** como `ConsultaApiService` de la tesis. Arriba, qué recurso atiende y de dónde salen sus rutas; luego las dependencias y la dirección con nombre propio (`urlDeCatalogos`); después un método por ruta, en el orden de la tabla de la API, cada uno con su comentario cuando hay un porqué o un criterio que cuidar. Un servicio solo habla con el servidor: no decide, no muestra y no guarda estado (responsabilidad única); recibe el `HttpClient` con `inject()` (inversión de dependencias) y cada feature tiene el suyo (segregación de interfaces).
+
+```ts
+/** Los ocho catálogos base (CU-01.4; D08 §6). No hay método para borrar: un valor se desactiva (RN19). */
+@Injectable({ providedIn: 'root' })
+export class CatalogosApiService {
+  private readonly http = inject(HttpClient);
+  private readonly urlDeCatalogos = `${inject(API_URL)}/catalogos/`;
+
+  listarValoresDelCatalogo(catalogo: RutaCatalogo, filtro: FiltroCatalogo, pagina = 1): Observable<Pagina<ValorCatalogo>> {
+    return this.http.get<Pagina<ValorCatalogo>>(`${this.urlDeCatalogos}${catalogo}/`, {
+      params: crearParametros({ ...filtro, page: pagina }),
+    });
+  }
+
+  /** Un nombre repetido, aunque cambien mayúsculas o tildes, lo rechaza el servidor (CA4.3). */
+  agregarValorAlCatalogo(catalogo: RutaCatalogo, campos: CamposValorCatalogo): Observable<ValorCatalogo> {
+    return this.http.post<ValorCatalogo>(`${this.urlDeCatalogos}${catalogo}/`, campos);
+  }
+}
 ```
 
 Modelos de Django: campos en el orden del D07, luego `Meta`, luego `__str__`, luego métodos de consulta (`tiene_…`). Serializers: campos, luego validaciones de formato. Vistas: atributos de clase, luego acciones en el orden de la tabla de la API.
@@ -146,7 +166,7 @@ return cantidad_vigente
 
 Se permite una comparación simple de un valor (`@if (pedido.urgente)`) y los pipes de formato (`| fechaLima`).
 
-**Backend:** la vista de DRF recibe, llama al caso de uso y responde: **tres líneas de lógica como máximo**. El serializer traduce y valida formato; ninguna regla de negocio.
+**Backend:** la vista de DRF recibe, llama al servicio y responde: **cinco líneas de lógica como máximo** por acción (leer el cuerpo, llamar, armar la respuesta). El serializer traduce y valida formato; ninguna regla de negocio.
 
 ### Regla 6. Una sola forma de hacer cada cosa
 
@@ -154,15 +174,33 @@ Se permite una comparación simple de un valor (`@if (pedido.urgente)`) y los pi
 |---|---|
 | Hora actual | `Reloj` inyectado (`HoraLima`); nunca `timezone.now()` dentro de una regla |
 | Errores de negocio | Las 4 subclases de `ErrorNegocio` (D08 §3.3), mensaje en español |
-| Escribir datos | Un caso de uso que hereda de `CasoDeUso` |
+| Escribir datos | Una función de `services/` con su `transaction.atomic()` |
 | Consultas | Métodos del repositorio con nombre |
 | Pedir datos al servidor (frontend) | El servicio de `data-access/` del feature, y en la página un pedido que se cancela al pedir de nuevo y al cerrar |
 | Mostrar errores HTTP (frontend) | Los interceptores (D06 §8.2) |
 | Campos de formulario (frontend) | `mat-form-field` de Material; no mezclar con entradas nativas copiadas del prototipo |
 
-### Regla 7. Una pantalla, tres archivos; los estilos son globales
+### Regla 7. Un lenguaje por archivo; las pantallas no tienen estilos propios
 
-Cada componente vive en `.ts` (lógica), `.html` (vista) y `.scss` (solo su disposición, si la tiene). **Nada de `template:` ni `styles:` dentro del `.ts`.** Colores, tamaños y radios salen de las variables de `frontend/src/styles/_variables.scss`; un componente nunca escribe `#1c1a17`, `font-size: 13px`, `!important` ni `::ng-deep`.
+En la tesis, el primer frontend metía en un solo `.ts` la plantilla, los estilos y la lógica: tres lenguajes en un archivo, y cada pantalla con sus propios colores y medidas. Aquí es **obligatorio**, y lo comprueba `scripts/dev/validar_estilos.py` en `make legibilidad`:
+
+1. **Cada componente en archivos separados:** `.ts` (lógica) y `.html` (vista). Nada de `template:` ni `styles:` dentro del `.ts`.
+2. **Las pantallas no tienen estilos propios.** En `features/` (páginas y `ui/`) no hay `.scss` ni `styleUrl`, y ninguna plantilla lleva `style="…"` ni `[style.…]`. La pantalla se arma con las piezas comunes de `frontend/src/styles/componentes/` (`.tarjeta`, `.tarjeta--con-cabecera`, `.indice`, `.lista-valores`, `.formulario`, `.alta-en-linea`, `.banda`…), que copian el prototipo del D05.
+3. **Si falta una pieza, se agrega a la base**, no a la pantalla: un parcial de `src/styles/componentes/` con su comentario, el elemento del prototipo que copia y un ejemplo de uso. Así la siguiente pantalla la encuentra hecha.
+4. **Solo las piezas reutilizables** de `shared/components/` y `core/layout/` tienen su `.scss`, y en él solo tokens: un componente nunca escribe `#1c1a17`, `font-size: 13px`, `border-radius: 14px`, `!important` ni `::ng-deep`.
+
+```html
+<!-- Antes: la pantalla con su propio catalogos.page.scss (.panel { border: 1px solid #e1ddd4; … }) -->
+<section class="panel"><h2 class="panel__titulo">Motivos de no envío</h2> … </section>
+
+<!-- Ahora: la pantalla solo usa piezas comunes y no tiene .scss -->
+<section class="tarjeta tarjeta--con-cabecera">
+  <header class="tarjeta__cabecera"><h2 class="tarjeta__titulo">Motivos de no envío</h2></header>
+  <div class="tarjeta__cuerpo">…</div>
+</section>
+```
+
+Qué medida o pieza usar, sin abrir los estilos: [references/sistema-visual.md](references/sistema-visual.md).
 
 ### Regla 8. Los comentarios explican el porqué, con un ejemplo
 
@@ -170,8 +208,8 @@ Cada función con lógica lleva arriba qué hace y un ejemplo con valores reales
 
 ### Regla 9. Tipos claros
 
-- Backend: anotaciones de tipo en toda función pública; `dataclass(frozen=True)` para datos que viajan entre capas (`DatosDecision`).
-- Frontend: TypeScript estricto, sin `any`; los tipos generados del OpenAPI tal cual. Los tipos avanzados (`Pick`, `Omit`, condicionales) van en `domain/` con un nombre que diga qué representan.
+- Backend: anotaciones de tipo en toda función pública; el diccionario validado del serializer viaja al servicio tal cual; `dataclass(frozen=True)` solo para un dato con significado propio (`EventoDominio`).
+- Frontend: TypeScript estricto, sin `any`; los tipos generados del OpenAPI tal cual. Los tipos avanzados (`Pick`, `Omit`, condicionales) van en `reglas/` con un nombre que diga qué representan.
 
 ### Regla 10. Las pruebas se leen como frases
 
@@ -185,15 +223,15 @@ Cada función con lógica lleva arriba qué hace y un ejemplo con valores reales
 
 | Pieza | Hasta | Al pasarlo | Lo controla |
 |---|---|---|---|
-| Función o método | ~30 líneas | Sacar pasos a funciones con nombre | ESLint `max-lines-per-function` |
+| Función o método | ~30 líneas | Sacar pasos a funciones con nombre; **excepción**: un proceso lineal que se lee mejor de corrido (el inicio de sesión) puede ser largo si lleva sus pasos numerados (ADR-19) | ESLint `max-lines-per-function` |
 | Complejidad de una función | 10 | Partir en funciones o usar Strategy | ruff `C90`, ESLint `complexity` |
-| Clase o archivo `.ts` | ~250 líneas | Sacar un componente de `ui/` o fórmulas a `domain/` | ESLint `max-lines` |
+| Clase o archivo `.ts` | ~250 líneas | Sacar un componente de `ui/` o fórmulas a `reglas/` | ESLint `max-lines` |
 | Plantilla `.html` | ~120 líneas | Sacar un componente de `ui/` | Revisión |
-| Vista de DRF | 3 líneas de lógica por acción | Llevar la lógica al caso de uso | Revisión |
+| Vista de DRF | 5 líneas de lógica por acción | Llevar la lógica al servicio | `make legibilidad` |
 
 ### Regla 12. Herencia solo donde evita tres copias
 
-Las clases base del D08 (`CasoDeUso`, `MaquinaEstados`, `RepositorioBase[T]`, `CrudServiceBase<T>`) se usan. Una clase base nueva solo se crea cuando evita repetir el mismo código en tres o más lugares, y cada hija dice en su comentario qué hereda.
+Las clases base del D08 (`MaquinaEstados`) se usan; los servicios del backend son funciones, no clases (ADR-19). Una clase base nueva solo se crea cuando evita repetir el mismo código en tres o más lugares, y cada hija dice en su comentario qué hereda.
 
 ## Procedimiento
 
@@ -203,19 +241,19 @@ Las clases base del D08 (`CasoDeUso`, `MaquinaEstados`, `RepositorioBase[T]`, `C
 4. Corre las comprobaciones:
 
    ```bash
-   make lint && make test && make front-lint && make front-test
+   make lint && make test && make front-lint && make front-test && make legibilidad
    ```
 
 5. Revisa los avisos de tamaño y complejidad aunque no sean errores: son la señal para partir.
 
 ## Lista de verificación
 
-- [ ] Busqué en `core/` y `shared/` antes de crear constantes o fórmulas; nada quedó repetido.
+- [ ] Busqué en `common/` y `shared/` antes de crear constantes o fórmulas; nada quedó repetido.
 - [ ] Ninguna función, variable ni ayuda de prueba tiene un nombre de la lista de prohibidos.
-- [ ] Cada clase sigue el orden de la Regla 3, con sus comentarios numerados.
+- [ ] Cada clase y cada archivo de servicio sigue el orden de la Regla 3, con sus comentarios numerados.
 - [ ] Ninguna fórmula usa `reduce`, `flatMap`, comprensiones o ternarios anidados; cada una tiene su ejemplo.
 - [ ] Ni las plantillas ni las vistas de DRF calculan.
-- [ ] Cada componente tiene su `.html` (y su `.scss` si lo necesita); ningún color ni tamaño escrito a mano.
+- [ ] Cada componente tiene su `.html`; las pantallas no tienen `.scss` y usan las piezas de `src/styles/componentes/`; ningún color ni tamaño escrito a mano (`validar_estilos.py` en 0).
 - [ ] Las pruebas se leen como frases y citan su criterio.
 - [ ] `make lint`, `make test`, `make front-lint` y `make front-test` en verde, y sin avisos de tamaño sin atender.
 

@@ -1,7 +1,7 @@
 """SesionViewSet: iniciar y cerrar sesión, quién soy y cambiar la clave (CU-01.1 y CU-01.3).
 
-La vista solo valida el formato, llama al caso de uso y maneja la sesión HTTP (cookie). Las reglas
-están en `apps/cuentas/services/`.
+La vista lee el cuerpo con su serializer, llama al servicio y responde: las reglas están en
+`apps/cuentas/services/`. Lo único propio de HTTP que hace es abrir y cerrar la cookie de sesión.
 """
 
 from django.contrib.auth import login, logout, update_session_auth_hash
@@ -17,28 +17,29 @@ from apps.cuentas.serializers import (
     InicioSesionSerializer,
     SesionActualSerializer,
 )
-from apps.cuentas.services import (
-    CambiarClave,
-    CerrarSesion,
-    DatosCambioClave,
-    DatosInicioSesion,
-    IniciarSesion,
-)
-from core.permisos import exigir_csrf
-from core.utilidades.red import direccion_ip
+from apps.cuentas.services import autenticacion as servicio_de_autenticacion
+from apps.cuentas.services import usuarios as servicio_de_usuarios
+from common.permisos import CsrfObligatorio
+from common.red import direccion_ip
+from common.serializadores import leer_cuerpo
 
 MOTOR_DE_AUTENTICACION = "django.contrib.auth.backends.ModelBackend"
 
 
 class SesionViewSet(viewsets.ViewSet):
+    # 1. Atributos de clase
     # Con una clave temporal solo se admiten estas acciones (CA3.4)
     acciones_con_clave_temporal = ("actual", "cerrar", "cambiar_clave")
 
+    # 2. Permisos: iniciar sesión es público, pero exige el token CSRF
     def get_permissions(self):
-        if self.action in ("csrf", "iniciar"):
+        if self.action == "iniciar":
+            return [AllowAny(), CsrfObligatorio()]
+        if self.action == "csrf":
             return [AllowAny()]
         return super().get_permissions()
 
+    # 3. Acciones, en el orden de la tabla de la API
     @extend_schema(
         tags=["Sesión"],
         summary="Token CSRF",
@@ -69,22 +70,17 @@ class SesionViewSet(viewsets.ViewSet):
     )
     @action(detail=False, methods=["post"], url_path="iniciar")
     def iniciar(self, request):
-        exigir_csrf(request)
-        datos = InicioSesionSerializer(data=request.data)
-        datos.is_valid(raise_exception=True)
-        usuario = IniciarSesion(
-            None,
-            DatosInicioSesion(**datos.validated_data),
-            direccion_ip=direccion_ip(request),
-        ).ejecutar()
-        login(request._request, usuario, backend=MOTOR_DE_AUTENTICACION)
+        credenciales = leer_cuerpo(InicioSesionSerializer, request)
+        usuario = servicio_de_autenticacion.iniciar_sesion(
+            credenciales["username"], credenciales["clave"], ip=direccion_ip(request)
+        )
+        login(request._request, usuario, backend=MOTOR_DE_AUTENTICACION)  # abre la cookie
         return Response(SesionActualSerializer(usuario).data)
 
     @extend_schema(tags=["Sesión"], summary="Cerrar sesión", request=None, responses={204: None})
     @action(detail=False, methods=["post"], url_path="cerrar")
     def cerrar(self, request):
-        CerrarSesion(request.user, None, direccion_ip=direccion_ip(request)).ejecutar()
-        logout(request._request)
+        logout(request._request)  # cierra la cookie; el D08 no audita el cierre de sesión
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @extend_schema(
@@ -117,14 +113,10 @@ class SesionViewSet(viewsets.ViewSet):
     )
     @action(detail=False, methods=["post"], url_path="cambiar-clave")
     def cambiar_clave(self, request):
-        datos = CambiarClaveSerializer(data=request.data)
-        datos.is_valid(raise_exception=True)
-        usuario = CambiarClave(
-            request.user,
-            DatosCambioClave(**datos.validated_data),
-            direccion_ip=direccion_ip(request),
-        ).ejecutar()
-        update_session_auth_hash(
-            request._request, usuario
-        )  # la sesión actual sigue abierta con la clave nueva
+        claves = leer_cuerpo(CambiarClaveSerializer, request)
+        usuario = servicio_de_usuarios.cambiar_clave(
+            request.user.pk, claves["clave_actual"], claves["clave_nueva"], ip=direccion_ip(request)
+        )
+        # Cambiar la clave invalida las sesiones; esta se renueva para no sacar al usuario.
+        update_session_auth_hash(request._request, usuario)
         return Response({"mensaje": "Su contraseña se actualizó."})

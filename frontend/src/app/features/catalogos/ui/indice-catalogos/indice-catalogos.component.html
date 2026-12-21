@@ -1,0 +1,12 @@
+<nav class="tarjeta indice" aria-label="Catálogos">
+  @for (definicion of catalogos(); track definicion.ruta) {
+    <a
+      class="indice__opcion"
+      [routerLink]="['/catalogos', definicion.ruta]"
+      routerLinkActive="indice__opcion--activa"
+      ariaCurrentWhenActive="page"
+    >
+      {{ definicion.titulo }}
+    </a>
+  }
+</nav>

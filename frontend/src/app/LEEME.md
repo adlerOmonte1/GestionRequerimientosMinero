@@ -1,36 +1,31 @@
 # Mapa de `src/app`
 
-Qué hay en cada carpeta y qué puede usar. Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-frontend`. Pantallas y componentes: `docs/arquitectura/diseno/interfaces-frontend.md`.
+Qué guarda cada carpeta, en una línea. Es la misma estructura que el frontend de la tesis
+LogisticaMinera (ADR-21); lo nuevo va en la carpeta que le corresponde.
 
-```text
-app/
-├── core/                    se carga una vez para toda la aplicación
-│   ├── auth/                AuthService, sesionGuard, perfilGuard
-│   ├── interceptors/        credenciales, errores y conexión (D06 §8.2)
-│   ├── data/                CrudServiceBase<T> e interfaces generadas del OpenAPI
-│   └── layout/              armazón: menú lateral y barra inferior por perfil (D05 §5.1)
-├── shared/                  lo que usan dos o más features; no depende de core/ ni de features/
-│   ├── ui/                  componentes de presentación (input/output, OnPush)
-│   ├── pipes/               fechaLima y otros formatos
-│   └── utils/               fórmulas y constantes universales: fechas, horas, plurales
-├── offline/                 borradores en IndexedDB y sincronización (CU-02.3)
-├── notificaciones-push/     suscripción Web Push y bandeja (M07)
-└── features/<feature>/      una por grupo de pantallas, con carga diferida (D06 §8.1)
-    ├── data-access/         el único lugar del feature que habla con la API
-    ├── pages/               una página por pantalla Wxx: coordina, no dibuja detalles
-    ├── ui/                  piezas de pantalla del feature; no inyectan servicios de datos
-    └── domain/              reglas de presentación del feature, sin Angular, con sus pruebas
-```
+| Carpeta | Qué guarda |
+|---|---|
+| `core/autorizacion/` | La matriz de permisos por perfil (D05 §5.1), `AutorizacionService.puede()` y la directiva `*appSiPuede` |
+| `core/conectividad/` | Si el navegador tiene red, para la franja «Sin conexión» (D05 §8.6) |
+| `core/dialogos/` | `DialogosService`: abre diálogos, paneles laterales y confirmaciones, todos iguales |
+| `core/errores/` | El interceptor que traduce todo error al `ErrorApi` y los textos de las fallas sin mensaje del servidor |
+| `core/guards/` | Los guards de sesión, invitado, contraseña temporal y permiso |
+| `core/http/` | La dirección de la API, el corte a los 30 s, descargas, paginación y parámetros |
+| `core/i18n/` | Los textos en español del paginador de Material |
+| `core/layout/` | El armazón: menú lateral, menú del usuario, barra inferior, franja de conexión y las páginas de inicio, sin acceso y pendiente |
+| `core/notificacion/` | Los avisos breves (snackbar) de éxito y de rechazo |
+| `core/sesion/` | La sesión en cookie con CSRF (ADR-09): iniciar, recuperar al abrir, cerrar, y el interceptor de credenciales |
+| `features/<feature>/` | Una feature del D06 §8.1 (ADR-21): `pages/`, `ui/`, `data-access/` y, si hace falta, `reglas/` |
+| `models/` | Los tipos que llegan del servidor, con sus nombres en `snake_case`; no se renombran |
+| `shared/components/` | Las piezas de pantalla que usan varias features (insignias, encabezado, estado vacío, marco de listado…) |
+| `shared/dialogos/` | La base de los diálogos que envían un formulario al servidor |
+| `shared/formularios/` | El envío de un formulario, los errores del servidor en su campo y los validadores |
+| `shared/listados/` | `crearPedidoAlServidor` y `crearListadoPaginado`: dos de las tres formas de traer datos |
+| `shared/pipes/` | Los pipes de formato (`fechaLima`, `etiquetaRol`, `errorCampo`) |
+| `shared/utils/` | Fechas, textos, formatos, errores e imágenes: se usan desde aquí, nunca se copian |
+| `testing/` | Las fábricas de datos de prueba y las ayudas de las pruebas |
+| `offline/`, `notificaciones-push/` | Borradores sin conexión (módulo 4) y Web Push (módulo 6) |
 
-| Feature | Módulos | Pantallas |
-|---|---|---|
-| `pedidos` | M02 | W02, W05–W08, W32, W33 |
-| `atencion` | M03 | W03, W09–W14 |
-| `despachos` | M04, M05 | W15–W21 |
-| `mantenimiento` | M06 | W22–W24 |
-| `catalogos-usuarios` | M01 | W29–W31 |
-| `reportes-bandeja` | M07, M08, M09 | W04, W25–W28 |
-
-W01 (inicio de sesión) vive en `core/auth/`.
-
-Reglas de dependencia: un feature no importa de otro feature (entre features se navega por URL); `shared/` no depende de `core/` ni de `features/`; `core/` no depende de `features/`.
+Features: `auth` (W01, W29), `catalogos` (W30, W31), `pedidos`, `atencion`, `despachos`,
+`mantenimiento` y `reportes-bandeja`. Una feature no importa de otra; solo `data-access/` habla con la
+API (lo comprueba ESLint). Las reglas de cómo se escribe cada archivo están en la skill `codigo-legible`.

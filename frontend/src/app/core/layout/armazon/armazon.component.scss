@@ -1,0 +1,107 @@
+@use 'puntos-de-corte' as *;
+
+// Anchos del menú lateral, los del prototipo del D05 (`--sbw`): completo en escritorio y riel de íconos
+// hasta 1100 px. En el teléfono flota sobre la pantalla con su ancho completo.
+$ancho-del-menu: 252px;
+$ancho-del-riel: 76px;
+
+.armazon {
+  height: 100%;
+  background: var(--bg);
+}
+
+.armazon__menu-lateral {
+  width: $ancho-del-menu;
+  border-right: none;
+  background: var(--sidebar);
+}
+
+.armazon__cuerpo {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+// Barra superior (`.topbar` del prototipo del D05): clara y translúcida, con un filete abajo.
+.armazon__cabecera {
+  --mat-toolbar-standard-height: 60px;
+  --mat-toolbar-mobile-height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: var(--espacio-chico);
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bar);
+  backdrop-filter: blur(8px);
+}
+
+.armazon__titulo {
+  // Cede espacio a la búsqueda, la campana y el menú del usuario antes de desbordar la cabecera.
+  min-width: 0;
+  overflow: hidden;
+  color: var(--label-2);
+  font-size: var(--letra-subtitulo);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.armazon__espaciador {
+  flex: 1;
+}
+
+// El contenido de cada pantalla (`.content` del prototipo del D05).
+.armazon__contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+  box-sizing: border-box;
+}
+
+@include barra-compacta {
+  .armazon__menu-lateral {
+    width: $ancho-del-riel;
+  }
+
+  .armazon__cabecera {
+    padding: 0 var(--espacio-amplio);
+  }
+
+  // Con el riel, la cabecera no alcanza para el título y la búsqueda: queda la búsqueda, como en
+  // el prototipo del D05, que no muestra ese título en la barra superior.
+  .armazon__titulo {
+    display: none;
+  }
+
+  .armazon__contenido {
+    padding-right: var(--espacio-grande);
+    padding-left: var(--espacio-grande);
+  }
+}
+
+// En el teléfono la barra superior es oscura, con el filete dorado del prototipo del D05, y el título cede
+// su lugar a los botones.
+@include telefono {
+  .armazon__menu-lateral {
+    width: $ancho-del-menu;
+  }
+
+  .armazon__cabecera {
+    --mat-toolbar-container-text-color: var(--side-text);
+    padding: 0 10px 0 14px;
+    border-bottom: 3px solid var(--gold);
+    background: var(--sidebar);
+    backdrop-filter: none;
+  }
+
+  .armazon__titulo {
+    display: none;
+  }
+
+  .armazon__contenido {
+    padding: 18px 14px var(--espacio-grande);
+  }
+}

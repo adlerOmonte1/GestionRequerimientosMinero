@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<mat-dialog-content>
+  <p>
+    Contraseña temporal de <strong>{{ nombreDelUsuario }}</strong> ({{ username }}). Entréguela a la
+    persona; deberá cambiarla al iniciar sesión. No volverá a mostrarse.
+  </p>
+  <p class="valor-para-copiar monoespaciado" data-prueba="clave-temporal">{{ claveTemporal }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="copiar()">
+    <mat-icon>{{ iconoCopia() }}</mat-icon>
+    {{ textoCopia() }}
+  </button>
+  <button mat-flat-button color="primary" type="button" mat-dialog-close>Listo</button>
+</mat-dialog-actions>

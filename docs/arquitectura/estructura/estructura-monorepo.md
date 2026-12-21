@@ -45,34 +45,35 @@ Un solo repositorio con backend y frontend. La raíz sigue la forma del otro pro
 
 ## Backend
 
-Estructura del backend. Ya existen `config/` (con `settings/` por entorno), `core/` y las nueve apps con sus carpetas por capa, vacías (17/12/2026); se llenan módulo por módulo según el [plan](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md).
+Estructura del backend. Ya existen `config/` (con `settings/` por entorno), `common/` y las nueve apps con sus carpetas por capa, vacías (17/12/2026); se llenan módulo por módulo según el [plan](../../plan-de-trabajo/plan-de-desarrollo-por-modulo.md).
 
 La estructura por carpetas de cada app es la que el usuario ya usa (carpeta por capa, aplicando SOLID). Refina el D06 §7.3, que listaba archivos sueltos (`models.py`, `services.py`…): aquí cada capa es una carpeta con un archivo por clase o por agregado.
 
 ```text
 backend/
 ├── config/                      # settings por entorno, urls, wsgi; lee variables de entorno (D06 §7.3)
-├── core/                        # clases base de los patrones (D08 §5.1)
-│   ├── casos_de_uso/            # CasoDeUso (Template Method)
-│   ├── eventos/                 # EventoDominio, PublicadorEventos, Suscriptor (Observer)
-│   ├── estados/                 # MaquinaEstados (State)
-│   ├── codigos/                 # GeneradorCodigo PED/DES/MAN-AAAA-NNNNN (Factory)
-│   ├── repositorios/            # RepositorioBase[T] con bloqueo y versión
-│   ├── permisos/                # PermisoPorPerfil
-│   ├── errores/                 # ErrorNegocio y sus 4 subclases, ManejadorErrores
-│   └── utilidades/              # HoraLima (America/Lima)
+├── common/                      # lo transversal, un módulo plano por tema (ADR-19)
+│   ├── excepciones.py           # ErrorNegocio y sus 4 subclases
+│   ├── manejador_errores.py     # traduce los errores al formato del D08 §3.3
+│   ├── eventos.py               # EventoDominio, PublicadorEventos, diferencias (Observer)
+│   ├── reloj.py                 # Reloj, HoraLima (America/Lima)
+│   ├── red.py                   # dirección IP del cliente
+│   ├── serializadores.py        # leer_cuerpo
+│   ├── permisos.py              # SesionConCookie, PermisoPorPerfil, ClaveDefinitiva
+│   ├── base_de_datos.py         # clave primaria y hora de la base
+│   └── (estados.py, correlativo.py cuando un módulo los necesite: State y códigos PED/DES/MAN)
 └── apps/
     └── <app>/                   # cuentas, catalogos, pedidos, atencion, despachos,
         │                        # mantenimiento, notificaciones, auditoria, reportes
         ├── migrations/
         ├── models/              # modelos ORM (capa de acceso a datos)
         ├── repositories/        # consultas; solo aquí se arman queries (RN22: select_for_update + version)
-        ├── domain/              # máquinas de estado y estrategias propias de la app (capa de dominio, D08 §3.1)
-        ├── services/            # casos de uso, subclases de CasoDeUso (capa de servicios)
+        ├── reglas/              # reglas puras, máquinas de estado y estrategias de la app (sin HTTP ni base)
+        ├── services/            # casos de uso: funciones agrupadas por tema, 2 o 3 archivos (ADR-19)
         ├── serializers/         # validación de formato (capa de presentación)
         ├── views/               # ViewSets de DRF; sin reglas de negocio
         ├── management/commands/ # solo en las apps con tareas de cron
-        ├── tests/               # un archivo por caso de uso; un test por criterio de aceptación
+        ├── tests/               # un archivo por servicio; un test por criterio de aceptación
         ├── __init__.py
         ├── apps.py
         ├── filters.py
@@ -80,53 +81,59 @@ backend/
         └── urls.py
 ```
 
-`domain/` no estaba en la captura del usuario. Se agrega porque el D08 §3.1 separa la capa de dominio (máquinas de estado, estrategias). Si se prefiere, esas clases pueden ir dentro de `services/`; la regla que importa es que no dependan de HTTP ni de la base.
+`reglas/` es la capa de dominio del D08 §3.1 (antes `domain/`; el nombre cambió por el ADR-19). La regla que importa es que no dependa de HTTP ni de la base.
 
 ### Regla de capas (D06 §7.1, D08 §3.1)
 
-`views → services → domain → repositories → models`. Cada capa solo llama a la de abajo. Una vista nunca cambia el campo `estado`: siempre lo hace un caso de uso con su máquina de estados.
+`views → services → reglas / repositories → models`. Cada capa solo llama a la de abajo. Una vista nunca cambia el campo `estado`: siempre lo hace un servicio con su máquina de estados.
 
 ### Dependencias entre apps (D08 §4.1)
 
 | App | Puede depender de |
 |---|---|
-| todas | core |
+| todas | common |
 | pedidos | cuentas, catalogos |
 | atencion | pedidos |
 | despachos | atencion, mantenimiento, catalogos (vehículos y choferes; decisión B8 del 17/12/2026) |
 | mantenimiento | catalogos |
 | reportes | pedidos, despachos, mantenimiento |
-| notificaciones, auditoria | solo core; se suscriben a eventos y nadie las llama directamente |
-| cuentas, catalogos | core |
+| notificaciones, auditoria | solo common; se suscriben a eventos y nadie las llama directamente |
+| cuentas, catalogos | common |
 
 Una importación que no esté en esta tabla es un error de diseño: se corrige el código o se registra un ADR.
 
-## Frontend (D06 §8, D08 §5.6)
+## Frontend (D06 §8, D08 §5.6, ADR-21)
+
+La misma estructura que el frontend de la tesis LogisticaMinera. El detalle de cada carpeta está en
+[frontend/src/app/LEEME.md](../../../frontend/src/app/LEEME.md).
 
 ```text
 frontend/
-└── src/app/
-    ├── core/                    # se carga una vez
-    │   ├── auth/                # AuthService, sesionGuard, perfilGuard
-    │   ├── interceptors/        # credencialesInterceptor, erroresInterceptor, conexionInterceptor
-    │   └── data/                # CrudServiceBase<T> e interfaces generadas del OpenAPI
-    ├── shared/                  # componentes compartidos
-    ├── offline/                 # BorradoresService, SincronizacionService, script del service worker
-    ├── notificaciones-push/     # NotificacionesPushService, BandejaNotificacionesService
-    └── features/                # módulos con carga diferida (D06 §8.1)
-        ├── pedidos/             # /inicio, /nuevo, /borradores, /pedidos, /pedidos/:codigo
-        ├── atencion/            # /bandeja, /compras, /noenviados
-        ├── despachos/           # /despachos, /despachos/nuevo, /despachos/:codigo, /recepcion, /vehiculos
-        ├── mantenimiento/       # /mantenimiento, /mantenimiento/reportar, /mantenimiento/:codigo
-        ├── catalogos-usuarios/  # /usuarios, /catalogos, /parametros
-        └── reportes-bandeja/    # /notificaciones, /buscar, /reportes, /auditoria
+└── src/
+    ├── styles/                  # sistema visual de la tesis: colores, fuentes, letra, espacios y piezas comunes
+    └── app/
+        ├── core/                # autorizacion, conectividad, dialogos, errores, guards, http, i18n,
+        │                        # layout (armazón y páginas del núcleo), notificacion, sesion
+        ├── models/              # tipos que llegan de la API, en snake_case
+        ├── shared/              # components, dialogos, formularios, listados, pipes, utils
+        ├── testing/             # fábricas de datos de prueba
+        ├── offline/             # BorradoresService, SincronizacionService, script del service worker
+        ├── notificaciones-push/ # NotificacionesPushService, BandejaNotificacionesService
+        └── features/            # carga diferida; cada una con data-access/, pages/, ui/ (y reglas/)
+            ├── auth/            # /acceso, /cambiar-clave, /usuarios
+            ├── catalogos/       # /catalogos, /parametros, /vehiculos
+            ├── pedidos/         # /nuevo, /borradores, /pedidos, /pedidos/:codigo
+            ├── atencion/        # /bandeja, /compras, /noenviados
+            ├── despachos/       # /despachos, /despachos/nuevo, /despachos/:codigo, /recepcion
+            ├── mantenimiento/   # /mantenimiento, /mantenimiento/reportar, /mantenimiento/:codigo
+            └── reportes-bandeja/ # /notificaciones, /buscar, /reportes, /auditoria
 ```
 
 ## Módulos de documentación y código
 
 | Módulo (docs) | Historias | App(s) del backend | Feature del frontend |
 |---|---|---|---|
-| [M01](../../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | cuentas, catalogos | catalogos-usuarios, core/auth |
+| [M01](../../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | cuentas, catalogos | auth, catalogossuarios, core/auth |
 | [M02](../../modulos/M02-registro-pedidos/README.md) | HU02 | pedidos | pedidos, offline |
 | [M03](../../modulos/M03-atencion-oficina/README.md) | HU03, HU04 | atencion (y pedidos para la lectura) | atencion, pedidos |
 | [M04](../../modulos/M04-despacho-traslado/README.md) | HU05 | despachos; catalogos para vehículos y choferes (CU-05.1) | despachos |

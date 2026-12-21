@@ -1,0 +1,59 @@
+@use 'puntos-de-corte' as *;
+
+// Lista de valores de un catálogo, como W30 del D05: el nombre a la izquierda, su estado y el botón a
+// la derecha, y un filete entre filas. Un valor inactivo se ve tenue, pero se sigue leyendo. Se
+// escribe así:
+//
+//   <ul class="lista-valores">
+//     <li class="lista-valores__fila lista-valores__fila--inactiva">
+//       <span class="lista-valores__texto">
+//         <span class="lista-valores__nombre">Sin proveedor en Huánuco</span>
+//         <span class="lista-valores__detalle">Peso</span>
+//       </span>
+//       <app-insignia-estado texto="Inactivo" tono="neutro" />
+//       <button mat-stroked-button>Editar</button>
+//     </li>
+//   </ul>
+.lista-valores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-valores__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-medio) var(--espacio-normal);
+  min-height: var(--altura-toque);
+  padding: var(--espacio-chico) 0;
+  border-bottom: 1px solid var(--sep);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+// El nombre y su detalle ocupan lo que queda; si no caben, el detalle baja, nunca el botón.
+.lista-valores__texto {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--espacio-medio);
+  min-width: 0;
+}
+
+.lista-valores__nombre {
+  font-size: var(--letra-destacada);
+  color: var(--label);
+  overflow-wrap: anywhere;
+}
+
+.lista-valores__detalle {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-2);
+}
+
+.lista-valores__fila--inactiva .lista-valores__nombre {
+  color: var(--label-3);
+}

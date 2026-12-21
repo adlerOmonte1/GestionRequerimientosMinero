@@ -18,7 +18,7 @@ Instrucciones para programar este módulo. Se suman a las del `AGENTS.md` de la 
 
 ## Dónde va el código
 
-- Backend: `backend/apps/atencion/`, `backend/apps/pedidos/`. Puede importar de: atencion → core, pedidos; pedidos → core, cuentas, catalogos (D08 §4.1).
+- Backend: `backend/apps/atencion/`, `backend/apps/pedidos/`. Puede importar de: atencion → common, pedidos; pedidos → common, cuentas, catalogos (D08 §4.1).
 - Frontend: Atención.
 
 ## Reglas del módulo

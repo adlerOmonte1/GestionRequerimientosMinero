@@ -1,6 +1,6 @@
 ---
 name: solid-buenas-practicas-backend
-description: Aplica y verifica en el backend Python/Django las buenas prácticas del proyecto: nombres (snake_case, PascalCase, UPPER_SNAKE_CASE, español para el dominio e inglés para el framework), tipado, clases abstractas y protocolos, los cinco principios SOLID con ejemplos reales del sistema, los patrones del D08 (Template Method, Strategy, State, Observer, Factory, Repository, Service Layer), inyección de dependencias, reglas de Django (transacciones, ORM sin N+1, Decimal, zona horaria, sin borrado físico) y estilo con ruff. Úsala al escribir o revisar cualquier archivo de backend/, cuando el usuario diga «SOLID», «buenas prácticas», «patrón de diseño», «Strategy», «clase abstracta», «refactoriza», «código limpio», «nombres», «PEP 8», o antes de cerrar un caso de uso.
+description: Aplica y verifica en el backend Python/Django las buenas prácticas del proyecto: nombres (snake_case, PascalCase, UPPER_SNAKE_CASE, español para el dominio e inglés para el framework), tipado, clases abstractas y protocolos, los cinco principios SOLID con ejemplos reales del sistema, los patrones del D08 (Strategy, State, Observer, Factory, Repository, Service Layer), inyección de dependencias, reglas de Django (transacciones, ORM sin N+1, Decimal, zona horaria, sin borrado físico) y estilo con ruff. Úsala al escribir o revisar cualquier archivo de backend/, cuando el usuario diga «SOLID», «buenas prácticas», «patrón de diseño», «Strategy», «clase abstracta», «refactoriza», «código limpio», «nombres», «PEP 8», o antes de cerrar un caso de uso.
 ---
 
 # SOLID y buenas prácticas del backend
@@ -41,7 +41,7 @@ Que el backend se lea igual en cualquier app, que cada clase tenga un solo motiv
 | Pruebas | `test_huNN_caN_N_descripcion` | `test_hu04_ca6_2_rechaza_fecha_pasada` |
 
 - **Español para el dominio, inglés para el framework:** `Pedido`, `PedidoViewSet`, `PedidoSerializer`, `PedidoRepositorio`, `models/`, `views/`.
-- Los nombres del D08 no se traducen ni se cambian (`CasoDeUso`, `MaquinaEstados`, `GeneradorCodigo`), porque la trazabilidad depende de ellos.
+- Los nombres del D08 no se traducen ni se cambian (`MaquinaEstados`, `GeneradorCodigo`), porque la trazabilidad depende de ellos.
 - Un nombre dice qué hace, sin abreviaturas: `cantidad_enviada`, no `cant_env`.
 
 ## 2. Estilo y tipado
@@ -57,9 +57,9 @@ Que el backend se lea igual en cualquier app, que cada clase tenga un solo motiv
 
 | Usa | Cuándo | Ejemplo del proyecto |
 |---|---|---|
-| `abc.ABC` + `@abstractmethod` | Hay una plantilla con pasos fijos y código común | `CasoDeUso`, `MaquinaEstados`, `RepositorioBase[T]` |
+| `abc.ABC` + `@abstractmethod` | Hay una plantilla con pasos fijos y código común | `MaquinaEstados` |
 | `typing.Protocol` | Solo importa el contrato, no la herencia | `EstrategiaDecision`, `CanalNotificacion`, `Reloj` |
-| `@dataclass(frozen=True)` | Datos sin comportamiento que viajan entre capas | `EventoDominio`, `DatosDecision` |
+| `@dataclass(frozen=True)` | Un dato con significado propio y sin comportamiento | `EventoDominio` |
 
 **Regla de oro de la abstracción:** se crea cuando hay **una segunda implementación real o una prueba que la necesita**. Una interfaz con una sola implementación y ninguna prueba que la sustituya es ceremonia.
 
@@ -71,8 +71,8 @@ Que el backend se lea igual en cualquier app, que cada clase tenga un solo motiv
 |---|---|---|
 | `models/` | Mapear la tabla del D07 y sus restricciones | Orquestar, saber de HTTP |
 | `repositories/` | Consultar y bloquear (`select_for_update`, `version`) | Reglas de negocio |
-| `domain/` | Reglas, estados y estrategias, sin ORM ni HTTP | Guardar |
-| `services/` | Orquestar un caso de uso en una transacción | Armar querysets, traducir JSON |
+| `reglas/` | Reglas, estados y estrategias, sin ORM ni HTTP | Guardar |
+| `services/` | Funciones por tema; cada una orquesta un caso de uso en una transacción | Armar querysets, traducir JSON |
 | `serializers/` | Traducir JSON ↔ datos, validar formato | Reglas de negocio |
 | `views/` | Entrada y salida HTTP, permiso | Todo lo demás |
 
@@ -128,25 +128,29 @@ Toda estrategia, canal o repositorio cumple el contrato completo: mismas excepci
 
 ### D · Inversión de dependencias
 
-Los casos de uso reciben por constructor lo que las pruebas necesitan sustituir:
+Las funciones de servicio reciben como parámetros, con valor por defecto, lo que las pruebas necesitan sustituir:
 
 ```python
-class RegistrarPedido(CasoDeUso):
-    def __init__(self, usuario, datos, *, pedidos: PedidoRepositorio, generador: GeneradorCodigo,
-                 reloj: Reloj, publicador: PublicadorEventos) -> None:
-        ...
+def registrar_pedido(
+    pedido_nuevo: dict,
+    autor: Usuario,
+    *,
+    publicador: PublicadorEventos = publicador_global,
+    reloj: Reloj = hora_lima,
+) -> Pedido:
+    ...
 ```
 
 - `Reloj` (implementación real `HoraLima`): nadie llama a `timezone.now()` dentro de una regla, porque así no se puede probar un plazo o un cambio de año (RN18).
 - `GeneradorCodigo`: la prueba de concurrencia lo necesita (HT02 CA2).
 - `PublicadorEventos`: los casos de uso no conocen a `auditoria` ni a `notificaciones` (D08 §4.1).
-- Una fábrica por app arma el caso de uso con sus dependencias reales; la vista solo la llama.
+- La vista llama a la función sin pasar esas dependencias: el valor por defecto es la real.
 
 ## 5. Patrones del proyecto (D08 §3.2)
 
 | Patrón | Dónde | Para qué |
 |---|---|---|
-| Template Method | `CasoDeUso.ejecutar()` | Todos los casos de uso: transacción, auditoría y push en el mismo orden |
+| Función por caso de uso | `services/<tema>.py` (ADR-19) | Transacción, evento y push en el mismo orden, escritos a la vista en cada función |
 | Strategy | 7 decisiones de atención, canales, exportadores | Agregar variantes sin tocar las existentes |
 | State | `MaquinaEstadoItem`, `MaquinaEstadoDespacho`, `MaquinaEstadoOrden` | Transiciones exactas del D03 §8 |
 | Observer | `PublicadorEventos` → auditoría y notificaciones | Desacoplar apps |
@@ -158,13 +162,13 @@ No se agrega otro patrón sin una razón documentada en el diseño o en un ADR.
 
 ## 6. Reglas de Django
 
-1. **Transacción por caso de uso:** `transaction.atomic()` en `CasoDeUso`; push con `transaction.on_commit()`.
+1. **Transacción por caso de uso:** `transaction.atomic()` en cada función de servicio; push con `transaction.on_commit()`.
 2. **Concurrencia:** `select_for_update()` y comparación de `version` en el repositorio (RN22).
 3. **ORM sin N+1:** `select_related` y `prefetch_related` en los repositorios de listados; paginación de 20.
 4. **Dinero y cantidades en `DecimalField`**, nunca `FloatField`.
 5. **Fechas:** `USE_TZ = True`, guardar `timestamptz`, mostrar en America/Lima (CG7).
 6. **Sin borrado físico:** `on_delete=PROTECT`, sin `destroy` en ViewSets, sin `delete()` en servicios (RN19).
-7. **Sin lógica en señales de Django** (`post_save`): los efectos laterales van por eventos de dominio publicados por el caso de uso.
+7. **Sin lógica en señales de Django** (`post_save`): los efectos laterales van por eventos de dominio publicados por el servicio.
 8. **Configuración por entorno:** `config/settings/` partido por entorno y variables de entorno; nunca un secreto en el código (HT01 CA3).
 9. **Consultas crudas solo** para las funciones del D07 (`siguiente_correlativo`, `calcular_estado_pedido`), siempre parametrizadas.
 10. **Mensajes al usuario en español** y en el error de negocio, no en la vista (CG2).
@@ -172,8 +176,8 @@ No se agrega otro patrón sin una razón documentada en el diseño o en un ADR.
 ## Reglas
 
 - SOLID se aplica para poder probar y extender, no por ceremonia: ninguna abstracción sin una segunda implementación o una prueba que la exija.
-- Variantes de comportamiento con Strategy; estados con State; orquestación con Template Method.
-- Ninguna regla de negocio fuera de `domain/` y `services/`.
+- Variantes de comportamiento con Strategy; estados con State; la orquestación, en funciones de servicio escritas de corrido.
+- Ninguna regla de negocio fuera de `reglas/` y `services/`.
 - Las convenciones de nombres de este archivo son obligatorias; los nombres del D08 no se cambian.
 
 ## Errores frecuentes

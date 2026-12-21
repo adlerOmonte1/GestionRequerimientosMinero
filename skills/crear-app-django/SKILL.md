@@ -36,17 +36,17 @@ Que todas las apps tengan la misma forma, de modo que cualquiera sepa dónde va 
 
 | App | Módulo de construcción | Documentación | Puede importar de |
 |---|---|---|---|
-| `cuentas` | 1 | M01 | core |
-| `catalogos` | 2 | M01, M04 (vehículos), M06 (talleres) | core |
-| `auditoria` | 3 | M08 (CU-09.1, CU-09.4) | solo core (se suscribe a eventos) |
-| `pedidos` | 4 | M02, M08 (CU-09.2) | core, cuentas, catalogos |
-| `atencion` | 5 | M03 | core, pedidos |
-| `notificaciones` | 6 | M07 | solo core (se suscribe a eventos) |
-| `mantenimiento` | 7 | M06 | core, catalogos |
-| `despachos` | 8 | M04, M05 | core, atencion, mantenimiento, catalogos (vehículos y choferes, B8) |
-| `reportes` | 9 | M09, M08 (CU-09.3) | core, pedidos, despachos, mantenimiento |
+| `cuentas` | 1 | M01 | common |
+| `catalogos` | 2 | M01, M04 (vehículos), M06 (talleres) | common |
+| `auditoria` | 3 | M08 (CU-09.1, CU-09.4) | solo common (se suscribe a eventos) |
+| `pedidos` | 4 | M02, M08 (CU-09.2) | common, cuentas, catalogos |
+| `atencion` | 5 | M03 | common, pedidos |
+| `notificaciones` | 6 | M07 | solo common (se suscribe a eventos) |
+| `mantenimiento` | 7 | M06 | common, catalogos |
+| `despachos` | 8 | M04, M05 | common, atencion, mantenimiento, catalogos (vehículos y choferes, B8) |
+| `reportes` | 9 | M09, M08 (CU-09.3) | common, pedidos, despachos, mantenimiento |
 
-El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La prueba `backend/core/tests/test_dependencias_entre_apps.py` falla si una app importa otra que la tabla no permite.
+El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La prueba `backend/common/tests/test_dependencias_entre_apps.py` falla si una app importa otra que la tabla no permite.
 
 ## Procedimiento
 
@@ -65,9 +65,9 @@ El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La pru
    apps/pedidos/
    ├── migrations/
    ├── models/            __init__.py exporta los modelos; un archivo por agregado
-   ├── repositories/      heredan de core.repositorios.RepositorioBase
-   ├── domain/            máquinas de estado y estrategias (sin HTTP ni ORM)
-   ├── services/          casos de uso, heredan de core.casos_de_uso.CasoDeUso
+   ├── repositories/      clases de métodos estáticos; el que modifica una fila la lee con bloquear(id)
+   ├── reglas/            reglas puras, máquinas de estado y estrategias (sin HTTP ni ORM)
+   ├── services/          casos de uso: funciones, un archivo por tema (2 o 3 en total, ADR-19)
    ├── serializers/       solo formato
    ├── views/             ViewSets de DRF, sin reglas de negocio
    ├── management/commands/   solo si la app tiene tareas de cron
@@ -75,16 +75,16 @@ El orden sale de `docs/plan-de-trabajo/plan-de-desarrollo-por-modulo.md`. La pru
    ├── __init__.py  apps.py  filters.py  permissions.py  urls.py
    ```
 
-   `domain/` es agregado de esta base: el D08 §3.1 separa la capa de dominio.
+   `reglas/` es la capa de dominio del D08 §3.1 (antes `domain/`, ADR-19).
 4. Registra la app en `INSTALLED_APPS` y sus rutas en el `urls.py` de `config` bajo `/api/v1/`.
 5. Las apps `auditoria` y `notificaciones` registran sus suscriptores en `ready()` (skill `eventos-auditoria-notificaciones`).
 6. Corre `python manage.py check` y las pruebas.
 
 ## Reglas
 
-- Regla de capas: `views → services → domain → repositories → models`. Cada capa solo llama a la de abajo.
+- Regla de capas: `views → services → reglas / repositories → models`. Cada capa solo llama a la de abajo.
 - Una importación entre apps que no está en la tabla es un error de diseño: se corrige el código o se registra un ADR.
-- Nadie importa `auditoria` ni `notificaciones`: se comunican por eventos de `core.eventos`.
+- Nadie importa `auditoria` ni `notificaciones`: se comunican por eventos de `common.eventos`.
 - Sin borrado físico: ni `delete()` en servicios ni `DELETE` en vistas (RN19).
 
 ## Lista de verificación

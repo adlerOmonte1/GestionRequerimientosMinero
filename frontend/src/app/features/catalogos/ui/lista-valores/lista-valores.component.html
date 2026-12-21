@@ -1,0 +1,15 @@
+<ul class="lista-valores">
+  @for (valorDelCatalogo of valores(); track valorDelCatalogo.id) {
+    <li class="lista-valores__fila" [class.lista-valores__fila--inactiva]="estaInactivo(valorDelCatalogo)">
+      <span class="lista-valores__texto">
+        <span class="lista-valores__nombre">{{ valorDelCatalogo.nombre }}</span>
+        <span class="lista-valores__detalle">{{ escribirDetalle(valorDelCatalogo) }}</span>
+      </span>
+      <app-insignia-estado
+        [texto]="escribirEstado(valorDelCatalogo)"
+        [tono]="elegirTonoDelEstado(valorDelCatalogo)"
+      />
+      <button mat-stroked-button type="button" (click)="editar.emit(valorDelCatalogo)">Editar</button>
+    </li>
+  }
+</ul>

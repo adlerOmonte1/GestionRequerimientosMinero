@@ -1,0 +1,74 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<form [formGroup]="formulario" (ngSubmit)="guardarCambios()" novalidate>
+  <mat-dialog-content>
+    <app-aviso-error [error]="envio.error()" />
+    <div class="formulario">
+      <mat-form-field class="formulario__ancho">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="nombre" autocomplete="off" />
+        <mat-error>{{ formulario.controls.nombre | errorCampo }}</mat-error>
+      </mat-form-field>
+
+      @if (pideGrupo) {
+        <mat-form-field>
+          <mat-label>Grupo</mat-label>
+          <mat-select formControlName="grupo">
+            @for (grupo of grupos; track grupo) {
+              <mat-option [value]="grupo">{{ etiquetaGrupo[grupo] }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ formulario.controls.grupo | errorCampo }}</mat-error>
+        </mat-form-field>
+      }
+
+      @if (pideClase) {
+        <mat-form-field>
+          <mat-label>Clase</mat-label>
+          <mat-select formControlName="clase">
+            @for (clase of clases; track clase) {
+              <mat-option [value]="clase">{{ etiquetaClase[clase] }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>Define qué carga puede llevar</mat-hint>
+          <mat-error>{{ formulario.controls.clase | errorCampo }}</mat-error>
+        </mat-form-field>
+      }
+
+      @if (pideOrden) {
+        <mat-form-field>
+          <mat-label>Orden en la lista</mat-label>
+          <input matInput type="number" min="0" formControlName="orden" />
+          <mat-hint>Los de menor número aparecen primero</mat-hint>
+          <mat-error>{{ formulario.controls.orden | errorCampo }}</mat-error>
+        </mat-form-field>
+      }
+
+      @if (pideTelefono) {
+        <mat-form-field>
+          <mat-label>Teléfono (opcional)</mat-label>
+          <input matInput formControlName="telefono" inputmode="tel" autocomplete="off" />
+          <mat-error>{{ formulario.controls.telefono | errorCampo }}</mat-error>
+        </mat-form-field>
+      }
+
+      @if (pideDireccion) {
+        <mat-form-field class="formulario__ancho">
+          <mat-label>Dirección (opcional)</mat-label>
+          <input matInput formControlName="direccion" autocomplete="off" />
+          <mat-error>{{ formulario.controls.direccion | errorCampo }}</mat-error>
+        </mat-form-field>
+      }
+
+      <mat-slide-toggle class="formulario__ancho" formControlName="activo">
+        Activo: se ofrece en los formularios
+      </mat-slide-toggle>
+    </div>
+    <p class="texto-secundario">
+      Un valor inactivo deja de ofrecerse, pero se conserva en los registros que ya lo usan. Nunca se elimina.
+    </p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()">Guardar cambios</button>
+  </mat-dialog-actions>
+</form>

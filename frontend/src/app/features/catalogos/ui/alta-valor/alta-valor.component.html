@@ -1,0 +1,43 @@
+<form class="alta-en-linea" [formGroup]="formulario" (ngSubmit)="agregar()" novalidate>
+  <mat-form-field class="alta-en-linea__campo" hideRequiredMarker>
+    <mat-label>{{ definicion().textoNuevo }}</mat-label>
+    <input matInput formControlName="nombre" autocomplete="off" data-prueba="alta-nombre" />
+    <mat-error>{{ formulario.controls.nombre | errorCampo }}</mat-error>
+  </mat-form-field>
+
+  @if (definicion().campoDeAlta === 'grupo') {
+    <mat-form-field>
+      <mat-label>Grupo</mat-label>
+      <mat-select formControlName="grupo">
+        @for (grupo of grupos; track grupo) {
+          <mat-option [value]="grupo">{{ etiquetaGrupo[grupo] }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ formulario.controls.grupo | errorCampo }}</mat-error>
+    </mat-form-field>
+  }
+
+  @if (definicion().campoDeAlta === 'clase') {
+    <mat-form-field>
+      <mat-label>Clase</mat-label>
+      <mat-select formControlName="clase">
+        @for (clase of clases; track clase) {
+          <mat-option [value]="clase">{{ etiquetaClase[clase] }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ formulario.controls.clase | errorCampo }}</mat-error>
+    </mat-form-field>
+  }
+
+  <button
+    mat-flat-button
+    color="primary"
+    type="submit"
+    class="alta-en-linea__boton"
+    [disabled]="envio.enviando()"
+  >
+    <mat-icon>add</mat-icon>
+    Agregar
+  </button>
+</form>
+<app-aviso-error [error]="envio.error()" />

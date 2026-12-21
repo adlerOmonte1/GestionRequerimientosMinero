@@ -1,0 +1,60 @@
+"""Eventos de dominio (Observer, D08 §3.2): lo que un servicio avisa que ocurrió.
+
+La app de auditoría y la de notificaciones se suscriben; los servicios no las conocen."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class EventoDominio:
+    """Los campos coinciden con las columnas de evento_auditoria (D07), pero este objeto no sabe
+    nada de la base: la app de auditoría lo escucha y decide cómo guardarlo (RF44).
+
+    Nunca lleva contraseñas ni claves, ni siquiera cifradas.
+    """
+
+    nombre: str  # «UsuarioCreado», «InicioSesionFallido»…
+    accion: str  # CREAR, MODIFICAR, DESACTIVAR, INICIAR_SESION, SESION_FALLIDA…
+    entidad: str  # tabla afectada, por ejemplo «usuario»
+    entidad_id: int | None
+    usuario_id: int | None = None  # quien hizo la operación; None si fue el sistema o no hay sesión
+    codigo_entidad: str | None = None  # PED-, DES-, MAN-AAAA-NNNNN, si aplica
+    valores_anteriores: dict | None = None
+    valores_nuevos: dict | None = None
+    motivo: str | None = None
+    direccion_ip: str | None = None
+
+
+Suscriptor = Callable[[EventoDominio], None]
+
+
+class PublicadorEventos:
+    """Los suscriptores se ejecutan dentro de la transacción del caso de uso: si uno falla, la
+    operación entera se revierte. Así nunca queda un cambio sin su auditoría (CU-09.1 CA1.1)."""
+
+    def __init__(self):
+        self._suscriptores: list[Suscriptor] = []
+
+    def suscribir(self, suscriptor: Suscriptor) -> None:
+        self._suscriptores.append(suscriptor)
+
+    def publicar(self, evento: EventoDominio) -> None:
+        for suscriptor in self._suscriptores:
+            suscriptor(evento)
+
+
+# El que usan los casos de uso en producción. Las pruebas crean uno propio.
+publicador_global = PublicadorEventos()
+
+
+def diferencias(antes: dict, despues: dict) -> tuple[dict, dict]:
+    """Solo los campos que cambiaron, con su valor anterior y el nuevo (para la auditoría).
+
+    Ejemplo: antes {'cargo': None, 'rol': 'OFICINA'}, después {'cargo': 'Jefe', 'rol': 'OFICINA'}
+             → ({'cargo': None}, {'cargo': 'Jefe'}).
+    """
+    campos_cambiados = [campo for campo in despues if antes.get(campo) != despues[campo]]
+    valores_anteriores = {campo: antes.get(campo) for campo in campos_cambiados}
+    valores_nuevos = {campo: despues[campo] for campo in campos_cambiados}
+    return valores_anteriores, valores_nuevos

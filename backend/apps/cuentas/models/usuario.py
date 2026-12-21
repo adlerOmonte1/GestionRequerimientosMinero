@@ -8,7 +8,7 @@ contraseña la restablece el Administrador (RF04).
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 
-from core.utilidades.base_de_datos import ahora_en_la_base, clave_primaria
+from common.base_de_datos import ahora_en_la_base, clave_primaria
 
 from .rol import Rol
 

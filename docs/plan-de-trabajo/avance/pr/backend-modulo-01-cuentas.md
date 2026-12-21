@@ -19,8 +19,8 @@ El sistema tenía los modelos `Usuario` y `Rol`, pero nadie podía iniciar sesi�
 
 ## Cómo
 
-- `core/`: plantilla `CasoDeUso`, errores de negocio y su manejador, eventos de dominio, permisos por perfil y repositorio base.
-- `apps/cuentas/`: dominio (bloqueo, clave temporal, reglas de usuario), repositorios, ocho casos de uso, serializers, dos ViewSets y sus rutas.
+- `common/`: errores de negocio y su manejador, eventos de dominio, reloj, permisos por perfil y utilidades (módulos planos, ADR-19).
+- `apps/cuentas/`: reglas (nombre de usuario, clave temporal), repositorios, dos servicios (`autenticacion` y `usuarios`) con siete casos de uso, serializers, dos ViewSets y sus rutas.
 - Los casos de uso publican eventos; el módulo 3 (`auditoria`) los guardará.
 - Parámetros fijos hasta el módulo 2 (`# PENDIENTE`, ver `docs/pendientes.md`).
 - Decisiones para revisar: la hoja de avance, sección «Decisiones».

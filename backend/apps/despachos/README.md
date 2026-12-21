@@ -4,7 +4,7 @@
 |---|---|
 | Módulo | [M04](../../../docs/modulos/M04-despacho-traslado/README.md), [M05](../../../docs/modulos/M05-recepcion-faltantes/README.md) |
 | Historias | HU05, HU06 |
-| Puede importar de | core, atencion, mantenimiento, catalogos (D08 §4.1, con la decisión B8: vehículos y choferes son catálogo) |
+| Puede importar de | common, atencion, mantenimiento, catalogos (D08 §4.1, con la decisión B8: vehículos y choferes son catálogo) |
 | Tablas | Las de sus historias en [diseno-por-historia.md](../../../docs/trazabilidad/diseno-por-historia.md) y [entidad-relacion.md](../../../docs/diagramas/entidad-relacion.md); se crean con la skill `modelos-desde-er` |
 
 ## Casos de uso
@@ -27,11 +27,11 @@ Cada uno tiene su diagrama de secuencia en `docs/modulos/<módulo>/diagramas/sec
 ```text
 models/        tablas del D07 (un archivo por agregado)
 repositories/  consultas y bloqueo con version
-domain/        reglas, estados y estrategias, sin HTTP ni ORM
-services/      casos de uso (CasoDeUso)
+reglas/        reglas, estados y estrategias, sin HTTP ni ORM
+services/      casos de uso: funciones agrupadas por tema (ADR-19)
 serializers/   formato JSON
 views/         ViewSets: entrada y salida HTTP
 tests/         una prueba por criterio de aceptación
 ```
 
-`views → services → domain → repositories → models`. Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-backend`.
+`views → services → reglas / repositories → models`. Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-backend`.

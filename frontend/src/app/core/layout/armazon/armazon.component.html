@@ -1,0 +1,47 @@
+<mat-sidenav-container class="armazon">
+  @if (mostrarNavegacion()) {
+    <mat-sidenav
+      class="armazon__menu-lateral"
+      [mode]="modoDelMenuLateral()"
+      [opened]="menuLateralAbierto()"
+      [fixedInViewport]="esTelefono()"
+    >
+      <app-menu-lateral
+        [grupos]="gruposDelMenu()"
+        [accionPrincipal]="accionPrincipal()"
+        [fijoAlLado]="menuLateralAbierto()"
+        (navego)="cerrarMenuLateralEnElTelefono()"
+      />
+    </mat-sidenav>
+  }
+
+  <mat-sidenav-content class="armazon__cuerpo">
+    <mat-toolbar class="armazon__cabecera">
+      @if (mostrarNavegacionDelTelefono()) {
+        <button mat-icon-button type="button" aria-label="Abrir el menú" (click)="abrirOCerrarMenuLateral()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span class="armazon__titulo">{{ nombreDelSistema }}</span>
+      <span class="armazon__espaciador"></span>
+      @if (usuario(); as usuario) {
+        <app-menu-usuario
+          [usuario]="usuario"
+          [puedeCambiarClave]="mostrarNavegacion()"
+          (cambiarClave)="irACambioDeClave()"
+          (cerrarSesion)="cerrarSesion()"
+        />
+      }
+    </mat-toolbar>
+
+    <app-franja-conexion [enLinea]="enLinea()" />
+
+    <main class="armazon__contenido">
+      <router-outlet />
+    </main>
+
+    @if (mostrarNavegacionDelTelefono()) {
+      <app-barra-inferior [entradas]="entradasDeLaBarraInferior()" />
+    }
+  </mat-sidenav-content>
+</mat-sidenav-container>
