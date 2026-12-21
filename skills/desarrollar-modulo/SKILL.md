@@ -35,6 +35,7 @@ Entregar cada módulo completo (backend y frontend) antes de empezar el siguient
 ### Antes de cada vuelta
 
 1. Lee la fila del módulo en el plan (sección 1) y su hoja en `docs/plan-de-trabajo/avance/`.
+   - **Antes de empezar un módulo, confirma que los anteriores están integrados en `main`**, backend y frontend: `git fetch` y `git log origin/main..origin/<rama>` no debe mostrar nada. Si falta un backend (pasó con el del módulo 2: su frontend llegó a `main` sin su API), se integra primero.
 2. Confirma la rama: `git branch --show-current`. Debe ser `feat/backend/modulo-NN-carpeta` en la parte B o `feat/frontend/modulo-NN-carpeta` en la parte F (única definición: `docs/arquitectura/estructura/convenciones.md`); si no, prepara los comandos para crearla.
 3. Comprueba el entorno: `docker compose ps` con `db`, `api` y `web` arriba, y `make check` en verde **antes** de tocar nada (línea base). Si algo ya falla, avísalo y no lo mezcles con el trabajo nuevo.
 4. **Verifica que las skills están conectadas** a la herramienta (en Claude Code, `.claude/skills` apunta a `skills/`; si falta, créalo y avisa antes de empezar) y **lee completo cada `SKILL.md` que cita el paso**, no solo su resumen de `AGENTS.md`. `codigo-legible` y la skill de SOLID de la capa se leen en **todos** los pasos que escriben código. Un módulo hecho sin haberlas leído se rehace.

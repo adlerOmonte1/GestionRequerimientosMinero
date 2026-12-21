@@ -141,7 +141,7 @@ def registrar_pedido(
     ...
 ```
 
-- `Reloj` (implementación real `HoraLima`): nadie llama a `timezone.now()` dentro de una regla, porque así no se puede probar un plazo o un cambio de año (RN18).
+- `Reloj` (implementación real `RelojDelSistema`, con la hora de Lima): nadie llama a `timezone.now()` dentro de una regla, porque así no se puede probar un plazo o un cambio de año (RN18).
 - `GeneradorCodigo`: la prueba de concurrencia lo necesita (HT02 CA2).
 - `PublicadorEventos`: los casos de uso no conocen a `auditoria` ni a `notificaciones` (D08 §4.1).
 - La vista llama a la función sin pasar esas dependencias: el valor por defecto es la real.
@@ -163,7 +163,7 @@ No se agrega otro patrón sin una razón documentada en el diseño o en un ADR.
 ## 6. Reglas de Django
 
 1. **Transacción por caso de uso:** `transaction.atomic()` en cada función de servicio; push con `transaction.on_commit()`.
-2. **Concurrencia:** `select_for_update()` y comparación de `version` en el repositorio (RN22).
+2. **Concurrencia:** la comparación de `version` va en el servicio, dentro de la transacción (RN22); `select_for_update()` en una consulta del repositorio, solo cuando la operación lo necesita (ADR-20).
 3. **ORM sin N+1:** `select_related` y `prefetch_related` en los repositorios de listados; paginación de 20.
 4. **Dinero y cantidades en `DecimalField`**, nunca `FloatField`.
 5. **Fechas:** `USE_TZ = True`, guardar `timestamptz`, mostrar en America/Lima (CG7).
@@ -186,7 +186,7 @@ No se agrega otro patrón sin una razón documentada en el diseño o en un ADR.
 |---|---|
 | `if opcion == "COMPRAR": … elif …` en un servicio | Una estrategia por opción |
 | `timezone.now()` dentro de una regla | `Reloj` inyectado |
-| Vista con más de tres líneas de lógica | Mover al caso de uso |
+| Vista con más de cinco líneas de lógica | Mover al caso de uso |
 | `serializer.validate_x` con una regla de negocio | Mover al dominio |
 | Importar `apps.notificaciones` desde otra app | Publicar un evento |
 | `Pedido.objects.filter(...)` en un servicio | Método del repositorio |

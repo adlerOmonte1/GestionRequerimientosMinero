@@ -58,17 +58,15 @@ Que la base que crean las migraciones de Django sea **la misma** que la diseñad
 6. **Campo `version`** en `pedido`, `pedido_item`, `despacho` y `orden_mantenimiento` (RN22, ADR-08).
 7. **Usuarios (ADR-18):** `usuario` y `rol` son tablas propias del esquema `pedidos`, en la app `cuentas`. `usuario` es el modelo de usuario de Django (`AUTH_USER_MODEL = "cuentas.Usuario"`, sobre `AbstractBaseUser` y `PermissionsMixin`) con los campos de `02_tablas.sql`. Ningún modelo apunta a tablas de otro sistema ni usa `managed = False`.
 8. **Funciones y disparadores del D07** (`siguiente_correlativo`, `calcular_estado_pedido`, protección de la auditoría): en migraciones `RunSQL` copiadas de `03_funciones_y_disparadores.sql`, sin cambiar su lógica.
-9. **Permisos:** la migración de permisos aplica `05_permisos.sql`; `pedidos_app` sin `UPDATE` ni `DELETE` en `evento_auditoria` (HT02 CA4, RNF12).
+9. **Permisos:** los aplica `scripts/dev/aplicar_permisos.sh`, que corre `make migrate`; una tabla de solo inserción se agrega a su lista (`pedidos_app` sin `UPDATE` ni `DELETE`, HT02 CA4, RNF12). Sus disparadores van en la migración.
 10. **Datos iniciales:** migración de datos con `06_datos_iniciales.sql` (catálogos del D03 §9.8, CU-01.4 CA4.1).
-11. **Compara** la base de las migraciones con la de `instalar.sh`:
+11. **Compara** la base de las migraciones con la del D07:
 
     ```bash
-    pg_dump --schema-only --schema=pedidos <base_migraciones> > /tmp/migraciones.sql
-    pg_dump --schema-only --schema=pedidos <base_referencia>  > /tmp/referencia.sql
-    diff /tmp/referencia.sql /tmp/migraciones.sql
+    scripts/db/comparar_con_d07.sh <tabla1>,<tabla2>
     ```
 
-    Toda diferencia se corrige en el modelo o se documenta con `actualizar-docs`. Diferencias ya aceptadas (ADR-20): sin comentarios de tabla y columna, `statement_timestamp()` en lugar de `now()`, `chofer.dni` como `varchar(8)` y la forma en que PostgreSQL escribe algunos `CHECK` equivalentes.
+    Crea una base de referencia con los scripts del D07 y compara columnas, restricciones, índices y disparadores de esas tablas. Toda diferencia se corrige en el modelo o se documenta con `actualizar-docs`. Diferencias ya aceptadas (ADR-20): sin comentarios de tabla y columna, `statement_timestamp()` en lugar de `now()`, `chofer.dni` como `varchar(8)` y la forma en que PostgreSQL escribe algunos `CHECK` equivalentes. Si Docker no está disponible, se puede comparar igual en un PostgreSQL local creando las dos bases y usando `scripts/db/estructura_de_tablas.sql`.
 12. **Pruebas:** corre `07_pruebas.sql` (P01–P23) contra la base de las migraciones, y escribe las pruebas de la HT02 (correlativo concurrente, reinicio anual, auditoría protegida).
 
 ## Reglas

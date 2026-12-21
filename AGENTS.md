@@ -115,7 +115,7 @@ Un módulo a la vez: no se escribe código de otra app por adelantado (lo que fa
 - Nombres que dicen exactamente qué hacen; nunca `cargar`, `datos`, `procesar`, `aux` ni letras sueltas.
 - Cada clase en el mismo orden, con comentarios numerados por bloque.
 - Fórmulas como receta: un paso por línea y un ejemplo de valores; sin `reduce`, `flatMap`, comprensiones ni ternarios anidados.
-- Ni las plantillas ni las vistas de DRF calculan. Cada componente en `.ts`, `.html` y `.scss`; estilos con las variables globales.
+- Ni las plantillas ni las vistas de DRF calculan. Cada componente en `.ts` y `.html`; las pantallas no tienen `.scss`: usan las piezas de `src/styles/componentes/` (ADR-21).
 - Lo que se repite va a `common/` (backend) o `shared/` (frontend) en el mismo cambio.
 - Funciones de ~30 líneas y complejidad 10 como máximo (lo avisan ruff y ESLint); un proceso lineal como el inicio de sesión puede ser una función larga con pasos numerados (ADR-19).
 - `make legibilidad` comprueba lo mecánico (nombres vagos, cálculos en plantillas, vistas de más de 5 líneas, criterio como docstring en cada prueba). Lo demás se revisa leyendo la skill completa antes de escribir.
