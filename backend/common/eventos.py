@@ -1,9 +1,21 @@
 """Eventos de dominio (Observer, D08 §3.2): lo que un servicio avisa que ocurrió.
 
-La app de auditoría y la de notificaciones se suscriben; los servicios no las conocen."""
+Los servicios publican sus eventos con `publicador_global`. La app de auditoría (módulo 3) y la de
+notificaciones (módulo 6) se suscriben; los servicios no las conocen.
+
+`Accion` es el dominio cerrado del campo `accion` de evento_auditoria (D07).
+"""
 
 from collections.abc import Callable
 from dataclasses import dataclass
+
+
+class Accion:
+    CREAR = "CREAR"
+    MODIFICAR = "MODIFICAR"
+    DESACTIVAR = "DESACTIVAR"
+    INICIAR_SESION = "INICIAR_SESION"
+    SESION_FALLIDA = "SESION_FALLIDA"
 
 
 @dataclass(frozen=True)
@@ -14,12 +26,12 @@ class EventoDominio:
     Nunca lleva contraseñas ni claves, ni siquiera cifradas.
     """
 
-    nombre: str  # «UsuarioCreado», «InicioSesionFallido»…
-    accion: str  # CREAR, MODIFICAR, DESACTIVAR, INICIAR_SESION, SESION_FALLIDA…
+    nombre: str  # «UsuarioCreado», «CatalogoModificado»…
+    accion: str  # uno de Accion
     entidad: str  # tabla afectada, por ejemplo «usuario»
     entidad_id: int | None
     usuario_id: int | None = None  # quien hizo la operación; None si fue el sistema o no hay sesión
-    codigo_entidad: str | None = None  # PED-, DES-, MAN-AAAA-NNNNN, si aplica
+    codigo_entidad: str | None = None  # PED-, DES-, MAN-AAAA-NNNNN, la placa o la clave, si aplica
     valores_anteriores: dict | None = None
     valores_nuevos: dict | None = None
     motivo: str | None = None
@@ -44,7 +56,7 @@ class PublicadorEventos:
             suscriptor(evento)
 
 
-# El que usan los casos de uso en producción. Las pruebas crean uno propio.
+# El que usan los servicios en producción. Las pruebas pasan uno propio.
 publicador_global = PublicadorEventos()
 
 
@@ -54,7 +66,10 @@ def diferencias(antes: dict, despues: dict) -> tuple[dict, dict]:
     Ejemplo: antes {'cargo': None, 'rol': 'OFICINA'}, después {'cargo': 'Jefe', 'rol': 'OFICINA'}
              → ({'cargo': None}, {'cargo': 'Jefe'}).
     """
-    campos_cambiados = [campo for campo in despues if antes.get(campo) != despues[campo]]
-    valores_anteriores = {campo: antes.get(campo) for campo in campos_cambiados}
-    valores_nuevos = {campo: despues[campo] for campo in campos_cambiados}
-    return valores_anteriores, valores_nuevos
+    anteriores = {}
+    nuevos = {}
+    for campo, valor_nuevo in despues.items():
+        if antes.get(campo) != valor_nuevo:
+            anteriores[campo] = antes.get(campo)
+            nuevos[campo] = valor_nuevo
+    return anteriores, nuevos

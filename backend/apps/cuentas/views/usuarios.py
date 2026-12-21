@@ -1,58 +1,48 @@
-"""UsuarioViewSet: administración de usuarios, solo para el Administrador (CU-01.2 y CU-01.3,
-RNF11).
+"""Administración de usuarios, solo para el Administrador (CU-01.2 y CU-01.3, RNF11).
 
-Sin DELETE: un usuario solo se desactiva (RN19, CA2.4). Un usuario que no existe responde 404 porque
-el
-repositorio lanza DoesNotExist y ManejadorErrores lo traduce.
+Sin DELETE: un usuario solo se desactiva (RN19, CA2.4). Un usuario que no existe responde 404.
 """
 
-from drf_spectacular.utils import extend_schema, extend_schema_view
-from rest_framework import mixins, status, viewsets
-from rest_framework.decorators import action
+from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import extend_schema
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from apps.cuentas.filters import UsuarioFilter
-from apps.cuentas.models import Rol
+from apps.cuentas.models import Usuario
 from apps.cuentas.repositories import UsuarioRepositorio
 from apps.cuentas.serializers import (
-    CrearUsuarioSerializer,
-    EditarUsuarioSerializer,
     UsuarioConClaveTemporalSerializer,
+    UsuarioCreateSerializer,
     UsuarioSerializer,
+    UsuarioUpdateSerializer,
 )
-from apps.cuentas.services import usuarios as servicio_de_usuarios
-from common.permisos import ClaveDefinitiva, PermisoPorPerfil
-from common.red import direccion_ip
-from common.serializadores import leer_cuerpo
+from apps.cuentas.services import usuarios as servicio
+from common.permisos import ClaveDefinitiva, PuedeGestionarUsuarios
+from common.red import ip_del_cliente
 
 SOLO_ADMINISTRADOR = "**Perfil:** solo el Administrador."
 
 
-@extend_schema_view(
-    list=extend_schema(
-        tags=["Usuarios"],
-        summary="Listar usuarios (W29)",
-        description=(
-            "Paginado de 20. Filtros: `rol`, `is_active`, `q`. Nunca muestra contraseñas. "
-            f"{SOLO_ADMINISTRADOR}"
-        ),
-    ),
-)
-class UsuarioViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
-    # 1. Atributos de clase
+class UsuarioListCreateView(generics.ListCreateAPIView):
+    """`GET/POST /api/v1/usuarios/` — W29. Filtros `rol`, `is_active` y `q`."""
+
+    permission_classes = [IsAuthenticated, ClaveDefinitiva, PuedeGestionarUsuarios]
     serializer_class = UsuarioSerializer
     filterset_class = UsuarioFilter
-    lookup_value_regex = r"\d+"
-    permission_classes = [IsAuthenticated, ClaveDefinitiva, PermisoPorPerfil]
-    perfiles_permitidos = {Rol.Nombre.ADMINISTRADOR}
 
-    # 2. Consulta del listado
     def get_queryset(self):
-        return UsuarioRepositorio.listar()
+        return UsuarioRepositorio.listar_todos()
 
-    # 3. Acciones, en el orden de la tabla de la API: crear, editar, desactivar, activar,
-    # restablecer
+    @extend_schema(
+        tags=["Usuarios"],
+        summary="Listar usuarios (W29)",
+        description=f"Paginado de 20. Nunca muestra contraseñas. {SOLO_ADMINISTRADOR}",
+    )
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
     @extend_schema(
         tags=["Usuarios"],
         summary="Crear un usuario (CU-01.2, CA2.1)",
@@ -60,16 +50,27 @@ class UsuarioViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
             "El sistema genera una contraseña temporal y la devuelve **una sola vez**; "
             f"el usuario debe cambiarla al ingresar. {SOLO_ADMINISTRADOR}"
         ),
-        request=CrearUsuarioSerializer,
+        request=UsuarioCreateSerializer,
         responses={201: UsuarioConClaveTemporalSerializer},
     )
-    def create(self, request):
-        usuario_nuevo = leer_cuerpo(CrearUsuarioSerializer, request)
-        usuario, clave = servicio_de_usuarios.crear_usuario(
-            usuario_nuevo, request.user, ip=direccion_ip(request)
+    def post(self, request, *args, **kwargs):
+        entrada = UsuarioCreateSerializer(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        usuario, clave = servicio.crear_usuario(
+            entrada.validated_data, request.user, ip=ip_del_cliente(request)
         )
         respuesta = UsuarioConClaveTemporalSerializer({"usuario": usuario, "clave_temporal": clave})
         return Response(respuesta.data, status=status.HTTP_201_CREATED)
+
+
+class UsuarioDetailView(generics.GenericAPIView):
+    """`PATCH /api/v1/usuarios/{id}/` — CU-01.2. Sin GET, PUT ni DELETE (tabla de rutas del D08)."""
+
+    permission_classes = [IsAuthenticated, ClaveDefinitiva, PuedeGestionarUsuarios]
+    serializer_class = UsuarioSerializer
+
+    def get_queryset(self):
+        return UsuarioRepositorio.listar_todos()
 
     @extend_schema(
         tags=["Usuarios"],
@@ -78,33 +79,48 @@ class UsuarioViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
             "Solo nombres, apellidos, cargo y perfil. No cambia el nombre de usuario ni el estado. "
             f"{SOLO_ADMINISTRADOR}"
         ),
-        request=EditarUsuarioSerializer,
+        request=UsuarioUpdateSerializer,
         responses=UsuarioSerializer,
     )
-    def partial_update(self, request, pk=None):
-        cambios = leer_cuerpo(EditarUsuarioSerializer, request, partial=True)
-        usuario = servicio_de_usuarios.editar_usuario(
-            int(pk), cambios, request.user, ip=direccion_ip(request)
+    def patch(self, request, pk):
+        entrada = UsuarioUpdateSerializer(data=request.data, partial=True)
+        entrada.is_valid(raise_exception=True)
+        usuario = servicio.actualizar_usuario(
+            self.get_object(), entrada.validated_data, request.user, ip=ip_del_cliente(request)
         )
         return Response(UsuarioSerializer(usuario).data)
+
+
+class _AccionSobreUsuario(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated, ClaveDefinitiva, PuedeGestionarUsuarios]
+    serializer_class = UsuarioSerializer
+
+    def _usuario(self, pk):
+        return get_object_or_404(Usuario.objects.select_related("rol"), pk=pk)
+
+
+class UsuarioDesactivarView(_AccionSobreUsuario):
+    """`POST /api/v1/usuarios/{id}/desactivar/` — CU-01.2 CA2.3 y CA2.5."""
 
     @extend_schema(
         tags=["Usuarios"],
         summary="Desactivar un usuario (CU-01.2, CA2.3)",
         description=(
             "Baja lógica: ya no puede ingresar y sus registros se conservan. "
-            "El único Administrador activo no se puede desactivar (CA2.5). "
-            f"{SOLO_ADMINISTRADOR}"
+            f"El único Administrador activo no se puede desactivar (CA2.5). {SOLO_ADMINISTRADOR}"
         ),
         request=None,
         responses=UsuarioSerializer,
     )
-    @action(detail=True, methods=["post"])
-    def desactivar(self, request, pk=None):
-        usuario = servicio_de_usuarios.desactivar_usuario(
-            int(pk), request.user, ip=direccion_ip(request)
+    def post(self, request, pk):
+        usuario = servicio.desactivar_usuario(
+            self._usuario(pk), request.user, ip=ip_del_cliente(request)
         )
         return Response(UsuarioSerializer(usuario).data)
+
+
+class UsuarioActivarView(_AccionSobreUsuario):
+    """`POST /api/v1/usuarios/{id}/activar/` — CU-01.2 CA2.3."""
 
     @extend_schema(
         tags=["Usuarios"],
@@ -113,12 +129,16 @@ class UsuarioViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         request=None,
         responses=UsuarioSerializer,
     )
-    @action(detail=True, methods=["post"])
-    def activar(self, request, pk=None):
-        usuario = servicio_de_usuarios.activar_usuario(
-            int(pk), request.user, ip=direccion_ip(request)
+    def post(self, request, pk):
+        usuario = servicio.activar_usuario(
+            self._usuario(pk), request.user, ip=ip_del_cliente(request)
         )
         return Response(UsuarioSerializer(usuario).data)
+
+
+class UsuarioRestablecerClaveView(_AccionSobreUsuario):
+    """`POST /api/v1/usuarios/{id}/restablecer-clave/` — CU-01.3 CA3.4. La contraseña temporal
+    viaja solo en esta respuesta."""
 
     @extend_schema(
         tags=["Usuarios"],
@@ -130,10 +150,8 @@ class UsuarioViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         request=None,
         responses=UsuarioConClaveTemporalSerializer,
     )
-    @action(detail=True, methods=["post"], url_path="restablecer-clave")
-    def restablecer_clave(self, request, pk=None):
-        usuario, clave = servicio_de_usuarios.restablecer_clave(
-            int(pk), request.user, ip=direccion_ip(request)
-        )
+    def post(self, request, pk):
+        usuario = self._usuario(pk)
+        clave = servicio.restablecer_clave(usuario, request.user, ip=ip_del_cliente(request))
         respuesta = UsuarioConClaveTemporalSerializer({"usuario": usuario, "clave_temporal": clave})
         return Response(respuesta.data)

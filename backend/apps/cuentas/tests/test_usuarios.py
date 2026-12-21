@@ -7,7 +7,7 @@ from apps.cuentas.services import usuarios as servicio_de_usuarios
 from apps.cuentas.services.autenticacion import iniciar_sesion
 from common.excepciones import ValidacionNegocio
 
-from .conftest import CLAVE, crear_usuario
+from .factories import CLAVE, RolFactory, UsuarioFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -95,7 +95,7 @@ def test_hu01_ca2_3_desactivar_impide_ingresar_pero_conserva_al_usuario(
     """CA2.3. Dado un usuario existente, cuando el Administrador lo desactiva, entonces ya no puede
     ingresar, pero sus registros e historial se conservan."""
 
-    servicio_de_usuarios.desactivar_usuario(oficina.pk, administrador, publicador=publicador)
+    servicio_de_usuarios.desactivar_usuario(oficina, administrador, publicador=publicador)
 
     oficina.refresh_from_db()
     assert not oficina.is_active
@@ -111,8 +111,8 @@ def test_hu01_ca2_3_un_usuario_desactivado_se_puede_activar_de_nuevo(
     """CA2.3. Dado un usuario existente, cuando el Administrador lo desactiva, entonces ya no puede
     ingresar, pero sus registros e historial se conservan."""
 
-    servicio_de_usuarios.desactivar_usuario(oficina.pk, administrador, publicador=publicador)
-    servicio_de_usuarios.activar_usuario(oficina.pk, administrador, publicador=publicador)
+    servicio_de_usuarios.desactivar_usuario(oficina, administrador, publicador=publicador)
+    servicio_de_usuarios.activar_usuario(oficina, administrador, publicador=publicador)
 
     assert _iniciar("oficina1", CLAVE, publicador, reloj).pk == oficina.pk
     assert [evento.nombre for evento in eventos[:2]] == ["UsuarioDesactivado", "UsuarioActivado"]
@@ -123,9 +123,7 @@ def test_hu01_ca2_5_el_unico_administrador_activo_no_se_puede_desactivar(adminis
     perfil, entonces el sistema lo impide."""
 
     with pytest.raises(ValidacionNegocio, match="único Administrador"):
-        servicio_de_usuarios.desactivar_usuario(
-            administrador.pk, administrador, publicador=publicador
-        )
+        servicio_de_usuarios.desactivar_usuario(administrador, administrador, publicador=publicador)
 
     administrador.refresh_from_db()
     assert administrador.is_active
@@ -138,8 +136,8 @@ def test_hu01_ca2_5_el_unico_administrador_activo_no_puede_cambiar_de_perfil(
     perfil, entonces el sistema lo impide."""
 
     with pytest.raises(ValidacionNegocio, match="único Administrador"):
-        servicio_de_usuarios.editar_usuario(
-            administrador.pk, {"rol": "OFICINA"}, administrador, publicador=publicador
+        servicio_de_usuarios.actualizar_usuario(
+            administrador, {"rol": "OFICINA"}, administrador, publicador=publicador
         )
 
 
@@ -147,9 +145,9 @@ def test_hu01_ca2_5_con_otro_administrador_activo_si_se_puede_desactivar(adminis
     """CA2.5. Dado el único Administrador activo, cuando se intenta desactivarlo o cambiar su
     perfil, entonces el sistema lo impide."""
 
-    otro = crear_usuario("admin2", "ADMINISTRADOR")
+    otro = UsuarioFactory(username="admin2", rol=RolFactory(nombre="ADMINISTRADOR"))
 
-    servicio_de_usuarios.desactivar_usuario(administrador.pk, otro, publicador=publicador)
+    servicio_de_usuarios.desactivar_usuario(administrador, otro, publicador=publicador)
 
     administrador.refresh_from_db()
     assert not administrador.is_active
@@ -160,8 +158,8 @@ def test_editar_cambia_solo_lo_permitido_y_deja_los_valores_anterior_y_nuevo_en_
 ):
     cambios = {"cargo": "Jefe de compras", "rol": "UNIDAD_MINERA", "username": "otro-nombre"}
 
-    usuario = servicio_de_usuarios.editar_usuario(
-        oficina.pk, cambios, administrador, publicador=publicador
+    usuario = servicio_de_usuarios.actualizar_usuario(
+        oficina, cambios, administrador, publicador=publicador
     )
 
     assert (usuario.cargo, usuario.rol.nombre, usuario.username) == (
@@ -175,8 +173,8 @@ def test_editar_cambia_solo_lo_permitido_y_deja_los_valores_anterior_y_nuevo_en_
 
 
 def test_editar_sin_cambios_reales_no_deja_evento(administrador, oficina, publicador, eventos):
-    servicio_de_usuarios.editar_usuario(
-        oficina.pk, {"nombres": oficina.nombres}, administrador, publicador=publicador
+    servicio_de_usuarios.actualizar_usuario(
+        oficina, {"nombres": oficina.nombres}, administrador, publicador=publicador
     )
 
     assert eventos == []
@@ -196,8 +194,8 @@ def test_hu01_ca3_4_restablecer_genera_una_clave_temporal_y_exige_cambiarla(
     oficina.bloqueado_hasta = reloj.ahora()
     oficina.save()
 
-    _, clave_temporal = servicio_de_usuarios.restablecer_clave(
-        oficina.pk, administrador, publicador=publicador
+    clave_temporal = servicio_de_usuarios.restablecer_clave(
+        oficina, administrador, publicador=publicador
     )
 
     oficina.refresh_from_db()
@@ -216,12 +214,12 @@ def test_hu01_ca3_4_al_cambiar_la_clave_temporal_ya_no_se_pide_cambiarla(
     restablece, entonces el sistema genera una contraseña temporal, exige cambiarla en el primer
     ingreso y nunca muestra la anterior."""
 
-    _, clave_temporal = servicio_de_usuarios.restablecer_clave(
-        oficina.pk, administrador, publicador=publicador
+    clave_temporal = servicio_de_usuarios.restablecer_clave(
+        oficina, administrador, publicador=publicador
     )
 
-    usuario = servicio_de_usuarios.cambiar_clave(
-        oficina.pk, clave_temporal, "Nueva-clave-456", publicador=publicador
+    usuario = servicio_de_usuarios.cambiar_clave_propia(
+        oficina, clave_temporal, "Nueva-clave-456", publicador=publicador
     )
 
     assert not usuario.debe_cambiar_clave
@@ -230,15 +228,15 @@ def test_hu01_ca3_4_al_cambiar_la_clave_temporal_ya_no_se_pide_cambiarla(
 
 def test_rnf10_una_clave_corta_o_comun_no_se_acepta(oficina, publicador):
     with pytest.raises(ValidacionNegocio) as error:
-        servicio_de_usuarios.cambiar_clave(oficina.pk, CLAVE, "123", publicador=publicador)
+        servicio_de_usuarios.cambiar_clave_propia(oficina, CLAVE, "123", publicador=publicador)
 
     assert error.value.campo == "clave_nueva"
 
 
 def test_cambiar_la_clave_exige_la_actual_correcta(oficina, publicador):
     with pytest.raises(ValidacionNegocio) as error:
-        servicio_de_usuarios.cambiar_clave(
-            oficina.pk, "incorrecta", "Nueva-clave-456", publicador=publicador
+        servicio_de_usuarios.cambiar_clave_propia(
+            oficina, "incorrecta", "Nueva-clave-456", publicador=publicador
         )
 
     assert error.value.campo == "clave_actual"
@@ -246,4 +244,4 @@ def test_cambiar_la_clave_exige_la_actual_correcta(oficina, publicador):
 
 def test_la_clave_nueva_no_puede_ser_igual_a_la_actual(oficina, publicador):
     with pytest.raises(ValidacionNegocio, match="distinta"):
-        servicio_de_usuarios.cambiar_clave(oficina.pk, CLAVE, CLAVE, publicador=publicador)
+        servicio_de_usuarios.cambiar_clave_propia(oficina, CLAVE, CLAVE, publicador=publicador)

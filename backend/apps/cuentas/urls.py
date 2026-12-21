@@ -1,11 +1,38 @@
-"""Rutas de cuentas bajo /api/v1/: sesión y usuarios (D08 §6)."""
+"""Rutas de cuentas (tabla de rutas del D08 §6). Se montan en /api/v1/.
 
-from rest_framework.routers import SimpleRouter
+Plural y barra final; las acciones que no son CRUD van como subruta (`.../desactivar/`).
+"""
 
-from .views import SesionViewSet, UsuarioViewSet
+from django.urls import path
 
-router = SimpleRouter()
-router.register("sesion", SesionViewSet, basename="sesion")
-router.register("usuarios", UsuarioViewSet, basename="usuario")
+from apps.cuentas.views import (
+    CambiarClaveView,
+    CerrarSesionView,
+    IniciarSesionView,
+    SesionActualView,
+    TokenCsrfView,
+    UsuarioActivarView,
+    UsuarioDesactivarView,
+    UsuarioDetailView,
+    UsuarioListCreateView,
+    UsuarioRestablecerClaveView,
+)
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("sesion/csrf/", TokenCsrfView.as_view(), name="sesion-csrf"),
+    path("sesion/iniciar/", IniciarSesionView.as_view(), name="sesion-iniciar"),
+    path("sesion/cerrar/", CerrarSesionView.as_view(), name="sesion-cerrar"),
+    path("sesion/actual/", SesionActualView.as_view(), name="sesion-actual"),
+    path("sesion/cambiar-clave/", CambiarClaveView.as_view(), name="sesion-cambiar-clave"),
+    path("usuarios/", UsuarioListCreateView.as_view(), name="usuarios"),
+    path("usuarios/<int:pk>/", UsuarioDetailView.as_view(), name="usuario-detalle"),
+    path(
+        "usuarios/<int:pk>/desactivar/", UsuarioDesactivarView.as_view(), name="usuario-desactivar"
+    ),
+    path("usuarios/<int:pk>/activar/", UsuarioActivarView.as_view(), name="usuario-activar"),
+    path(
+        "usuarios/<int:pk>/restablecer-clave/",
+        UsuarioRestablecerClaveView.as_view(),
+        name="usuario-restablecer-clave",
+    ),
+]

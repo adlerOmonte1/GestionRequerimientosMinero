@@ -15,7 +15,7 @@ from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 
 from apps.cuentas.models import Rol, Usuario
-from apps.cuentas.reglas.usuarios import normalizar_username, validar_username
+from apps.cuentas.services.usuarios import normalizar_username, validar_username
 from common.excepciones import ValidacionNegocio
 
 
@@ -36,7 +36,7 @@ class Command(BaseCommand):
             raise CommandError(error.mensaje) from error
         if Usuario.objects.filter(username=username).exists():
             raise CommandError(f"El usuario «{username}» ya existe.")
-        rol = Rol.objects.filter(nombre=Rol.Nombre.ADMINISTRADOR).first()
+        rol = Rol.objects.filter(nombre=Rol.ADMINISTRADOR).first()
         if rol is None:
             raise CommandError(
                 "No existe el perfil ADMINISTRADOR: aplique las migraciones (make migrate)."

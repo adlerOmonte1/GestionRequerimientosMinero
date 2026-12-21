@@ -13,7 +13,7 @@ pytestmark = pytest.mark.django_db
 
 @pytest.fixture
 def rol_oficina() -> Rol:
-    return Rol.objects.get(nombre=Rol.Nombre.OFICINA)
+    return Rol.objects.get(nombre=Rol.OFICINA)
 
 
 def test_rf02_la_instalacion_trae_solo_los_tres_perfiles():
@@ -70,5 +70,5 @@ def test_rnf22_los_intentos_fallidos_no_pueden_ser_negativos(rol_oficina):
 def test_el_primer_administrador_recibe_el_perfil_administrador():
     administrador = Usuario.objects.create_superuser("admin", "clave-segura-1", "Ada", "Admin")
 
-    assert administrador.tiene_perfil(Rol.Nombre.ADMINISTRADOR)
+    assert administrador.tiene_rol(Rol.ADMINISTRADOR)
     assert administrador.is_staff is True

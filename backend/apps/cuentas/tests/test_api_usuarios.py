@@ -4,7 +4,7 @@ import pytest
 
 from apps.cuentas.models import Usuario
 
-from .conftest import CLAVE
+from .factories import CLAVE
 
 pytestmark = pytest.mark.django_db
 
@@ -18,23 +18,23 @@ NUEVO = {
 }
 
 
-def test_hu01_ca1_6_sin_sesion_responde_401(cliente):
+def test_hu01_ca1_6_sin_sesion_responde_401(api):
     """CA1.6. Dado un usuario sin permiso sobre una función, cuando intenta acceder a ella por su
     dirección o directamente a la API, entonces el servidor rechaza la solicitud (RNF11).
     """
 
-    assert cliente.get(USUARIOS).status_code == 401
+    assert api.get(USUARIOS).status_code == 401
 
 
 @pytest.mark.parametrize("perfil", ["mina", "oficina"])
 def test_hu01_ca1_6_los_otros_perfiles_reciben_403_en_todas_las_rutas(
-    perfil, request, administrador, cliente_de
+    perfil, request, administrador, api_como
 ):
     """CA1.6. Dado un usuario sin permiso sobre una función, cuando intenta acceder a ella por su
     dirección o directamente a la API, entonces el servidor rechaza la solicitud (RNF11).
     """
 
-    cliente = cliente_de(request.getfixturevalue(perfil))
+    cliente = api_como(request.getfixturevalue(perfil))
     detalle = f"{USUARIOS}{administrador.pk}/"
 
     assert cliente.get(USUARIOS).status_code == 403
@@ -46,15 +46,13 @@ def test_hu01_ca1_6_los_otros_perfiles_reciben_403_en_todas_las_rutas(
         assert respuesta.json()["error"] == "SinPermiso"
 
 
-def test_hu01_ca2_1_crear_responde_201_con_la_clave_temporal_una_sola_vez(
-    administrador, cliente_de
-):
+def test_hu01_ca2_1_crear_responde_201_con_la_clave_temporal_una_sola_vez(administrador, api_como):
     """CA2.1. Dado el Administrador en la gestión de usuarios, cuando registra un usuario con
     nombres,
     apellidos, nombre de usuario y perfil, entonces el usuario queda activo y puede iniciar sesión.
     """
 
-    cliente = cliente_de(administrador)
+    cliente = api_como(administrador)
 
     respuesta = cliente.post(USUARIOS, NUEVO, format="json")
 
@@ -69,13 +67,13 @@ def test_hu01_ca2_1_crear_responde_201_con_la_clave_temporal_una_sola_vez(
     )  # el listado nunca la devuelve
 
 
-def test_hu01_ca2_2_un_nombre_repetido_responde_400_con_el_campo(administrador, cliente_de):
+def test_hu01_ca2_2_un_nombre_repetido_responde_400_con_el_campo(administrador, api_como):
     """CA2.2. Dado un nombre de usuario ya registrado, cuando se intenta registrar otro usuario con
     él,
     entonces el sistema lo impide.
     """
 
-    cliente = cliente_de(administrador)
+    cliente = api_como(administrador)
     cliente.post(USUARIOS, NUEVO, format="json")
 
     respuesta = cliente.post(USUARIOS, {**NUEVO, "username": "JPEREZ"}, format="json")
@@ -84,17 +82,17 @@ def test_hu01_ca2_2_un_nombre_repetido_responde_400_con_el_campo(administrador, 
     assert respuesta.json()["campo"] == "username"
 
 
-def test_crear_con_datos_incompletos_responde_400(administrador, cliente_de):
-    respuesta = cliente_de(administrador).post(USUARIOS, {"username": "x"}, format="json")
+def test_crear_con_datos_incompletos_responde_400(administrador, api_como):
+    respuesta = api_como(administrador).post(USUARIOS, {"username": "x"}, format="json")
 
     assert respuesta.status_code == 400
     assert {"nombres", "apellidos", "rol"} <= set(respuesta.json()["campos"])
 
 
 def test_el_listado_es_paginado_filtrable_y_nunca_muestra_la_contrasena(
-    administrador, oficina, mina, cliente_de
+    administrador, oficina, mina, api_como
 ):
-    cliente = cliente_de(administrador)
+    cliente = api_como(administrador)
 
     todos = cliente.get(USUARIOS).json()
     assert todos["count"] == 3
@@ -108,12 +106,12 @@ def test_el_listado_es_paginado_filtrable_y_nunca_muestra_la_contrasena(
     assert cliente.get(USUARIOS, {"is_active": "false"}).json()["count"] == 1
 
 
-def test_hu01_ca2_3_desactivar_y_activar_por_la_api(administrador, oficina, cliente_de):
+def test_hu01_ca2_3_desactivar_y_activar_por_la_api(administrador, oficina, api_como):
     """CA2.3. Dado un usuario existente, cuando el Administrador lo desactiva, entonces ya no puede
     ingresar, pero sus registros e historial se conservan.
     """
 
-    cliente = cliente_de(administrador)
+    cliente = api_como(administrador)
 
     assert cliente.post(f"{USUARIOS}{oficina.pk}/desactivar/").status_code == 200
     oficina.refresh_from_db()
@@ -123,26 +121,26 @@ def test_hu01_ca2_3_desactivar_y_activar_por_la_api(administrador, oficina, clie
     assert oficina.is_active
 
 
-def test_hu01_ca2_4_no_existe_la_ruta_para_eliminar_un_usuario(administrador, oficina, cliente_de):
+def test_hu01_ca2_4_no_existe_la_ruta_para_eliminar_un_usuario(administrador, oficina, api_como):
     """CA2.4. Dado cualquier usuario, cuando se intenta eliminarlo, entonces el sistema solo permite
     desactivarlo (baja lógica).
     """
 
-    respuesta = cliente_de(administrador).delete(f"{USUARIOS}{oficina.pk}/")
+    respuesta = api_como(administrador).delete(f"{USUARIOS}{oficina.pk}/")
 
     assert respuesta.status_code == 405
     assert Usuario.objects.filter(pk=oficina.pk).exists()
 
 
 def test_hu01_ca2_5_el_unico_administrador_no_se_desactiva_ni_cambia_de_perfil(
-    administrador, cliente_de
+    administrador, api_como
 ):
     """CA2.5. Dado el único Administrador activo, cuando se intenta desactivarlo o cambiar su
     perfil,
     entonces el sistema lo impide.
     """
 
-    cliente = cliente_de(administrador)
+    cliente = api_como(administrador)
     detalle = f"{USUARIOS}{administrador.pk}/"
 
     assert cliente.post(f"{detalle}desactivar/").status_code == 400
@@ -150,7 +148,7 @@ def test_hu01_ca2_5_el_unico_administrador_no_se_desactiva_ni_cambia_de_perfil(
 
 
 def test_editar_ignora_campos_que_no_se_pueden_cambiar_por_esta_ruta(
-    administrador, oficina, cliente_de
+    administrador, oficina, api_como
 ):
     cuerpo = {
         "nombres": "Ana",
@@ -160,7 +158,7 @@ def test_editar_ignora_campos_que_no_se_pueden_cambiar_por_esta_ruta(
         "password": "x",
     }
 
-    respuesta = cliente_de(administrador).patch(f"{USUARIOS}{oficina.pk}/", cuerpo, format="json")
+    respuesta = api_como(administrador).patch(f"{USUARIOS}{oficina.pk}/", cuerpo, format="json")
 
     oficina.refresh_from_db()
     assert respuesta.status_code == 200
@@ -173,29 +171,29 @@ def test_editar_ignora_campos_que_no_se_pueden_cambiar_por_esta_ruta(
     assert oficina.check_password(CLAVE)
 
 
-def test_un_usuario_inexistente_responde_404(administrador, cliente_de):
-    assert cliente_de(administrador).post(f"{USUARIOS}99999/desactivar/").status_code == 404
+def test_un_usuario_inexistente_responde_404(administrador, api_como):
+    assert api_como(administrador).post(f"{USUARIOS}99999/desactivar/").status_code == 404
 
 
 def test_hu01_ca3_4_restablecer_devuelve_la_clave_temporal_y_la_anterior_deja_de_servir(
-    administrador, oficina, cliente_de, cliente
+    administrador, oficina, api_como, api
 ):
     """CA3.4. Dado un usuario que olvidó su contraseña o está bloqueado, cuando el Administrador la
     restablece, entonces el sistema genera una contraseña temporal, exige cambiarla en el primer
     ingreso y nunca muestra la anterior.
     """
 
-    respuesta = cliente_de(administrador).post(f"{USUARIOS}{oficina.pk}/restablecer-clave/")
+    respuesta = api_como(administrador).post(f"{USUARIOS}{oficina.pk}/restablecer-clave/")
 
     assert respuesta.status_code == 200
     temporal = respuesta.json()["clave_temporal"]
     assert (
-        cliente.post(
+        api.post(
             "/api/v1/sesion/iniciar/", {"username": "oficina1", "clave": CLAVE}, format="json"
         ).status_code
         == 400
     )
-    entrada = cliente.post(
+    entrada = api.post(
         "/api/v1/sesion/iniciar/", {"username": "oficina1", "clave": temporal}, format="json"
     )
     assert entrada.status_code == 200
