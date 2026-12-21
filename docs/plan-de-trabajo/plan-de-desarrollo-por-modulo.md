@@ -89,7 +89,7 @@ Primer módulo. Además de sus casos de uso, crea lo común que necesita, **solo
 | Rutas (B3) | `GET /sesion/csrf/`, `POST /sesion/iniciar/`, `POST /sesion/cerrar/`, `GET /sesion/actual/`, `POST /sesion/cambiar-clave/`; `GET, POST /usuarios/`, `PATCH /usuarios/{id}/`, `POST /usuarios/{id}/desactivar/`, `…/activar/`, `…/restablecer-clave/` |
 | Postman (B3, B4) | «01 · Sesión» y «01 · Usuarios», con las variables de entorno de la colección |
 | Eventos que publica | Sesión iniciada, sesión fallida, usuario creado, editado, desactivado o activado, clave restablecida (los guarda el módulo 3) |
-| Frontend (1-F) | `core/`: armazón con menú por perfil, `AuthService`, `sesionGuard`, `perfilGuard`, interceptores de credenciales, errores y conexión, `CrudServiceBase<T>`; W01, cambio de clave obligatorio; `features/catalogos-usuarios`: W29 Usuarios |
+| Frontend (1-F) | Con la estructura del frontend de la tesis (ADR-21): `core/` (armazón con menú por perfil, `AutenticacionService`, guards de sesión y permiso, interceptores de credenciales, errores y tiempo de espera), `models/`, `shared/` y el sistema de estilos; `features/auth`: W01, cambio de clave obligatorio y W29 Usuarios |
 
 ## 4. Fechas de referencia
 

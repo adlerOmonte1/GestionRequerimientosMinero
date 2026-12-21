@@ -102,32 +102,38 @@ backend/
 
 Una importación que no esté en esta tabla es un error de diseño: se corrige el código o se registra un ADR.
 
-## Frontend (D06 §8, D08 §5.6)
+## Frontend (D06 §8, D08 §5.6, ADR-21)
+
+La misma estructura que el frontend de la tesis LogisticaMinera. El detalle de cada carpeta está en
+[frontend/src/app/LEEME.md](../../../frontend/src/app/LEEME.md).
 
 ```text
 frontend/
-└── src/app/
-    ├── core/                    # se carga una vez
-    │   ├── auth/                # AuthService, sesionGuard, perfilGuard
-    │   ├── interceptors/        # credencialesInterceptor, erroresInterceptor, conexionInterceptor
-    │   └── data/                # CrudServiceBase<T> e interfaces generadas del OpenAPI
-    ├── shared/                  # componentes compartidos
-    ├── offline/                 # BorradoresService, SincronizacionService, script del service worker
-    ├── notificaciones-push/     # NotificacionesPushService, BandejaNotificacionesService
-    └── features/                # módulos con carga diferida (D06 §8.1)
-        ├── pedidos/             # /inicio, /nuevo, /borradores, /pedidos, /pedidos/:codigo
-        ├── atencion/            # /bandeja, /compras, /noenviados
-        ├── despachos/           # /despachos, /despachos/nuevo, /despachos/:codigo, /recepcion, /vehiculos
-        ├── mantenimiento/       # /mantenimiento, /mantenimiento/reportar, /mantenimiento/:codigo
-        ├── catalogos-usuarios/  # /usuarios, /catalogos, /parametros
-        └── reportes-bandeja/    # /notificaciones, /buscar, /reportes, /auditoria
+└── src/
+    ├── styles/                  # sistema visual de la tesis: colores, fuentes, letra, espacios y piezas comunes
+    └── app/
+        ├── core/                # autorizacion, conectividad, dialogos, errores, guards, http, i18n,
+        │                        # layout (armazón y páginas del núcleo), notificacion, sesion
+        ├── models/              # tipos que llegan de la API, en snake_case
+        ├── shared/              # components, dialogos, formularios, listados, pipes, utils
+        ├── testing/             # fábricas de datos de prueba
+        ├── offline/             # BorradoresService, SincronizacionService, script del service worker
+        ├── notificaciones-push/ # NotificacionesPushService, BandejaNotificacionesService
+        └── features/            # carga diferida; cada una con data-access/, pages/, ui/ (y reglas/)
+            ├── auth/            # /acceso, /cambiar-clave, /usuarios
+            ├── catalogos/       # /catalogos, /parametros, /vehiculos
+            ├── pedidos/         # /nuevo, /borradores, /pedidos, /pedidos/:codigo
+            ├── atencion/        # /bandeja, /compras, /noenviados
+            ├── despachos/       # /despachos, /despachos/nuevo, /despachos/:codigo, /recepcion
+            ├── mantenimiento/   # /mantenimiento, /mantenimiento/reportar, /mantenimiento/:codigo
+            └── reportes-bandeja/ # /notificaciones, /buscar, /reportes, /auditoria
 ```
 
 ## Módulos de documentación y código
 
 | Módulo (docs) | Historias | App(s) del backend | Feature del frontend |
 |---|---|---|---|
-| [M01](../../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | cuentas, catalogos | catalogos-usuarios, core/auth |
+| [M01](../../modulos/M01-acceso-usuarios-catalogos/README.md) | HU01 | cuentas, catalogos | auth, catalogossuarios, core/auth |
 | [M02](../../modulos/M02-registro-pedidos/README.md) | HU02 | pedidos | pedidos, offline |
 | [M03](../../modulos/M03-atencion-oficina/README.md) | HU03, HU04 | atencion (y pedidos para la lectura) | atencion, pedidos |
 | [M04](../../modulos/M04-despacho-traslado/README.md) | HU05 | despachos; catalogos para vehículos y choferes (CU-05.1) | despachos |

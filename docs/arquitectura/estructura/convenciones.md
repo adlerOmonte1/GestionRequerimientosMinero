@@ -5,7 +5,7 @@ Cada regla cita su fuente. Las marcadas «propuesta de esta base» no están en 
 ## Idioma y nombres
 
 - Dominio, base de datos, rutas de la API y mensajes al usuario en español (D06 §7.4, §9). Tablas y columnas en `snake_case`, claves primarias `bigint`, fechas `timestamptz` (D06 §9, D07).
-- Nombres de clases del diseño tal como están en el D08 (`MaquinaEstados`, `DecidirAtencionItem`, `CrudServiceBase<T>`…). No los traduzcas ni los renombres: la trazabilidad depende de ellos.
+- Nombres de clases del diseño tal como están en el D08 (`MaquinaEstados`, `DecidirAtencionItem`…). No los traduzcas ni los renombres: la trazabilidad depende de ellos.
 - Estados en mayúsculas con guion bajo, exactamente como el D03 §8 (`REGISTRADO`, `POR_COMPRAR`, `EN_TRANSITO`…).
 - Códigos visibles: `PED-AAAA-NNNNN`, `DES-AAAA-NNNNN`, `MAN-AAAA-NNNNN`, correlativo que se reinicia cada año (RN18), generado por `siguiente_correlativo` del D07 dentro de la transacción.
 
@@ -31,8 +31,8 @@ Cada regla cita su fuente. Las marcadas «propuesta de esta base» no están en 
 
 ## Frontend
 
-- Servicios de datos heredan de `CrudServiceBase<T>`; las interfaces TypeScript salen del esquema OpenAPI (D06 §8.3).
-- Los interceptores manejan 401, 403 y 409 como dice el D06 §8.2.
+- Estructura, estilos y forma del código iguales al frontend de la tesis LogisticaMinera (ADR-21). Un servicio de datos por recurso en `data-access/`; los tipos de la API en `models/` (PENDIENTE: P-04, generarlos del OpenAPI, D06 §8.3).
+- Los interceptores manejan 401, 403, la red caída y el 5xx como dice el D06 §8.2; el 400, el 404 y el 409 los pinta la pantalla que pidió.
 - Solo los pedidos nuevos se guardan sin conexión, con `uuid_cliente` fijo en los reintentos (D06 §11.1).
 - Controles táctiles de al menos 44 × 44 px y un máximo de tres datos obligatorios por ítem (RNF02). Hallazgos de usabilidad que corregir: D05 §8 y §9.
 

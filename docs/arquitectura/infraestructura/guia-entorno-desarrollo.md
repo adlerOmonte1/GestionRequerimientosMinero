@@ -117,9 +117,9 @@ monorepo-base/
 └── frontend/
     ├── proxy.conf.json
     └── src/app/
-        ├── core/{auth,interceptors,data}/
-        ├── shared/  offline/  notificaciones-push/
-        └── features/{pedidos,atencion,despachos,mantenimiento,catalogos-usuarios,reportes-bandeja}/
+        ├── core/{autorizacion,errores,guards,http,layout,sesion…}/   # como la tesis (ADR-21)
+        ├── models/  shared/  testing/  offline/  notificaciones-push/
+        └── features/{auth,catalogos,pedidos,atencion,despachos,mantenimiento,reportes-bandeja}/
 ```
 
 Equivalencias con la tesis LogisticaMinera, para orientarse:
@@ -857,25 +857,21 @@ Por eso `DJANGO_ALLOWED_HOSTS` del `.env` incluye `api`.
 ### 8.5 Estructura (D06 §8)
 
 ```bash
-mkdir -p frontend/src/app/core/{auth,interceptors,data,layout} frontend/src/app/{shared,offline,notificaciones-push} \
-         frontend/src/app/features/{pedidos,atencion,despachos,mantenimiento,catalogos-usuarios,reportes-bandeja} \
+mkdir -p frontend/src/app/core/{autorizacion,errores,guards,http,layout,sesion} \
+         frontend/src/app/{models,shared,testing,offline,notificaciones-push} \
+         frontend/src/app/features/{auth,catalogos,pedidos,atencion,despachos,mantenimiento,reportes-bandeja} \
          frontend/src/styles
 ```
 
-Piezas de `core` generadas por el CLI (D06 §8.2), una por una:
+Las piezas de `core/`, `shared/` y `src/styles/` se tomaron del frontend de la tesis LogisticaMinera y se adaptaron (ADR-21); el mapa de cada carpeta está en `frontend/src/app/LEEME.md`. Una pieza nueva se genera con el CLI en su carpeta, por ejemplo:
 
 ```bash
-dcw npx ng generate service core/auth/auth
-dcw npx ng generate guard core/auth/sesion --functional
-dcw npx ng generate guard core/auth/perfil --functional
-dcw npx ng generate interceptor core/interceptors/credenciales --functional
-dcw npx ng generate interceptor core/interceptors/errores --functional
-dcw npx ng generate interceptor core/interceptors/conexion --functional
+dcw npx ng generate interceptor core/http/nombre-del-interceptor --functional
 ```
 
 Los guards generados traen `(route, state) =>` sin usar; con la regla `no-unused-vars` fallan el lint, así que déjalos como `() => true` hasta implementarlos. El componente raíz (`app.component.ts`) necesita `changeDetection: ChangeDetectionStrategy.OnPush`.
 
-Las variables de diseño (D05 §6 con las correcciones de §10) están en `frontend/src/styles/_variables.scss` y se cargan con `@use './styles/variables';` al inicio de `styles.scss`. Detalle en `docs/arquitectura/diseno/interfaces-frontend.md` §2.
+El sistema visual (colores del D05 §6 con las correcciones de §10, fuentes, letra, espacios y piezas comunes) está en `frontend/src/styles/`, dividido por tema, y lo reúne `styles.scss`. Detalle en `docs/arquitectura/diseno/interfaces-frontend.md` §2.
 
 Los componentes de cada pantalla se generan cuando su caso de uso entra al sprint (skill `feature-angular`):
 
