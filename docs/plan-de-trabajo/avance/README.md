@@ -2,7 +2,7 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 17/12/2026 · **Listo para recorrer:** Módulo 1-F · `cuentas`, frontend completo (F1 a F4). Sigue el módulo 2 · `catalogos`.
+**Última actualización:** 21/12/2026 · **Listo para recorrer:** Módulo 1-F rehecho al estilo de la tesis minera (ADR-21) y módulo 2-F · `catalogos` (W30 y W31). El backend del módulo 2 está en su rama.
 
 ## 1. Estado general
 
@@ -30,7 +30,7 @@ Lista de trabajo por módulo y parte, en orden. El backlog del producto (épicas
 | **1-B** | `backend/apps/cuentas/` completa y `core/` base; Postman «01 · cuentas» | CU-01.1, CU-01.2, CU-01.3 | ✅ |
 | **1-F** | Armazón, sesión, guards e interceptores; W01, cambio de clave, W29 | CU-01.1, CU-01.2, CU-01.3 | ✅ |
 | **2-B** | `backend/apps/catalogos/` completa; Postman «02 · Catálogos», «02 · Parámetros», «02 · Vehículos» | CU-01.4, CU-01.5 (CA5.3), CU-01.6, CU-05.1, CU-07.5 | ⚪ |
-| **2-F** | W30 Catálogos, W31 Parámetros | CU-01.4, CU-01.6 | ⚪ |
+| **2-F** | W30 Catálogos, W31 Parámetros | CU-01.4, CU-01.6 | 🟡 Hecha (21/12/2026); falta recorrerla contra la API en Docker. [PR](pr/frontend-modulo-02-catalogos.md) |
 | **3-B** | `backend/apps/auditoria/` completa; audita lo que publican 1 y 2; Postman «03 · Auditoría» | CU-09.1, CU-09.4 | ⚪ |
 | **3-F** | W28 Auditoría | CU-09.4 | ⚪ |
 | **4-B** | `backend/apps/pedidos/` completa; Postman «04 · Pedidos» | CU-02.1 a CU-02.8, CU-01.5 (CA5.1, CA5.2), CU-09.2 | ⚪ |

@@ -81,6 +81,7 @@ Se actualizarán en un lote consolidado (ver «Cómo se trata lo que surja»). M
 | P-04 | `frontend/src/app/models/*.model.ts` | Las interfaces TypeScript se escriben a mano en `models/`, como en la tesis (ADR-21); el D06 §8.3 las quiere generadas del OpenAPI. Falta elegir un generador y agregarlo a `tecnologias.md` | Antes del módulo 4, cuando haya muchos modelos |
 | P-05 | `frontend/src/app/features/auth/reglas/intentos.ts` | «Le quedan N intentos» (D05 W01) se cuenta en el navegador. Si el servidor devolviera los intentos restantes sería exacto; hoy no los devuelve para no revelar si el usuario existe | Si el autor lo pide |
 | ~~P-06~~ | `frontend/angular.json` | **Resuelto (21/12/2026, ADR-21).** Con la estructura de la tesis la carga inicial pesa 373 kB (100 kB transferidos), bajo el presupuesto de aviso de 500 kB | — |
+| P-07 | `frontend/src/app/features/catalogos/reglas/parametros.ts` | La W31 muestra solo los dos plazos de alerta, como el prototipo del D05. Los otros cuatro parámetros de la tabla (inactividad de la sesión, intentos y duración del bloqueo, tamaño de la foto) no se muestran porque el sistema todavía no los lee de la tabla (P-01): cambiarlos no tendría efecto. Propuesta: agregarlos a la W31, en una segunda tarjeta, cuando P-01 se resuelva | Al resolver P-01 |
 
 ## Deuda técnica registrada
 
