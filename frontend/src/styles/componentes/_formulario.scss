@@ -15,6 +15,11 @@
   }
 }
 
+// Un campo debajo de otro, para los formularios cortos donde el orden importa (cambiar contraseña).
+.formulario--una-columna {
+  grid-template-columns: 1fr;
+}
+
 // Pie de un formulario: acciones alineadas a la derecha.
 .acciones-formulario {
   display: flex;
