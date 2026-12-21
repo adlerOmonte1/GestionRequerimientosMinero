@@ -101,6 +101,12 @@ class PuedeRegistrarVehiculos(_PermisoPorPerfil):
     perfiles = (OFICINA,)
 
 
+class PuedeConsultarAuditoria(_PermisoPorPerfil):
+    """W28 · CU-09.4 (CA4.3)."""
+
+    perfiles = (ADMINISTRADOR,)
+
+
 class SesionConCookieExtension(OpenApiAuthenticationExtension):
     """Le explica a OpenAPI cómo se autentica la API: con la cookie de sesión de Django."""
 

@@ -10,4 +10,5 @@ urlpatterns = [
     # Una línea por app, bajo /api/v1/
     path("api/v1/", include("apps.cuentas.urls")),
     path("api/v1/", include("apps.catalogos.urls")),
+    path("api/v1/", include("apps.auditoria.urls")),
 ]

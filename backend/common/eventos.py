@@ -13,9 +13,21 @@ from dataclasses import dataclass
 class Accion:
     CREAR = "CREAR"
     MODIFICAR = "MODIFICAR"
+    CAMBIAR_ESTADO = "CAMBIAR_ESTADO"
+    ANULAR = "ANULAR"
     DESACTIVAR = "DESACTIVAR"
     INICIAR_SESION = "INICIAR_SESION"
     SESION_FALLIDA = "SESION_FALLIDA"
+
+    OPCIONES = [
+        (CREAR, "Creación"),
+        (MODIFICAR, "Cambio"),
+        (CAMBIAR_ESTADO, "Cambio de estado"),
+        (ANULAR, "Anulación"),
+        (DESACTIVAR, "Desactivación"),
+        (INICIAR_SESION, "Inicio de sesión"),
+        (SESION_FALLIDA, "Inicio de sesión fallido"),
+    ]
 
 
 @dataclass(frozen=True)

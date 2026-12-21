@@ -21,9 +21,9 @@ Cada uno tiene su diagrama de secuencia en `docs/modulos/<módulo>/diagramas/sec
 ## Capas
 
 ```text
-models/        tablas del D07 (un archivo por agregado)
+models/        evento_auditoria.py (D07), de solo inserción
 repositories/  consultas de solo lectura (vigentes, todos, existe_…)
-services/      casos de uso: funciones agrupadas por tema; validadores.py y _eventos.py (ADR-20)
+services/      auditoria.py: guardar_evento, el único que escribe (suscrito en apps.py)
 serializers/   formato JSON
 views/         ViewSets: entrada y salida HTTP
 tests/         una prueba por criterio de aceptación
