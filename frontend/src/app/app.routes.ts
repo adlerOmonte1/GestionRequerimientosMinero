@@ -1,44 +1,20 @@
 import { Routes } from '@angular/router';
 
-import { perfilGuard } from './core/auth/perfil.guard';
-import { sesionGuard } from './core/auth/sesion.guard';
+import { invitadoGuard, sesionGuard } from '@core/guards/sesion.guards';
 
 /**
- * Rutas de la aplicación. Los guards son ayuda de navegación: el permiso real lo da la API (RNF11).
- * Cada feature se carga cuando se entra a su ruta (D06 §8.1).
+ * Raíz de las rutas. Solo los guards se cargan en el arranque; el inicio de sesión y las
+ * pantallas con sesión van en diferido, cada una con su configuración de Material (D06 §8.1).
  */
 export const routes: Routes = [
   {
     path: 'acceso',
-    loadComponent: () =>
-      import('./core/auth/inicio-sesion/inicio-sesion.component').then((modulo) => modulo.InicioSesionComponent),
-  },
-  {
-    path: 'cambiar-clave',
-    canActivate: [sesionGuard],
-    loadComponent: () =>
-      import('./core/auth/cambio-clave/cambio-clave.component').then((modulo) => modulo.CambioClaveComponent),
+    canActivate: [invitadoGuard],
+    loadChildren: () => import('./features/auth/login.routes').then((modulo) => modulo.LOGIN_ROUTES),
   },
   {
     path: '',
-    loadComponent: () => import('./core/layout/armazon/armazon.component').then((modulo) => modulo.ArmazonComponent),
     canActivate: [sesionGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        loadComponent: () => import('./core/layout/inicio/inicio.component').then((modulo) => modulo.InicioComponent),
-      },
-      {
-        path: 'usuarios',
-        canActivate: [perfilGuard],
-        data: { perfiles: ['ADMINISTRADOR'] },
-        loadChildren: () =>
-          import('./features/catalogos-usuarios/catalogos-usuarios.routes').then(
-            (modulo) => modulo.CATALOGOS_USUARIOS_ROUTES,
-          ),
-      },
-    ],
+    loadChildren: () => import('./rutas-con-sesion.routes').then((modulo) => modulo.RUTAS_CON_SESION),
   },
-  { path: '**', redirectTo: '' },
 ];

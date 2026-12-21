@@ -1,0 +1,42 @@
+<app-encabezado-pagina titulo="Usuarios" subtitulo="Personas que usan el sistema y su perfil">
+  <button mat-flat-button color="primary" type="button" (click)="crear()">
+    <mat-icon>person_add</mat-icon>
+    Nuevo usuario
+  </button>
+</app-encabezado-pagina>
+
+<app-marco-listado
+  [cargando]="listado.cargando()"
+  [vacio]="listado.vacio()"
+  [error]="listado.error()"
+  [total]="listado.total()"
+  [pagina]="listado.pagina()"
+  mensajeVacio="No hay usuarios con estos filtros"
+  iconoVacio="group"
+  (cambioPagina)="listado.irAPagina($event)"
+>
+  <ng-container filtros>
+    <mat-form-field>
+      <mat-label>Perfil</mat-label>
+      <mat-select [ngModel]="listado.filtro().rol" (ngModelChange)="filtrarPorRol($event)">
+        <mat-option [value]="null">Todos</mat-option>
+        @for (rol of roles; track rol) {
+          <mat-option [value]="rol">{{ etiquetaRol[rol] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-slide-toggle
+      [ngModel]="listado.filtro().is_active === true"
+      (ngModelChange)="mostrarSoloActivos($event)"
+    >
+      Solo activos
+    </mat-slide-toggle>
+  </ng-container>
+  <app-tabla-usuarios
+    [usuarios]="listado.filas()"
+    (editar)="editar($event)"
+    (desactivar)="desactivar($event)"
+    (reactivar)="reactivar($event)"
+    (restablecerClave)="restablecerClave($event)"
+  />
+</app-marco-listado>
