@@ -17,7 +17,13 @@ export type RutaCatalogo =
 /** Grupo de una unidad de medida: ordena la lista del formulario (D03 §9.8). */
 export type GrupoUnidad = 'CONTEO' | 'EMPAQUE' | 'PESO' | 'VOLUMEN' | 'LONGITUD_SUPERFICIE';
 
-export const GRUPOS_DE_UNIDAD: readonly GrupoUnidad[] = ['CONTEO', 'EMPAQUE', 'PESO', 'VOLUMEN', 'LONGITUD_SUPERFICIE'];
+export const GRUPOS_DE_UNIDAD: readonly GrupoUnidad[] = [
+  'CONTEO',
+  'EMPAQUE',
+  'PESO',
+  'VOLUMEN',
+  'LONGITUD_SUPERFICIE',
+];
 
 export const ETIQUETA_GRUPO_UNIDAD: Readonly<Record<GrupoUnidad, string>> = {
   CONTEO: 'Conteo',

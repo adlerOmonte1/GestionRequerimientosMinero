@@ -56,7 +56,11 @@ export interface DatosDialogoValor extends DatosDialogoEnvio<EdicionDelValor, Va
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dialogo-valor.component.html',
 })
-export class DialogoValorComponent extends DialogoEnvioBase<EdicionDelValor, ValorCatalogo, DatosDialogoValor> {
+export class DialogoValorComponent extends DialogoEnvioBase<
+  EdicionDelValor,
+  ValorCatalogo,
+  DatosDialogoValor
+> {
   // 1. Datos que muestra el diálogo
   protected readonly grupos = GRUPOS_DE_UNIDAD;
   protected readonly etiquetaGrupo = ETIQUETA_GRUPO_UNIDAD;

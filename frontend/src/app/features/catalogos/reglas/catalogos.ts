@@ -34,7 +34,13 @@ export const CATALOGOS: readonly DefinicionCatalogo[] = [
     campoDeAlta: 'grupo',
     camposDeEdicion: ['grupo', 'orden'],
   },
-  { ruta: 'categorias-item', titulo: 'Categorías', textoNuevo: 'Nueva categoría', campoDeAlta: null, camposDeEdicion: [] },
+  {
+    ruta: 'categorias-item',
+    titulo: 'Categorías',
+    textoNuevo: 'Nueva categoría',
+    campoDeAlta: null,
+    camposDeEdicion: [],
+  },
   {
     ruta: 'motivos-no-envio',
     titulo: 'Motivos de no envío',
@@ -42,8 +48,20 @@ export const CATALOGOS: readonly DefinicionCatalogo[] = [
     campoDeAlta: null,
     camposDeEdicion: ['orden'],
   },
-  { ruta: 'frentes-area', titulo: 'Frentes o áreas', textoNuevo: 'Nuevo frente o área', campoDeAlta: null, camposDeEdicion: [] },
-  { ruta: 'tipos-equipo', titulo: 'Tipos de equipo', textoNuevo: 'Nuevo tipo de equipo', campoDeAlta: null, camposDeEdicion: [] },
+  {
+    ruta: 'frentes-area',
+    titulo: 'Frentes o áreas',
+    textoNuevo: 'Nuevo frente o área',
+    campoDeAlta: null,
+    camposDeEdicion: [],
+  },
+  {
+    ruta: 'tipos-equipo',
+    titulo: 'Tipos de equipo',
+    textoNuevo: 'Nuevo tipo de equipo',
+    campoDeAlta: null,
+    camposDeEdicion: [],
+  },
   {
     ruta: 'tipos-vehiculo',
     titulo: 'Tipos de vehículo',
@@ -58,7 +76,13 @@ export const CATALOGOS: readonly DefinicionCatalogo[] = [
     campoDeAlta: null,
     camposDeEdicion: ['telefono', 'direccion'],
   },
-  { ruta: 'items', titulo: 'Descripciones', textoNuevo: 'Nueva descripción', campoDeAlta: null, camposDeEdicion: [] },
+  {
+    ruta: 'items',
+    titulo: 'Descripciones',
+    textoNuevo: 'Nueva descripción',
+    campoDeAlta: null,
+    camposDeEdicion: [],
+  },
 ];
 
 /** El catálogo que se abre en `/catalogos`, el primero del índice. */

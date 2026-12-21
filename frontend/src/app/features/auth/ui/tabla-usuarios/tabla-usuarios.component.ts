@@ -20,7 +20,13 @@ const RESTABLECER_CLAVE = 'restablecer-clave';
 @Component({
   selector: 'app-tabla-usuarios',
   standalone: true,
-  imports: [MatTableModule, InsigniaEstadoComponent, AccionesRegistroComponent, EtiquetaRolPipe, FechaLimaPipe],
+  imports: [
+    MatTableModule,
+    InsigniaEstadoComponent,
+    AccionesRegistroComponent,
+    EtiquetaRolPipe,
+    FechaLimaPipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tabla-usuarios.component.html',
 })

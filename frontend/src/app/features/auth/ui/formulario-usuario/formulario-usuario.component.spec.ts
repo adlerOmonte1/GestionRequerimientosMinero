@@ -7,7 +7,10 @@ import { FormularioUsuarioComponent, ValorFormularioUsuario } from './formulario
 
 describe('FormularioUsuarioComponent (CU-01.2)', () => {
   function montar(usuario = crearUsuarioResumen(), error: ErrorApi | null = null) {
-    TestBed.configureTestingModule({ imports: [FormularioUsuarioComponent], providers: [provideNoopAnimations()] });
+    TestBed.configureTestingModule({
+      imports: [FormularioUsuarioComponent],
+      providers: [provideNoopAnimations()],
+    });
     const fixture = TestBed.createComponent(FormularioUsuarioComponent);
     fixture.componentRef.setInput('usuario', usuario);
     fixture.componentRef.setInput('error', error);
@@ -30,7 +33,13 @@ describe('FormularioUsuarioComponent (CU-01.2)', () => {
 
     fixture.componentInstance['guardar']();
 
-    expect(emitido).toEqual({ username: 'jperez', nombres: 'Juan', apellidos: 'Pérez', rol: 'OFICINA', cargo: 'Compras' });
+    expect(emitido).toEqual({
+      username: 'jperez',
+      nombres: 'Juan',
+      apellidos: 'Pérez',
+      rol: 'OFICINA',
+      cargo: 'Compras',
+    });
   });
 
   it('CA2.2: pinta en su campo el nombre de usuario repetido que rechazó el servidor', () => {

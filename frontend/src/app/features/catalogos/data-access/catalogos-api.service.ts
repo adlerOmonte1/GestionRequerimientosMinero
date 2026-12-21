@@ -17,7 +17,11 @@ export class CatalogosApiService {
   private readonly http = inject(HttpClient);
   private readonly urlDeCatalogos = `${inject(API_URL)}/catalogos/`;
 
-  listarValoresDelCatalogo(catalogo: RutaCatalogo, filtro: FiltroCatalogo, pagina = 1): Observable<Pagina<ValorCatalogo>> {
+  listarValoresDelCatalogo(
+    catalogo: RutaCatalogo,
+    filtro: FiltroCatalogo,
+    pagina = 1,
+  ): Observable<Pagina<ValorCatalogo>> {
     return this.http.get<Pagina<ValorCatalogo>>(`${this.urlDeCatalogos}${catalogo}/`, {
       params: crearParametros({ ...filtro, page: pagina }),
     });
@@ -28,7 +32,11 @@ export class CatalogosApiService {
     return this.http.post<ValorCatalogo>(`${this.urlDeCatalogos}${catalogo}/`, campos);
   }
 
-  editarValorDelCatalogo(catalogo: RutaCatalogo, id: number, cambios: CamposValorCatalogo): Observable<ValorCatalogo> {
+  editarValorDelCatalogo(
+    catalogo: RutaCatalogo,
+    id: number,
+    cambios: CamposValorCatalogo,
+  ): Observable<ValorCatalogo> {
     return this.http.patch<ValorCatalogo>(`${this.urlDeCatalogos}${catalogo}/${id}/`, cambios);
   }
 

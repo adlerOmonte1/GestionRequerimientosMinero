@@ -66,7 +66,9 @@ export class AutenticacionService {
 
   /** Vuelve a leer el usuario del servidor, por ejemplo tras cambiar la contraseña temporal. */
   releerUsuarioDeLaSesion(): Observable<UsuarioSesion> {
-    return this.sesionApi.obtenerUsuarioDeLaSesion().pipe(tap((usuario) => this.sesion.guardarUsuario(usuario)));
+    return this.sesionApi
+      .obtenerUsuarioDeLaSesion()
+      .pipe(tap((usuario) => this.sesion.guardarUsuario(usuario)));
   }
 
   /** Ruta a la que va el usuario recién autenticado (CU-01.1 CA1.1, CU-01.3 CA3.4). */

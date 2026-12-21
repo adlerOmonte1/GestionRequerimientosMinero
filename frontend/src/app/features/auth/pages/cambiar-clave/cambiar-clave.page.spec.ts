@@ -68,7 +68,10 @@ describe('CambiarClavePage (CU-01.3 CA3.4)', () => {
 
     fixture.componentInstance.cambiar();
 
-    expect(cuentaApi.cambiarClavePropia).toHaveBeenCalledWith({ clave_actual: 'Temporal-123', clave_nueva: 'Nueva-clave-456' });
+    expect(cuentaApi.cambiarClavePropia).toHaveBeenCalledWith({
+      clave_actual: 'Temporal-123',
+      clave_nueva: 'Nueva-clave-456',
+    });
     expect(notificacion.mostrarExito).toHaveBeenCalledWith('Su contraseña se actualizó.');
     expect(router.navigateByUrl).toHaveBeenCalledWith('/inicio');
   });

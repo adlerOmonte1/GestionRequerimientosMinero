@@ -18,7 +18,9 @@ describe('aplicarErrorEnFormulario', () => {
       }),
     );
 
-    expect(formulario.controls.username.errors?.[ERROR_SERVIDOR]).toBe('El nombre de usuario ya está registrado.');
+    expect(formulario.controls.username.errors?.[ERROR_SERVIDOR]).toBe(
+      'El nombre de usuario ya está registrado.',
+    );
     expect(formulario.controls.username.touched).toBeTrue();
     expect(formulario.controls.nombres.errors).toBeNull();
   });
@@ -27,9 +29,9 @@ describe('aplicarErrorEnFormulario', () => {
 describe('textoDeError', () => {
   it('prioriza el texto del servidor y traduce los validadores', () => {
     expect(textoDeError(null)).toBeNull();
-    expect(textoDeError({ [ERROR_SERVIDOR]: 'El nombre de usuario ya está registrado', required: true })).toBe(
-      'El nombre de usuario ya está registrado',
-    );
+    expect(
+      textoDeError({ [ERROR_SERVIDOR]: 'El nombre de usuario ya está registrado', required: true }),
+    ).toBe('El nombre de usuario ya está registrado');
     expect(textoDeError({ required: true })).toBe('Campo obligatorio');
     expect(textoDeError({ minlength: { requiredLength: 8 } })).toContain('8');
     expect(textoDeError({ maxlength: { requiredLength: 6 } })).toContain('6');

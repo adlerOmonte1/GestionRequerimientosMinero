@@ -26,9 +26,7 @@ describe('pedirTodasLasPaginas', () => {
     servidorFalso
       .expectOne('/api/v1/usuarios/?page=1')
       .flush(paginaDe([1, 2], 'http://otro-host:8000/api/v1/usuarios/?page=2'));
-    servidorFalso
-      .expectOne('/api/v1/usuarios/?page=2')
-      .flush(paginaDe([3], 'http://otro-host/?page=3'));
+    servidorFalso.expectOne('/api/v1/usuarios/?page=2').flush(paginaDe([3], 'http://otro-host/?page=3'));
     servidorFalso.expectOne('/api/v1/usuarios/?page=3').flush(paginaDe([4]));
 
     expect(filas).toEqual([1, 2, 3, 4]);

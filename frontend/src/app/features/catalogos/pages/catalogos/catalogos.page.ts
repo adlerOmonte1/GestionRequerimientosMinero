@@ -15,7 +15,11 @@ import { cambiosRespectoDe } from '@shared/utils/cambios';
 import { CatalogosApiService } from '../../data-access/catalogos-api.service';
 import { CATALOGOS, PRIMER_CATALOGO, buscarCatalogo } from '../../reglas/catalogos';
 import { AltaValorComponent } from '../../ui/alta-valor/alta-valor.component';
-import { DatosDialogoValor, DialogoValorComponent, EdicionDelValor } from '../../ui/dialogo-valor/dialogo-valor.component';
+import {
+  DatosDialogoValor,
+  DialogoValorComponent,
+  EdicionDelValor,
+} from '../../ui/dialogo-valor/dialogo-valor.component';
 import { IndiceCatalogosComponent } from '../../ui/indice-catalogos/indice-catalogos.component';
 import { ListaValoresComponent } from '../../ui/lista-valores/lista-valores.component';
 

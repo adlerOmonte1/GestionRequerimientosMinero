@@ -112,7 +112,8 @@ export class UsuariosPage implements OnInit {
     this.dialogos
       .pedirConfirmacion({
         titulo: `¿Restablecer la contraseña de ${escribirNombreDelUsuario(usuario)}?`,
-        mensaje: 'Se genera una contraseña temporal; la anterior deja de servir y deberá cambiarla al ingresar.',
+        mensaje:
+          'Se genera una contraseña temporal; la anterior deja de servir y deberá cambiarla al ingresar.',
         textoConfirmar: 'Restablecer',
         advertencia: true,
       })
@@ -129,7 +130,11 @@ export class UsuariosPage implements OnInit {
   /** Abre el formulario; entrega lo que respondió el servidor al guardar, o nada si se canceló. */
   private abrirFormulario<R>(configuracion: DatosDialogoUsuario<R>): Observable<R> {
     return this.dialogos
-      .abrirDialogo<DialogoUsuarioComponent, DatosDialogoUsuario<R>, R>(DialogoUsuarioComponent, configuracion)
+      .abrirDialogo<
+        DialogoUsuarioComponent,
+        DatosDialogoUsuario<R>,
+        R
+      >(DialogoUsuarioComponent, configuracion)
       .pipe(filter((resultado): resultado is R => resultado !== undefined));
   }
 

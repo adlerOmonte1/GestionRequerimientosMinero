@@ -89,7 +89,12 @@ describe('ParametrosPage (W31, CU-01.6)', () => {
   });
 
   it('el rechazo del servidor se muestra con su mensaje (HU01 CA6.2)', () => {
-    const rechazo = new ErrorApi(400, 'ValidacionNegocio', 'El valor debe ser un número entero mayor que cero.', {});
+    const rechazo = new ErrorApi(
+      400,
+      'ValidacionNegocio',
+      'El valor debe ser un número entero mayor que cero.',
+      {},
+    );
     parametrosApi.cambiarValorDelParametro.and.returnValue(throwError(() => rechazo));
     const fixture = montar();
     const elemento: HTMLElement = fixture.nativeElement;
