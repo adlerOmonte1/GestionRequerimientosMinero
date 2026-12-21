@@ -10,7 +10,7 @@ Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo 
 |---|---|---|---|---|---|---|
 | — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — | — |
 | 1 | `cuentas` | ✅ B0 a B4 | ✅ F1 a F4 (listo para recorrer) | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
-| 2 | `catalogos` | ⚪ B0 ✅ (ficha de M01) | ⚪ | — | — | — |
+| 2 | `catalogos` | 🟡 B0 a B3 ✅, B4 sin Postman | ⚪ | — | — | [modulo-02-catalogos.md](modulo-02-catalogos.md) |
 | 3 | `auditoria` | ⚪ B0 ✅ (ficha de M01, CU-09.1) | ⚪ | — | — | — |
 | 4 | `pedidos` | ⚪ | ⚪ | — | — | — |
 | 5 | `atencion` | ⚪ | ⚪ | — | — | — |

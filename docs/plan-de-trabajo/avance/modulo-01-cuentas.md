@@ -11,6 +11,8 @@
 
 ## Parte B · Backend
 
+> **19/12/2026 · ADR-20.** Durante el módulo 2 el backend de `cuentas` se rehízo al estilo de la tesis minera: modelos con `verbose_name`, vistas genéricas, servicios que reciben el usuario, permisos `Puede…` y fábricas en las pruebas. Las rutas, las respuestas y los mensajes no cambiaron; lo que sigue describe la primera versión. Detalle en [modulo-02-catalogos.md](modulo-02-catalogos.md).
+
 | Paso | Estado | Fecha |
 |---|---|---|
 | B0 · Preparación | ✅ Ficha aprobada | 17/12/2026 |

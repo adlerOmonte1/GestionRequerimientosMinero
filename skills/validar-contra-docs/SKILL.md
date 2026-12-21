@@ -39,7 +39,7 @@ Revisa en este orden y anota cada hallazgo con archivo, línea y referencia del 
 | 1 | Cada CA tiene su prueba y pasa | Caso de uso | Busca `test_huNN_caN_N` por cada CA y corre las pruebas |
 | 2 | Cada `alt` de la secuencia tiene su rama | Diagrama de secuencia | Recorre el diagrama paso a paso junto al servicio |
 | 3 | Respuestas HTTP iguales | Secuencia y tabla de la API | 201/200/400/403/409 en el lugar correcto |
-| 4 | Ruta, método y perfiles | `docs/arquitectura/api/README.md` | Compara la URL y `PermisoPorPerfil` |
+| 4 | Ruta, método y perfiles | `docs/arquitectura/api/README.md` | Compara la URL y la clase `Puede…` de `common/permisos.py` |
 | 5 | Transiciones exactas | `docs/diagramas/estados.md` | Compara `TRANSICIONES` fila por fila |
 | 6 | Modelos iguales a la base | `docs/diagramas/entidad-relacion.md` | Tablas, columnas, FK, `version` |
 | 7 | Reglas de negocio aplicadas | `docs/arquitectura/calidad/reglas-negocio.md` | Cada RN citado en el CU tiene su código y prueba |

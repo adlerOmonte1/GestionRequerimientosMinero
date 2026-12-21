@@ -52,40 +52,37 @@ La estructura por carpetas de cada app es la que el usuario ya usa (carpeta por 
 ```text
 backend/
 ├── config/                      # settings por entorno, urls, wsgi; lee variables de entorno (D06 §7.3)
-├── common/                      # lo transversal, un módulo plano por tema (ADR-19)
+├── common/                      # lo transversal, un módulo plano por tema, en español (ADR-20)
 │   ├── excepciones.py           # ErrorNegocio y sus 4 subclases
 │   ├── manejador_errores.py     # traduce los errores al formato del D08 §3.3
-│   ├── eventos.py               # EventoDominio, PublicadorEventos, diferencias (Observer)
-│   ├── reloj.py                 # Reloj, HoraLima (America/Lima)
-│   ├── red.py                   # dirección IP del cliente
-│   ├── serializadores.py        # leer_cuerpo
-│   ├── permisos.py              # SesionConCookie, PermisoPorPerfil, ClaveDefinitiva
-│   ├── base_de_datos.py         # clave primaria y hora de la base
-│   └── (estados.py, correlativo.py cuando un módulo los necesite: State y códigos PED/DES/MAN)
+│   ├── eventos.py               # Accion, EventoDominio, PublicadorEventos, diferencias (Observer)
+│   ├── reloj.py                 # Reloj, RelojDelSistema (America/Lima), RelojFijo para las pruebas
+│   ├── red.py                   # ip_del_cliente
+│   ├── permisos.py              # SesionConCookie, ClaveDefinitiva y la matriz Puede… (una clase por operación)
+│   └── (correlativo.py cuando un módulo lo necesite: códigos PED/DES/MAN)
 └── apps/
     └── <app>/                   # cuentas, catalogos, pedidos, atencion, despachos,
         │                        # mantenimiento, notificaciones, auditoria, reportes
         ├── migrations/
-        ├── models/              # modelos ORM (capa de acceso a datos)
-        ├── repositories/        # consultas; solo aquí se arman queries (RN22: select_for_update + version)
-        ├── reglas/              # reglas puras, máquinas de estado y estrategias de la app (sin HTTP ni base)
-        ├── services/            # casos de uso: funciones agrupadas por tema, 2 o 3 archivos (ADR-19)
-        ├── serializers/         # validación de formato (capa de presentación)
-        ├── views/               # ViewSets de DRF; sin reglas de negocio
+        ├── models/              # un archivo por tabla, con verbose_name (ADR-20)
+        ├── repositories/        # consultas de solo lectura: vigentes(), todos(), existe_…()
+        ├── services/            # casos de uso: funciones por tema; validadores.py y _eventos.py
+        ├── serializers/         # XSerializer (salida), XCreateSerializer / XUpdateSerializer (entrada)
+        ├── views/               # vistas genéricas o ViewSets de DRF; sin reglas de negocio
         ├── management/commands/ # solo en las apps con tareas de cron
-        ├── tests/               # un archivo por servicio; un test por criterio de aceptación
+        ├── tests/               # factories.py, test_servicios.py, test_api.py…; un test por criterio
         ├── __init__.py
         ├── apps.py
         ├── filters.py
-        ├── permissions.py       # perfiles que admite cada acción
+        ├── permissions.py       # qué clase Puede… aplica a cada acción
         └── urls.py
 ```
 
-`reglas/` es la capa de dominio del D08 §3.1 (antes `domain/`; el nombre cambió por el ADR-19). La regla que importa es que no dependa de HTTP ni de la base.
+El backend sigue el estilo del sistema de la tesis minera (ADR-20): sin carpeta `reglas/`; las validaciones de formato van en `services/validadores.py` y las máquinas de estado de los módulos 5, 7 y 8 irán en un archivo propio de `services/`.
 
 ### Regla de capas (D06 §7.1, D08 §3.1)
 
-`views → services → reglas / repositories → models`. Cada capa solo llama a la de abajo. Una vista nunca cambia el campo `estado`: siempre lo hace un servicio con su máquina de estados.
+`views → services → repositories → models`. Cada capa solo llama a la de abajo. Una vista nunca cambia el campo `estado`: siempre lo hace un servicio con su máquina de estados.
 
 ### Dependencias entre apps (D08 §4.1)
 

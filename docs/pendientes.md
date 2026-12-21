@@ -75,7 +75,7 @@ Se actualizarán en un lote consolidado (ver «Cómo se trata lo que surja»). M
 
 | N.º | Dónde | Qué falta | Cuándo |
 |---|---|---|---|
-| P-01 | `config/settings/base.py`, `PoliticaDeBloqueo` | Los 5 intentos, los 30 minutos de bloqueo y los 480 de sesión están fijos en la configuración. El D06 §13 los pone en `parametro_sistema` | Módulo 2 · `catalogos` (CU-01.6) |
+| P-01 | `config/settings/base.py`, `services/autenticacion.py` | Los 5 intentos, los 30 minutos de bloqueo y los 480 de sesión siguen fijos en la configuración (marcados `# PENDIENTE: P-01`). El D06 §13 los pone en `parametro_sistema`, que ya existe desde el módulo 2 con `leer_parametro`. Falta decidir cómo los lee `cuentas`, que no puede importar `catalogos` (D08 §4.1): permitir esa dependencia o pasar la lectura por `common` | Decisión del autor; después, en el módulo que la acompañe |
 | P-02 | `common/red.py` | La IP de la auditoría sale de `REMOTE_ADDR`. Detrás del proxy del servidor hay que leer `X-Forwarded-For`, solo de proxies de confianza | HT03 · despliegue |
 | P-03 | `IniciarSesion` | Un intento con un usuario que no existe publica `InicioSesionFallido` con `entidad_id` vacío; `evento_auditoria.entidad_id` es obligatorio. El módulo 3 decide cómo guardarlo (por ejemplo, solo el nombre intentado en `valores_nuevos`) | Módulo 3 · `auditoria` |
 | P-04 | `frontend/src/app/models/*.model.ts` | Las interfaces TypeScript se escriben a mano en `models/`, como en la tesis (ADR-21); el D06 §8.3 las quiere generadas del OpenAPI. Falta elegir un generador y agregarlo a `tecnologias.md` | Antes del módulo 4, cuando haya muchos modelos |

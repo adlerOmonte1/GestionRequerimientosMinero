@@ -7,7 +7,7 @@ import pytest
 from apps.cuentas.services.autenticacion import iniciar_sesion
 from common.excepciones import ValidacionNegocio
 
-from .conftest import CLAVE
+from .factories import CLAVE
 
 pytestmark = pytest.mark.django_db
 
@@ -113,7 +113,7 @@ def test_hu01_ca1_3_pasados_treinta_minutos_la_cuenta_vuelve_a_entrar(oficina, p
 
     _fallar_cinco_veces(publicador, reloj)
 
-    reloj.avanzar(31)
+    reloj.adelantar(minutes=31)
     usuario = _iniciar("oficina1", CLAVE, publicador, reloj)
 
     usuario.refresh_from_db()

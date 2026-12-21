@@ -33,10 +33,10 @@ Que el sistema permita **exactamente** las transiciones del D03 §8, ni una más
 
 | Pieza | Tipo | App · capa | Fuente |
 |---|---|---|---|
-| `MaquinaEstadoItem` | Máquina | `atencion/reglas/` | D03 §8.1, figura 14 |
-| Estado del pedido | **Calculado**, no máquina: `CalculadoraEstadoPedido` | `atencion/reglas/` | D03 §8.3, figura 15, RN02 |
-| `MaquinaEstadoOrden` | Máquina | `mantenimiento/reglas/` | D03 §8.2, figura 16 |
-| `MaquinaEstadoDespacho` | Máquina | `despachos/reglas/` | D03 §8.4, figura 17 |
+| `MaquinaEstadoItem` | Máquina | `atencion/services/estados.py` | D03 §8.1, figura 14 |
+| Estado del pedido | **Calculado**, no máquina: `CalculadoraEstadoPedido` | `atencion/services/estados.py` | D03 §8.3, figura 15, RN02 |
+| `MaquinaEstadoOrden` | Máquina | `mantenimiento/services/estados.py` | D03 §8.2, figura 16 |
+| `MaquinaEstadoDespacho` | Máquina | `despachos/services/estados.py` | D03 §8.4, figura 17 |
 
 ## Procedimiento
 

@@ -33,21 +33,21 @@ class UsuarioSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
-class CrearUsuarioSerializer(serializers.Serializer):
+class UsuarioCreateSerializer(serializers.Serializer):
     username = serializers.CharField(max_length=50)
     nombres = serializers.CharField(max_length=100)
     apellidos = serializers.CharField(max_length=100)
-    rol = serializers.ChoiceField(choices=Rol.Nombre.choices)
+    rol = serializers.ChoiceField(choices=Rol.OPCIONES)
     cargo = serializers.CharField(max_length=80, required=False, allow_blank=True)
 
 
-class EditarUsuarioSerializer(serializers.Serializer):
+class UsuarioUpdateSerializer(serializers.Serializer):
     """Solo estos campos: lo demás que llegue en el cuerpo se ignora."""
 
     nombres = serializers.CharField(max_length=100, required=False)
     apellidos = serializers.CharField(max_length=100, required=False)
     cargo = serializers.CharField(max_length=80, required=False, allow_blank=True, allow_null=True)
-    rol = serializers.ChoiceField(choices=Rol.Nombre.choices, required=False)
+    rol = serializers.ChoiceField(choices=Rol.OPCIONES, required=False)
 
 
 class UsuarioConClaveTemporalSerializer(serializers.Serializer):
