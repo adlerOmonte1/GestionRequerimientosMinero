@@ -62,7 +62,7 @@ Al terminar B4, el autor prueba en Postman. El N-F empieza cuando él lo pide, e
 | **F1 Acceso a la API** | `feature-angular` + `solid-buenas-practicas-frontend` + `codigo-legible` | Interfaces desde el OpenAPI; servicios de `data-access/` | Pruebas de los servicios en verde |
 | **F2 Pantallas** | `feature-angular` (+ `pedidos-sin-conexion` en el módulo 4) | `pages/` y `ui/`, más lo de `core/` y `shared/` (del frontend) que se usa por primera vez | Pruebas de componentes en verde |
 | **F3 Recorrido** | `feature-angular` | Cada pantalla contra la API de Docker, con cada perfil | Sin errores a 360, 768 y 1280 px |
-| **F4 Validación y cierre** | `codigo-legible` → `solid-buenas-practicas-frontend` → `validar-contra-docs` → `actualizar-docs` → `revisar-trazabilidad` → `flujo-git-y-sprints` | Revisión, documentación, trazabilidad y descripción del PR | `make check` y `make docs` en verde; DoD y CG1–CG8; push y PR entregados |
+| **F4 Validación y cierre** | `codigo-legible` → `solid-buenas-practicas-frontend` → `validar-contra-docs` → `actualizar-docs` → `revisar-trazabilidad` → `flujo-git-y-sprints` | Revisión, documentación, trazabilidad y descripción del PR | `make check` y `make docs` en verde (incluye Prettier: `make front-format` antes si hace falta); DoD y CG1–CG8; push y PR entregados |
 
 Un módulo sin pantallas propias hace solo el cierre de F4 después de B4.
 
