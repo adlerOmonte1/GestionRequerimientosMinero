@@ -93,7 +93,12 @@ def revisar_nombres_python(arbol: ast.AST, archivo: Path, violaciones: Violacion
         elif isinstance(nodo, ast.Name) and isinstance(nodo.ctx, ast.Store):
             nombre = nodo.id
         es_parametro_publico_de_la_api = nombre == "q" and archivo.name == "filters.py"  # ?q= del listado
-        if nombre and es_nombre_prohibido(nombre) and not es_parametro_publico_de_la_api:
+        es_columna_del_d07 = nombre == "valor" and bool({"models", "serializers"} & set(archivo.parts))  # parametro_sistema.valor
+        # Estilo de la tesis minera (ADR-20): `datos` son los datos ya validados por el serializer
+        es_entrada_del_servicio = nombre == "datos" and isinstance(nodo, ast.arg) and "services" in archivo.parts
+        es_secuencia_de_fabrica = nombre == "n" and archivo.name == "factories.py"  # factory.Sequence(lambda n: ...)
+        excepciones = (es_parametro_publico_de_la_api, es_columna_del_d07, es_entrada_del_servicio, es_secuencia_de_fabrica)
+        if nombre and es_nombre_prohibido(nombre) and not any(excepciones):
             violaciones.agregar("nombre", archivo, linea, f"«{nombre}» no dice qué es (skill R2)")
 
 

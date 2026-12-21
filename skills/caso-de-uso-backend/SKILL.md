@@ -27,61 +27,48 @@ Que cada operación del sistema haga lo mismo que dice su diagrama de secuencia,
 |---|---|
 | Criterios | `docs/modulos/Mxx-*/casos-de-uso/CU-xx.y-*.md` |
 | Pasos y ramas | `docs/modulos/Mxx-*/diagramas/secuencia/CU-xx.y-*.md` |
-| Capas, errores, transacción | `docs/arquitectura/diseno/diseno-detallado.md` (D08 §3.1 a §3.4) y `docs/arquitectura/adr/ADR-19-*.md` |
+| Capas, errores, transacción | `docs/arquitectura/diseno/diseno-detallado.md` (D08 §3.1 a §3.4) y `docs/arquitectura/adr/ADR-19-*.md` y `ADR-20-*.md` (estilo de la tesis) |
 | Estrategias de decisión (HU04) | `docs/arquitectura/diseno/diseno-detallado.md` §5.2 |
 | Reglas de negocio | `docs/arquitectura/calidad/reglas-negocio.md` |
 | Clases sugeridas por historia | `docs/trazabilidad/diseno-por-historia.md` |
 | Códigos PED/DES/MAN | `siguiente_correlativo` (D07 §7.5, RN18) |
 
-## La forma: una función por caso de uso, un archivo por tema (ADR-19)
+## La forma: la del sistema de la tesis minera (ADR-19 y ADR-20)
 
-`apps/<app>/services/` tiene **pocos archivos, uno por tema** (cuentas: `autenticacion.py` y `usuarios.py`). Cada caso de uso es una **función** de ese archivo. Sin clase base, sin dataclasses de entrada y salida, sin métodos de una línea.
+`apps/<app>/services/` tiene **pocos archivos, uno por tema** (cuentas: `autenticacion.py` y `usuarios.py`; catalogos: `catalogos.py`, `items.py`, `parametros.py`, `vehiculos.py`), más `validadores.py` (formatos: placa, DNI, valores) y `_eventos.py` (eventos que se repiten) cuando hacen falta. Cada caso de uso es una **función**. Sin clase base, sin dataclasses, sin carpeta `reglas/`.
 
-Cada función hace lo mismo, en este orden:
+**La función recibe el objeto ya resuelto por la vista** (la búsqueda por id y el 404 son de HTTP): `crear_x(datos, autor)`, `actualizar_x(obj, datos, autor)`, `desactivar_x(obj, autor)`, `activar_x(obj, autor)`. `datos` son los datos ya validados por el serializer.
 
 | Paso | Hace | Falla con |
 |---|---|---|
-| 1. Validar | Datos obligatorios y reglas del D03 que no dependen del estado guardado, **antes** de abrir la transacción | `ValidacionNegocio` 400, `SinPermiso` 403 |
+| 1. Validar | Formato y reglas del D03 con `validadores.py` y las consultas `existe_…` del repositorio, **antes** de abrir la transacción | `ValidacionNegocio` 400 |
 | 2. `with transaction.atomic()` | Abre la transacción | — |
-| 3. Leer y bloquear | `Repositorio.bloquear(id)` (`select_for_update`) y, si hay `version`, compararla | `ConflictoVersion` 409, `DoesNotExist` 404 |
-| 4. Aplicar | Reglas de `reglas/`, transición de la máquina, guardar con el repositorio | `TransicionNoPermitida` 409, `ValidacionNegocio` |
-| 5. Publicar | `publicador.publicar(EventoDominio(...))` **dentro** de la transacción: los suscriptores escriben auditoría y bandeja | — |
-| 6. Push | `transaction.on_commit(...)` para el Web Push, después de confirmar | Nunca revierte |
+| 3. Aplicar y guardar | Cambia el objeto y `obj.save()` (los repositorios solo leen). Si hay `version`, se compara aquí | `ConflictoVersion` 409, `TransicionNoPermitida` 409 |
+| 4. Publicar | `publicador.publicar(EventoDominio(...))` **dentro** de la transacción | — |
+| 5. Push | `transaction.on_commit(...)` para el Web Push, después de confirmar | Nunca revierte |
 
 ```python
-def anular_despacho(
-    codigo: str,
-    motivo: str,
-    version: int,
-    autor: Usuario,
-    *,
-    ip: str | None = None,
-    publicador: PublicadorEventos = publicador_global,
-) -> Despacho:
-    """HU05 · CU-05.5 · RF54 · RN19, RN22
-    Secuencia: docs/modulos/M04-despacho-traslado/diagramas/secuencia/CU-05.5-anular-un-despacho.md
-    """
-    if not motivo:
-        raise ValidacionNegocio(MENSAJE_FALTA_MOTIVO, campo="motivo")
-
+def registrar_vehiculo(datos: dict, autor, *, publicador=publicador_global) -> Vehiculo:
+    """CU-05.1 CA1.1 a CA1.3. `datos["tipo_vehiculo"]` llega como instancia vigente."""
+    placa = validar_placa(datos["placa"])
+    if VehiculoRepositorio.existe_placa(placa):
+        raise ValidacionNegocio(MENSAJE_PLACA_DUPLICADA, campo="placa")
+    ...
     with transaction.atomic():
-        despacho = DespachoRepositorio.bloquear(codigo, version)  # 409 si la versión cambió
-        if despacho.tiene_recepciones():
-            raise TransicionNoPermitida(MENSAJE_CON_RECEPCIONES)  # CA5.2
-        despacho.estado = MaquinaEstadoDespacho().siguiente(despacho.estado, "anular")
-        DespachoRepositorio.guardar(despacho)
-        publicador.publicar(EventoDominio("DespachoAnulado", ...))
-    return despacho
+        chofer = Chofer.objects.create(**conductor)
+        vehiculo = Vehiculo.objects.create(placa=placa, ..., chofer_habitual=chofer)
+        publicador.publicar(EventoDominio(nombre="VehiculoRegistrado", accion=Accion.CREAR, ...))
+    return vehiculo
 ```
 
 Reglas de escritura:
 
 - **Los mensajes del caso de uso son constantes al inicio del archivo**, con el texto exacto del criterio; las pruebas los comparan tal cual.
-- **Las dependencias que una prueba necesita cambiar** (`publicador`, `reloj`) son parámetros con valor por defecto (`publicador_global`, `hora_lima`).
-- **Un error por situación**: se lanza la excepción de `common/excepciones.py` que corresponde, nunca una de `rest_framework`.
+- **Las dependencias que una prueba necesita cambiar** (`publicador`, `reloj`) son parámetros con valor por defecto (`publicador_global`, `reloj_del_sistema`).
+- **Un error por situación**: la excepción de `common/excepciones.py` que corresponde, nunca una de `rest_framework`.
 - **Si el rechazo debe conservar lo que se escribió** (el intento fallido de ingreso, CA1.3), el error se lanza **después** del `with transaction.atomic()`.
-- **Una función larga es válida** cuando es un proceso lineal que se lee mejor de corrido (el inicio de sesión, `services/autenticacion.py`): se numeran los pasos con comentarios. Si la función hace dos cosas distintas, se separa en dos.
-- Lo que no necesita la base va a `reglas/` como función pura; las funciones privadas de apoyo van al final del archivo con `_`.
+- Solo bloquea la fila (`select_for_update`) la operación que lo necesita de verdad (el conteo de intentos de ingreso); las demás trabajan sobre el objeto que entregó la vista.
+- Las funciones privadas de apoyo llevan `_` y van antes de las públicas que las usan, como en la tesis.
 
 ## Procedimiento
 
@@ -90,7 +77,7 @@ Reglas de escritura:
 3. Agrega la función al servicio de su tema en `apps/<app>/services/` (o crea el archivo del tema si es el primero). Nombre: verbo + objeto en español (`registrar_pedido`, `anular_despacho`), traducción del nombre del D08 si existe.
 4. Docstring con historia, CU, RF, reglas y ruta del diagrama de secuencia.
 5. Escribe los pasos de la tabla de arriba en el orden de la secuencia.
-6. Repositorio: las consultas viven en `repositories/`; el servicio no arma querysets.
+6. Repositorio: las consultas de lectura viven en `repositories/`; el servicio no arma querysets, pero guarda con `obj.save()`.
 7. Si genera un código PED, DES o MAN, pídelo a `GeneradorCodigo` **dentro** de la transacción.
 8. Si cambia un ítem, recalcula el pedido con `CalculadoraEstadoPedido` en la misma transacción (CU-04.8 CA8.2).
 9. Corre las pruebas hasta verlas en verde; después `validar-contra-docs`.

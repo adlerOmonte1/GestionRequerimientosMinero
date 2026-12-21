@@ -9,4 +9,5 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     # Una línea por app, bajo /api/v1/
     path("api/v1/", include("apps.cuentas.urls")),
+    path("api/v1/", include("apps.catalogos.urls")),
 ]

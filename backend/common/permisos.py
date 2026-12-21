@@ -39,8 +39,9 @@ class CsrfObligatorio(BasePermission):
 
 
 class ClaveDefinitiva(BasePermission):
-    """Tras un restablecimiento el usuario tiene `debe_cambiar_clave`. Mientras sea verdadero,
-    la API solo admite las acciones que la vista lista en `acciones_con_clave_temporal`."""
+    """Tras un restablecimiento el usuario tiene `debe_cambiar_clave`. Mientras sea verdadero, la
+    API solo admite las vistas que declaran `permite_clave_temporal = True`: ver quién es, cerrar
+    sesión y cambiar la clave (CU-01.3 CA3.4)."""
 
     message = "Debe cambiar su contraseña temporal antes de continuar."
 
@@ -48,29 +49,56 @@ class ClaveDefinitiva(BasePermission):
         usuario = request.user
         if not (usuario and usuario.is_authenticated and usuario.debe_cambiar_clave):
             return True
-        return getattr(view, "action", None) in getattr(view, "acciones_con_clave_temporal", ())
+        return getattr(view, "permite_clave_temporal", False)
 
 
-class PermisoPorPerfil(BasePermission):
-    """La vista declara qué perfiles pueden usarla:
+# --- Matriz de permisos por perfil (RF02, RNF11) -------------------------------------------------
+# Es la única definición de quién puede qué: las vistas de cada app eligen una de estas clases.
+# Vive en `common` y no en `cuentas` porque las otras apps no pueden importar `cuentas` (D08 §4.1);
+# por eso los perfiles se nombran por su código, el mismo que guarda la tabla `rol`.
 
-        perfiles_permitidos = {"ADMINISTRADOR"}                 # toda la vista
-        perfiles_por_accion = {"list": {"OFICINA", "ADMINISTRADOR"}}   # por acción; gana
+ADMINISTRADOR = "ADMINISTRADOR"
+OFICINA = "OFICINA"
+UNIDAD_MINERA = "UNIDAD_MINERA"
 
-    Sin ninguna de las dos, solo exige sesión. No importa los modelos de cuentas: usa
-    `usuario.rol.nombre`, para que `common` no dependa de ninguna app.
-    """
 
+class _PermisoPorPerfil(BasePermission):
+    perfiles: tuple[str, ...] = ()
     message = "Su perfil no tiene permiso para esta operación."
 
     def has_permission(self, request, view):
-        perfiles = getattr(view, "perfiles_por_accion", {}).get(
-            getattr(view, "action", None), getattr(view, "perfiles_permitidos", None)
-        )
-        if perfiles is None:
-            return True
         usuario = request.user
-        return bool(usuario and usuario.is_authenticated and usuario.rol.nombre in perfiles)
+        return bool(usuario and usuario.is_authenticated and usuario.tiene_rol(*self.perfiles))
+
+
+class PuedeGestionarUsuarios(_PermisoPorPerfil):
+    """W29 · CU-01.2 y CU-01.3."""
+
+    perfiles = (ADMINISTRADOR,)
+
+
+class PuedeGestionarCatalogos(_PermisoPorPerfil):
+    """W30 · CU-01.4 y CU-01.5: agregar, editar, desactivar y activar valores."""
+
+    perfiles = (ADMINISTRADOR,)
+
+
+class PuedeRegistrarTalleres(_PermisoPorPerfil):
+    """CU-07.5 CA5.1: la Oficina también agrega talleres."""
+
+    perfiles = (ADMINISTRADOR, OFICINA)
+
+
+class PuedeConfigurarParametros(_PermisoPorPerfil):
+    """W31 · CU-01.6."""
+
+    perfiles = (ADMINISTRADOR,)
+
+
+class PuedeRegistrarVehiculos(_PermisoPorPerfil):
+    """W21 · CU-05.1 (RF27)."""
+
+    perfiles = (OFICINA,)
 
 
 class SesionConCookieExtension(OpenApiAuthenticationExtension):

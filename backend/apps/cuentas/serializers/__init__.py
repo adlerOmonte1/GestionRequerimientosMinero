@@ -1,17 +1,17 @@
 from .sesion import CambiarClaveSerializer, InicioSesionSerializer, SesionActualSerializer
-from .usuario import (
-    CrearUsuarioSerializer,
-    EditarUsuarioSerializer,
+from .usuarios import (
     UsuarioConClaveTemporalSerializer,
+    UsuarioCreateSerializer,
     UsuarioSerializer,
+    UsuarioUpdateSerializer,
 )
 
 __all__ = [
     "CambiarClaveSerializer",
-    "CrearUsuarioSerializer",
-    "EditarUsuarioSerializer",
     "InicioSesionSerializer",
     "SesionActualSerializer",
     "UsuarioConClaveTemporalSerializer",
+    "UsuarioCreateSerializer",
     "UsuarioSerializer",
+    "UsuarioUpdateSerializer",
 ]

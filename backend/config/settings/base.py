@@ -96,6 +96,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
+# Los índices del D07 llevan nombres de hasta 63 caracteres (el límite de PostgreSQL), por ejemplo
+# ix_parametro_sistema_usuario_actualizacion. Django avisa a partir de 30 por compatibilidad con
+# otras bases; este sistema solo usa PostgreSQL y compara los nombres con el D07.
+SILENCED_SYSTEM_CHECKS = ["models.E034"]
+
 # Idioma y hora (D06 §7.4, CG7): se guarda en UTC y se muestra en hora de Lima
 LANGUAGE_CODE = "es-pe"  # propuesta de esta base: mensajes en español
 TIME_ZONE = "America/Lima"

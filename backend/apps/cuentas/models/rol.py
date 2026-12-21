@@ -1,32 +1,27 @@
-"""Tabla pedidos.rol (D07, ADR-18): los tres perfiles del sistema (RF02)."""
-
 from django.db import models
-
-from common.base_de_datos import clave_primaria
 
 
 class Rol(models.Model):
-    """Perfil de un usuario. Solo existen los tres del RF02; se cargan en la migración de datos."""
+    """Perfil de un usuario (RF02). Son exactamente tres y se cargan en la migración de datos:
+    las historias y los permisos de todo el sistema están escritos sobre estos tres nombres.
+    """
 
-    id = clave_primaria()
+    UNIDAD_MINERA = "UNIDAD_MINERA"
+    OFICINA = "OFICINA"
+    ADMINISTRADOR = "ADMINISTRADOR"
 
-    class Nombre(models.TextChoices):
-        UNIDAD_MINERA = "UNIDAD_MINERA", "Personal de Unidad Minera"
-        OFICINA = "OFICINA", "Personal de Oficina"
-        ADMINISTRADOR = "ADMINISTRADOR", "Administrador"
+    OPCIONES = [
+        (UNIDAD_MINERA, "Personal de Unidad Minera"),
+        (OFICINA, "Personal de Oficina"),
+        (ADMINISTRADOR, "Administrador"),
+    ]
 
-    nombre = models.CharField(
-        max_length=20,
-        choices=Nombre.choices,
-        db_comment="Código del perfil: UNIDAD_MINERA, OFICINA o ADMINISTRADOR.",
-    )
+    nombre = models.CharField(max_length=20, choices=OPCIONES, verbose_name="Nombre")
 
     class Meta:
         db_table = "rol"
-        db_table_comment = (
-            "Perfiles del sistema (RF02): Personal de Unidad Minera, Personal de Oficina "
-            "y Administrador."
-        )
+        verbose_name = "Rol"
+        verbose_name_plural = "Roles"
         ordering = ["id"]
         constraints = [
             models.UniqueConstraint(fields=["nombre"], name="uq_rol_nombre"),
@@ -36,5 +31,5 @@ class Rol(models.Model):
             ),
         ]
 
-    def __str__(self) -> str:
+    def __str__(self):
         return self.get_nombre_display()
