@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Carpeta del backend | `backend/apps/cuentas/` y lo de `common/` que estrena |
-| Frontend | `core/` (armazón, sesión, interceptores), `features/catalogos-usuarios` (W29) |
+| Frontend | `core/`, `models/`, `shared/` y `features/auth` (W01, cambio de clave, W29), con la estructura de la tesis (ADR-21) |
 | Casos de uso | CU-01.1 Iniciar sesión según el perfil · CU-01.2 Gestionar usuarios y perfiles · CU-01.3 Recuperar la contraseña (por el Administrador) |
 | Ficha | [ficha de implementación de M01](../../modulos/M01-acceso-usuarios-catalogos/ficha-de-implementacion.md) |
 | Ramas | `feat/backend/modulo-01-cuentas` (parte B) y `feat/frontend/modulo-01-cuentas` (parte F) |
@@ -232,6 +232,46 @@ El autor leyó mejor el módulo `accounts` de su tesis que el módulo `cuentas` 
 | `make legibilidad` ya no exige 30 líneas en `services/` y pide en cambio HU o CU en cada función; el límite de vistas sube a 5 | `scripts/dev/validar_legibilidad.py` |
 
 **Verificado el 19/12/2026:** backend, 94 pruebas en verde con PostgreSQL temporal local (sin la carpeta `apps/accounts` de la tesis, que el test de dependencias detecta como app desconocida); `ruff check` y `ruff format` sin avisos; `makemigrations --check` sin cambios; `make legibilidad` y `validar_docs.py` con 0 problemas. **Sin verificar:** Karma, ESLint, Prettier y la compilación de Angular (sin Docker y con `frontend/node_modules` incompleto); la colección de Postman contra la API real.
+
+## Frontend rehecho al estilo de la tesis minera (21/12/2026, ADR-21)
+
+El autor pidió que el frontend se pareciera lo más posible al de su tesis (`LogisticaMineraFront/frontend`), con la misma estructura, el mismo código y el mismo sistema de estilos. Las rutas, las respuestas de la API y los textos de las pantallas no cambian.
+
+| Antes | Ahora (como la tesis) |
+|---|---|
+| `core/auth` (servicio, guards, pantallas de inicio de sesión y cambio de clave) | `core/sesion/` (`SesionApiService`, `SesionService`, `AutenticacionService`, interceptor de credenciales) y `core/guards/`; las pantallas pasan a `features/auth/pages/` |
+| `core/data` con `CrudServiceBase<T>` y `modelos-api.ts` | Servicios por recurso en `data-access/` y los tipos en `models/` |
+| `core/interceptors` | `core/errores/` (traduce todo a `ErrorApi`), `core/http/` (dirección de la API, corte a los 30 s) y `core/sesion/credenciales.interceptor.ts` |
+| `core/layout` con `menu-por-perfil.ts` y entradas apagadas | Armazón de la tesis (menú lateral, menú del usuario, barra inferior, franja de conexión), menú que sale de la matriz de permisos y páginas «Esta pantalla se construye en el módulo N» |
+| `shared/ui` (tabla paginada, etiqueta de estado…) | `shared/components/` de la tesis (marco de listado, insignia de estado, acciones de una fila, encabezado, aviso de error, filtros, control segmentado, selector de periodo, visor de imágenes), `shared/formularios`, `shared/listados`, `shared/dialogos`, `shared/pipes` y `shared/utils` |
+| `features/catalogos-usuarios` | `features/auth` (W01, cambio de clave, W29) y `features/catalogos` vacía para W30 y W31 |
+| `styles/_variables.scss` y Roboto de Google Fonts | `src/styles/` de la tesis completo, con las fuentes alojadas en `src/assets/fuentes/` (Barlow y Material Icons) y las cuatro correcciones de contraste del D05 §10 |
+| Reglas de ESLint propias | Las de la tesis, con las fronteras entre nuestras features |
+
+### Qué hay en cada carpeta nueva
+
+| Carpeta | Qué hace |
+|---|---|
+| `core/autorizacion/` | `permisos.ts`: qué perfil puede cada operación (sale del menú del D05 §5.1); `AutorizacionService.puede()` y `*appSiPuede` |
+| `core/sesion/` | Iniciar (pide el token CSRF y envía las credenciales), recuperar la sesión al abrir la aplicación, cerrar y expirar; la cookie y el token CSRF en cada petición |
+| `core/errores/` | Todo error de la API pasa a `ErrorApi` con el mensaje literal y el campo; 401 vuelve al inicio de sesión, 403 y 5xx avisan, la clave temporal lleva a cambiarla |
+| `core/guards/` | Sesión, invitado (el inicio de sesión con sesión abierta), contraseña temporal y permiso por ruta |
+| `core/layout/` | Armazón, menú, barra inferior, inicio provisional, «Sin acceso» y la página de pantallas pendientes |
+| `models/` | `usuario.model.ts`, `rol.model.ts`, `pagina.model.ts`, `error-api.model.ts`: las formas de la API |
+| `features/auth/` | `data-access/` (usuarios y propia cuenta), `pages/` (login, cambiar-clave, usuarios), `ui/` (tabla, formulario, diálogos de usuario, de clave temporal y de «¿Olvidó su contraseña?») y `reglas/intentos.ts` |
+| `testing/` | Fábricas de datos para las pruebas |
+
+### Verificado (21/12/2026)
+
+Sin Docker ni instalar nada: en una copia temporal que usa los paquetes ya instalados de la tesis (las mismas versiones de Angular 17.3), con el service worker quitado solo en la copia porque la tesis no lo instala.
+
+| Qué | Resultado |
+|---|---|
+| Pruebas (Karma, Chrome sin ventana) | 132 en verde |
+| `ng lint` con las reglas de la tesis | Sin errores ni avisos |
+| `ng build` de producción | Carga inicial de 373 kB (100 kB transferidos); antes 540 kB (P-06 resuelto) |
+| `make legibilidad` | 0 problemas |
+| Recorrido en el navegador contra la API | **No se hizo**: Docker está en pausa |
 
 ## PR
 

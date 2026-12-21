@@ -14,17 +14,18 @@ La API de cuentas funcionaba (Postman), pero la aplicación Angular no tenía pa
 
 - **W01 · Inicio de sesión** con el aviso de intentos restantes desde el tercer fallo; sin usuarios de demostración.
 - **Cambio de contraseña obligatorio** tras un restablecimiento: con clave temporal no se puede ir a otra parte.
-- **Armazón** con menú lateral y barra inferior por perfil; las pantallas que aún no existen se ven apagadas.
+- **Armazón** con menú lateral y barra inferior por perfil; las pantallas que aún no existen dicen en qué módulo se construyen.
 - **W29 · Usuarios** (Administrador): listar, crear (con clave temporal una sola vez), editar, restablecer contraseña, desactivar y activar.
-- Guards de sesión y de perfil (ayuda de navegación; el permiso real lo da la API) e interceptores de credenciales, errores y conexión.
+- Guards de sesión y de permiso (ayuda de navegación; el permiso real lo da la API) e interceptores de credenciales, errores y tiempo de espera.
+- Misma estructura, piezas compartidas y sistema de estilos que el frontend de la tesis minera (ADR-21).
 
 ## Cómo
 
-- `core/`: `CrudServiceBase<T>`, `AuthService`, guards, interceptores, armazón y W01.
-- `shared/`: pipe `fechaLima`, tabla paginada, etiqueta de estado, estado vacío, franja «Sin conexión» y diálogo de confirmación.
-- `features/catalogos-usuarios/`: `data-access`, `reglas`, `pages` (W29) y `ui`.
+- Estructura del frontend de la tesis (ADR-21): `core/` por responsabilidad (autorizacion, errores, guards, http, layout, sesion…), `models/`, `shared/` (components, dialogos, formularios, listados, pipes, utils) y `testing/`.
+- `features/auth/`: `data-access`, `pages` (login, cambiar-clave, usuarios), `ui` y `reglas` (intentos restantes).
+- `src/styles/` y las fuentes alojadas de la tesis, con las correcciones de contraste del D05 §10.
 - Cambio del backend: `CSRF_TRUSTED_ORIGINS` solo en desarrollo (el servidor de Angular reenvía con otro `Host`).
-- Decisiones para revisar y pendientes P-04 a P-06: hoja de avance.
+- Decisiones para revisar y pendientes P-04 y P-05: hoja de avance.
 
 ## Cómo probarlo
 
