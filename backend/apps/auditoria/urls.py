@@ -1,3 +1,10 @@
-"""Rutas de la app auditoria; config/urls.py las incluye bajo /api/v1/."""
+"""Rutas de auditoria (tabla de rutas del D08 §6). Se montan en /api/v1/."""
 
-urlpatterns: list = []
+from rest_framework.routers import SimpleRouter
+
+from apps.auditoria.views import EventoAuditoriaViewSet
+
+router = SimpleRouter()
+router.register("auditoria", EventoAuditoriaViewSet, basename="auditoria")
+
+urlpatterns = router.urls

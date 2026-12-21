@@ -38,12 +38,12 @@ Que toda operación quede auditada y avise a quien corresponde, sin que ninguna 
 sequenceDiagram
     participant CU as Caso de uso
     participant PUB as PublicadorEventos
-    participant AUD as SuscriptorAuditoria
-    participant NOT as SuscriptorNotificaciones
+    participant AUD as auditoria.guardar_evento
+    participant NOT as notificaciones (módulo 6)
     participant DB as PostgreSQL
     participant PUSH as Servicio Web Push
     CU->>PUB: publica EventoDominio (dentro de la transacción)
-    PUB->>AUD: manejar(evento)
+    PUB->>AUD: guardar_evento(evento)
     AUD->>DB: INSERT evento_auditoria
     PUB->>NOT: manejar(evento)
     NOT->>NOT: ResolutorDestinatarios, sin el autor
@@ -59,28 +59,30 @@ sequenceDiagram
 
 ## Procedimiento
 
-1. **Evento:** `EventoDominio` con tipo, entidad, id, código, usuario, fecha y valores anterior y nuevo (D08 §5.1). El caso de uso lo devuelve en `eventos()`.
-2. **Auditoría** (`apps/auditoria`):
-   - `SuscriptorAuditoria` inserta una fila por evento en la misma transacción (CU-09.1 CA1.1, CA1.3).
-   - `ReceptorSesion` audita inicios de sesión correctos y fallidos (CU-09.1 CA1.4, CU-01.1 CA1.3).
-   - No existe ruta ni método para modificar o borrar auditoría; la base lo impide además con permisos (CA1.2, HT02 CA4).
-3. **Notificaciones** (`apps/notificaciones`):
-   - `ResolutorDestinatarios`: pedido nuevo → toda la oficina; asignación, consulta y respuesta → solo implicados; nunca el autor (CU-08.1 CA1.1 a CA1.3).
-   - `FabricaMensajes` arma título, mensaje y enlace al registro (CA1.5).
-   - `CanalBandeja` guarda siempre; `CanalWebPush` envía después del `COMMIT` (CU-08.2 CA2.4, D06 §12.1).
-4. **Cron** (comandos de gestión, ADR-11): `alertas_por_plazo` y `reintentar_push` cada 5 minutos, `reactivar_postergados` a las 00:05 (propuesta D08 §11), `respaldar_bd` a las 02:00. `alertas_por_plazo` lee los plazos de `parametro_sistema` y no repite la alerta de una misma condición (CU-08.3).
-5. Registra los suscriptores en `ready()` de cada app.
+1. **Evento:** `common/eventos.py` define `EventoDominio` (nombre, `accion`, `entidad`, `entidad_id`, `usuario_id`, `codigo_entidad`, valores anteriores y nuevos, motivo, IP) y el dominio `Accion.OPCIONES`. La función del servicio lo publica **dentro** de su `transaction.atomic()` con `publicador.publicar(...)`.
+2. **Antes de publicar, comprueba que el evento cabe en `evento_auditoria`:** `codigo_entidad` admite 20 caracteres y es solo para códigos cortos (PED-, DES-, MAN-, la placa); un nombre o una clave larga va en `valores_*`. `entidad` es el nombre de la tabla. **Nunca** contraseñas, ni siquiera cifradas, ni datos personales protegidos (RNF13).
+3. **Auditoría** (`apps/auditoria`, ya construida):
+   - `services/auditoria.py` · `guardar_evento` es el único punto que escribe; `apps.py` lo suscribe en `ready()`. Un módulo nuevo **no toca** esta app: solo publica.
+   - Los inicios de sesión son eventos como los demás (`cuentas` los publica); no hay un `ReceptorSesion` aparte.
+   - Sin ruta ni método para modificar o borrar; la base lo impide con permisos y disparadores (CA1.2, HT02 CA4).
+   - Cada módulo nuevo agrega una prueba de API que hace su operación y comprueba la fila de auditoría.
+4. **Notificaciones** (`apps/notificaciones`, módulo 6):
+   - Un suscriptor más, registrado igual que la auditoría. Decide destinatarios (pedido nuevo → toda la oficina; asignación, consulta y respuesta → solo implicados; nunca el autor, CU-08.1 CA1.1 a CA1.3), arma título, mensaje y enlace (CA1.5).
+   - La bandeja se guarda siempre, en la misma transacción; el Web Push sale con `transaction.on_commit` (CU-08.2 CA2.4, D06 §12.1).
+5. **Cron** (comandos de gestión, ADR-11): `alertas_por_plazo` y `reintentar_push` cada 5 minutos, `reactivar_postergados` a las 00:05 (propuesta D08 §11), `respaldar_bd` a las 02:00. `alertas_por_plazo` lee los plazos de `parametro_sistema` y no repite la alerta de una misma condición (CU-08.3).
+6. Registra cada suscriptor en `ready()` de su app.
 
 ## Reglas
 
-- Nadie importa `auditoria` ni `notificaciones` (D08 §4.1).
+- Nadie importa `auditoria` ni `notificaciones` (D08 §4.1). Tampoco sus pruebas importan otras apps: provocan las operaciones por sus rutas (lo comprueba `test_dependencias_entre_apps.py`).
 - Auditoría y bandeja dentro de la transacción; push fuera.
 - Un evento nuevo se documenta en el diagrama de secuencia del caso de uso que lo publica.
 - Sin WebSocket: las pantallas consultan la bandeja cada 60 segundos mientras están visibles (D06 §12.1).
 
 ## Lista de verificación
 
-- [ ] Cada caso de uso que escribe publica su evento.
+- [ ] Cada caso de uso que escribe publica su evento, también los comandos de gestión que crean datos.
+- [ ] `codigo_entidad` de 20 caracteres como mucho; sin contraseñas ni datos protegidos.
 - [ ] Auditoría con valores anterior y posterior; revertida si la operación falla.
 - [ ] Destinatarios correctos y sin el autor.
 - [ ] Push solo después del COMMIT, con manejo de 404/410 y reintentos.

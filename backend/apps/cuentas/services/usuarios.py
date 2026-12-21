@@ -158,6 +158,31 @@ def crear_usuario(
     return usuario, clave_temporal
 
 
+def crear_primer_administrador(
+    rol: Rol,
+    username: str,
+    nombres: str,
+    apellidos: str,
+    clave: str,
+    *,
+    publicador: PublicadorEventos = publicador_global,
+) -> Usuario:
+    """CU-09.1 CA1.1. El primer Administrador lo crea el sistema, con el comando
+    `crear_administrador`: nadie ha iniciado sesión todavía, así que el evento no lleva autor."""
+    with transaction.atomic():
+        usuario = Usuario.objects.create_user(username, clave, nombres, apellidos, rol)
+        publicador.publicar(
+            EventoDominio(
+                nombre="UsuarioCreado",
+                accion=Accion.CREAR,
+                entidad="usuario",
+                entidad_id=usuario.pk,
+                valores_nuevos={**_datos(usuario), "is_active": True},
+            )
+        )
+    return usuario
+
+
 def actualizar_usuario(
     usuario: Usuario,
     datos: dict,

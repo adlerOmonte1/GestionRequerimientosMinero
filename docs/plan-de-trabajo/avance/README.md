@@ -2,7 +2,7 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 21/12/2026 · **Listo para recorrer:** Módulos 1-F y 2 · `catalogos` (backend y W30, W31) contra la API en Docker.
+**Última actualización:** 21/12/2026 · **En curso:** Módulo 3-F · `auditoria` (W28). Backends 1, 2 y 3 en `main` y verificados en Docker.
 
 ## 1. Estado general
 
@@ -29,9 +29,9 @@ Lista de trabajo por módulo y parte, en orden. El backlog del producto (épicas
 |---|---|---|---|
 | **1-B** | `backend/apps/cuentas/` completa y `core/` base; Postman «01 · cuentas» | CU-01.1, CU-01.2, CU-01.3 | ✅ |
 | **1-F** | Armazón, sesión, guards e interceptores; W01, cambio de clave, W29 | CU-01.1, CU-01.2, CU-01.3 | ✅ |
-| **2-B** | `backend/apps/catalogos/` completa; Postman «02 · Catálogos», «02 · Parámetros», «02 · Vehículos» | CU-01.4, CU-01.5 (CA5.3), CU-01.6, CU-05.1, CU-07.5 | 🟡 Hecha; falta confirmar Postman contra Docker |
+| **2-B** | `backend/apps/catalogos/` completa; Postman «02 · Catálogos», «02 · Parámetros», «02 · Vehículos» | CU-01.4, CU-01.5 (CA5.3), CU-01.6, CU-05.1, CU-07.5 | ✅ Verificada en Docker con Newman (21/12/2026) |
 | **2-F** | W30 Catálogos, W31 Parámetros | CU-01.4, CU-01.6 | 🟡 Hecha (21/12/2026); falta recorrerla contra la API en Docker. [PR](pr/frontend-modulo-02-catalogos.md) |
-| **3-B** | `backend/apps/auditoria/` completa; audita lo que publican 1 y 2; Postman «03 · Auditoría» | CU-09.1, CU-09.4 | ⚪ |
+| **3-B** | `backend/apps/auditoria/` completa; audita lo que publican 1 y 2; Postman «03 · Auditoría» | CU-09.1, CU-09.4 | ✅ Verificada en Docker (21/12/2026). [Hoja](modulo-03-auditoria.md) · [PR](pr/backend-modulo-03-auditoria.md) |
 | **3-F** | W28 Auditoría | CU-09.4 | ⚪ |
 | **4-B** | `backend/apps/pedidos/` completa; Postman «04 · Pedidos» | CU-02.1 a CU-02.8, CU-01.5 (CA5.1, CA5.2), CU-09.2 | ⚪ |
 | **4-F** | W02, W05 a W08, W32, W33; borradores sin conexión | CU-02.1 a CU-02.8 | ⚪ |

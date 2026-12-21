@@ -245,3 +245,19 @@ def test_cambiar_la_clave_exige_la_actual_correcta(oficina, publicador):
 def test_la_clave_nueva_no_puede_ser_igual_a_la_actual(oficina, publicador):
     with pytest.raises(ValidacionNegocio, match="distinta"):
         servicio_de_usuarios.cambiar_clave_propia(oficina, CLAVE, CLAVE, publicador=publicador)
+
+
+def test_hu09_ca1_1_el_primer_administrador_tambien_queda_auditado(db, publicador, eventos):
+    """HU09 CA1.1 · Dada la creación del primer Administrador, cuando el sistema lo crea, entonces
+    se publica el evento sin autor (nadie ha iniciado sesión todavía)."""
+    rol = RolFactory(nombre="ADMINISTRADOR")
+
+    administrador = servicio_de_usuarios.crear_primer_administrador(
+        rol, "primero", "Ada", "Lovelace", CLAVE, publicador=publicador
+    )
+
+    (evento,) = eventos
+    assert (evento.nombre, evento.accion, evento.usuario_id) == ("UsuarioCreado", "CREAR", None)
+    assert evento.entidad_id == administrador.pk
+    assert evento.valores_nuevos["username"] == "primero"
+    assert CLAVE not in str(evento.valores_nuevos)

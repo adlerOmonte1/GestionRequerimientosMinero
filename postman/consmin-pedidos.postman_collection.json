@@ -83,6 +83,30 @@
     {
       "key": "clave_oficina2",
       "value": ""
+    },
+    {
+      "key": "hoy",
+      "value": ""
+    },
+    {
+      "key": "id_frente_auditado",
+      "value": ""
+    },
+    {
+      "key": "id_evento",
+      "value": ""
+    },
+    {
+      "key": "id_administrador",
+      "value": ""
+    },
+    {
+      "key": "id_oficina_auditoria",
+      "value": ""
+    },
+    {
+      "key": "clave_oficina_auditoria",
+      "value": ""
     }
   ],
   "item": [
@@ -3214,6 +3238,889 @@
                     "v1",
                     "usuarios",
                     "{{id_oficina2}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Cerrar la sesión del Administrador -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 · auditoria",
+      "item": [
+        {
+          "name": "Preparación",
+          "item": [
+            {
+              "name": "Preparación · Token CSRF -> 200",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('sufijo', String(Date.now()).slice(-7));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/csrf/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "csrf",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "El Administrador inicia sesión -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"{{clave_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-09.1 · Auditar cada operación",
+          "item": [
+            {
+              "name": "HU09 · CA1.1 · Agregar un frente -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "pm.collectionVariables.set('id_frente_auditado', pm.response.json().id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/catalogos/frentes-area/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "catalogos",
+                    "frentes-area",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Auditado {{sufijo}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA1.1 · Editarlo -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/catalogos/frentes-area/{{id_frente_auditado}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "catalogos",
+                    "frentes-area",
+                    "{{id_frente_auditado}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Auditado {{sufijo}} editado\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA1.1 · Quedan la creación y el cambio -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const resultados = pm.response.json().results;",
+                      "pm.test('El más reciente primero', () => pm.expect(resultados.map(e => e.accion)).to.eql(['MODIFICAR', 'CREAR']));",
+                      "pm.collectionVariables.set('id_evento', resultados[0].id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/?entidad=frente_area&buscar={{sufijo}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "entidad",
+                      "value": "frente_area"
+                    },
+                    {
+                      "key": "buscar",
+                      "value": "{{sufijo}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA1.4 · Un usuario que no existe intenta entrar -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"nadie{{sufijo}}\",\n  \"clave\": \"Clave-mala-123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA1.4 · El intento fallido queda auditado -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const resultados = pm.response.json().results;",
+                      "pm.test('Un registro sin usuario ni identificador', () => pm.expect([resultados.length, resultados[0].usuario, resultados[0].entidad_id]).to.eql([1, null, 0]));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/?accion=SESION_FALLIDA&buscar=nadie{{sufijo}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "accion",
+                      "value": "SESION_FALLIDA"
+                    },
+                    {
+                      "key": "buscar",
+                      "value": "nadie{{sufijo}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA1.2 · Borrar un registro -> 405",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 405', () => pm.response.to.have.status(405));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/{{id_evento}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    "{{id_evento}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA1.2 · Modificar un registro -> 405",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 405', () => pm.response.to.have.status(405));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/{{id_evento}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    "{{id_evento}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"motivo\": \"alterado\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-09.4 · Consultar la auditoría",
+          "item": [
+            {
+              "name": "HU09 · CA4.2 · Un registro muestra lo anterior y lo nuevo -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const cambio = pm.response.json().cambios[0];",
+                      "pm.test('Nombre anterior y nuevo', () => pm.expect([cambio.campo, cambio.anterior.endsWith('editado'), cambio.nuevo.endsWith('editado')]).to.eql(['nombre', false, true]));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/{{id_evento}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    "{{id_evento}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA4.1 · Filtrar por operación, fechas y entidad -> 200",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('hoy', new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const resultados = pm.response.json().results;",
+                      "pm.test('Solo creaciones de hoy', () => pm.expect(resultados.length > 0 && resultados.every(e => e.accion === 'CREAR')).to.eql(true));",
+                      "pm.collectionVariables.set('id_administrador', resultados[0].usuario);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/?accion=CREAR&entidad=frente_area&desde={{hoy}}&hasta={{hoy}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "accion",
+                      "value": "CREAR"
+                    },
+                    {
+                      "key": "entidad",
+                      "value": "frente_area"
+                    },
+                    {
+                      "key": "desde",
+                      "value": "{{hoy}}"
+                    },
+                    {
+                      "key": "hasta",
+                      "value": "{{hoy}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA4.1 · Filtrar por usuario -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "const resultados = pm.response.json().results;",
+                      "pm.test('Solo del Administrador', () => pm.expect(resultados.every(e => e.usuario === Number(pm.collectionVariables.get('id_administrador')))).to.eql(true));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/?usuario={{id_administrador}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "usuario",
+                      "value": "{{id_administrador}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA4.1 · Una fecha mal escrita -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/?desde=ayer",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "desde",
+                      "value": "ayer"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA4.3 · Crear un usuario de Oficina para probar -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const alta = pm.response.json();",
+                      "pm.collectionVariables.set('id_oficina_auditoria', alta.usuario.id);",
+                      "pm.collectionVariables.set('clave_oficina_auditoria', alta.clave_temporal);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"auditoria{{sufijo}}\",\n  \"nombres\": \"Prueba\",\n  \"apellidos\": \"Auditoría\",\n  \"rol\": \"OFICINA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "La Oficina entra con su clave temporal -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"auditoria{{sufijo}}\",\n  \"clave\": \"{{clave_oficina_auditoria}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "La Oficina cambia su clave -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cambiar-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cambiar-clave",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clave_actual\": \"{{clave_oficina_auditoria}}\",\n  \"clave_nueva\": \"{{clave_nueva}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU09 · CA4.3 · La Oficina no ve la auditoría -> 403",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 403', () => pm.response.to.have.status(403));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auditoria/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auditoria",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "El Administrador vuelve a entrar -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"{{clave_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Limpieza",
+          "item": [
+            {
+              "name": "Limpieza · Desactivar el frente de la prueba -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/catalogos/frentes-area/{{id_frente_auditado}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "catalogos",
+                    "frentes-area",
+                    "{{id_frente_auditado}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Limpieza · Desactivar al usuario de la prueba -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina_auditoria}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina_auditoria}}",
                     "desactivar",
                     ""
                   ]
