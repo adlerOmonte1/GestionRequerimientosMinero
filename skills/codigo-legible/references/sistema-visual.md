@@ -85,6 +85,10 @@ Ni una línea de CSS en la pantalla: cada clase está en `src/styles/componentes
 | `dialogo-central`, `panel-lateral` | Diálogo y panel lateral (las pone `DialogosService`) | `.modal`, `.overlay.side` |
 | `.valor-para-copiar` | Un valor que se entrega una vez y se copia entero (contraseña temporal) | W29 |
 | `.login`, `__marca`, `__tarjeta`… | Pantalla de acceso | W01 |
+| `.formulario--una-columna` | Campos uno debajo de otro (cambiar contraseña) | — |
+| `.ficha`, `__subtitulo` | Etiqueta a la izquierda y valor a la derecha (detalle de un registro) | W28 |
+| `.boton-enlace` | Un botón que se lee como enlace («#4512») | W28 |
+| `.tabla-desplazable` | Una tabla ancha se desplaza dentro de su tarjeta | W28 |
 
 ## Colores, letra, espacios y radios
 

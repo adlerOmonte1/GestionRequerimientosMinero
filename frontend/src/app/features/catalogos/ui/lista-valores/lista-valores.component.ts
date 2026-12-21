@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { MatButtonModule } from '@angular/material/button';
 
 import { ValorCatalogo } from '@models/catalogo.model';
-import { InsigniaEstadoComponent, TonoInsignia } from '@shared/components/insignia-estado/insignia-estado.component';
+import {
+  InsigniaEstadoComponent,
+  TonoInsignia,
+} from '@shared/components/insignia-estado/insignia-estado.component';
 import { escribirDetalleDelValor } from '../../reglas/catalogos';
 
 /**

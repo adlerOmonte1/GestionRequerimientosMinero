@@ -1,13 +1,13 @@
 import { Rol } from '@models/rol.model';
 import { rolTienePermiso } from '../autorizacion/permisos';
+import { NAVEGACION } from './navegacion';
 import {
-  NAVEGACION,
   agruparPorSeccion,
   elegirComoSeMarcaActiva,
   elegirEntradasDeLaBarraInferior,
   filtrarEntradasPermitidas,
   obtenerAccionPrincipalPermitida,
-} from './navegacion';
+} from './filtrar-navegacion';
 
 /** Las etiquetas del menú que ve un perfil, en orden. */
 function leerMenuDelPerfil(rol: Rol): string[] {
@@ -72,7 +72,9 @@ describe('Menú por perfil (D05 §5.1, CU-01.1 CA1.1)', () => {
   });
 
   it('agrupa por sección sin cambiar el orden', () => {
-    const permitidas = filtrarEntradasPermitidas(NAVEGACION, (permiso) => rolTienePermiso('OFICINA', permiso));
+    const permitidas = filtrarEntradasPermitidas(NAVEGACION, (permiso) =>
+      rolTienePermiso('OFICINA', permiso),
+    );
 
     const grupos = agruparPorSeccion(permitidas);
 
@@ -80,7 +82,8 @@ describe('Menú por perfil (D05 §5.1, CU-01.1 CA1.1)', () => {
   });
 
   it('la acción principal es Nuevo pedido en la mina, Despacho en la oficina y ninguna para el Administrador', () => {
-    const accionDe = (rol: Rol) => obtenerAccionPrincipalPermitida((permiso) => rolTienePermiso(rol, permiso));
+    const accionDe = (rol: Rol) =>
+      obtenerAccionPrincipalPermitida((permiso) => rolTienePermiso(rol, permiso));
 
     expect(accionDe('UNIDAD_MINERA')?.etiqueta).toBe('Nuevo pedido');
     expect(accionDe('OFICINA')?.etiqueta).toBe('Despacho');
@@ -88,8 +91,18 @@ describe('Menú por perfil (D05 §5.1, CU-01.1 CA1.1)', () => {
   });
 
   it('la barra inferior del teléfono sigue el D05 §5.1', () => {
-    expect(leerBarraInferiorDelPerfil('UNIDAD_MINERA')).toEqual(['Inicio', 'Pedidos', 'Nuevo pedido', 'Recepción']);
-    expect(leerBarraInferiorDelPerfil('OFICINA')).toEqual(['Inicio', 'Bandeja de pendientes', 'Despacho', 'Pedidos']);
+    expect(leerBarraInferiorDelPerfil('UNIDAD_MINERA')).toEqual([
+      'Inicio',
+      'Pedidos',
+      'Nuevo pedido',
+      'Recepción',
+    ]);
+    expect(leerBarraInferiorDelPerfil('OFICINA')).toEqual([
+      'Inicio',
+      'Bandeja de pendientes',
+      'Despacho',
+      'Pedidos',
+    ]);
   });
 
   it('«Despachos» se marca solo en su ruta exacta; «Pedidos», también en sus hijas', () => {

@@ -12,14 +12,21 @@ import { InsigniaEstadoComponent } from './insignia-estado/insignia-estado.compo
 import { MarcoListadoComponent } from './marco-listado/marco-listado.component';
 
 describe('Piezas compartidas de pantalla', () => {
-  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([]), provideNoopAnimations()] }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideNoopAnimations()] }),
+  );
 
   it('el aviso de error muestra el mensaje literal del servidor, como alerta', () => {
     const fixture = TestBed.createComponent(AvisoErrorComponent);
-    fixture.componentRef.setInput('error', new ErrorApi(400, 'ValidacionNegocio', 'El valor ya está activo.'));
+    fixture.componentRef.setInput(
+      'error',
+      new ErrorApi(400, 'ValidacionNegocio', 'El valor ya está activo.'),
+    );
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain('El valor ya está activo.');
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
+      'El valor ya está activo.',
+    );
   });
 
   it('sin error, el aviso no ocupa lugar', () => {
@@ -73,7 +80,9 @@ describe('Piezas compartidas de pantalla', () => {
 
     fixture.nativeElement.querySelector('button').click();
     fixture.detectChanges();
-    const opciones = Array.from(document.querySelectorAll('.mat-mdc-menu-item')).map((boton) => boton.textContent?.trim());
+    const opciones = Array.from(document.querySelectorAll('.mat-mdc-menu-item')).map((boton) =>
+      boton.textContent?.trim(),
+    );
     (document.querySelector('.mat-mdc-menu-item:last-child') as HTMLElement).click();
 
     expect(opciones.some((texto) => texto?.includes('Activar'))).toBeTrue();
@@ -86,7 +95,9 @@ describe('Piezas compartidas de pantalla', () => {
   standalone: true,
   imports: [MarcoListadoComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<app-marco-listado [vacio]="true" mensajeVacio="Sin usuarios" [total]="0"><p>tabla</p></app-marco-listado>`,
+  template: `<app-marco-listado [vacio]="true" mensajeVacio="Sin usuarios" [total]="0"
+    ><p>tabla</p></app-marco-listado
+  >`,
 })
 class ListadoVacioComponent {}
 

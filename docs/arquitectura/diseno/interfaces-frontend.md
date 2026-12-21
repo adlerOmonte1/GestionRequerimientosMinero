@@ -90,6 +90,7 @@ En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin serv
 | `app-estado-vacio` | Lista sin resultados, con su mensaje | Todas las listas | D05 §8.6 |
 | `app-dialogo-confirmacion` | Confirmación que dice la consecuencia | Desactivar, activar, restablecer | D05 §8.6 |
 | `app-visor-imagen` | Foto con ampliación | W08, W18, W20, W24 | ADR-16 |
+| `app-cambios-evento` | Por dato, el valor anterior y el nuevo de un registro de auditoría | W28; después las líneas de tiempo | CU-09.4 CA4.2 |
 | `DialogoEnvioBase` | Diálogo que envía un formulario; la página decide qué se guarda | W29, W30 | — |
 | `EnvioFormulario`, `crearListadoPaginado`, `crearPedidoAlServidor` | Las tres formas de enviar y traer datos | Todas | skill `codigo-legible` |
 | Pipes `fechaLima`, `etiquetaRol`, `errorCampo` | Fecha en hora de Lima, perfil y error de un campo | Todas | CG7 |
@@ -97,7 +98,7 @@ En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin serv
 
 Las pantallas no tienen estilos propios (ADR-21): además de estos componentes, usan las piezas de `src/styles/componentes/` (tarjeta con cabecera, índice lateral, lista de valores, alta en línea, banda, formulario). Catálogo con ejemplos: `skills/codigo-legible/references/sistema-visual.md`.
 
-Quedan para su módulo: la línea de tiempo y los cambios de un evento (módulo 3, cuando exista la API de auditoría), el diálogo de motivo, el selector de responsables, el campo de sugerencias y el resumen de ítems (módulos 4 y 5).
+Quedan para su módulo: la línea de tiempo (módulos 4 y 7, CU-09.2), el diálogo de motivo, el selector de responsables, el campo de sugerencias y el resumen de ítems (módulos 4 y 5).
 
 ## 6. Pantallas y sus componentes de página (propuesta)
 
@@ -132,7 +133,7 @@ Una página por pantalla en `features/<feature>/pages/` (clase `…Page`), salvo
 | W25 Notificaciones | reportes-bandeja | `NotificacionesComponent` | estado-vacio |
 | W26 Búsqueda | reportes-bandeja | `BusquedaComponent` | tabla-paginada, barra-filtros |
 | W27 Reportes e indicadores | reportes-bandeja | `ReportesComponent` | barra-filtros |
-| W28 Auditoría | reportes-bandeja | `AuditoriaComponent` | tabla-paginada, barra-filtros |
+| W28 Auditoría | reportes-bandeja | `AuditoriaPage`, `TablaEventosComponent`, `DialogoEventoComponent` | encabezado-pagina, marco-listado, barra-filtros, cambios-evento; piezas `.ficha`, `.boton-enlace`, `.tabla-desplazable` |
 | W29 Usuarios | auth | `UsuariosPage`, `TablaUsuariosComponent`, `DialogoUsuarioComponent`, `DialogoClaveTemporalComponent` | marco-listado, insignia-estado, acciones-registro, encabezado-pagina |
 | W30 Catálogos | catalogos | `CatalogosPage` (`/catalogos/:catalogo`), `IndiceCatalogosComponent`, `AltaValorComponent`, `ListaValoresComponent`, `DialogoValorComponent` | encabezado-pagina, insignia-estado, aviso-error, estado-vacio; piezas `.indice`, `.lista-valores`, `.alta-en-linea` |
 | W31 Parámetros | catalogos | `ParametrosPage`, `FormularioPlazosComponent` | encabezado-pagina, aviso-error; piezas `.tarjeta--con-cabecera`, `.banda--neutro` |

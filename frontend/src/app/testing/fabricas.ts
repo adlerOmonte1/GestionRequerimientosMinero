@@ -1,4 +1,5 @@
 import { ValorCatalogo } from '@models/catalogo.model';
+import { Evento } from '@models/evento.model';
 import { Pagina } from '@models/pagina.model';
 import { ParametroSistema } from '@models/parametro.model';
 import { Rol } from '@models/rol.model';
@@ -60,9 +61,43 @@ export function crearValorCatalogo(cambios: Partial<ValorCatalogo> = {}): ValorC
 
 /** Los dos plazos de alerta de la W31, con los valores iniciales del D07: 30 y 180 minutos. */
 export function crearPlazosDeAlerta(): ParametroSistema[] {
-  const comun = { tipo_dato: 'ENTERO' as const, fecha_actualizacion: '2026-12-19T08:00:00-05:00', usuario_actualizacion: null };
+  const comun = {
+    tipo_dato: 'ENTERO' as const,
+    fecha_actualizacion: '2026-12-19T08:00:00-05:00',
+    usuario_actualizacion: null,
+  };
   return [
-    { ...comun, clave: 'plazo_alerta_regular_min', valor: '180', descripcion: 'Minutos sin lectura de un pedido regular.' },
-    { ...comun, clave: 'plazo_alerta_urgente_min', valor: '30', descripcion: 'Minutos sin lectura de un pedido urgente.' },
+    {
+      ...comun,
+      clave: 'plazo_alerta_regular_min',
+      valor: '180',
+      descripcion: 'Minutos sin lectura de un pedido regular.',
+    },
+    {
+      ...comun,
+      clave: 'plazo_alerta_urgente_min',
+      valor: '30',
+      descripcion: 'Minutos sin lectura de un pedido urgente.',
+    },
   ];
+}
+
+/** Un registro de auditoría: el Administrador creó el usuario «jperez». */
+export function crearEvento(cambios: Partial<Evento> = {}): Evento {
+  return {
+    id: 12,
+    fecha_hora: '2026-12-15T22:40:09-05:00',
+    usuario: 1,
+    usuario_nombre: 'Ada Prueba',
+    usuario_nombre_corto: 'A. Prueba',
+    accion: 'CREAR',
+    entidad: 'usuario',
+    entidad_id: 7,
+    codigo_entidad: null,
+    referencia: 'jperez',
+    cambios: [{ campo: 'username', anterior: null, nuevo: 'jperez' }],
+    motivo: null,
+    direccion_ip: '190.12.34.56',
+    ...cambios,
+  };
 }

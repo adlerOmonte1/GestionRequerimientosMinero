@@ -335,6 +335,7 @@
         "src/app/features/auditoria/**/*.ts",
         "src/app/features/auth/**/*.ts",
         "src/app/features/catalogos/**/*.ts",
+        "src/app/features/reportes-bandeja/**/*.ts",
         "src/app/shared/**/*.ts",
         "src/app/core/**/*.ts"
       ],

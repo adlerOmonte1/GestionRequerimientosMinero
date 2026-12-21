@@ -77,7 +77,9 @@ describe('erroresInterceptor (D08 §3.3, D06 §8.2)', () => {
   it('un 401 de la propia sesión no expira nada: lo muestra la pantalla', fakeAsync(() => {
     const cuerpo = { error: 'ValidacionNegocio', mensaje: 'Usuario o contraseña incorrectos.' };
 
-    http.post('/api/v1/sesion/iniciar/', {}, { context: contextoSinSesion() }).subscribe({ error: () => undefined });
+    http
+      .post('/api/v1/sesion/iniciar/', {}, { context: contextoSinSesion() })
+      .subscribe({ error: () => undefined });
     servidorFalso.expectOne('/api/v1/sesion/iniciar/').flush(cuerpo, { status: 401, statusText: 'Rechazo' });
     flushMicrotasks();
 
@@ -95,7 +97,10 @@ describe('erroresInterceptor (D08 §3.3, D06 §8.2)', () => {
   }));
 
   it('avisa el 403 de un perfil sin permiso y la falla del servidor (CU-01.1 CA1.6)', fakeAsync(() => {
-    const perfilSinPermiso = { error: 'SinPermiso', mensaje: 'Su perfil no tiene permiso para esta operación.' };
+    const perfilSinPermiso = {
+      error: 'SinPermiso',
+      mensaje: 'Su perfil no tiene permiso para esta operación.',
+    };
 
     pedirYQueElServidorRechace('/api/v1/usuarios/', 403, perfilSinPermiso);
     pedirYQueElServidorRechace('/api/v1/usuarios/5/', 500, 'error');

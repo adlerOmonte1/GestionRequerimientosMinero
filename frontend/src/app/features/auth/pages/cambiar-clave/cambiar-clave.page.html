@@ -1,25 +1,27 @@
 <app-encabezado-pagina [titulo]="titulo()" [subtitulo]="subtitulo()" />
 
-<form class="tarjeta" [formGroup]="formulario" (ngSubmit)="cambiar()" novalidate>
+<form class="tarjeta tarjeta--angosta" [formGroup]="formulario" (ngSubmit)="cambiar()" novalidate>
   <app-aviso-error [error]="envio.error()" />
 
-  <mat-form-field>
-    <mat-label>Contraseña actual</mat-label>
-    <input matInput type="password" formControlName="clave_actual" autocomplete="current-password" />
-    <mat-error>{{ formulario.controls.clave_actual | errorCampo }}</mat-error>
-  </mat-form-field>
+  <div class="formulario formulario--una-columna">
+    <mat-form-field>
+      <mat-label>Contraseña actual</mat-label>
+      <input matInput type="password" formControlName="clave_actual" autocomplete="current-password" />
+      <mat-error>{{ formulario.controls.clave_actual | errorCampo }}</mat-error>
+    </mat-form-field>
 
-  <mat-form-field>
-    <mat-label>Nueva contraseña</mat-label>
-    <input matInput type="password" formControlName="clave_nueva" autocomplete="new-password" />
-    <mat-error>{{ formulario.controls.clave_nueva | errorCampo }}</mat-error>
-  </mat-form-field>
+    <mat-form-field>
+      <mat-label>Nueva contraseña</mat-label>
+      <input matInput type="password" formControlName="clave_nueva" autocomplete="new-password" />
+      <mat-error>{{ formulario.controls.clave_nueva | errorCampo }}</mat-error>
+    </mat-form-field>
 
-  <mat-form-field>
-    <mat-label>Repita la nueva contraseña</mat-label>
-    <input matInput type="password" formControlName="confirmacion" autocomplete="new-password" />
-    <mat-error>{{ formulario.controls.confirmacion | errorCampo }}</mat-error>
-  </mat-form-field>
+    <mat-form-field>
+      <mat-label>Repita la nueva contraseña</mat-label>
+      <input matInput type="password" formControlName="confirmacion" autocomplete="new-password" />
+      <mat-error>{{ formulario.controls.confirmacion | errorCampo }}</mat-error>
+    </mat-form-field>
+  </div>
 
   <div class="acciones-formulario">
     @if (obligatorio()) {

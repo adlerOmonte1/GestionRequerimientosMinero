@@ -292,6 +292,7 @@ def restablecer_clave(
     al ingresar y desbloquea la cuenta. Devuelve la clave temporal, que la vista muestra una sola
     vez y que no se guarda legible en ningún lado."""
     clave_temporal = _generar_clave_temporal()
+    debia_cambiarla = usuario.debe_cambiar_clave
     with transaction.atomic():
         usuario.set_password(clave_temporal)  # cifrada; cierra además las sesiones del usuario
         usuario.debe_cambiar_clave = True
@@ -307,6 +308,7 @@ def restablecer_clave(
                 usuario,
                 autor,
                 ip,
+                anteriores={"debe_cambiar_clave": debia_cambiarla},
                 nuevos={"debe_cambiar_clave": True},
             )  # fmt: skip
         )
@@ -336,6 +338,7 @@ def cambiar_clave_propia(
     except ValidationError as error:
         raise ValidacionNegocio(" ".join(error.messages), campo="clave_nueva") from error
 
+    debia_cambiarla = usuario.debe_cambiar_clave
     with transaction.atomic():
         usuario.set_password(clave_nueva)
         usuario.debe_cambiar_clave = False
@@ -347,6 +350,7 @@ def cambiar_clave_propia(
                 usuario,
                 usuario,
                 ip,
+                anteriores={"debe_cambiar_clave": debia_cambiarla},
                 nuevos={"debe_cambiar_clave": False},
             )  # fmt: skip
         )

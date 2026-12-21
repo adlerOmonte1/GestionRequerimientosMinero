@@ -1,7 +1,9 @@
 @if (usuario(); as usuario) {
   <app-encabezado-pagina [titulo]="saludo()" [subtitulo]="perfilDeLaSesion()" />
   <section class="tarjeta">
-    <p>Las pantallas de su perfil se habilitan módulo por módulo; las que aún no existen lo dicen al abrirlas.</p>
+    <p>
+      Las pantallas de su perfil se habilitan módulo por módulo; las que aún no existen lo dicen al abrirlas.
+    </p>
     @if (puedeGestionarUsuarios()) {
       <a mat-flat-button color="primary" routerLink="/usuarios">Administrar usuarios</a>
     }

@@ -21,3 +21,26 @@
     font: 700 var(--letra-cifra) / 1.1 var(--font-d);
   }
 }
+
+// Ficha de datos, etiqueta a la izquierda y valor a la derecha (el detalle de un registro de
+// auditoría). Se escribe así:  <dl class="ficha"><dt>Usuario</dt><dd>M. Vásquez</dd></dl>
+.ficha {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--espacio-chico) var(--espacio-normal);
+  margin: 0;
+
+  dt {
+    color: var(--label-3);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.ficha__subtitulo {
+  margin: var(--espacio-normal) 0 var(--espacio-chico);
+  font-size: var(--letra-subtitulo);
+}

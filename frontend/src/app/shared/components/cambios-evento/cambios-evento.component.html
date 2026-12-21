@@ -1,0 +1,15 @@
+<ul class="cambios" data-prueba="cambios">
+  @for (cambio of cambiosEscritos(); track cambio.campo) {
+    <li class="cambio" data-prueba="cambio">
+      <span class="cambio__campo">{{ cambio.nombre }}</span>
+      <span class="cambio__valor">
+        <span class="cambio__rotulo">Antes</span>
+        <span data-prueba="antes">{{ cambio.anterior }}</span>
+      </span>
+      <span class="cambio__valor">
+        <span class="cambio__rotulo">Después</span>
+        <span data-prueba="despues">{{ cambio.nuevo }}</span>
+      </span>
+    </li>
+  }
+</ul>

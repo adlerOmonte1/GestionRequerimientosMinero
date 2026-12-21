@@ -6,3 +6,22 @@
     min-height: var(--altura-toque);
   }
 }
+
+// Un botón que se lee como enlace, para abrir un registro desde su número («#4512»).
+.boton-enlace {
+  min-height: var(--altura-campo);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 var(--letra-base) var(--font);
+  color: var(--link);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @include telefono {
+    min-height: var(--altura-toque);
+  }
+}

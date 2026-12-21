@@ -19,7 +19,9 @@ describe('Matriz de permisos por perfil (D05 §5.1)', () => {
       'VER_NOTIFICACIONES',
     ];
     for (const { permiso } of DEFINICION_PERMISOS) {
-      expect(rolTienePermiso('UNIDAD_MINERA', permiso)).withContext(permiso).toBe(permitidos.includes(permiso));
+      expect(rolTienePermiso('UNIDAD_MINERA', permiso))
+        .withContext(permiso)
+        .toBe(permitidos.includes(permiso));
     }
   });
 

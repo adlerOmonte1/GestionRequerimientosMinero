@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { ACCIONES_PRINCIPALES, EntradaNavegacion, elegirComoSeMarcaActiva } from '../navegacion';
+import { ACCIONES_PRINCIPALES, EntradaNavegacion } from '../navegacion';
+import { elegirComoSeMarcaActiva } from '../filtrar-navegacion';
 
 /**
  * Navegación inferior del teléfono, alcanzable con el pulgar (D05 §5.1 y §8.5): las entradas del

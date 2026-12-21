@@ -26,7 +26,10 @@ describe('UsuariosPage (W29, CU-01.2 y CU-01.3)', () => {
       'restablecerClaveDelUsuario',
     ]);
     usuariosApi.listarUsuariosConFiltros.and.returnValue(of(crearPagina([usuario])));
-    dialogos = jasmine.createSpyObj<DialogosService>('DialogosService', ['abrirDialogo', 'pedirConfirmacion']);
+    dialogos = jasmine.createSpyObj<DialogosService>('DialogosService', [
+      'abrirDialogo',
+      'pedirConfirmacion',
+    ]);
     notificacion = jasmine.createSpyObj<NotificacionService>('NotificacionService', ['mostrarRechazo']);
     TestBed.configureTestingModule({
       imports: [UsuariosPage],

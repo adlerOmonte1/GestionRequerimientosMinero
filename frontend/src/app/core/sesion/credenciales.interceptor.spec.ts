@@ -11,10 +11,7 @@ describe('credencialesInterceptor (ADR-09)', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(withInterceptors([credencialesInterceptor])),
-        provideHttpClientTesting(),
-      ],
+      providers: [provideHttpClient(withInterceptors([credencialesInterceptor])), provideHttpClientTesting()],
     });
     document.cookie = 'csrftoken=token-de-prueba; path=/';
     http = TestBed.inject(HttpClient);

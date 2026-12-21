@@ -21,4 +21,8 @@ export interface DatosDialogoUsuario<R = unknown> extends DatosDialogoEnvio<Valo
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dialogo-usuario.component.html',
 })
-export class DialogoUsuarioComponent extends DialogoEnvioBase<ValorFormularioUsuario, unknown, DatosDialogoUsuario> {}
+export class DialogoUsuarioComponent extends DialogoEnvioBase<
+  ValorFormularioUsuario,
+  unknown,
+  DatosDialogoUsuario
+> {}

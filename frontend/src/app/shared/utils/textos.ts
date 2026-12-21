@@ -58,7 +58,9 @@ export function unirConComasEY(palabras: readonly string[]): string {
  *   nombres 'Rosa', apellidos 'Palomino', username 'rpalomino' → 'Rosa Palomino'
  *   nombres '', apellidos '', username 'rpalomino' → 'rpalomino'
  */
-export function escribirNombreDelUsuario(usuario: Pick<UsuarioSesion, 'nombres' | 'apellidos' | 'username'>): string {
+export function escribirNombreDelUsuario(
+  usuario: Pick<UsuarioSesion, 'nombres' | 'apellidos' | 'username'>,
+): string {
   const nombreCompleto = `${usuario.nombres} ${usuario.apellidos}`.trim();
   if (nombreCompleto) {
     return nombreCompleto;

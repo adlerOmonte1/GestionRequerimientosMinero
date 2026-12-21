@@ -15,7 +15,9 @@ describe('AutenticacionService (CU-01.1, ADR-09)', () => {
   let router: Router;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
     autenticacion = TestBed.inject(AutenticacionService);
     sesion = TestBed.inject(SesionService);
     servidorFalso = TestBed.inject(HttpTestingController);
@@ -27,7 +29,9 @@ describe('AutenticacionService (CU-01.1, ADR-09)', () => {
 
   it('pide el token CSRF antes de enviar las credenciales y guarda al usuario', () => {
     let recibido: UsuarioSesion | undefined;
-    autenticacion.iniciarSesion({ username: 'admin', clave: 'secreta' }).subscribe((usuario) => (recibido = usuario));
+    autenticacion
+      .iniciarSesion({ username: 'admin', clave: 'secreta' })
+      .subscribe((usuario) => (recibido = usuario));
 
     servidorFalso.expectOne('/api/v1/sesion/csrf/').flush({ token: 'abc' });
     const inicio = servidorFalso.expectOne('/api/v1/sesion/iniciar/');

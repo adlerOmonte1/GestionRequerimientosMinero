@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>Evento #{{ evento.id }}</h2>
+<mat-dialog-content>
+  <dl class="ficha">
+    <dt>Fecha y hora</dt>
+    <dd>{{ evento.fecha_hora | fechaLima }}</dd>
+    <dt>Usuario</dt>
+    <dd data-prueba="usuario">{{ autor }}</dd>
+    <dt>Acción</dt>
+    <dd>{{ accion }}</dd>
+    <dt>Entidad</dt>
+    <dd>{{ entidad }}</dd>
+    <dt>Referencia</dt>
+    <dd data-prueba="referencia">{{ referencia }}</dd>
+    @if (evento.direccion_ip) {
+      <dt>Dirección IP</dt>
+      <dd class="monoespaciado">{{ evento.direccion_ip }}</dd>
+    }
+    @if (evento.motivo) {
+      <dt>Motivo</dt>
+      <dd data-prueba="motivo">{{ evento.motivo }}</dd>
+    }
+  </dl>
+
+  @if (cambios.length > 0) {
+    <h3 class="ficha__subtitulo">Cambios</h3>
+    <app-cambios-evento [cambios]="cambios" />
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" type="button" mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

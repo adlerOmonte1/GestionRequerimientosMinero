@@ -16,13 +16,13 @@ import { BarraInferiorComponent } from '../barra-inferior/barra-inferior.compone
 import { FranjaConexionComponent } from '../franja-conexion/franja-conexion.component';
 import { MenuLateralComponent } from '../menu-lateral/menu-lateral.component';
 import { MenuUsuarioComponent } from '../menu-usuario/menu-usuario.component';
+import { NAVEGACION } from '../navegacion';
 import {
-  NAVEGACION,
   agruparPorSeccion,
   elegirEntradasDeLaBarraInferior,
   filtrarEntradasPermitidas,
   obtenerAccionPrincipalPermitida,
-} from '../navegacion';
+} from '../filtrar-navegacion';
 import { NOMBRE_SISTEMA } from '../titulo-pagina.strategy';
 
 /**

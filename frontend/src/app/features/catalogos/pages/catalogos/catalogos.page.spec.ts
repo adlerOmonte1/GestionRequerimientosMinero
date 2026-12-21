@@ -60,7 +60,11 @@ describe('CatalogosPage (W30, CU-01.4)', () => {
     const elemento: HTMLElement = fixture.nativeElement;
 
     expect(elemento.querySelectorAll('.indice__opcion').length).toBe(8);
-    expect(catalogosApi.listarValoresDelCatalogo).toHaveBeenCalledWith('motivos-no-envio', { incluir_inactivos: true }, 1);
+    expect(catalogosApi.listarValoresDelCatalogo).toHaveBeenCalledWith(
+      'motivos-no-envio',
+      { incluir_inactivos: true },
+      1,
+    );
     expect(elemento.querySelector('.tarjeta__titulo')?.textContent).toContain('Motivos de no envío');
     expect(elemento.textContent).toContain('Ya existe en la unidad minera');
   });
@@ -80,18 +84,26 @@ describe('CatalogosPage (W30, CU-01.4)', () => {
     fixture.componentRef.setInput('catalogo', 'talleres');
     fixture.detectChanges();
 
-    expect(catalogosApi.listarValoresDelCatalogo).toHaveBeenCalledWith('talleres', { incluir_inactivos: true }, 1);
+    expect(catalogosApi.listarValoresDelCatalogo).toHaveBeenCalledWith(
+      'talleres',
+      { incluir_inactivos: true },
+      1,
+    );
   });
 
   it('agrega un valor al catálogo abierto y vuelve a listar (HU01 CA4.2)', () => {
-    catalogosApi.agregarValorAlCatalogo.and.returnValue(of(crearValorCatalogo({ nombre: 'Pedido duplicado' })));
+    catalogosApi.agregarValorAlCatalogo.and.returnValue(
+      of(crearValorCatalogo({ nombre: 'Pedido duplicado' })),
+    );
     const fixture = montarEnElCatalogo('motivos-no-envio');
     const elemento: HTMLElement = fixture.nativeElement;
 
     escribirEnElAlta(elemento, '  Pedido duplicado ');
     elemento.querySelector<HTMLFormElement>('.alta-en-linea')!.dispatchEvent(new Event('submit'));
 
-    expect(catalogosApi.agregarValorAlCatalogo).toHaveBeenCalledWith('motivos-no-envio', { nombre: 'Pedido duplicado' });
+    expect(catalogosApi.agregarValorAlCatalogo).toHaveBeenCalledWith('motivos-no-envio', {
+      nombre: 'Pedido duplicado',
+    });
     expect(notificacion.mostrarExito).toHaveBeenCalledWith('Se agregó «Pedido duplicado»');
     expect(catalogosApi.listarValoresDelCatalogo).toHaveBeenCalledTimes(2);
   });

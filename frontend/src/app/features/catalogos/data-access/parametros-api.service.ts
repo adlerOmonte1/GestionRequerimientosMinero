@@ -21,6 +21,8 @@ export class ParametrosApiService {
 
   /** Vacío, cero o negativo lo rechaza el servidor con un mensaje claro (CA6.2). */
   cambiarValorDelParametro(cambio: CambioDeParametro): Observable<ParametroSistema> {
-    return this.http.patch<ParametroSistema>(`${this.urlDeParametros}${cambio.clave}/`, { valor: cambio.valor });
+    return this.http.patch<ParametroSistema>(`${this.urlDeParametros}${cambio.clave}/`, {
+      valor: cambio.valor,
+    });
   }
 }

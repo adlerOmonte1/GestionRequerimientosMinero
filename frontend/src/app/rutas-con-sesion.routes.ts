@@ -20,7 +20,9 @@ export const RUTAS_CON_SESION: Routes = [
         path: 'cambiar-clave',
         title: 'Cambiar contraseña',
         loadComponent: () =>
-          import('./features/auth/pages/cambiar-clave/cambiar-clave.page').then((modulo) => modulo.CambiarClavePage),
+          import('./features/auth/pages/cambiar-clave/cambiar-clave.page').then(
+            (modulo) => modulo.CambiarClavePage,
+          ),
       },
       {
         path: '',
@@ -30,12 +32,14 @@ export const RUTAS_CON_SESION: Routes = [
           {
             path: 'inicio',
             title: 'Inicio',
-            loadComponent: () => import('@core/layout/paginas/inicio.page').then((modulo) => modulo.InicioPage),
+            loadComponent: () =>
+              import('@core/layout/paginas/inicio.page').then((modulo) => modulo.InicioPage),
           },
           {
             path: 'usuarios',
             canActivate: [permisoGuard('GESTIONAR_USUARIOS')],
-            loadChildren: () => import('./features/auth/auth.routes').then((modulo) => modulo.USUARIOS_ROUTES),
+            loadChildren: () =>
+              import('./features/auth/auth.routes').then((modulo) => modulo.USUARIOS_ROUTES),
           },
           {
             path: 'catalogos',
@@ -48,6 +52,14 @@ export const RUTAS_CON_SESION: Routes = [
             canActivate: [permisoGuard('CONFIGURAR_PARAMETROS')],
             loadChildren: () =>
               import('./features/catalogos/catalogos.routes').then((modulo) => modulo.PARAMETROS_ROUTES),
+          },
+          {
+            path: 'auditoria',
+            canActivate: [permisoGuard('CONSULTAR_AUDITORIA')],
+            loadChildren: () =>
+              import('./features/reportes-bandeja/reportes-bandeja.routes').then(
+                (modulo) => modulo.AUDITORIA_ROUTES,
+              ),
           },
           {
             path: 'acceso-denegado',

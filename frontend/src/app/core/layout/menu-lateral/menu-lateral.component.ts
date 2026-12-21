@@ -3,7 +3,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { EntradaNavegacion, GrupoNavegacion, elegirComoSeMarcaActiva } from '../navegacion';
+import { EntradaNavegacion, GrupoNavegacion } from '../navegacion';
+import { elegirComoSeMarcaActiva } from '../filtrar-navegacion';
 
 /**
  * Barra lateral oscura con las secciones del menú del rol. Solo muestra: el armazón decide qué

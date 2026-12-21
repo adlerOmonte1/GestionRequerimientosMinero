@@ -29,7 +29,9 @@ describe('DialogoClaveTemporalComponent (CU-01.2 CA2.1, CU-01.3 CA3.4)', () => {
 
     expect(texto).toContain('Contraseña restablecida');
     expect(texto).toContain('Juan Pérez');
-    expect(fixture.nativeElement.querySelector('[data-prueba="clave-temporal"]').textContent).toBe('k7Hq9TzWb4Xe');
+    expect(fixture.nativeElement.querySelector('[data-prueba="clave-temporal"]').textContent).toBe(
+      'k7Hq9TzWb4Xe',
+    );
     expect(portapapeles.copy).toHaveBeenCalledWith('k7Hq9TzWb4Xe');
     expect(fixture.nativeElement.textContent).toContain('Copiada');
   });

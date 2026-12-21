@@ -79,7 +79,9 @@ describe('LoginPage (W01, CU-01.1)', () => {
   });
 
   it('CA1.2: muestra el rechazo literal del servidor sobre el formulario, sin marcar un campo', () => {
-    autenticacion.iniciarSesion.and.returnValue(throwError(() => new ErrorApi(400, 'ValidacionNegocio', RECHAZO)));
+    autenticacion.iniciarSesion.and.returnValue(
+      throwError(() => new ErrorApi(400, 'ValidacionNegocio', RECHAZO)),
+    );
     const fixture = montar();
 
     intentarIngresar(fixture, 'admin.prueba', 'mala');
@@ -89,14 +91,18 @@ describe('LoginPage (W01, CU-01.1)', () => {
   });
 
   it('CA1.3: desde el tercer fallo seguido dice cuántos intentos quedan (D05 §7.1)', () => {
-    autenticacion.iniciarSesion.and.returnValue(throwError(() => new ErrorApi(400, 'ValidacionNegocio', RECHAZO)));
+    autenticacion.iniciarSesion.and.returnValue(
+      throwError(() => new ErrorApi(400, 'ValidacionNegocio', RECHAZO)),
+    );
     const fixture = montar();
 
     intentarIngresar(fixture, 'admin.prueba', 'mala');
     intentarIngresar(fixture, 'admin.prueba', 'mala');
     intentarIngresar(fixture, 'ADMIN.prueba', 'mala');
 
-    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain('Le quedan 2 intentos.');
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain(
+      'Le quedan 2 intentos.',
+    );
   });
 
   it('«¿Olvidó su contraseña?» explica que la restablece el Administrador (ADR-18)', () => {
