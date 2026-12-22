@@ -92,13 +92,16 @@ En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin serv
 | `app-visor-imagen` | Foto con ampliación | W08, W18, W20, W24 | ADR-16 |
 | `app-cambios-evento` | Por dato, el valor anterior y el nuevo de un registro de auditoría | W28; después las líneas de tiempo | CU-09.4 CA4.2 |
 | `DialogoEnvioBase` | Diálogo que envía un formulario; la página decide qué se guarda | W29, W30 | — |
+| `app-dialogo-motivo` (`shared/dialogos/`) | Pide un motivo o comentario antes de anular, revertir o reevaluar | W08, W09, W13 | CU-02.6, CU-04.5 |
+| `presentacion-pedido` (`shared/utils/`) | Cómo se escribe el estado de un pedido y de un ítem | Todas las de pedidos y atención | D03 §8 |
+| `AccionesDeAtencion` (`shared/contratos/`) | Contrato para que el detalle del pedido pida registrar la lectura y atender un ítem sin importar la feature `atencion`, que lo implementa y la ruta lo entrega | W09 | ADR-21 |
 | `EnvioFormulario`, `crearListadoPaginado`, `crearPedidoAlServidor` | Las tres formas de enviar y traer datos | Todas | skill `codigo-legible` |
 | Pipes `fechaLima`, `etiquetaRol`, `errorCampo` | Fecha en hora de Lima, perfil y error de un campo | Todas | CG7 |
 | `reducirImagen` (`shared/utils/`) | Foto comprimida antes de enviarla | W05, W20, W23, W33 | ADR-16, RNF05 |
 
 Las pantallas no tienen estilos propios (ADR-21): además de estos componentes, usan las piezas de `src/styles/componentes/` (tarjeta con cabecera, índice lateral, lista de valores, alta en línea, banda, formulario). Catálogo con ejemplos: `skills/codigo-legible/references/sistema-visual.md`.
 
-Del módulo 4, dentro de `features/pedidos/ui/` porque solo las usa esa feature: línea de tiempo, diálogo de motivo, formulario de ítem con sugerencias y foto, tablas de pedidos e ítems y resumen. Pasan a `shared/` cuando otra feature las necesite. El selector de responsables es del módulo 5.
+Del módulo 4, dentro de `features/pedidos/ui/` porque solo las usa esa feature: línea de tiempo, formulario de ítem con sugerencias y foto, tablas de pedidos e ítems y resumen. Pasan a `shared/` cuando otra feature las necesite, como ocurrió en el módulo 5 con el diálogo de motivo. El selector de responsables está en `features/atencion/ui/`.
 
 ## 6. Pantallas y sus componentes de página (propuesta)
 
@@ -108,18 +111,18 @@ Una página por pantalla en `features/<feature>/pages/` (clase `…Page`), salvo
 |---|---|---|---|
 | W01 Inicio de sesión | auth | `LoginPage` | aviso-error |
 | W02 / W32 Inicio · Unidad minera | pedidos | `InicioMinaPage` (adaptable ≤760 px) | encabezado-pagina, insignia-estado, aviso-error |
-| W03 Inicio · Oficina | atencion | `InicioOficinaComponent` | etiqueta-estado |
+| W03 Inicio · Oficina | atencion | `InicioOficinaPage` | encabezado-pagina, insignia-estado, aviso-error |
 | W04 Inicio · Administrador | reportes-bandeja | `InicioAdministradorComponent` | — |
 | W05 / W33 Nuevo pedido | pedidos | `NuevoPedidoPage` (también sin conexión), `FormularioItemComponent`, `DetallesItemComponent` | encabezado-pagina, aviso-error; piezas `.opciones-tarjeta`, `.bloque-item`, `.barra-acciones` |
 | W06 Borradores | pedidos | `BorradoresPage` | encabezado-pagina, estado-vacio |
 | W07 Pedidos | pedidos | `PedidosPage`, `TablaPedidosComponent` | marco-listado, barra-filtros, control-segmentado, insignia-estado |
 | W08 Detalle · Unidad minera | pedidos | `DetallePedidoPage`, `ResumenPedidoComponent`, `TablaItemsComponent`, `LineaTiempoComponent`, `ListaConsultasComponent`, paneles y diálogos | encabezado-pagina, insignia-estado, visor-imagen; piezas `.linea-tiempo`, `.consulta`, `.columnas-de-detalle` |
-| W09 Detalle · Oficina | atencion | `DetallePedidoOficinaComponent` | linea-tiempo, etiqueta-estado |
-| W10 Decidir la atención | atencion | `DialogoDecisionComponent` (Strategy por opción, agrupado en «Atender» y «No atender ahora», D05 §10 prioridad 6) | selector-responsables, dialogo-motivo |
-| W11 Bandeja de pendientes | atencion | `BandejaPendientesComponent` | tabla-paginada, etiqueta-estado |
-| W12 Mis encargos | atencion | `MisEncargosComponent` | tabla-paginada |
-| W13 No enviados | atencion | `NoEnviadosComponent` | tabla-paginada |
-| W14 Pedido por llamada | atencion | `PedidoPorLlamadaComponent` | campo-sugerencias |
+| W09 Detalle · Oficina | pedidos (las acciones, de atencion) | `DetallePedidoPage` en modo oficina, `ListaLecturasComponent`; `AtencionDelPedidoService` | contrato `AccionesDeAtencion`, insignia-estado |
+| W10 Decidir la atención | atencion | `DialogoDecisionComponent`, `CamposDecisionComponent`, `SelectorResponsablesComponent` (una estrategia por opción en el servidor) | `DialogoEnvioBase`; pieza `.opciones-tarjeta--rejilla` |
+| W11 Bandeja de pendientes | atencion | `BandejaPage`, `ListaPendientesComponent` | control-segmentado, insignia-estado; pieza `.lista-valores` |
+| W12 Mis encargos | atencion | `EncargosPage`, `DialogoCompraComponent` | marco-listado, insignia-estado |
+| W13 No enviados | atencion | `NoEnviadosPage` | marco-listado, insignia-estado, dialogo-motivo |
+| W14 Pedido por llamada | pedidos (es el formulario de W05) | `NuevoPedidoPage` en modo oficina, `OrigenDelPedidoComponent`, `CabeceraPedidoComponent` | encabezado-pagina, aviso-error |
 | W15 Despachos | despachos | `ListaDespachosComponent` | tabla-paginada, barra-filtros |
 | W16 Nuevo despacho | despachos | `NuevoDespachoComponent` | — |
 | W17 Guía de despacho | despachos | `GuiaDespachoComponent` (A4 imprimible) | fechaLima |
