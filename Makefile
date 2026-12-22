@@ -6,10 +6,10 @@ down:            ## Detiene los contenedores
 	docker compose down
 ps:              ## Estado de los servicios
 	docker compose ps
-logs:            ## Registros de la API y del frontend
-	docker compose logs -f api web
+logs:            ## Registros de la API, el frontend y las tareas programadas
+	docker compose logs -f api web cron
 build:           ## Reconstruye las imágenes
-	docker compose build api web
+	docker compose build api web cron
 migrate:         ## Migraciones con el rol propietario y permisos de pedidos_app
 	set -a; . ./.env; set +a; \
 	docker compose run --rm -e DB_USER=$$DB_MIGRATION_USER -e DB_PASSWORD=$$DB_MIGRATION_PASSWORD api python manage.py migrate

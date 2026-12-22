@@ -7,9 +7,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Cliente de PostgreSQL para comandos de base y respaldos (respaldar_bd, ADR-14)
+# Cliente de PostgreSQL para comandos de base y respaldos (respaldar_bd, ADR-14) y cron para las
+# tareas programadas (ADR-11), en hora de Lima
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends postgresql-client \
+    && apt-get install -y --no-install-recommends cron postgresql-client \
+    && ln -sf /usr/share/zoneinfo/America/Lima /etc/localtime \
     && rm -rf /var/lib/apt/lists/*
 
 ARG REQUIREMENTS=dev
