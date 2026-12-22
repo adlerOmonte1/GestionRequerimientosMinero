@@ -36,10 +36,23 @@
 | `GET y POST /catalogos/{catalogo}/ · PATCH /catalogos/{catalogo}/{id}/ · POST /catalogos/{catalogo}/{id}/desactivar/ · POST /catalogos/{catalogo}/{id}/activar/` | Catálogos base: `unidades-medida`, `categorias-item`, `items`, `motivos-no-envio`, `frentes-area`, `tipos-equipo`, `tipos-vehiculo`, `talleres` | Todos leen; Administrador escribe (los talleres también los agrega la Oficina, CU-07.5 CA5.1). Lista los vigentes; `?incluir_inactivos=true` muestra también los desactivados y `?buscar=` busca sin mayúsculas ni tildes | RF48, RF49 | M01 |
 | `GET /catalogos/parametros/ · PATCH /catalogos/parametros/{clave}/` | Parámetros de operación | Administrador | RF50 | M01 |
 | `GET /pedidos/bandeja/` | Bandeja de pendientes de la oficina | Oficina | RF14 | M03 |
-| `GET /items/?estado=NO_ENVIADO` | Bandeja de no enviados (filtro del listado de ítems) | Oficina | RF20 | M03 |
+| `GET /items/?estado=NO_ENVIADO` (también `?mis_encargos=true`) | Listado de ítems atendidos: bandeja de no enviados (W13), «Mis encargos» (W12) y lo que está en almacén (W03) | Oficina | RF17, RF20 | M03 |
+| `GET /items/proveedores/` | Proveedores ya escritos, para sugerirlos al marcar una compra (HU04 CA3.3) | Oficina | RF18 | M03 |
+| `GET /usuarios/opciones/` (`?rol=OFICINA`) | Usuarios activos para elegir responsables (W10) o solicitante (W14): solo id, nombre, cargo y perfil | Oficina | RF17, RF09 | M03 |
 | `GET /pedidos/{codigo}/historial/ · GET /items/{id}/historial/` | Línea de tiempo | Todos | RF45 | M08 |
 | `GET /auditoria/ · GET /auditoria/{id}/` | Consulta de la auditoría | Administrador | RF47 | M08 |
 | `GET /reportes/{tipo}/ · GET /reportes/indicadores/` (con `formato=xlsx` para exportar) | Reportes, indicadores y Excel | Administrador | RF51, RF52, RF53 | M09 |
+
+> Las rutas `GET /items/proveedores/` y `GET /usuarios/opciones/` y el filtro `mis_encargos` no están en el D08: el autor los aprobó el 21/12/2026 al construir el módulo 5 ([pendientes](../../pendientes.md), P-09 y P-11).
+
+**Cuerpos de la atención (módulo 5).** Todos llevan la `version` que se vio.
+
+| Ruta | Cuerpo |
+|---|---|
+| `POST /items/{id}/decidir/` | `opcion`: `COMPRAR` o `STOCK` (con `responsables`), `REEMPLAZO` (`sustituto`, `forma` `COMPRAR`\|`STOCK`, `responsables`), `CONSULTAR` (`pregunta`), `POSTERGAR` (`motivo_postergacion`, `fecha_prevista`), `NO_ENVIAR` (`motivo_no_envio`, `comentario`) o `PARCIAL` (`partes`: dos, cada una con `cantidad`, `opcion` y sus datos) |
+| `POST /items/{id}/asignar/` | `responsables` (lista completa: reemplaza a la anterior) |
+| `POST /items/{id}/marcar-comprado/` | `fecha_hora_compra` y `proveedor`, opcionales |
+| `POST /items/{id}/revertir/` y `…/reevaluar/` | `comentario` |
 
 *Los catálogos y parámetros (HU01), la auditoría (RF47) y los reportes (HU10) se exponen como listados y filtros de solo lectura o de mantenimiento simple bajo /catalogos/, /auditoria/ y /reportes/, con la paginación de 20 registros del D06 §7.4. Las rutas de catálogos se definirán con sus pantallas en el Sprint 1.*
 

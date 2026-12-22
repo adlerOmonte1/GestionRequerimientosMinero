@@ -9,7 +9,7 @@ flowchart TD
         B --> L["Abre el pedido"]
         D{"Decisión por ítem"}
         R["Asigna responsables"]
-        C["Marca comprado y registra el monto"]
+        C["Marca comprado"]
         RV["Revierte o reevalúa con comentario"]
     end
     subgraph SIS["Sistema"]
