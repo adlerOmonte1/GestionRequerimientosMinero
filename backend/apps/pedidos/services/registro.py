@@ -17,9 +17,9 @@ from common.excepciones import ValidacionNegocio
 from common.permisos import OFICINA
 from common.reloj import Reloj, reloj_del_sistema
 
-from ._eventos import evento_de_pedido
 from ._items import crear_item
 from .estado_pedido import recalcular_estado_del_pedido
+from .eventos import evento_de_pedido
 from .historial import registrar_cambio_de_pedido
 from .validadores import MENSAJE_FECHA, MENSAJE_MOTIVO_URGENCIA, limpiar_texto, validar_items
 

@@ -1,5 +1,5 @@
-"""Eventos de los pedidos y sus ítems · HU02 · HU09 CU-09.1. Los guarda la auditoría y, desde el
-módulo 6, avisan."""
+"""Eventos de los pedidos y sus ítems · HU02 · HU09 CU-09.1. Los usan `pedidos` y `atencion`; los
+guarda la auditoría y, desde el módulo 6, avisan."""
 
 from common.eventos import EventoDominio
 
@@ -18,14 +18,14 @@ def evento_de_pedido(nombre: str, accion: str, pedido, autor, **detalle) -> Even
 
 
 def evento_de_item(nombre: str, accion: str, item, autor, **detalle) -> EventoDominio:
-    """HU09 CA1.1."""
+    """HU09 CA1.1. `autor` es None cuando lo hace el sistema (una tarea programada)."""
     return EventoDominio(
         nombre=nombre,
         accion=accion,
         entidad="pedido_item",
         entidad_id=item.pk,
         codigo_entidad=item.pedido.codigo,
-        usuario_id=autor.pk,
+        usuario_id=autor.pk if autor else None,
         **detalle,
     )
 

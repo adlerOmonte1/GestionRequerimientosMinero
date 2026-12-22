@@ -11,9 +11,9 @@ from common.eventos import Accion, PublicadorEventos, publicador_global
 from common.excepciones import TransicionNoPermitida, ValidacionNegocio
 from common.reloj import Reloj, reloj_del_sistema
 
-from ._eventos import evento_de_item
 from .estado_pedido import recalcular_estado_del_pedido
 from .estados import MENSAJE_TRANSICION, siguiente_estado_del_item
+from .eventos import evento_de_item
 from .historial import registrar_cambio_de_item
 from .validadores import exigir_version, limpiar_texto
 
