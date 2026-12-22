@@ -44,10 +44,19 @@
       <section class="tarjeta tarjeta--con-cabecera">
         <header class="tarjeta__cabecera">
           <h2 class="tarjeta__titulo">Ítems</h2>
-          <span class="tarjeta__referencia">Toque un ítem para ver su historial.</span>
+          <span class="tarjeta__referencia">
+            @if (atencion) {
+              La decisión se toma por ítem: unos salen de almacén, otros se compran, se postergan o no se
+              envían.
+            } @else {
+              Toque un ítem para ver su historial.
+            }
+          </span>
         </header>
         <app-tabla-items
           [items]="detalle.items"
+          [conResponsables]="atencion !== null"
+          (atender)="atender($event)"
           (abrir)="verItem($event)"
           (responder)="alTerminar(acciones.responderConsulta($event))"
           (editar)="alTerminar(acciones.corregirItem($event))"
@@ -65,17 +74,31 @@
             <app-linea-tiempo [entradas]="entradas()" />
           </div>
         </section>
-        <section class="tarjeta tarjeta--con-cabecera">
-          <header class="tarjeta__cabecera">
-            <h2 class="tarjeta__titulo">Consultas</h2>
-          </header>
-          <div class="tarjeta__cuerpo">
-            <app-lista-consultas
-              [items]="detalle.items"
-              (responder)="alTerminar(acciones.responderConsulta($event))"
-            />
-          </div>
-        </section>
+        <div class="pila">
+          @if (atencion) {
+            <section class="tarjeta tarjeta--con-cabecera">
+              <header class="tarjeta__cabecera">
+                <h2 class="tarjeta__titulo">Lecturas en la oficina</h2>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <app-lista-lecturas [lecturas]="detalle.lecturas" />
+              </div>
+            </section>
+          }
+          @if (verConsultas()) {
+            <section class="tarjeta tarjeta--con-cabecera">
+              <header class="tarjeta__cabecera">
+                <h2 class="tarjeta__titulo">Consultas</h2>
+              </header>
+              <div class="tarjeta__cuerpo">
+                <app-lista-consultas
+                  [items]="detalle.items"
+                  (responder)="alTerminar(acciones.responderConsulta($event))"
+                />
+              </div>
+            </section>
+          }
+        </div>
       </div>
     </div>
   }

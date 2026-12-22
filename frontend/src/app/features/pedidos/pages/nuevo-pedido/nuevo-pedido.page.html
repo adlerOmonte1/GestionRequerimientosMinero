@@ -1,8 +1,8 @@
 <app-encabezado-pagina
-  titulo="Nuevo pedido"
-  subtitulo="Complete la cabecera y al menos un ítem con descripción, cantidad y unidad. Si no hay conexión, se guarda como borrador en este teléfono."
-  volver="/inicio"
-  textoVolver="Inicio"
+  [titulo]="pantalla.titulo"
+  [subtitulo]="pantalla.subtitulo"
+  [volver]="pantalla.volver"
+  [textoVolver]="pantalla.textoVolver"
 />
 
 <app-aviso-error [error]="listas.error()" />
@@ -11,54 +11,12 @@
   <form class="pila" [formGroup]="formulario" (ngSubmit)="enviar(formulario)" novalidate>
     <app-aviso-error [error]="envio.error()" />
 
-    <section class="tarjeta tarjeta--con-cabecera">
-      <header class="tarjeta__cabecera">
-        <h2 class="tarjeta__titulo">Cabecera</h2>
-      </header>
-      <div class="tarjeta__cuerpo">
-        <fieldset class="opciones-tarjeta">
-          <legend class="opciones-tarjeta__titulo">Tipo de pedido *</legend>
-          @for (tipo of tipos; track tipo) {
-            <label class="opcion-tarjeta">
-              <input type="radio" formControlName="tipo" [value]="tipo" />
-              <span class="opcion-tarjeta__textos">
-                <span class="opcion-tarjeta__nombre">{{ etiquetaTipo[tipo] }}</span>
-                <span class="opcion-tarjeta__ayuda">{{ ayudaDelTipo[tipo] }}</span>
-              </span>
-            </label>
-          }
-        </fieldset>
-
-        <div class="campos-en-fila">
-          <mat-form-field>
-            <mat-label>Fecha en que se necesita</mat-label>
-            <input matInput type="date" formControlName="fecha_necesaria" [min]="hoy" data-prueba="fecha" />
-            <mat-error>{{ formulario.controls.fecha_necesaria | errorCampo }}</mat-error>
-          </mat-form-field>
-          <mat-form-field>
-            <mat-label>Frente o área</mat-label>
-            <mat-select formControlName="frente_area">
-              <mat-option [value]="null">Sin indicar</mat-option>
-              @for (frente of frentes(); track frente.id) {
-                <mat-option [value]="frente.id">{{ frente.nombre }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          <mat-form-field>
-            <mat-label>Observación general</mat-label>
-            <input matInput formControlName="observacion" />
-          </mat-form-field>
-        </div>
-
-        @if (formulario.controls.tipo.value === 'URGENTE') {
-          <mat-form-field>
-            <mat-label>Motivo de la urgencia</mat-label>
-            <input matInput formControlName="motivo_urgencia" data-prueba="motivo-urgencia" />
-            <mat-error>{{ formulario.controls.motivo_urgencia | errorCampo }}</mat-error>
-          </mat-form-field>
-        }
-      </div>
-    </section>
+    <app-cabecera-pedido [formulario]="formulario" [frentes]="frentes()" [hoy]="hoy">
+      @if (porLlamada) {
+        <app-aviso-error [error]="solicitantes.error()" />
+        <app-origen-del-pedido [formulario]="origen" [personas]="personas()" />
+      }
+    </app-cabecera-pedido>
 
     <section class="tarjeta tarjeta--con-cabecera">
       <header class="tarjeta__cabecera">
@@ -96,9 +54,16 @@
 
     <div class="barra-acciones">
       <span class="barra-acciones__resumen" data-prueba="cuantos-items">{{ textoDeItems(formulario) }}</span>
-      <button mat-stroked-button type="button" (click)="guardarParaDespues(formulario)" data-prueba="guardar">
-        Guardar borrador
-      </button>
+      @if (!porLlamada) {
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="guardarParaDespues(formulario)"
+          data-prueba="guardar"
+        >
+          Guardar borrador
+        </button>
+      }
       <button
         mat-flat-button
         color="primary"

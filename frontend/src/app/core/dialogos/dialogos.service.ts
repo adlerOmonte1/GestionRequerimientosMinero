@@ -9,6 +9,7 @@ import {
 } from '@shared/components/dialogo-confirmacion/dialogo-confirmacion.component';
 
 const ANCHO_DEL_DIALOGO = '560px';
+const ANCHO_DEL_DIALOGO_ANCHO = '780px';
 const ANCHO_DEL_PANEL_LATERAL = '460px';
 
 /**
@@ -25,18 +26,27 @@ export class DialogosService {
   private readonly injector = inject(Injector);
 
   /** Diálogo al centro de la pantalla (`.modal` del prototipo del D05); en el teléfono sube como hoja. */
-  abrirDialogo<C, D, R>(componente: ComponentType<C>, contenido: D): Observable<R | undefined> {
+  abrirDialogo<C, D, R>(
+    componente: ComponentType<C>,
+    contenido: D,
+    ancho = ANCHO_DEL_DIALOGO,
+  ): Observable<R | undefined> {
     return this.dialogo
       .open<C, D, R>(componente, {
         // eslint-disable-next-line id-denylist -- Material pide este nombre para lo que recibe el diálogo
         data: contenido,
-        width: ANCHO_DEL_DIALOGO,
+        width: ancho,
         maxWidth: '96vw',
         panelClass: 'dialogo-central',
         autoFocus: 'first-tabbable',
         injector: this.injector,
       })
       .afterClosed();
+  }
+
+  /** Como `abrirDialogo`, para los que muestran opciones en una rejilla («Decidir la atención»). */
+  abrirDialogoAncho<C, D, R>(componente: ComponentType<C>, contenido: D): Observable<R | undefined> {
+    return this.abrirDialogo<C, D, R>(componente, contenido, ANCHO_DEL_DIALOGO_ANCHO);
   }
 
   /**

@@ -10,7 +10,7 @@ import { TonoInsignia } from '@shared/components/insignia-estado/insignia-estado
 import { ZONA_HORARIA_DE_LIMA } from '@shared/utils/fecha-hora';
 import { TEXTO_SIN_DATO } from '@shared/utils/formatos';
 
-/** Cómo se escriben los pedidos en la W02, la W07 y la W08. */
+/** Cómo se escriben los pedidos: lo usan las pantallas de pedidos y las de la oficina. */
 
 export const TONO_ESTADO_PEDIDO: Readonly<Record<EstadoPedido, TonoInsignia>> = {
   ENVIADO: 'informativo',

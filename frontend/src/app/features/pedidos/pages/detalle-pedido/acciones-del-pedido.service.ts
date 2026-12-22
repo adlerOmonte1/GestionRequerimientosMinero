@@ -8,7 +8,10 @@ import { ItemPedido, PedidoDetalle } from '@models/pedido.model';
 import { ListasDelPedidoApiService } from '../../data-access/listas-del-pedido-api.service';
 import { PedidosApiService } from '../../data-access/pedidos-api.service';
 import { convertirEnItemNuevo } from '../../reglas/formulario-item';
-import { DatosDialogoMotivo, DialogoMotivoComponent } from '../../ui/dialogo-motivo/dialogo-motivo.component';
+import {
+  DatosDialogoMotivo,
+  DialogoMotivoComponent,
+} from '@shared/dialogos/dialogo-motivo/dialogo-motivo.component';
 import {
   DatosDialogoRespuesta,
   DialogoRespuestaComponent,
@@ -85,10 +88,12 @@ export class AccionesDelPedidoService {
     });
   }
 
-  private pedirMotivo(contenido: DatosDialogoMotivo): Observable<unknown> {
+  private pedirMotivo(
+    contenido: Pick<DatosDialogoMotivo, 'titulo' | 'aviso' | 'guardar'>,
+  ): Observable<unknown> {
     return this.dialogos.abrirDialogo<DialogoMotivoComponent, DatosDialogoMotivo, unknown>(
       DialogoMotivoComponent,
-      contenido,
+      { ...contenido, etiqueta: 'Motivo', textoDelBoton: 'Anular', esPeligroso: true },
     );
   }
 

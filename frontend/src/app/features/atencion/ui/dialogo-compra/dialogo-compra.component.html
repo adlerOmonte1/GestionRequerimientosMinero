@@ -1,0 +1,45 @@
+<div class="dialogo-cabecera">
+  <div>
+    <h2 mat-dialog-title>{{ titulo }}</h2>
+    <p class="dialogo-cabecera__subtitulo">{{ contenido.subtitulo }}</p>
+  </div>
+  <button mat-icon-button type="button" aria-label="Cerrar" (click)="cerrar()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+<form [formGroup]="formulario" (ngSubmit)="marcar()" novalidate>
+  <mat-dialog-content>
+    <app-aviso-error [error]="envio.error()" />
+    <div class="formulario formulario--una-columna">
+      <mat-form-field>
+        <mat-label>Fecha y hora de compra</mat-label>
+        <input matInput type="datetime-local" formControlName="fecha_hora" data-prueba="fecha" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Proveedor (opcional)</mat-label>
+        <input
+          matInput
+          formControlName="proveedor"
+          maxlength="120"
+          [matAutocomplete]="proveedoresUsados"
+          data-prueba="proveedor"
+        />
+        <mat-autocomplete #proveedoresUsados="matAutocomplete">
+          @for (nombre of sugerencias(); track nombre) {
+            <mat-option [value]="nombre">{{ nombre }}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+    <p class="texto-secundario">
+      Al marcarlo como comprado, el ítem pasa a almacén y queda listo para despachar.
+    </p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()" data-prueba="guardar">
+      <mat-icon>check</mat-icon>
+      Marcar como comprado
+    </button>
+  </mat-dialog-actions>
+</form>

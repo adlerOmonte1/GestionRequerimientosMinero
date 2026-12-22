@@ -3,14 +3,8 @@ import { FormArray, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { BorradorDePedido } from '@offline/borrador.model';
 import { PedidoNuevo, TipoPedido } from '@models/pedido.model';
 import { fechaNoAnteriorA } from '@shared/formularios/validadores';
+import { sumarDias } from '@shared/utils/fecha-hora';
 import { FormularioItem, crearFormularioItem, leerItemDelFormulario } from './formulario-item';
-
-const UN_DIA_EN_MS = 24 * 60 * 60 * 1000;
-
-/** '2026-12-31' → '2027-01-01'. Se calcula al mediodía UTC para que ninguna zona cambie el día. */
-export function sumarUnDia(fecha: string): string {
-  return new Date(Date.parse(`${fecha}T12:00:00Z`) + UN_DIA_EN_MS).toISOString().slice(0, 10);
-}
 
 /**
  * El formulario de la W05: la cabecera y sus ítems. Con un borrador, se abre con lo que se guardó
@@ -25,7 +19,7 @@ export function crearFormularioPedido(
   return constructor.group({
     tipo: [(pedido?.tipo ?? 'REGULAR') as TipoPedido],
     fecha_necesaria: [
-      pedido?.fecha_necesaria ?? sumarUnDia(hoy),
+      pedido?.fecha_necesaria ?? sumarDias(hoy, 1),
       [Validators.required, fechaNoAnteriorA(hoy)],
     ],
     frente_area: [pedido?.frente_area ?? (null as number | null)],

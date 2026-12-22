@@ -1,0 +1,20 @@
+<div class="formulario" [formGroup]="formulario()">
+  <mat-form-field>
+    <mat-label>Solicitante</mat-label>
+    <mat-select formControlName="usuario_solicitante" data-prueba="solicitante">
+      @for (opcion of opciones(); track opcion.id) {
+        <mat-option [value]="opcion.id">{{ opcion.texto }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ formulario().controls.usuario_solicitante | errorCampo }}</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Canal de origen</mat-label>
+    <mat-select formControlName="canal" data-prueba="canal">
+      @for (opcion of canales; track opcion.canal) {
+        <mat-option [value]="opcion.canal">{{ opcion.texto }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>{{ formulario().controls.canal | errorCampo }}</mat-error>
+  </mat-form-field>
+</div>

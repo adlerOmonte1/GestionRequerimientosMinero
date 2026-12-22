@@ -14,18 +14,17 @@ import { AvisoErrorComponent } from '@shared/components/aviso-error/aviso-error.
 import { EncabezadoPaginaComponent } from '@shared/components/encabezado-pagina/encabezado-pagina.component';
 import { InsigniaEstadoComponent } from '@shared/components/insignia-estado/insignia-estado.component';
 import { crearPedidoAlServidor } from '@shared/listados/pedido-al-servidor';
-import { obtenerFechaDeHoyEnLima } from '@shared/utils/fecha-hora';
+import { elegirSaludo, obtenerFechaDeHoyEnLima } from '@shared/utils/fecha-hora';
 import { escribirCantidadEnSingularOPlural } from '@shared/utils/textos';
 import { PedidosApiService } from '../../data-access/pedidos-api.service';
 import {
   PreguntaPendiente,
   avisarDeBorradores,
   convertirEnReciente,
-  elegirSaludo,
   reunirPreguntas,
   seguirElPedido,
 } from '../../reglas/presentacion-inicio';
-import { escribirHora } from '../../reglas/presentacion-pedido';
+import { escribirHora } from '@shared/utils/presentacion-pedido';
 import {
   DatosDialogoRespuesta,
   DialogoRespuestaComponent,

@@ -1,0 +1,55 @@
+@if (campos(); as campos) {
+  <div class="pila" [formGroup]="formulario()">
+    @if (campos.sustituto) {
+      <div class="formulario">
+        <mat-form-field>
+          <mat-label>Artículo sustituto</mat-label>
+          <input matInput formControlName="sustituto" maxlength="200" data-prueba="sustituto" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Cómo sale</mat-label>
+          <mat-select formControlName="forma">
+            <mat-option value="COMPRAR">Se compra</mat-option>
+            <mat-option value="STOCK">Sale de almacén</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    }
+    @if (campos.pregunta) {
+      <mat-form-field>
+        <mat-label>Pregunta para la unidad minera</mat-label>
+        <textarea matInput rows="3" formControlName="pregunta" data-prueba="pregunta"></textarea>
+      </mat-form-field>
+    }
+    @if (campos.postergacion) {
+      <div class="formulario">
+        <mat-form-field>
+          <mat-label>Motivo de la postergación</mat-label>
+          <input matInput formControlName="motivo_postergacion" maxlength="200" data-prueba="motivo" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Fecha prevista</mat-label>
+          <input matInput type="date" formControlName="fecha_prevista" [min]="manana()" data-prueba="fecha" />
+        </mat-form-field>
+      </div>
+    }
+    @if (campos.noEnvio) {
+      <mat-form-field>
+        <mat-label>Motivo</mat-label>
+        <mat-select formControlName="motivo_no_envio" data-prueba="motivo-no-envio">
+          @for (motivo of motivos(); track motivo.id) {
+            <mat-option [value]="motivo.id">{{ motivo.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Comentario</mat-label>
+        <textarea matInput rows="2" formControlName="comentario" data-prueba="comentario"></textarea>
+        <mat-hint>Obligatorio si el motivo es «Otro»</mat-hint>
+      </mat-form-field>
+    }
+    @if (campos.responsables) {
+      <app-selector-responsables [control]="formulario().controls.responsables" [personas]="personas()" />
+    }
+  </div>
+}

@@ -342,6 +342,7 @@
         "src/app/features/catalogos/**/*.ts",
         "src/app/features/reportes-bandeja/**/*.ts",
         "src/app/features/pedidos/**/*.ts",
+        "src/app/features/atencion/**/*.ts",
         "src/app/offline/**/*.ts",
         "src/app/shared/**/*.ts",
         "src/app/core/**/*.ts"
@@ -413,7 +414,8 @@
     },
     {
       "files": [
-        "src/app/features/pedidos/**/*.ts"
+        "src/app/features/pedidos/**/*.ts",
+        "src/app/features/atencion/**/*.ts"
       ],
       "rules": {
         "id-denylist": [

@@ -1,0 +1,32 @@
+<app-encabezado-pagina
+  titulo="Bandeja de pendientes"
+  subtitulo="Lo que la oficina tiene por atender, ordenado por urgencia y antigüedad. Cualquier colaborador puede leer, decidir y asignar."
+/>
+
+<div class="pila">
+  <app-control-segmentado
+    etiqueta="Urgencia"
+    [opciones]="opciones"
+    [elegida]="soloUrgentes()"
+    (cambio)="filtrarPorUrgencia($event)"
+  />
+  <app-aviso-error [error]="pendientes.error()" />
+
+  <div class="columnas-de-detalle columnas-de-detalle--iguales">
+    @for (columna of columnas(); track $index) {
+      <div class="pila">
+        @for (grupo of columna; track grupo.icono) {
+          <section class="tarjeta tarjeta--con-cabecera" data-prueba="grupo">
+            <header class="tarjeta__cabecera">
+              <mat-icon aria-hidden="true">{{ grupo.icono }}</mat-icon>
+              <h2 class="tarjeta__titulo">{{ grupo.titulo }}</h2>
+            </header>
+            <div class="tarjeta__cuerpo">
+              <app-lista-pendientes [filas]="grupo.filas" />
+            </div>
+          </section>
+        }
+      </div>
+    }
+  </div>
+</div>

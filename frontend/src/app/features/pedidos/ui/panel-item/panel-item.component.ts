@@ -8,7 +8,7 @@ import { EntradaDeLineaDeTiempo, ETIQUETA_ESTADO_ITEM, ItemPedido } from '@model
 import { InsigniaEstadoComponent } from '@shared/components/insignia-estado/insignia-estado.component';
 import { EstadoVisor, VisorImagenComponent } from '@shared/components/visor-imagen/visor-imagen.component';
 import { escribirCantidadConUnidad, escribirDetalleDelItem } from '../../reglas/presentacion-item';
-import { TONO_ESTADO_ITEM } from '../../reglas/presentacion-pedido';
+import { TONO_ESTADO_ITEM } from '@shared/utils/presentacion-pedido';
 import { LineaTiempoComponent } from '../linea-tiempo/linea-tiempo.component';
 
 export interface DatosPanelItem {

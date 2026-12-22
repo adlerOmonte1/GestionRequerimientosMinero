@@ -67,3 +67,11 @@ export interface CambioClave {
   clave_actual: string;
   clave_nueva: string;
 }
+
+/** Una persona que se puede elegir como responsable o solicitante (`/usuarios/opciones/`). */
+export interface Persona {
+  id: number;
+  nombre: string;
+  cargo: string | null;
+  rol: string;
+}

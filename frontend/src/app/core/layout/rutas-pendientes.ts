@@ -19,20 +19,6 @@ interface PantallaPendiente {
  */
 const PANTALLAS_PENDIENTES: readonly PantallaPendiente[] = [
   {
-    ruta: 'nuevo',
-    titulo: 'Pedido por llamada',
-    modulo: 'módulo 5 · atencion',
-    permiso: 'REGISTRAR_PEDIDO_POR_LLAMADA',
-  },
-  {
-    ruta: 'bandeja',
-    titulo: 'Bandeja de pendientes',
-    modulo: 'módulo 5 · atencion',
-    permiso: 'ATENDER_PEDIDOS',
-  },
-  { ruta: 'compras', titulo: 'Mis encargos', modulo: 'módulo 5 · atencion', permiso: 'ATENDER_PEDIDOS' },
-  { ruta: 'noenviados', titulo: 'No enviados', modulo: 'módulo 5 · atencion', permiso: 'ATENDER_PEDIDOS' },
-  {
     ruta: 'notificaciones',
     titulo: 'Notificaciones',
     modulo: 'módulo 6 · notificaciones',

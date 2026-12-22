@@ -9,12 +9,19 @@ import { AvisoErrorComponent } from '@shared/components/aviso-error/aviso-error.
 import { DatosDialogoEnvio, DialogoEnvioBase } from '@shared/dialogos/dialogo-envio.base';
 import { ErrorCampoPipe } from '@shared/pipes/error-campo.pipe';
 
-/** Qué se anula y cómo se guarda el motivo. */
+/** Qué se va a hacer, cómo se llama lo que se escribe y cómo se guarda. */
 export interface DatosDialogoMotivo extends DatosDialogoEnvio<string, unknown> {
   aviso: string;
+  etiqueta: string;
+  textoDelBoton: string;
+  /** Lo que no se puede deshacer (anular) se confirma en rojo. */
+  esPeligroso: boolean;
 }
 
-/** Anular un ítem o un pedido, con su motivo (CU-02.6 CA6.1). La página decide qué se anula. */
+/**
+ * Una acción que pide explicar por qué: anular (CU-02.6 CA6.1), revertir una decisión (CA1.7) o
+ * reevaluar un no enviado (CA5.3). La página decide cuál.
+ */
 @Component({
   selector: 'app-dialogo-motivo',
   standalone: true,
@@ -32,11 +39,14 @@ export interface DatosDialogoMotivo extends DatosDialogoEnvio<string, unknown> {
 })
 export class DialogoMotivoComponent extends DialogoEnvioBase<string, unknown, DatosDialogoMotivo> {
   protected readonly aviso = this.datosDelDialogo.aviso;
+  protected readonly etiqueta = this.datosDelDialogo.etiqueta;
+  protected readonly textoDelBoton = this.datosDelDialogo.textoDelBoton;
+  protected readonly color = this.datosDelDialogo.esPeligroso ? 'warn' : 'primary';
   protected readonly formulario = inject(NonNullableFormBuilder).group({
     motivo: ['', Validators.required],
   });
 
-  protected anular(): void {
+  protected confirmar(): void {
     const motivo = this.formulario.controls.motivo.value.trim();
     this.formulario.markAllAsTouched();
     if (motivo) {

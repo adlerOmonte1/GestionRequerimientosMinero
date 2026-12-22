@@ -1,0 +1,25 @@
+<div class="dialogo-cabecera">
+  <div>
+    <h2 mat-dialog-title>{{ titulo }}</h2>
+    <p class="dialogo-cabecera__subtitulo">{{ contenido.subtitulo }}</p>
+  </div>
+</div>
+<mat-dialog-content>
+  <div class="pila">
+    <app-selector-responsables [control]="elegidos" [personas]="contenido.personas" />
+    <app-aviso-error [error]="envio.error()" />
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" (click)="cerrar()">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    [disabled]="envio.enviando()"
+    (click)="guardar(elegidos.value)"
+    data-prueba="guardar"
+  >
+    Guardar
+  </button>
+</mat-dialog-actions>

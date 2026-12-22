@@ -1,7 +1,7 @@
 import { ValorCatalogo } from '@models/catalogo.model';
 import { Evento } from '@models/evento.model';
 import { Pagina } from '@models/pagina.model';
-import { ItemPedido, PedidoDetalle, PedidoResumen } from '@models/pedido.model';
+import { AccionesDeItem, ItemPedido, PedidoDetalle, PedidoResumen } from '@models/pedido.model';
 import { ParametroSistema } from '@models/parametro.model';
 import { Rol } from '@models/rol.model';
 import { UsuarioResumen, UsuarioSesion } from '@models/usuario.model';
@@ -104,6 +104,17 @@ export function crearEvento(cambios: Partial<Evento> = {}): Evento {
   };
 }
 
+const ACCIONES_DEL_SOLICITANTE: AccionesDeItem = {
+  puede_editar: true,
+  puede_anular: true,
+  puede_responder: false,
+  decisiones: [],
+  puede_asignar: false,
+  puede_marcar_comprado: false,
+  puede_revertir: false,
+  puede_reevaluar: false,
+};
+
 /** Un ítem recién registrado, con las acciones que tiene su solicitante. */
 export function crearItemPedido(cambios: Partial<ItemPedido> = {}): ItemPedido {
   return {
@@ -133,7 +144,12 @@ export function crearItemPedido(cambios: Partial<ItemPedido> = {}): ItemPedido {
     fecha_anulacion: null,
     anulado_por: null,
     consultas: [],
-    acciones: { puede_editar: true, puede_anular: true, puede_responder: false },
+    responsables: [],
+    fecha_hora_compra: null,
+    proveedor: null,
+    numero_origen: null,
+    numeros_derivados: [],
+    acciones: { ...ACCIONES_DEL_SOLICITANTE },
     ...cambios,
   };
 }
@@ -171,6 +187,7 @@ export function crearPedidoDetalle(cambios: Partial<PedidoDetalle> = {}): Pedido
     fecha_anulacion: null,
     anulado_por: null,
     acciones: { puede_agregar_items: true, puede_anular: true },
+    lecturas: [],
     items: [crearItemPedido()],
     ...cambios,
   };

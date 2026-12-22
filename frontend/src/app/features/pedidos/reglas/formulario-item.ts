@@ -2,6 +2,7 @@ import { NonNullableFormBuilder, Validators } from '@angular/forms';
 
 import { ItemNuevo, ItemPedido } from '@models/pedido.model';
 import { cantidadPositiva, normalizarDecimal } from '@shared/formularios/validadores';
+import { escribirCantidad } from '@shared/utils/formatos';
 
 /**
  * El formulario de un ítem (CU-02.1 y CU-02.5). Los nombres de los controles son los de la API,
@@ -63,11 +64,6 @@ export function convertirEnItemNuevo(item: ItemPedido): ItemNuevo {
     perecible: item.perecible,
     observacion: item.observacion,
   };
-}
-
-/** La API manda tres decimales: '3.000' → '3', '2.500' → '2.5'. */
-export function escribirCantidad(cantidad: string): string {
-  return String(Number(cantidad));
 }
 
 function textoOpcional(texto: string): string | null {

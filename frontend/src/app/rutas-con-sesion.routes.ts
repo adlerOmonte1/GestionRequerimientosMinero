@@ -29,7 +29,7 @@ export const RUTAS_CON_SESION: Routes = [
         canActivateChild: [claveTemporalGuard],
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'inicio' },
-          // La unidad minera tiene su propio inicio (W02); los demás perfiles, el provisional.
+          // Cada perfil tiene su inicio (W02 y W03); el administrador, por ahora, el provisional.
           {
             path: 'inicio',
             canMatch: [perfilConPermisoGuard('REGISTRAR_PEDIDO_EN_MINA')],
@@ -37,17 +37,59 @@ export const RUTAS_CON_SESION: Routes = [
               import('./features/pedidos/pedidos.routes').then((modulo) => modulo.INICIO_MINA_ROUTES),
           },
           {
+            path: 'inicio',
+            canMatch: [perfilConPermisoGuard('ATENDER_PEDIDOS')],
+            loadChildren: () =>
+              import('./features/atencion/atencion.routes').then((modulo) => modulo.INICIO_OFICINA_ROUTES),
+          },
+          // En la oficina, el detalle del pedido suma las acciones de atención (W09). Se entregan
+          // aquí, para que `pedidos` no dependa de `atencion`.
+          {
+            path: 'pedidos',
+            canMatch: [perfilConPermisoGuard('ATENDER_PEDIDOS')],
+            loadChildren: () =>
+              Promise.all([
+                import('./features/pedidos/pedidos.routes'),
+                import('./features/atencion/atencion.providers'),
+              ]).then(([pedidos, atencion]) => [
+                { path: '', providers: atencion.PROVEEDORES_DE_ATENCION, children: pedidos.PEDIDOS_ROUTES },
+              ]),
+          },
+          {
             path: 'pedidos',
             canActivate: [permisoGuard('VER_PEDIDOS')],
             loadChildren: () =>
               import('./features/pedidos/pedidos.routes').then((modulo) => modulo.PEDIDOS_ROUTES),
           },
-          // Para la oficina, «/nuevo» es el pedido por llamada del módulo 5 (ruta pendiente).
           {
             path: 'nuevo',
             canMatch: [perfilConPermisoGuard('REGISTRAR_PEDIDO_EN_MINA')],
             loadChildren: () =>
               import('./features/pedidos/pedidos.routes').then((modulo) => modulo.NUEVO_PEDIDO_ROUTES),
+          },
+          {
+            path: 'nuevo',
+            canMatch: [perfilConPermisoGuard('REGISTRAR_PEDIDO_POR_LLAMADA')],
+            loadChildren: () =>
+              import('./features/pedidos/pedidos.routes').then((modulo) => modulo.PEDIDO_POR_LLAMADA_ROUTES),
+          },
+          {
+            path: 'bandeja',
+            canActivate: [permisoGuard('ATENDER_PEDIDOS')],
+            loadChildren: () =>
+              import('./features/atencion/atencion.routes').then((modulo) => modulo.BANDEJA_ROUTES),
+          },
+          {
+            path: 'compras',
+            canActivate: [permisoGuard('ATENDER_PEDIDOS')],
+            loadChildren: () =>
+              import('./features/atencion/atencion.routes').then((modulo) => modulo.ENCARGOS_ROUTES),
+          },
+          {
+            path: 'noenviados',
+            canActivate: [permisoGuard('ATENDER_PEDIDOS')],
+            loadChildren: () =>
+              import('./features/atencion/atencion.routes').then((modulo) => modulo.NO_ENVIADOS_ROUTES),
           },
           {
             path: 'borradores',

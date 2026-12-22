@@ -113,6 +113,24 @@ export interface AccionesDeItem {
   puede_editar: boolean;
   puede_anular: boolean;
   puede_responder: boolean;
+  /** Vacío para quien no es de la oficina o si el estado no admite decidir (CA1.9). */
+  decisiones: string[];
+  puede_asignar: boolean;
+  puede_marcar_comprado: boolean;
+  puede_revertir: boolean;
+  puede_reevaluar: boolean;
+}
+
+export interface ResponsableDeItem {
+  id: number;
+  nombre: string;
+}
+
+/** Cada persona de la oficina que abrió el pedido (CU-03.2). */
+export interface Lectura {
+  usuario_id: number;
+  nombre: string;
+  fecha_hora: string;
 }
 
 export interface ItemPedido {
@@ -142,6 +160,12 @@ export interface ItemPedido {
   fecha_anulacion: string | null;
   anulado_por: string | null;
   consultas: ConsultaDeItem[];
+  responsables: ResponsableDeItem[];
+  fecha_hora_compra: string | null;
+  proveedor: string | null;
+  /** En una línea dividida: el número de la que le dio origen, y los de las que salieron de ella. */
+  numero_origen: number | null;
+  numeros_derivados: number[];
   acciones: AccionesDeItem;
 }
 
@@ -156,6 +180,7 @@ export interface PedidoDetalle extends PedidoResumen {
   fecha_anulacion: string | null;
   anulado_por: string | null;
   acciones: { puede_agregar_items: boolean; puede_anular: boolean };
+  lecturas: Lectura[];
   items: ItemPedido[];
 }
 
@@ -195,6 +220,9 @@ export interface PedidoNuevo {
   motivo_urgencia: string | null;
   observacion: string | null;
   items: ItemNuevo[];
+  /** Solo cuando lo registra la oficina a nombre de otro (CU-02.4). */
+  canal?: CanalPedido;
+  usuario_solicitante?: number;
 }
 
 export interface FiltroPedidos {
