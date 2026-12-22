@@ -17,6 +17,7 @@
 | `POST /items/{id}/reevaluar/` | ReevaluarNoEnviado | Oficina | RF20 | M03 |
 | `POST /items/{id}/responder/` | Responder la consulta | Mina | RF12 | M02 |
 | `POST /items/{id}/anular/` | AnularItem | Solicitante, quien registró, Administrador | RF11, RN11 | M02 |
+| `GET /items/{id}/foto/` | Descargar la foto de un ítem, solo con sesión (ADR-16; aceptada el 21/12/2026) | Todos | RF05, RNF05 | M02 |
 | `GET y POST /despachos/ · GET /despachos/{codigo}/` | RegistrarDespacho y consulta | Oficina; Mina solo hacia la oficina | RF24, RF25, HU05 CA2.6 | M04 |
 | `GET /despachos/{codigo}/guia/` | GenerarGuia | Oficina, Mina | RF26 | M04 |
 | `POST /despachos/{codigo}/confirmar-salida/` | ConfirmarSalida (ajuste de la salida) | Quien registró, Oficina | HU05 CA2.8 | — |
