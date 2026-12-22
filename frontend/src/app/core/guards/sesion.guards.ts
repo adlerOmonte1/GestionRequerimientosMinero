@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateChildFn, CanActivateFn, Router } from '@angular/router';
+import { CanActivateChildFn, CanActivateFn, CanMatchFn, Router } from '@angular/router';
 import { map } from 'rxjs';
 
 import { AutorizacionService } from '../autorizacion/autorizacion.service';
@@ -47,6 +47,19 @@ export const invitadoGuard: CanActivateFn = () => {
 /** Con la contraseña temporal pendiente, solo se puede cambiarla (CU-01.3 CA3.4). */
 export const claveTemporalGuard: CanActivateFn & CanActivateChildFn = () =>
   !inject(SesionService).debeCambiarClave() || inject(Router).parseUrl(RUTA_CAMBIO_CLAVE);
+
+/**
+ * Para elegir entre dos pantallas de una misma dirección según el perfil (`canMatch`). Recupera
+ * la sesión antes de decidir, porque Angular lo evalúa antes que los demás guards.
+ */
+export function perfilConPermisoGuard(permiso: Permiso): CanMatchFn {
+  return () => {
+    const autorizacion = inject(AutorizacionService);
+    return inject(AutenticacionService)
+      .recuperarSesion()
+      .pipe(map(() => autorizacion.puede(permiso)));
+  };
+}
 
 /**
  * Fábrica: el permiso es un dato de la ruta, no del guard. Un perfil sin permiso ve «Su perfil no

@@ -1,9 +1,11 @@
 import { ValorCatalogo } from '@models/catalogo.model';
 import { Evento } from '@models/evento.model';
 import { Pagina } from '@models/pagina.model';
+import { ItemPedido, PedidoDetalle, PedidoResumen } from '@models/pedido.model';
 import { ParametroSistema } from '@models/parametro.model';
 import { Rol } from '@models/rol.model';
 import { UsuarioResumen, UsuarioSesion } from '@models/usuario.model';
+import { BorradorDePedido } from '@offline/borrador.model';
 
 /** Datos de prueba reutilizables. Solo los importan los `*.spec.ts`. */
 
@@ -98,6 +100,115 @@ export function crearEvento(cambios: Partial<Evento> = {}): Evento {
     cambios: [{ campo: 'username', anterior: null, nuevo: 'jperez' }],
     motivo: null,
     direccion_ip: '190.12.34.56',
+    ...cambios,
+  };
+}
+
+/** Un ítem recién registrado, con las acciones que tiene su solicitante. */
+export function crearItemPedido(cambios: Partial<ItemPedido> = {}): ItemPedido {
+  return {
+    numero: 1,
+    id: 11,
+    descripcion: 'Manguera hidráulica 1/2"',
+    cantidad: '2.500',
+    unidad_medida: 4,
+    unidad_medida_nombre: 'metro',
+    categoria_item: null,
+    finalidad_uso: null,
+    marca_preferida: null,
+    medida_especificacion: null,
+    equipo_destino: null,
+    reemplaza_malogrado: false,
+    perecible: false,
+    observacion: null,
+    tiene_foto: false,
+    estado: 'REGISTRADO',
+    version: 1,
+    descripcion_reemplazo: null,
+    motivo_no_envio_nombre: null,
+    comentario_no_envio: null,
+    motivo_postergacion: null,
+    fecha_prevista: null,
+    motivo_anulacion: null,
+    fecha_anulacion: null,
+    anulado_por: null,
+    consultas: [],
+    acciones: { puede_editar: true, puede_anular: true, puede_responder: false },
+    ...cambios,
+  };
+}
+
+/** Una fila de la W07: un pedido regular, enviado y sin leer. */
+export function crearPedidoResumen(cambios: Partial<PedidoResumen> = {}): PedidoResumen {
+  return {
+    id: 41,
+    codigo: 'PED-2026-00041',
+    tipo: 'REGULAR',
+    estado: 'ENVIADO',
+    canal: 'SISTEMA',
+    solicitante: 'Felix Verde',
+    es_propio: true,
+    fecha_registro: '2026-12-15T07:12:00-05:00',
+    fecha_necesaria: '2026-12-16',
+    cantidad_items: 1,
+    resumen_items: 'Manguera hidráulica 1/2"',
+    lectura: null,
+    consultas_pendientes: [],
+    ...cambios,
+  };
+}
+
+export function crearPedidoDetalle(cambios: Partial<PedidoDetalle> = {}): PedidoDetalle {
+  return {
+    ...crearPedidoResumen(),
+    version: 1,
+    cargo_solicitante: 'Jefe general',
+    registrado_por: 'Felix Verde',
+    frente_area_nombre: null,
+    motivo_urgencia: null,
+    observacion: null,
+    motivo_anulacion: null,
+    fecha_anulacion: null,
+    anulado_por: null,
+    acciones: { puede_agregar_items: true, puede_anular: true },
+    items: [crearItemPedido()],
+    ...cambios,
+  };
+}
+
+/** Un borrador que no salió por falta de señal, del usuario 1. */
+export function crearBorrador(cambios: Partial<BorradorDePedido> = {}): BorradorDePedido {
+  return {
+    uuid_cliente: '11111111-1111-4111-8111-111111111111',
+    usuario_id: 1,
+    guardado_en: '2026-12-15T13:14:00.000Z',
+    pedido: {
+      uuid_cliente: '11111111-1111-4111-8111-111111111111',
+      tipo: 'REGULAR',
+      fecha_necesaria: '2099-12-16',
+      fecha_hora_dispositivo: '2026-12-15T13:14:00.000Z',
+      frente_area: null,
+      motivo_urgencia: null,
+      observacion: null,
+      items: [
+        {
+          descripcion: 'Teflón',
+          cantidad: '4',
+          unidad_medida: 4,
+          categoria_item: null,
+          finalidad_uso: null,
+          marca_preferida: null,
+          medida_especificacion: null,
+          equipo_destino: null,
+          reemplaza_malogrado: false,
+          perecible: false,
+          observacion: null,
+        },
+      ],
+    },
+    fotos: [null],
+    enviar_al_volver_la_senal: true,
+    error: null,
     ...cambios,
   };
 }
