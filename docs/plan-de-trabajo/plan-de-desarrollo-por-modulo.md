@@ -22,8 +22,8 @@ El orden sigue las dependencias entre apps del D08 §4.1, que comprueba `backend
 | 1 | `cuentas` | CU-01.1, CU-01.2, CU-01.3 | `rol`, `usuario` | `/sesion/…`, `/usuarios/…` | Armazón y menú por perfil, W01 Inicio de sesión, cambio de clave obligatorio, W29 Usuarios | M01 | — |
 | 2 | `catalogos` | CU-01.4, CU-01.5 (CA5.3), CU-01.6, CU-05.1 (vehículos y choferes, decisión B8), CU-07.5 (talleres) | Los ocho catálogos, `parametro_sistema`, `chofer`, `vehiculo` | `/catalogos/{catalogo}/…`, `/catalogos/parametros/…`, `GET y POST /vehiculos/` | W30 Catálogos, W31 Parámetros | M01, M04, M06 | 1 |
 | 3 | `auditoria` | CU-09.1, CU-09.4 | `evento_auditoria` | `/auditoria/…` | W28 Auditoría | M08 | 1 |
-| 4 | `pedidos` | CU-02.1 a CU-02.8, CU-01.5 (CA5.1, CA5.2), CU-09.2 (pedidos e ítems) | `pedido`, `pedido_item`, `consulta_item`, `historial_estado_pedido`, `historial_estado_item`, `contador_correlativo` | `/pedidos/…`, `/items/…` (editar, anular, responder), `…/historial/` | W02, W05 a W08, W32, W33; borradores sin conexión (`offline/`) | M02, M08 | 1, 2 |
-| 5 | `atencion` | CU-03.1, CU-03.2, CU-04.1 a CU-04.8 | `pedido_lectura`, `asignacion_item` | `/pedidos/bandeja/`, `/pedidos/{codigo}/leido/`, `/items/{id}/decidir/`, `…/asignar/`, `…/marcar-comprado/`, `…/revertir/`, `…/reevaluar/` | W03, W09 a W14 | M03 | 4 |
+| 4 | `pedidos` | CU-02.1 a CU-02.8, CU-01.5 (CA5.1, CA5.2), CU-09.2 (pedidos e ítems) | `pedido`, `pedido_item`, `consulta_item`, `pedido_lectura`, `historial_estado_pedido`, `historial_estado_item`; `contador_correlativo` en `common` | `/pedidos/…`, `/items/…` (editar, anular, responder, foto), `…/historial/` | W02, W05 a W08, W32, W33; borradores sin conexión (`offline/`) | M02, M08 | 1, 2 |
+| 5 | `atencion` | CU-03.1, CU-03.2, CU-04.1 a CU-04.8 | `asignacion_item` | `/pedidos/bandeja/`, `/pedidos/{codigo}/leido/`, `/items/{id}/decidir/`, `…/asignar/`, `…/marcar-comprado/`, `…/revertir/`, `…/reevaluar/` | W03, W09 a W14 | M03 | 4 |
 | 6 | `notificaciones` | CU-08.1 a CU-08.3 | `notificacion`, `suscripcion_push` | `/notificaciones/…`, `/suscripciones-push/` | W25 Notificaciones; push (`notificaciones-push/`) | M07 | Escucha los eventos de 4 y 5 |
 | 7 | `mantenimiento` | CU-07.1 a CU-07.3, CU-07.5 (CA5.2), CU-07.6 a CU-07.8, CU-09.2 (órdenes) | `equipo`, `orden_mantenimiento`, `historial_estado_orden` | `/ordenes/…`, `/equipos/…` | W22 a W24 | M06, M08 | 2 |
 | 8 | `despachos` | CU-05.2 a CU-05.5, CU-05.1 (CA1.4, registro desde el despacho), CU-06.1 a CU-06.3, CU-07.4 | `despacho`, `despacho_detalle` | `/despachos/…`, `/vehiculos/{id}/historial/` | W15 a W21 | M04, M05, M06 | 2, 5, 7 |
@@ -32,6 +32,7 @@ El orden sigue las dependencias entre apps del D08 §4.1, que comprueba `backend
 Notas del reparto:
 
 - Las tablas de cada módulo se confirman en su paso B0 con `docs/trazabilidad/diseno-por-historia.md` y el D07. Si una tabla resulta de otra app, se corrige esta tabla antes de seguir.
+- `pedido_lectura` pasó del módulo 5 al 4 (21/12/2026): los pedidos registrados por la oficina nacen leídos (CA4.2) y solo se edita un ítem si nadie lo leyó (CA5.2). `contador_correlativo` vive en `common` porque lo usan pedidos, despachos y mantenimiento.
 - Un criterio que necesita otra app se prueba en el módulo que la trae. Ejemplos: CU-07.5 CA5.2 (taller obligatorio en `EN_TALLER`) se prueba en el módulo 7, y CU-05.1 CA1.4 (registrar el vehículo desde el despacho) en el módulo 8.
 - W21 Vehículos usa la API del módulo 2, pero vive en el feature `despachos` (interfaces-frontend.md), así que se hace en 8-F.
 - El código común (`common/` en el backend, `core/` y `shared/` en el frontend) se crea **cuando un módulo lo necesita por primera vez**, en ese mismo módulo.
@@ -103,6 +104,7 @@ Las fechas siguen siendo las de [sprints.md](sprints.md) (D04 §9). El orden por
 | 1 · `cuentas` | B0 a B4 terminados y verificados en Docker (21/12/2026) | F1 a F4 terminados y recorridos en Docker (21/12/2026) | En `main` | En `main` |
 | 2 · `catalogos` | B0 a B4 terminados y verificados en Docker (21/12/2026) | Terminado y recorrido en Docker (21/12/2026) | PR #36 | PR #34 |
 | 3 · `auditoria` | B0 a B4 terminados y verificados en Docker (21/12/2026) | F1 a F4 terminados y recorridos en Docker (21/12/2026) | PR #37 | [descripción](avance/pr/frontend-modulo-03-auditoria.md) |
-| 4 a 9 | — | — | — | — |
+| 4 · `pedidos` | B0 a B4 terminados y verificados en Docker (21/12/2026) | F1 a F4 terminados y recorridos en Docker (21/12/2026) | [descripción](avance/pr/backend-modulo-04-pedidos.md) | [descripción](avance/pr/frontend-modulo-04-pedidos.md) |
+| 5 a 9 | — | — | — | — |
 
 Se actualiza al cerrar cada paso.

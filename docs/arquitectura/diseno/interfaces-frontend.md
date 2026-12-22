@@ -98,7 +98,7 @@ En `src/app/shared/`, de presentación (`input()`/`output()`, `OnPush`, sin serv
 
 Las pantallas no tienen estilos propios (ADR-21): además de estos componentes, usan las piezas de `src/styles/componentes/` (tarjeta con cabecera, índice lateral, lista de valores, alta en línea, banda, formulario). Catálogo con ejemplos: `skills/codigo-legible/references/sistema-visual.md`.
 
-Quedan para su módulo: la línea de tiempo (módulos 4 y 7, CU-09.2), el diálogo de motivo, el selector de responsables, el campo de sugerencias y el resumen de ítems (módulos 4 y 5).
+Del módulo 4, dentro de `features/pedidos/ui/` porque solo las usa esa feature: línea de tiempo, diálogo de motivo, formulario de ítem con sugerencias y foto, tablas de pedidos e ítems y resumen. Pasan a `shared/` cuando otra feature las necesite. El selector de responsables es del módulo 5.
 
 ## 6. Pantallas y sus componentes de página (propuesta)
 
@@ -107,13 +107,13 @@ Una página por pantalla en `features/<feature>/pages/` (clase `…Page`), salvo
 | Pantalla | Feature | Componente de página | Compartidos que usa |
 |---|---|---|---|
 | W01 Inicio de sesión | auth | `LoginPage` | aviso-error |
-| W02 / W32 Inicio · Unidad minera | pedidos | `InicioMinaComponent` (adaptable ≤760 px) | etiqueta-estado, resumen-items |
+| W02 / W32 Inicio · Unidad minera | pedidos | `InicioMinaPage` (adaptable ≤760 px) | encabezado-pagina, insignia-estado, aviso-error |
 | W03 Inicio · Oficina | atencion | `InicioOficinaComponent` | etiqueta-estado |
 | W04 Inicio · Administrador | reportes-bandeja | `InicioAdministradorComponent` | — |
-| W05 / W33 Nuevo pedido | pedidos | `NuevoPedidoComponent` (también sin conexión) | campo-sugerencias, campo-foto, franja-conexion |
-| W06 Borradores | pedidos | `BorradoresComponent` | estado-vacio |
-| W07 Pedidos | pedidos | `ListaPedidosComponent` | tabla-paginada, barra-filtros, etiqueta-estado, resumen-items |
-| W08 Detalle · Unidad minera | pedidos | `DetallePedidoMinaComponent` | linea-tiempo, etiqueta-estado, dialogo-motivo |
+| W05 / W33 Nuevo pedido | pedidos | `NuevoPedidoPage` (también sin conexión), `FormularioItemComponent`, `DetallesItemComponent` | encabezado-pagina, aviso-error; piezas `.opciones-tarjeta`, `.bloque-item`, `.barra-acciones` |
+| W06 Borradores | pedidos | `BorradoresPage` | encabezado-pagina, estado-vacio |
+| W07 Pedidos | pedidos | `PedidosPage`, `TablaPedidosComponent` | marco-listado, barra-filtros, control-segmentado, insignia-estado |
+| W08 Detalle · Unidad minera | pedidos | `DetallePedidoPage`, `ResumenPedidoComponent`, `TablaItemsComponent`, `LineaTiempoComponent`, `ListaConsultasComponent`, paneles y diálogos | encabezado-pagina, insignia-estado, visor-imagen; piezas `.linea-tiempo`, `.consulta`, `.columnas-de-detalle` |
 | W09 Detalle · Oficina | atencion | `DetallePedidoOficinaComponent` | linea-tiempo, etiqueta-estado |
 | W10 Decidir la atención | atencion | `DialogoDecisionComponent` (Strategy por opción, agrupado en «Atender» y «No atender ahora», D05 §10 prioridad 6) | selector-responsables, dialogo-motivo |
 | W11 Bandeja de pendientes | atencion | `BandejaPendientesComponent` | tabla-paginada, etiqueta-estado |
