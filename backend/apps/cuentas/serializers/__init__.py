@@ -2,6 +2,7 @@ from .sesion import CambiarClaveSerializer, InicioSesionSerializer, SesionActual
 from .usuarios import (
     UsuarioConClaveTemporalSerializer,
     UsuarioCreateSerializer,
+    UsuarioOpcionSerializer,
     UsuarioSerializer,
     UsuarioUpdateSerializer,
 )
@@ -12,6 +13,7 @@ __all__ = [
     "SesionActualSerializer",
     "UsuarioConClaveTemporalSerializer",
     "UsuarioCreateSerializer",
+    "UsuarioOpcionSerializer",
     "UsuarioSerializer",
     "UsuarioUpdateSerializer",
 ]

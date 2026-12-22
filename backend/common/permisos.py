@@ -113,6 +113,12 @@ class PuedeRegistrarPedidos(_PermisoPorPerfil):
     perfiles = (UNIDAD_MINERA, OFICINA)
 
 
+class PuedeAtenderPedidos(_PermisoPorPerfil):
+    """W09 a W13 · HU03 y HU04: leer, decidir, asignar, comprar y reevaluar."""
+
+    perfiles = (OFICINA,)
+
+
 class PuedeResponderConsultas(_PermisoPorPerfil):
     """CU-02.7: responde la unidad minera."""
 

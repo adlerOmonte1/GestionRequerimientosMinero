@@ -10,6 +10,7 @@ from .usuarios import (
     UsuarioDesactivarView,
     UsuarioDetailView,
     UsuarioListCreateView,
+    UsuarioOpcionesView,
     UsuarioRestablecerClaveView,
 )
 
@@ -23,5 +24,6 @@ __all__ = [
     "UsuarioDesactivarView",
     "UsuarioDetailView",
     "UsuarioListCreateView",
+    "UsuarioOpcionesView",
     "UsuarioRestablecerClaveView",
 ]

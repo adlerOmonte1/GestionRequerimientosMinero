@@ -10,6 +10,15 @@ class UsuarioRepositorio:
         return Usuario.objects.select_related("rol").order_by("username")
 
     @staticmethod
+    def listar_activos():
+        """Para elegir responsables o solicitante: los desactivados no se ofrecen (HU04 CA2.4)."""
+        return (
+            Usuario.objects.select_related("rol")
+            .filter(is_active=True)
+            .order_by("nombres", "apellidos")
+        )
+
+    @staticmethod
     def obtener_por_username(username):
         return Usuario.objects.select_related("rol").filter(username=username).first()
 
