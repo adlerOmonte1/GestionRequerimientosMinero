@@ -198,3 +198,18 @@ def test_hu01_ca3_4_restablecer_devuelve_la_clave_temporal_y_la_anterior_deja_de
     )
     assert entrada.status_code == 200
     assert entrada.json()["debe_cambiar_clave"] is True
+
+
+def test_hu01_ca2_3_el_filtro_de_activos_acepta_1_como_lo_manda_la_app(
+    administrador, oficina, api_como
+):
+    """CA2.3. Dado un usuario desactivado, cuando se pide solo los activos con `is_active=1`,
+    entonces no aparece."""
+    oficina.is_active = False
+    oficina.save(update_fields=["is_active"])
+
+    respuesta = api_como(administrador).get("/api/v1/usuarios/", {"is_active": "1"})
+
+    assert [usuario["username"] for usuario in respuesta.data["results"]] == [
+        administrador.username
+    ]
