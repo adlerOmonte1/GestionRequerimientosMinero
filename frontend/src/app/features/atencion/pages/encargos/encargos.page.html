@@ -1,0 +1,67 @@
+<app-encabezado-pagina
+  titulo="Mis encargos"
+  subtitulo="Ítems que le asignaron para comprar o separar de almacén. Al marcarlos como comprados quedan listos para despachar."
+/>
+
+<app-marco-listado
+  [cargando]="encargos.cargando()"
+  [vacio]="encargos.vacio()"
+  [error]="encargos.error()"
+  [total]="encargos.total()"
+  [pagina]="encargos.pagina()"
+  mensajeVacio="No tiene encargos pendientes"
+  iconoVacio="shopping_cart"
+  (cambioPagina)="encargos.irAPagina($event)"
+>
+  <div class="tabla-desplazable">
+    <table mat-table [dataSource]="filas()" class="tabla tabla--ancha">
+      <ng-container matColumnDef="item">
+        <th mat-header-cell *matHeaderCellDef>Ítem</th>
+        <td mat-cell *matCellDef="let fila">
+          <a class="enlace-fila" [routerLink]="['/pedidos', fila.item.pedido_codigo]">{{
+            fila.item.descripcion
+          }}</a>
+          <span class="texto-secundario detalle-bajo-nombre">{{ fila.item.finalidad_uso }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="cantidad">
+        <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Cantidad">{{ fila.cantidad }}</td>
+      </ng-container>
+      <ng-container matColumnDef="pedido">
+        <th mat-header-cell *matHeaderCellDef>Pedido</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Pedido">{{ fila.pedido }}</td>
+      </ng-container>
+      <ng-container matColumnDef="seNecesita">
+        <th mat-header-cell *matHeaderCellDef>Se necesita</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Se necesita">{{ fila.seNecesita }}</td>
+      </ng-container>
+      <ng-container matColumnDef="encargo">
+        <th mat-header-cell *matHeaderCellDef>Encargo</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Encargo">
+          <app-insignia-estado [texto]="fila.encargo" tono="informativo" />
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef><span class="solo-lectores">Acciones</span></th>
+        <td mat-cell *matCellDef="let fila" class="celda-acciones">
+          @if (fila.sePuedeComprar) {
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              (click)="marcarComprado(fila.item)"
+              data-prueba="comprado"
+            >
+              <mat-icon>check</mat-icon>
+              Comprado
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let fila; columns: columnas" [class.fila-urgente]="fila.esUrgente"></tr>
+    </table>
+  </div>
+</app-marco-listado>

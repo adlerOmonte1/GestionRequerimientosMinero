@@ -1,0 +1,17 @@
+<ul class="lista-valores">
+  @for (fila of filas(); track fila.clave) {
+    <li
+      class="lista-valores__fila"
+      [class.lista-valores__fila--urgente]="fila.esUrgente"
+      data-prueba="pendiente"
+    >
+      <span class="lista-valores__texto">
+        <a class="enlace-fila" [routerLink]="['/pedidos', fila.codigo]">{{ fila.titulo }}</a>
+        <span class="lista-valores__detalle linea-completa">{{ fila.detalle }}</span>
+      </span>
+      <app-insignia-estado [texto]="fila.insignia" [tono]="fila.tono" />
+    </li>
+  } @empty {
+    <li class="texto-secundario">{{ mensajeVacio() }}</li>
+  }
+</ul>

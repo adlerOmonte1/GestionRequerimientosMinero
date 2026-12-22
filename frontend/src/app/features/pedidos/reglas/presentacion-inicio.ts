@@ -8,18 +8,9 @@ import {
 } from '@models/pedido.model';
 import { TonoInsignia } from '@shared/components/insignia-estado/insignia-estado.component';
 import { escribirCantidadEnSingularOPlural } from '@shared/utils/textos';
-import { TONO_ESTADO_PEDIDO, escribirDiaNecesario, escribirHora } from './presentacion-pedido';
+import { TONO_ESTADO_PEDIDO, escribirDiaNecesario, escribirHora } from '@shared/utils/presentacion-pedido';
 
 /** El inicio de la unidad minera (W02 y W32). */
-
-/** 'Buenos días' hasta el mediodía, 'Buenas tardes' hasta las 19:00 y 'Buenas noches' después. */
-export function elegirSaludo(horaDeLima: string): string {
-  const hora = Number(horaDeLima.slice(0, 2));
-  if (hora < 12) {
-    return 'Buenos días';
-  }
-  return hora < 19 ? 'Buenas tardes' : 'Buenas noches';
-}
 
 /** El aviso de borradores pendientes, o `null` si no hay ninguno. */
 export function avisarDeBorradores(borradores: readonly BorradorDePedido[]): string | null {

@@ -52,6 +52,11 @@
   }
 }
 
+// El icono que acompaña al título queda centrado con él (W11).
+.tarjeta__cabecera > mat-icon {
+  align-self: center;
+}
+
 .tarjeta__titulo {
   margin: 0;
   font-size: var(--letra-subtitulo);

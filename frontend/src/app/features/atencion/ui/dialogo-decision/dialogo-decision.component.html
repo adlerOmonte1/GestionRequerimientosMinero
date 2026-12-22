@@ -1,0 +1,101 @@
+<div class="dialogo-cabecera">
+  <div>
+    <h2 mat-dialog-title>{{ titulo }}</h2>
+    <p class="dialogo-cabecera__subtitulo">{{ contenido.subtitulo }}</p>
+  </div>
+  <button mat-icon-button type="button" aria-label="Cerrar" (click)="cerrar()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<form [formGroup]="formulario" (ngSubmit)="guardarDecision()" novalidate>
+  <mat-dialog-content>
+    <div class="pila">
+      <fieldset class="opciones-tarjeta opciones-tarjeta--rejilla" formGroupName="decision">
+        <legend class="opciones-tarjeta__titulo">Decisión</legend>
+        @for (tarjeta of tarjetas; track tarjeta.opcion) {
+          <label class="opcion-tarjeta">
+            <input type="radio" formControlName="opcion" [value]="tarjeta.opcion" />
+            <span class="opcion-tarjeta__textos">
+              <span class="opcion-tarjeta__nombre">{{ tarjeta.nombre }}</span>
+              <span class="opcion-tarjeta__ayuda">{{ tarjeta.ayuda }}</span>
+            </span>
+          </label>
+        }
+      </fieldset>
+
+      @if (esParcial()) {
+        <fieldset class="bloque-item" formGroupName="primera" data-prueba="primera-parte">
+          <legend class="solo-lectores">Primera parte</legend>
+          <span class="bloque-item__titulo">Primera parte: se queda en esta línea</span>
+          <div class="formulario">
+            <mat-form-field>
+              <mat-label>Cantidad</mat-label>
+              <input matInput type="number" min="0" step="any" formControlName="cantidad" />
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Decisión</mat-label>
+              <mat-select formControlName="opcion">
+                @for (decision of decisionesDeUnaParte; track decision.opcion) {
+                  <mat-option [value]="decision.opcion">{{ decision.nombre }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <app-campos-decision
+            [formulario]="formulario.controls.primera"
+            [opcion]="opcionPrimera()"
+            [personas]="contenido.personas"
+            [motivos]="contenido.motivos"
+            [manana]="contenido.manana"
+          />
+        </fieldset>
+
+        <fieldset class="bloque-item" formGroupName="segunda" data-prueba="segunda-parte">
+          <legend class="solo-lectores">Segunda parte</legend>
+          <span class="bloque-item__titulo">Saldo: queda en otra línea</span>
+          <div class="formulario">
+            <mat-form-field>
+              <mat-label>Cantidad</mat-label>
+              <input matInput formControlName="cantidad" readonly />
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Decisión</mat-label>
+              <mat-select formControlName="opcion">
+                @for (decision of decisionesDeUnaParte; track decision.opcion) {
+                  <mat-option [value]="decision.opcion">{{ decision.nombre }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <app-campos-decision
+            [formulario]="formulario.controls.segunda"
+            [opcion]="opcionSegunda()"
+            [personas]="contenido.personas"
+            [motivos]="contenido.motivos"
+            [manana]="contenido.manana"
+          />
+        </fieldset>
+      } @else {
+        <app-campos-decision
+          [formulario]="formulario.controls.decision"
+          [opcion]="opcion()"
+          [personas]="contenido.personas"
+          [motivos]="contenido.motivos"
+          [manana]="contenido.manana"
+        />
+      }
+
+      @if (faltaElegir()) {
+        <p class="banda banda--aviso" role="alert">Elija una decisión.</p>
+      }
+      <app-aviso-error [error]="envio.error()" />
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()" data-prueba="guardar">
+      Guardar decisión
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,57 @@
+<app-encabezado-pagina
+  titulo="Bandeja de no enviados"
+  subtitulo="Ítems que la oficina decidió no enviar. Permanecen visibles con su motivo y pueden reevaluarse en cualquier momento; si el pedido estaba cerrado, se reabre."
+/>
+
+<app-marco-listado
+  [cargando]="noEnviados.cargando()"
+  [vacio]="noEnviados.vacio()"
+  [error]="noEnviados.error()"
+  [total]="noEnviados.total()"
+  [pagina]="noEnviados.pagina()"
+  mensajeVacio="No hay ítems sin enviar"
+  iconoVacio="do_not_disturb_on"
+  (cambioPagina)="noEnviados.irAPagina($event)"
+>
+  <div class="tabla-desplazable">
+    <table mat-table [dataSource]="filas()" class="tabla tabla--ancha">
+      <ng-container matColumnDef="item">
+        <th mat-header-cell *matHeaderCellDef>Ítem</th>
+        <td mat-cell *matCellDef="let fila">{{ fila.titulo }}</td>
+      </ng-container>
+      <ng-container matColumnDef="pedido">
+        <th mat-header-cell *matHeaderCellDef>Pedido</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Pedido">
+          <a class="enlace-fila" [routerLink]="['/pedidos', fila.item.pedido_codigo]">{{
+            fila.item.pedido_codigo
+          }}</a>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="motivo">
+        <th mat-header-cell *matHeaderCellDef>Motivo</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Motivo">
+          <app-insignia-estado [texto]="fila.motivo" tono="error" />
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="comentario">
+        <th mat-header-cell *matHeaderCellDef>Comentario</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Comentario">{{ fila.comentario }}</td>
+      </ng-container>
+      <ng-container matColumnDef="decidio">
+        <th mat-header-cell *matHeaderCellDef>Decidió</th>
+        <td mat-cell *matCellDef="let fila" data-etiqueta="Decidió">{{ fila.decidio }}</td>
+      </ng-container>
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef><span class="solo-lectores">Acciones</span></th>
+        <td mat-cell *matCellDef="let fila" class="celda-acciones">
+          <button mat-stroked-button type="button" (click)="reevaluar(fila.item)" data-prueba="reevaluar">
+            Reevaluar
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+    </table>
+  </div>
+</app-marco-listado>

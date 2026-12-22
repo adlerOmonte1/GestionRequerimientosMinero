@@ -25,6 +25,16 @@ export const NUEVO_PEDIDO_ROUTES: Routes = [
   },
 ];
 
+/** W14 · La oficina registra lo que llegó por llamada o mensajería. */
+export const PEDIDO_POR_LLAMADA_ROUTES: Routes = [
+  {
+    path: '',
+    title: 'Pedido por llamada',
+    loadComponent: () =>
+      import('./pages/nuevo-pedido/nuevo-pedido.page').then((modulo) => modulo.NuevoPedidoPage),
+  },
+];
+
 /** W06 · Borradores en este teléfono. */
 export const BORRADORES_ROUTES: Routes = [
   {

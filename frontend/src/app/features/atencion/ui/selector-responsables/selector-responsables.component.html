@@ -1,0 +1,17 @@
+<fieldset class="opciones-tarjeta opciones-tarjeta--rejilla">
+  <legend class="opciones-tarjeta__titulo">Responsables *</legend>
+  @for (tarjeta of tarjetas(); track tarjeta.persona.id) {
+    <label class="opcion-tarjeta">
+      <input
+        type="checkbox"
+        [checked]="tarjeta.elegida"
+        (change)="alternar(tarjeta.persona.id)"
+        data-prueba="responsable"
+      />
+      <span class="opcion-tarjeta__textos">
+        <span class="opcion-tarjeta__nombre">{{ tarjeta.persona.nombre }}</span>
+        <span class="opcion-tarjeta__ayuda">{{ tarjeta.persona.cargo }}</span>
+      </span>
+    </label>
+  }
+</fieldset>

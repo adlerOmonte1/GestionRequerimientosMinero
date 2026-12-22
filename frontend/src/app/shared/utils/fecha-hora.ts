@@ -159,3 +159,41 @@ export function obtenerNombreDelMes(mes: number): string {
   const posicionEnLaLista = mes - 1; // la lista empieza en 0: enero está en la posición 0
   return NOMBRES_DE_LOS_MESES[posicionEnLaLista];
 }
+
+/** 'Buenos días' hasta el mediodía, 'Buenas tardes' hasta las 19:00 y 'Buenas noches' después. */
+export function elegirSaludo(horaDeLima: string): string {
+  const hora = Number(horaDeLima.slice(0, 2));
+  if (hora < 12) {
+    return 'Buenos días';
+  }
+  return hora < 19 ? 'Buenas tardes' : 'Buenas noches';
+}
+
+const MINUTOS_POR_HORA = 60;
+const MINUTOS_POR_DIA = 24 * MINUTOS_POR_HORA;
+
+/**
+ * Cuánto pasó desde un instante. Ejemplos, con `ahora` una hora y 34 minutos después: 'hace 1 h 34
+ * min'; con 20 minutos, 'hace 20 min'; con dos días, 'hace 2 días'.
+ */
+export function escribirTiempoTranscurrido(desde: string, ahoraEnMilisegundos: number): string {
+  const milisegundos = ahoraEnMilisegundos - Date.parse(desde);
+  const minutos = Math.max(0, Math.floor(milisegundos / 60000));
+  if (minutos < MINUTOS_POR_HORA) {
+    return `hace ${minutos} min`;
+  }
+  if (minutos < MINUTOS_POR_DIA) {
+    const horas = Math.floor(minutos / MINUTOS_POR_HORA);
+    return `hace ${horas} h ${minutos % MINUTOS_POR_HORA} min`;
+  }
+  const dias = Math.floor(minutos / MINUTOS_POR_DIA);
+  return dias === 1 ? 'hace 1 día' : `hace ${dias} días`;
+}
+
+const UN_DIA_EN_MS = 24 * 60 * 60 * 1000;
+
+/** ('2026-12-31', 1) → '2027-01-01'. Se calcula al mediodía UTC para que ninguna zona cambie el día. */
+export function sumarDias(fecha: string, dias: number): string {
+  const mediodia = Date.parse(`${fecha}T12:00:00Z`);
+  return new Date(mediodia + dias * UN_DIA_EN_MS).toISOString().slice(0, 10);
+}

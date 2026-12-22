@@ -3,7 +3,7 @@ import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 
 import { InsigniaEstadoComponent } from '@shared/components/insignia-estado/insignia-estado.component';
-import { FilaPedido } from '../../reglas/presentacion-pedido';
+import { FilaPedido } from '@shared/utils/presentacion-pedido';
 
 /** La tabla de la W07; en el teléfono, cada pedido es una tarjeta. */
 @Component({

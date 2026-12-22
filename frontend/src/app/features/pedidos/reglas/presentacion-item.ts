@@ -6,8 +6,8 @@ import {
   ItemPedido,
 } from '@models/pedido.model';
 import { TEXTO_SIN_DATO } from '@shared/utils/formatos';
-import { escribirCantidad } from './formulario-item';
-import { escribirDiaYMes, escribirFechaCorta } from './presentacion-pedido';
+import { escribirCantidad } from '@shared/utils/formatos';
+import { escribirDiaYMes, escribirFechaCorta } from '@shared/utils/presentacion-pedido';
 
 /** Cómo se escriben un ítem y sus cambios en la W08. */
 
@@ -26,6 +26,8 @@ export function escribirDetalleDelItem(item: ItemPedido): string {
     item.reemplaza_malogrado ? 'reemplaza uno malogrado' : null,
     item.perecible ? 'perecible' : null,
     item.observacion,
+    item.numero_origen ? `saldo de la línea ${item.numero_origen}` : null,
+    item.numeros_derivados.length ? `saldo en la línea ${item.numeros_derivados.join(', ')}` : null,
   ];
   return partes.filter(Boolean).join(' · ');
 }
@@ -48,10 +50,17 @@ export function escribirDecisionDelItem(item: ItemPedido): string {
       : null;
     return [item.motivo_postergacion, hasta].filter(Boolean).join(' · ');
   }
-  if (item.descripcion_reemplazo) {
-    return `Reemplazo: ${item.descripcion_reemplazo}`;
+  const sustituto = item.descripcion_reemplazo ? `Reemplazo: ${item.descripcion_reemplazo}` : null;
+  return [sustituto, escribirCompra(item)].filter(Boolean).join(' · ') || TEXTO_SIN_DATO;
+}
+
+/** 'Comprado el 15/12 10:40 a Ferretería Central', o `null` si no se compró (CU-04.3). */
+function escribirCompra(item: ItemPedido): string | null {
+  if (!item.fecha_hora_compra) {
+    return null;
   }
-  return TEXTO_SIN_DATO;
+  const proveedor = item.proveedor ? ` a ${item.proveedor}` : '';
+  return `Comprado el ${escribirFechaCorta(item.fecha_hora_compra)}${proveedor}`;
 }
 
 /** Un paso de la línea de tiempo. */

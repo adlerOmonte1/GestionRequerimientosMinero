@@ -1,7 +1,7 @@
 import { BorradorDePedido } from '@offline/borrador.model';
 import { ETIQUETA_TIPO } from '@models/pedido.model';
 import { escribirCantidadEnSingularOPlural } from '@shared/utils/textos';
-import { escribirDiaYMes, escribirFechaCorta } from './presentacion-pedido';
+import { escribirDiaYMes, escribirFechaCorta } from '@shared/utils/presentacion-pedido';
 
 /** Cómo se escribe un borrador en la W06. */
 export interface FilaBorrador {

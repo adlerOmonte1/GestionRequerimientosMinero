@@ -14,6 +14,7 @@ import {
   PedidoResumen,
   TipoPedido,
 } from '@models/pedido.model';
+import { Persona } from '@models/usuario.model';
 import { armarCuerpoConFotos } from '@offline/envio-de-pedidos.service';
 
 /**
@@ -26,6 +27,12 @@ export class PedidosApiService {
   private readonly http = inject(HttpClient);
   private readonly urlDePedidos = `${inject(API_URL)}/pedidos/`;
   private readonly urlDeItems = `${inject(API_URL)}/items/`;
+  private readonly urlDePersonas = `${inject(API_URL)}/usuarios/opciones/`;
+
+  /** Los usuarios activos a cuyo nombre puede registrar la oficina (CU-02.4). */
+  listarPosiblesSolicitantes(): Observable<Persona[]> {
+    return this.http.get<Persona[]>(this.urlDePersonas);
+  }
 
   listarPedidos(filtro: Partial<FiltroPedidos>, pagina = 1): Observable<Pagina<PedidoResumen>> {
     return this.http.get<Pagina<PedidoResumen>>(this.urlDePedidos, {

@@ -65,3 +65,8 @@ export function escribirFechaEnLima(
   const texto = FORMATOS_DE_FECHA[formato].format(fecha); // '12/12/2026, 10:30'
   return texto.replace(',', ''); // '12/12/2026 10:30'
 }
+
+/** La API manda tres decimales: '3.000' → '3', '2.500' → '2.5'. */
+export function escribirCantidad(cantidad: string): string {
+  return String(Number(cantidad));
+}

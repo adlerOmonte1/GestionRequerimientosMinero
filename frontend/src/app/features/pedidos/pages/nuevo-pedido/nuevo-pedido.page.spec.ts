@@ -19,6 +19,7 @@ import {
   crearValorCatalogo,
 } from '../../../../testing/fabricas';
 import { ListasDelPedidoApiService } from '../../data-access/listas-del-pedido-api.service';
+import { PedidosApiService } from '../../data-access/pedidos-api.service';
 import { NuevoPedidoPage } from './nuevo-pedido.page';
 
 describe('NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)', () => {
@@ -62,6 +63,7 @@ describe('NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)', () => {
         provideNoopAnimations(),
         provideRouter([]),
         { provide: ListasDelPedidoApiService, useValue: listasApi },
+        { provide: PedidosApiService, useValue: {} },
         { provide: EnvioDePedidosService, useValue: envio },
         { provide: BorradoresService, useValue: borradores },
         { provide: SincronizacionService, useValue: sincronizacion },

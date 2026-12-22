@@ -20,7 +20,7 @@ describe('DetallePedidoPage (W08, CU-02.5 a CU-02.8)', () => {
     numero: 2,
     descripcion: 'Llave Stilson',
     estado: 'EN_CONSULTA',
-    acciones: { puede_editar: false, puede_anular: true, puede_responder: true },
+    acciones: { ...crearItemPedido().acciones, puede_editar: false, puede_responder: true },
     consultas: [
       {
         id: 5,
@@ -97,7 +97,7 @@ describe('DetallePedidoPage (W08, CU-02.5 a CU-02.8)', () => {
 
   it('solo ofrece las acciones que este usuario puede hacer (HU02 CA5.2, CA6.5)', async () => {
     const ajeno = crearItemPedido({
-      acciones: { puede_editar: false, puede_anular: false, puede_responder: false },
+      acciones: { ...crearItemPedido().acciones, puede_editar: false, puede_anular: false },
     });
     const fixture = await montar(
       crearPedidoDetalle({ items: [ajeno], acciones: { puede_agregar_items: false, puede_anular: false } }),

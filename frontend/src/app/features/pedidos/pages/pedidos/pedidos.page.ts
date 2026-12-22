@@ -26,7 +26,7 @@ import { crearListadoPaginado } from '@shared/listados/listado-paginado';
 import { obtenerFechaDeHoyEnLima } from '@shared/utils/fecha-hora';
 import { escribirCantidadEnSingularOPlural } from '@shared/utils/textos';
 import { PedidosApiService } from '../../data-access/pedidos-api.service';
-import { convertirEnFila } from '../../reglas/presentacion-pedido';
+import { convertirEnFila } from '@shared/utils/presentacion-pedido';
 import { TablaPedidosComponent } from '../../ui/tabla-pedidos/tabla-pedidos.component';
 
 const FILTRO_INICIAL: FiltroPedidos = { buscar: '', estado: null, tipo: null, mios: null };

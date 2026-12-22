@@ -11,13 +11,11 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { EMPTY, Observable, catchError, of, startWith, throwError } from 'rxjs';
 
+import { AutorizacionService } from '@core/autorizacion/autorizacion.service';
 import { ConectividadService } from '@core/conectividad/conectividad.service';
 import { NotificacionService } from '@core/notificacion/notificacion.service';
 import { SesionService } from '@core/sesion/sesion.service';
@@ -28,15 +26,16 @@ import { crearIdentificador } from '@offline/identificador';
 import { SincronizacionService } from '@offline/sincronizacion.service';
 import { ValorCatalogo } from '@models/catalogo.model';
 import { esErrorApi } from '@models/error-api.model';
-import { ETIQUETA_TIPO, PedidoDetalle, TIPOS_DE_PEDIDO, TipoPedido } from '@models/pedido.model';
+import { PedidoDetalle, PedidoNuevo } from '@models/pedido.model';
+import { Persona } from '@models/usuario.model';
 import { AvisoErrorComponent } from '@shared/components/aviso-error/aviso-error.component';
 import { EncabezadoPaginaComponent } from '@shared/components/encabezado-pagina/encabezado-pagina.component';
 import { EnvioFormulario } from '@shared/formularios/envio-formulario';
-import { ErrorCampoPipe } from '@shared/pipes/error-campo.pipe';
 import { crearPedidoAlServidor } from '@shared/listados/pedido-al-servidor';
 import { obtenerFechaDeHoyEnLima } from '@shared/utils/fecha-hora';
 import { escribirCantidadEnSingularOPlural } from '@shared/utils/textos';
 import { ListasDelPedido, ListasDelPedidoApiService } from '../../data-access/listas-del-pedido-api.service';
+import { PedidosApiService } from '../../data-access/pedidos-api.service';
 import { crearFormularioItem } from '../../reglas/formulario-item';
 import {
   FormularioPedido,
@@ -44,21 +43,24 @@ import {
   exigirMotivoSiEsUrgente,
   leerPedidoDelFormulario,
 } from '../../reglas/formulario-pedido';
+import {
+  ENVIAR,
+  GUARDAR_SIN_SENAL,
+  PANTALLA_DE_LA_MINA,
+  PANTALLA_POR_LLAMADA,
+  REGISTRAR,
+} from '../../reglas/textos-del-nuevo-pedido';
+import { CabeceraPedidoComponent } from '../../ui/cabecera-pedido/cabecera-pedido.component';
 import { FormularioItemComponent } from '../../ui/formulario-item/formulario-item.component';
-
-/** Lo que explica cada tipo de pedido, como en la W05. */
-const AYUDA_DEL_TIPO: Readonly<Record<TipoPedido, string>> = {
-  REGULAR: 'Lo habitual del día',
-  SEMANAL_VIVERES: 'Inventario del sábado',
-  URGENTE: 'Se atiende a cualquier hora',
-};
-
-const ENVIAR = { icono: 'send', texto: 'Enviar pedido' };
-const GUARDAR_SIN_SENAL = { icono: 'cloud_off', texto: 'Guardar sin conexión' };
+import {
+  OrigenDelPedidoComponent,
+  crearFormularioDelOrigen,
+} from '../../ui/origen-del-pedido/origen-del-pedido.component';
 
 /**
- * W05 y W33 · Nuevo pedido (CU-02.1, CU-02.2 y CU-02.3). Con señal, envía; sin señal, guarda un
- * borrador que sale solo al volver. Con `?borrador=…` abre uno guardado para corregirlo (CA3.4).
+ * W05, W33 y W14 · Nuevo pedido (CU-02.1 a CU-02.4). Desde la unidad minera: con señal, envía; sin
+ * señal, guarda un borrador que sale solo al volver, y con `?borrador=…` abre uno guardado (CA3.4).
+ * Desde la oficina se registra a nombre de quien llamó, sin borradores.
  */
 @Component({
   selector: 'app-nuevo-pedido',
@@ -66,14 +68,12 @@ const GUARDAR_SIN_SENAL = { icono: 'cloud_off', texto: 'Guardar sin conexión' }
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
-    MatFormFieldModule,
     MatIconModule,
-    MatInputModule,
-    MatSelectModule,
     AvisoErrorComponent,
+    CabeceraPedidoComponent,
     EncabezadoPaginaComponent,
     FormularioItemComponent,
-    ErrorCampoPipe,
+    OrigenDelPedidoComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nuevo-pedido.page.html',
@@ -88,14 +88,18 @@ export class NuevoPedidoPage implements OnInit {
   private readonly notificacion = inject(NotificacionService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly pedidosApi = inject(PedidosApiService);
+
+  /** La oficina registra a nombre de otro (CU-02.4). */
+  protected readonly porLlamada = inject(AutorizacionService).puede('REGISTRAR_PEDIDO_POR_LLAMADA');
+  protected readonly pantalla = this.porLlamada ? PANTALLA_POR_LLAMADA : PANTALLA_DE_LA_MINA;
+  protected readonly origen = crearFormularioDelOrigen(this.constructorDeFormularios);
+  protected readonly solicitantes = crearPedidoAlServidor<Persona[]>();
 
   /** El `uuid_cliente` del borrador a corregir, si la dirección lo trae. */
   readonly borrador = input<string>();
 
   // 1. Datos que muestra la pantalla
-  protected readonly tipos = TIPOS_DE_PEDIDO;
-  protected readonly etiquetaTipo = ETIQUETA_TIPO;
-  protected readonly ayudaDelTipo = AYUDA_DEL_TIPO;
   protected readonly hoy = obtenerFechaDeHoyEnLima(Date.now());
   protected readonly listas = crearPedidoAlServidor<ListasDelPedido>();
   protected readonly formulario = signal<FormularioPedido | null>(null);
@@ -105,13 +109,22 @@ export class NuevoPedidoPage implements OnInit {
   protected readonly unidades = computed(() => this.listas.respuesta()?.unidades ?? []);
   protected readonly categorias = computed(() => this.listas.respuesta()?.categorias ?? []);
   protected readonly frentes = computed(() => this.listas.respuesta()?.frentes ?? []);
-  protected readonly botonEnviar = computed(() => (this.enLinea() ? ENVIAR : GUARDAR_SIN_SENAL));
+  protected readonly personas = computed(() => this.solicitantes.respuesta() ?? []);
+  protected readonly botonEnviar = computed(() => {
+    if (this.porLlamada) {
+      return REGISTRAR;
+    }
+    return this.enLinea() ? ENVIAR : GUARDAR_SIN_SENAL;
+  });
   /** Fijo desde que se abre el formulario: reintentar no duplica el pedido (RNF06). */
   private uuidCliente = crearIdentificador();
 
   // 2. Al abrir la pantalla
   ngOnInit(): void {
     this.listas.pedir(this.listasApi.listarListasDelPedido());
+    if (this.porLlamada) {
+      this.solicitantes.pedir(this.pedidosApi.listarPosiblesSolicitantes());
+    }
     void this.abrirFormulario();
   }
 
@@ -151,18 +164,20 @@ export class NuevoPedidoPage implements OnInit {
   /** «Enviar pedido»: exige los datos obligatorios (CA1.2) y, sin señal, lo guarda (CA3.1). */
   protected enviar(formulario: FormularioPedido): void {
     formulario.markAllAsTouched();
+    this.origen.markAllAsTouched();
     this.intentosDeEnvio.update((intentos) => intentos + 1);
-    if (formulario.invalid) {
+    const faltaElOrigen = this.porLlamada && this.origen.invalid;
+    if (formulario.invalid || faltaElOrigen) {
       this.notificacion.mostrarError('Complete los datos marcados para enviar el pedido');
       return;
     }
-    if (!this.enLinea()) {
+    if (!this.porLlamada && !this.enLinea()) {
       void this.guardarBorrador(formulario, true);
       return;
     }
     const { pedido, fotos } = this.leerPedido(formulario);
     const envio = this.envioDePedidos
-      .enviarPedido(pedido, fotos)
+      .enviarPedido({ ...pedido, ...this.leerOrigen() }, fotos)
       .pipe(catchError((error: unknown) => this.guardarSiNoHaySenal(formulario, error)));
     this.envio.ejecutar(envio, (enviado) => void this.terminarEnvio(enviado), formulario);
   }
@@ -176,7 +191,7 @@ export class NuevoPedidoPage implements OnInit {
   }
 
   private guardarSiNoHaySenal(formulario: FormularioPedido, error: unknown): Observable<never> {
-    if (esErrorApi(error) && error.esSinServidor) {
+    if (!this.porLlamada && esErrorApi(error) && error.esSinServidor) {
       void this.guardarBorrador(formulario, true);
       return EMPTY;
     }
@@ -211,8 +226,18 @@ export class NuevoPedidoPage implements OnInit {
     if (guardado) {
       await this.borradores.descartar(guardado);
     }
-    this.notificacion.mostrarExito(`Pedido ${enviado.codigo} enviado`);
+    const hecho = this.porLlamada ? 'registrado' : 'enviado';
+    this.notificacion.mostrarExito(`Pedido ${enviado.codigo} ${hecho}`);
     await this.router.navigate(['/pedidos', enviado.codigo]);
+  }
+
+  /** El solicitante y el canal viajan solo cuando registra la oficina. */
+  private leerOrigen(): Pick<PedidoNuevo, 'usuario_solicitante' | 'canal'> {
+    const { usuario_solicitante: solicitante, canal } = this.origen.getRawValue();
+    if (!this.porLlamada || solicitante === null || canal === null) {
+      return {};
+    }
+    return { usuario_solicitante: solicitante, canal };
   }
 
   private leerPedido(formulario: FormularioPedido) {

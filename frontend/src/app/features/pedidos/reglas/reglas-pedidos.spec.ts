@@ -8,17 +8,17 @@ import {
   crearPedidoResumen,
 } from '../../../testing/fabricas';
 import { convertirEnItemNuevo, crearFormularioItem, leerItemDelFormulario } from './formulario-item';
-import {
-  crearFormularioPedido,
-  exigirMotivoSiEsUrgente,
-  leerPedidoDelFormulario,
-  sumarUnDia,
-} from './formulario-pedido';
+import { crearFormularioPedido, exigirMotivoSiEsUrgente, leerPedidoDelFormulario } from './formulario-pedido';
 import { convertirEnFilaDeBorrador } from './presentacion-borrador';
 import { resumirPedido } from './presentacion-detalle';
-import { avisarDeBorradores, elegirSaludo, reunirPreguntas, seguirElPedido } from './presentacion-inicio';
+import { elegirSaludo, sumarDias } from '@shared/utils/fecha-hora';
+import { avisarDeBorradores, reunirPreguntas, seguirElPedido } from './presentacion-inicio';
 import { convertirEnPaso, escribirDecisionDelItem, escribirDetalleDelItem } from './presentacion-item';
-import { contarItemsPorEstado, convertirEnFila, escribirDiaNecesario } from './presentacion-pedido';
+import {
+  contarItemsPorEstado,
+  convertirEnFila,
+  escribirDiaNecesario,
+} from '@shared/utils/presentacion-pedido';
 
 const HOY = '2026-12-15';
 
@@ -31,7 +31,7 @@ describe('Formulario del pedido (CU-02.1)', () => {
     const fecha = crearFormularioPedido(constructor, HOY).controls.fecha_necesaria;
 
     expect(fecha.value).toBe('2026-12-16');
-    expect(sumarUnDia('2026-12-31')).toBe('2027-01-01');
+    expect(sumarDias('2026-12-31', 1)).toBe('2027-01-01');
     fecha.setValue('2026-12-14');
     expect(fecha.errors).toEqual({ fechaPasada: true });
   });

@@ -66,13 +66,13 @@ export const DEFINICION_PERMISOS: readonly DefinicionPermiso[] = [
   },
   {
     permiso: 'REGISTRAR_PEDIDO_POR_LLAMADA',
-    claseBackend: null,
+    claseBackend: 'PuedeAtenderPedidos',
     descripcion: 'Registrar un pedido recibido por llamada (W14)',
     roles: SOLO_OFICINA,
   },
   {
     permiso: 'ATENDER_PEDIDOS',
-    claseBackend: null,
+    claseBackend: 'PuedeAtenderPedidos',
     descripcion: 'Bandeja de pendientes, encargos y no enviados (W11 a W13)',
     roles: SOLO_OFICINA,
   },

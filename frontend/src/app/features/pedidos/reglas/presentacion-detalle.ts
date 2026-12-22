@@ -9,7 +9,7 @@ import {
   escribirDiaYMes,
   escribirFechaCorta,
   escribirHora,
-} from './presentacion-pedido';
+} from '@shared/utils/presentacion-pedido';
 
 /** La cabecera y el resumen de la W08, ya escritos. */
 export interface ResumenDelPedido {

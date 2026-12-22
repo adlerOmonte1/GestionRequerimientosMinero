@@ -1,0 +1,60 @@
+<app-encabezado-pagina [titulo]="saludo()" [subtitulo]="fechaYCargo()">
+  <a mat-stroked-button routerLink="/bandeja">
+    <mat-icon>inbox</mat-icon>
+    Abrir la bandeja
+  </a>
+  <a mat-flat-button color="primary" routerLink="/despachos/nuevo">
+    <mat-icon>local_shipping</mat-icon>
+    Nuevo despacho
+  </a>
+</app-encabezado-pagina>
+
+<div class="pila">
+  <app-aviso-error [error]="tablero.error()" />
+
+  <div class="cifras">
+    <a class="cifra" [class.cifra--destacada]="haySinLeer()" routerLink="/bandeja">
+      <span class="cifra__titulo"
+        ><mat-icon aria-hidden="true">mark_email_unread</mat-icon>Pedidos sin leer</span
+      >
+      <span class="cifra__numero" data-prueba="sin-leer">{{ cifras().sinLeer }}</span>
+    </a>
+    <a class="cifra" routerLink="/bandeja">
+      <span class="cifra__titulo"><mat-icon aria-hidden="true">rule</mat-icon>Ítems sin decisión</span>
+      <span class="cifra__numero" data-prueba="sin-decision">{{ cifras().sinDecision }}</span>
+      <span class="cifra__nota">{{ cifras().pedidosSinDecision }}</span>
+    </a>
+    <a class="cifra" routerLink="/compras">
+      <span class="cifra__titulo"><mat-icon aria-hidden="true">shopping_cart</mat-icon>Mis encargos</span>
+      <span class="cifra__numero" data-prueba="encargos">{{ cifras().encargos }}</span>
+      <span class="cifra__nota">Por comprar o separar</span>
+    </a>
+    <div class="cifra">
+      <span class="cifra__titulo"><mat-icon aria-hidden="true">local_shipping</mat-icon>Por despachar</span>
+      <span class="cifra__numero" data-prueba="por-despachar">{{ cifras().porDespachar }}</span>
+      <span class="cifra__nota">Ítems en almacén</span>
+    </div>
+  </div>
+
+  <div class="columnas-de-detalle columnas-de-detalle--iguales">
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Lo más urgente</h2>
+        <a mat-button class="tarjeta__accion" routerLink="/bandeja">Ver bandeja</a>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-lista-pendientes [filas]="loMasUrgente()" />
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Mis encargos</h2>
+        <a mat-button class="tarjeta__accion" routerLink="/compras">Ver todos</a>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-lista-pendientes [filas]="misEncargos()" mensajeVacio="No tiene encargos pendientes." />
+      </div>
+    </section>
+  </div>
+</div>

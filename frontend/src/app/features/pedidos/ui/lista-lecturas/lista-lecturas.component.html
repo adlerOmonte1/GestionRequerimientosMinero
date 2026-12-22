@@ -1,0 +1,12 @@
+<ul class="lista-valores">
+  @for (fila of filas(); track fila.persona) {
+    <li class="lista-valores__fila" data-prueba="lectura-de">
+      <span class="lista-valores__texto">
+        <strong>{{ fila.nombre }}</strong>
+        <span class="lista-valores__detalle linea-completa">{{ fila.cuando }}</span>
+      </span>
+    </li>
+  } @empty {
+    <li class="texto-secundario">Todavía nadie lo ha leído.</li>
+  }
+</ul>

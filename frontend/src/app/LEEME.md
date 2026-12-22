@@ -17,6 +17,7 @@ LogisticaMinera (ADR-21); lo nuevo va en la carpeta que le corresponde.
 | `core/sesion/` | La sesión en cookie con CSRF (ADR-09): iniciar, recuperar al abrir, cerrar, y el interceptor de credenciales |
 | `features/<feature>/` | Una feature del D06 §8.1 (ADR-21): `pages/`, `ui/`, `data-access/` y, si hace falta, `reglas/` |
 | `models/` | Los tipos que llegan del servidor, con sus nombres en `snake_case`; no se renombran |
+| `shared/contratos/` | Interfaces que una feature usa y otra implementa, para no importarse entre sí (`AccionesDeAtencion`) |
 | `shared/components/` | Las piezas de pantalla que usan varias features (insignias, encabezado, estado vacío, marco de listado…) |
 | `shared/dialogos/` | La base de los diálogos que envían un formulario al servidor |
 | `shared/formularios/` | El envío de un formulario, los errores del servidor en su campo y los validadores |
