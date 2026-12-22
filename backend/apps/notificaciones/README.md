@@ -30,7 +30,15 @@ tests/         una prueba por criterio de aceptación
 
 `views → services → repositories → models` (ADR-20). Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-backend`.
 
-## Tareas programadas
+## Cómo le llega lo que pasa
 
-- `alertas_por_plazo` en `management/commands/`
-- `reintentar_push` en `management/commands/` (cron, ADR-11, `docs/arquitectura/infraestructura/entorno-desarrollo.md`).
+No importa ninguna app: se suscribe al publicador de eventos (`apps.py`). Cada evento trae en `para_avisar` los implicados y los textos cortos; `services/mensajes.py` decide el título y el mensaje, y `services/avisos.py` guarda la bandeja en la misma transacción. El Web Push sale al confirmarla (`services/push.py`).
+
+## Comandos
+
+| Comando | Cuándo |
+|---|---|
+| `reintentar_push` | Cron, cada 5 minutos (`infra/cron/`) |
+| `generar_claves_vapid` | A mano, una vez por entorno |
+
+`alertas_por_plazo` vive en `apps/pedidos`, que conoce los pedidos y los plazos.

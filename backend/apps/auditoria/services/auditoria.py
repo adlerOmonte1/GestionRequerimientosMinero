@@ -35,9 +35,12 @@ def _quitar_contrasenas(campos_auditados: dict | None) -> dict | None:
     return sin_contrasenas
 
 
-def guardar_evento(evento: EventoDominio) -> EventoAuditoria:
+def guardar_evento(evento: EventoDominio) -> EventoAuditoria | None:
     """CU-09.1 CA1.1 y CA1.4. Una fila por evento, con usuario, fecha y hora (las pone la base),
-    operación, registro afectado y valores anterior y posterior."""
+    operación, registro afectado y valores anterior y posterior. Un evento que no cambia ningún
+    registro, como una alerta por plazo, no se guarda (RF44)."""
+    if not evento.se_audita:
+        return None
     return EventoAuditoria.objects.create(
         usuario_id=evento.usuario_id,
         accion=evento.accion,

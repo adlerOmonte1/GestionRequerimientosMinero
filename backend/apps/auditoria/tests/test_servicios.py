@@ -120,3 +120,17 @@ def test_hu09_ca1_1_la_auditoria_queda_suscrita_al_publicador_de_los_servicios()
     publicador_global.publicar(escribir_evento())
 
     assert EventoAuditoria.objects.count() == 1
+
+
+def test_hu09_ca1_1_un_evento_que_no_cambia_registros_no_se_guarda():
+    """CA1.1. Se audita lo que crea o cambia un registro; una alerta por plazo no lo hace."""
+    alerta = EventoDominio(
+        nombre="AlertaPedido",
+        accion=Accion.MODIFICAR,
+        entidad="pedido",
+        entidad_id=1,
+        se_audita=False,
+    )
+
+    assert guardar_evento(alerta) is None
+    assert EventoAuditoria.objects.count() == 0
