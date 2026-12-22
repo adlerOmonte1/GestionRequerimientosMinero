@@ -7,6 +7,7 @@ comparar la versión sin que otro la cambie en medio (RN22).
 from django.db.models import Count, Prefetch, Q, Value
 
 from apps.catalogos.models import Normalizar
+from apps.catalogos.repositories import MotivoNoEnvioRepositorio
 from apps.pedidos.models import (
     ConsultaItem,
     HistorialEstadoItem,
@@ -29,7 +30,10 @@ class PedidoRepositorio:
             Prefetch(
                 "consultas",
                 ConsultaItem.objects.select_related("usuario_pregunta", "usuario_respuesta"),
-            )
+            ),
+            # La relación la define `atencion` (asignacion_item): se lee por su nombre, sin
+            # importarla, porque `pedidos` no depende de `atencion` (D08 §4.1).
+            "asignaciones__usuario_asignado",
         )
         lecturas = PedidoLectura.objects.select_related("usuario")
         return (
@@ -103,6 +107,11 @@ class ItemRepositorio:
     @staticmethod
     def bloquear(item_id: int) -> PedidoItem:
         return PedidoItem.objects.select_for_update().get(pk=item_id)
+
+    @staticmethod
+    def motivos_de_no_envio():
+        """Los vigentes. `atencion` los pide aquí porque no depende de `catalogos` (D08 §4.1)."""
+        return MotivoNoEnvioRepositorio.vigentes()
 
     @staticmethod
     def consulta_abierta(item) -> ConsultaItem | None:

@@ -6,6 +6,7 @@ from .entrada import (
     RespuestaSerializer,
 )
 from .salida import (
+    ConsultaSerializer,
     EntradaDeLineaDeTiempoSerializer,
     ItemSerializer,
     PedidoDetalleSerializer,
@@ -14,6 +15,7 @@ from .salida import (
 
 __all__ = [
     "AnulacionSerializer",
+    "ConsultaSerializer",
     "EntradaDeLineaDeTiempoSerializer",
     "ItemCambiosSerializer",
     "ItemSerializer",

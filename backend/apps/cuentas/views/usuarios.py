@@ -15,11 +15,12 @@ from apps.cuentas.repositories import UsuarioRepositorio
 from apps.cuentas.serializers import (
     UsuarioConClaveTemporalSerializer,
     UsuarioCreateSerializer,
+    UsuarioOpcionSerializer,
     UsuarioSerializer,
     UsuarioUpdateSerializer,
 )
 from apps.cuentas.services import usuarios as servicio
-from common.permisos import ClaveDefinitiva, PuedeGestionarUsuarios
+from common.permisos import ClaveDefinitiva, PuedeAtenderPedidos, PuedeGestionarUsuarios
 from common.red import ip_del_cliente
 
 SOLO_ADMINISTRADOR = "**Perfil:** solo el Administrador."
@@ -61,6 +62,23 @@ class UsuarioListCreateView(generics.ListCreateAPIView):
         )
         respuesta = UsuarioConClaveTemporalSerializer({"usuario": usuario, "clave_temporal": clave})
         return Response(respuesta.data, status=status.HTTP_201_CREATED)
+
+
+class UsuarioOpcionesView(generics.ListAPIView):
+    """`GET /api/v1/usuarios/opciones/` — usuarios activos para elegir en W10 y W14. Filtro
+    `rol`. Sin paginar: es una lista de selección."""
+
+    permission_classes = [IsAuthenticated, ClaveDefinitiva, PuedeAtenderPedidos]
+    serializer_class = UsuarioOpcionSerializer
+    filterset_class = UsuarioFilter
+    pagination_class = None
+
+    def get_queryset(self):
+        return UsuarioRepositorio.listar_activos()
+
+    @extend_schema(tags=["Usuarios"], summary="Personas que se pueden elegir (W10 y W14)")
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
 
 
 class UsuarioDetailView(generics.GenericAPIView):

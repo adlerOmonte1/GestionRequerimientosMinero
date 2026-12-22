@@ -28,7 +28,7 @@ Cada uno tiene su diagrama de secuencia en `docs/modulos/<módulo>/diagramas/sec
 ```text
 models/        tablas del D07 (un archivo por agregado)
 repositories/  consultas de solo lectura (vigentes, todos, existe_…)
-services/      casos de uso: funciones agrupadas por tema; validadores.py y _eventos.py (ADR-20)
+services/      casos de uso: funciones agrupadas por tema; validadores.py y eventos.py (ADR-20)
 serializers/   formato JSON
 views/         ViewSets: entrada y salida HTTP
 tests/         una prueba por criterio de aceptación

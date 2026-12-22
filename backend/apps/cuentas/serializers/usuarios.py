@@ -33,6 +33,18 @@ class UsuarioSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+class UsuarioOpcionSerializer(serializers.ModelSerializer):
+    """Lo mínimo para elegir a una persona (W10 y W14): no expone el nombre de usuario."""
+
+    nombre = serializers.CharField(source="nombre_completo", read_only=True)
+    rol = serializers.CharField(source="rol.nombre", read_only=True)
+
+    class Meta:
+        model = Usuario
+        fields = ["id", "nombre", "cargo", "rol"]
+        read_only_fields = fields
+
+
 class UsuarioCreateSerializer(serializers.Serializer):
     username = serializers.CharField(max_length=50)
     nombres = serializers.CharField(max_length=100)

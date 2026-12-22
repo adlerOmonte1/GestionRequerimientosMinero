@@ -17,6 +17,13 @@ class SolicitanteFactory(UsuarioFactory):
     rol = factory.LazyFunction(lambda: RolFactory(nombre=Rol.UNIDAD_MINERA))
 
 
+class ColaboradorFactory(UsuarioFactory):
+    """Un usuario de la oficina. Vive aquí porque `atencion` no depende de `cuentas` (D08 §4.1)."""
+
+    username = factory.Sequence(lambda n: f"oficina.colaborador{n}")
+    rol = factory.LazyFunction(lambda: RolFactory(nombre=Rol.OFICINA))
+
+
 class PedidoFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = Pedido

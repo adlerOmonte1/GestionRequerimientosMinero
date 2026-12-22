@@ -2,9 +2,9 @@
 
 import pytest
 
-from apps.cuentas.models import Usuario
+from apps.cuentas.models import Rol, Usuario
 
-from .factories import CLAVE
+from .factories import CLAVE, RolFactory, UsuarioFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -213,3 +213,25 @@ def test_hu01_ca2_3_el_filtro_de_activos_acepta_1_como_lo_manda_la_app(
     assert [usuario["username"] for usuario in respuesta.data["results"]] == [
         administrador.username
     ]
+
+
+OPCIONES = "/api/v1/usuarios/opciones/"
+
+
+def test_hu04_ca2_4_las_opciones_no_incluyen_desactivados(api_como, oficina, mina):
+    """CA2.4. Dado un usuario desactivado, cuando se eligen responsables, entonces no aparece."""
+    UsuarioFactory(username="baja", is_active=False, rol=RolFactory(nombre=Rol.OFICINA))
+
+    respuesta = api_como(oficina).get(OPCIONES, {"rol": "OFICINA"})
+
+    assert respuesta.status_code == 200
+    assert [fila["id"] for fila in respuesta.data] == [oficina.pk]
+    assert set(respuesta.data[0]) == {"id", "nombre", "cargo", "rol"}
+
+
+@pytest.mark.parametrize("perfil", ["mina", "administrador"])
+def test_hu04_ca2_4_solo_la_oficina_pide_las_opciones(api_como, request, perfil):
+    """RNF11. Los demás perfiles no eligen responsables."""
+    usuario = request.getfixturevalue(perfil)
+
+    assert api_como(usuario).get(OPCIONES).status_code == 403
