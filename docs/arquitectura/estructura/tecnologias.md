@@ -62,4 +62,4 @@ Todo sale del D06 (contenedores §6, ADR §14) y del D08. Donde el expediente no
 - WebSocket (las pantallas abiertas consultan la bandeja cada 60 segundos, D06 §12.1).
 - JWT (se usa la sesión de Django en cookie, ADR-09).
 - Celery y Redis (alternativa descartada de ADR-11).
-- Copias locales de datos del servidor en el celular: IndexedDB guarda solo borradores (D06 §8.4).
+- Copias locales de datos del servidor en el celular: IndexedDB guarda solo borradores (D06 §8.4). Única excepción: el service worker conserva las listas de unidades, frentes y categorías, y la app recuerda quién entró por última vez (ADR-22).

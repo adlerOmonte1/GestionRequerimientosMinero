@@ -51,7 +51,8 @@ Que un pedido hecho sin señal no se pierda ni se duplique, pase lo que pase con
 
 ## Reglas
 
-- IndexedDB guarda solo borradores, nunca copias de datos del servidor (D06 §8.4).
+- IndexedDB guarda solo borradores, nunca copias de datos del servidor (D06 §8.4). Excepción: el service worker conserva las listas de unidades, frentes y categorías (ADR-22).
+- El service worker no lee cookies: el token CSRF viene en el cuerpo de `GET /api/v1/sesion/csrf/`. Antes de enviar un borrador, comprueba con `GET /api/v1/sesion/actual/` que la sesión es del mismo usuario que lo creó.
 - El `uuid_cliente` no cambia jamás después de creado.
 - El borrador se borra solo con 200 o 201.
 

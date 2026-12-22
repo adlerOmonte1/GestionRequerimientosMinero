@@ -33,29 +33,26 @@ Que el sistema permita **exactamente** las transiciones del D03 §8, ni una más
 
 | Pieza | Tipo | App · capa | Fuente |
 |---|---|---|---|
-| `MaquinaEstadoItem` | Máquina | `atencion/services/estados.py` | D03 §8.1, figura 14 |
-| Estado del pedido | **Calculado**, no máquina: `CalculadoraEstadoPedido` | `atencion/services/estados.py` | D03 §8.3, figura 15, RN02 |
+| `MaquinaEstadoItem` | Máquina (tabla de transiciones y una función) | `pedidos/services/estados.py`: la usan pedidos (anular, responder) y atención, que puede importar pedidos | D03 §8.1, figura 14 |
+| Estado del pedido | **Calculado**, no máquina: `calcular_estado_del_pedido` | `pedidos/services/estado_pedido.py` | D03 §8.3, figura 15, RN02 |
 | `MaquinaEstadoOrden` | Máquina | `mantenimiento/services/estados.py` | D03 §8.2, figura 16 |
 | `MaquinaEstadoDespacho` | Máquina | `despachos/services/estados.py` | D03 §8.4, figura 17 |
 
 ## Procedimiento
 
 1. Abre la sección de la entidad en `docs/diagramas/estados.md` y su tabla en el D03 §8.
-2. Crea la subclase de `common.estados.MaquinaEstados` (se crea con el primer módulo que la necesite) y escribe **una fila por transición**: estado origen, evento, estado destino y perfil que la realiza.
+2. Escribe la tabla de transiciones como un diccionario `(origen, evento): destino`, **una fila por transición**, y la función `siguiente_estado_del_item(estado, evento)`. Sin clase base (ADR-20); si una tercera máquina repitiera el mismo código, se lleva a `common/`.
 
    ```python
-   class MaquinaEstadoDespacho(MaquinaEstados):
-       """D03 §8.4 · D08 figura 17. No agregar transiciones sin cambiar antes el D03."""
-       TRANSICIONES = {
-           # (origen, evento): destino
-           ("EN_TRANSITO", "recibir"): "RECIBIDO",
-           ("EN_TRANSITO", "anular"): "ANULADO",
-           # … una línea por cada transición de docs/diagramas/estados.md
-       }
+   TRANSICIONES_DEL_ITEM = {
+       # (origen, evento): destino
+       ("REGISTRADO", "consultar"): "EN_CONSULTA",
+       ("EN_CONSULTA", "responder"): "REGISTRADO",
+       # … una línea por cada transición de docs/diagramas/estados.md
+   }
    ```
 
-   El ejemplo muestra la forma; las filas reales se copian del documento, completas.
-3. `siguiente(estado, evento)` devuelve el destino o lanza `TransicionNoPermitida` (409).
+3. La función devuelve el destino o lanza `TransicionNoPermitida` (409).
 4. Los **datos obligatorios** de cada transición (motivo, responsable, taller, fecha) no van en la máquina: los valida el caso de uso o la estrategia, con `ValidacionNegocio` (400).
 5. **Estado del pedido:** `CalculadoraEstadoPedido` evalúa las 8 condiciones en el orden del D03 §8.3 (ANULADO, CERRADO, RECIBIDO_CON_PENDIENTES, DESPACHADO, DESPACHO_PARCIAL, EN_ATENCION, LEIDO, ENVIADO) y toma la primera que se cumple. Se recalcula en la misma transacción de cada cambio de ítem o lectura (CU-04.8 CA8.2). Debe dar el mismo resultado que `calcular_estado_pedido` del D07; las pruebas P13 a P16 lo verifican.
 6. **Pruebas** (skill `pruebas-desde-criterios`):
