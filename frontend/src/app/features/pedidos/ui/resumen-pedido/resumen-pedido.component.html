@@ -1,0 +1,41 @@
+@if (resumen().avisoDeUrgencia) {
+  <p class="banda banda--aviso">
+    <mat-icon aria-hidden="true">priority_high</mat-icon>{{ resumen().avisoDeUrgencia }}
+  </p>
+}
+@if (resumen().avisoDeAnulacion) {
+  <p class="banda banda--neutro">
+    <mat-icon aria-hidden="true">block</mat-icon>{{ resumen().avisoDeAnulacion }}
+  </p>
+}
+
+<section class="tarjeta pila">
+  <div class="fila-de-insignias">
+    <app-insignia-estado [texto]="resumen().estado" [tono]="resumen().tono" data-prueba="estado" />
+    @for (cuenta of resumen().itemsPorEstado; track cuenta.texto) {
+      <app-insignia-estado [texto]="cuenta.texto" [tono]="cuenta.tono" />
+    }
+    <span class="texto-secundario" data-prueba="lectura">{{ resumen().lectura }}</span>
+  </div>
+  <dl class="rejilla-de-datos">
+    <div class="dato">
+      <dt class="dato__etiqueta">Se necesita</dt>
+      <dd class="dato__valor">{{ resumen().seNecesita }}</dd>
+    </div>
+    <div class="dato">
+      <dt class="dato__etiqueta">Frente o área</dt>
+      <dd class="dato__valor">{{ resumen().frente }}</dd>
+    </div>
+    <div class="dato">
+      <dt class="dato__etiqueta">Canal de origen</dt>
+      <dd class="dato__valor">{{ resumen().canal }}</dd>
+    </div>
+    <div class="dato">
+      <dt class="dato__etiqueta">Ítems</dt>
+      <dd class="dato__valor">{{ resumen().items }}</dd>
+    </div>
+  </dl>
+  @if (observacion()) {
+    <p class="texto-secundario">{{ observacion() }}</p>
+  }
+</section>

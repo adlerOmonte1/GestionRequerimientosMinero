@@ -65,3 +65,29 @@
 .tabla-desplazable {
   overflow-x: auto;
 }
+
+// El número que abre un registro desde su fila («PED-2026-00141»).
+.enlace-fila {
+  font-weight: 700;
+  color: var(--label);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--link);
+  }
+
+  @include telefono {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-toque);
+  }
+}
+
+// Las filas urgentes llevan una barra a la izquierda (W07).
+.fila-urgente {
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+
+.texto-fuerte {
+  font-weight: 700;
+}

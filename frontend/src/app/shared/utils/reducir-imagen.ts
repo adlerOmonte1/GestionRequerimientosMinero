@@ -1,6 +1,7 @@
 /** Lado mayor de la imagen que se envía: sobra para leer un ticket impreso. */
 export const LADO_MAXIMO_PX = 1600;
-export const CALIDAD_JPEG = 0.8;
+/** Se prueba de mayor a menor hasta que la foto pese menos del máximo (CU-02.1 CA1.5). */
+export const CALIDADES_JPEG = [0.8, 0.6, 0.4] as const;
 /** Por debajo de este peso no se reduce: ya es liviana y cada recompresión pierde nitidez. */
 export const PESO_SIN_REDUCIR_BYTES = 1_000_000;
 
@@ -32,20 +33,36 @@ export async function reducirImagen(archivo: Blob): Promise<Blob> {
     return archivo;
   }
   try {
-    const mapa = await createImageBitmap(archivo);
-    const { ancho, alto } = calcularDimensiones(mapa.width, mapa.height);
-    const lienzo = document.createElement('canvas');
-    lienzo.width = ancho;
-    lienzo.height = alto;
-    lienzo.getContext('2d')?.drawImage(mapa, 0, 0, ancho, alto);
-    mapa.close();
-    const reducida = await aBlob(lienzo);
+    const lienzo = await dibujarReducida(archivo);
+    const reducida = await comprimirHastaElPesoMaximo(lienzo);
     return reducida && reducida.size < archivo.size ? reducida : archivo;
   } catch {
     return archivo;
   }
 }
 
-function aBlob(lienzo: HTMLCanvasElement): Promise<Blob | null> {
-  return new Promise((resolver) => lienzo.toBlob(resolver, 'image/jpeg', CALIDAD_JPEG));
+async function dibujarReducida(archivo: Blob): Promise<HTMLCanvasElement> {
+  const mapa = await createImageBitmap(archivo);
+  const { ancho, alto } = calcularDimensiones(mapa.width, mapa.height);
+  const lienzo = document.createElement('canvas');
+  lienzo.width = ancho;
+  lienzo.height = alto;
+  lienzo.getContext('2d')?.drawImage(mapa, 0, 0, ancho, alto);
+  mapa.close();
+  return lienzo;
+}
+
+async function comprimirHastaElPesoMaximo(lienzo: HTMLCanvasElement): Promise<Blob | null> {
+  let comprimida: Blob | null = null;
+  for (const calidad of CALIDADES_JPEG) {
+    comprimida = await aBlob(lienzo, calidad);
+    if (comprimida && comprimida.size <= PESO_SIN_REDUCIR_BYTES) {
+      break;
+    }
+  }
+  return comprimida;
+}
+
+function aBlob(lienzo: HTMLCanvasElement, calidad: number): Promise<Blob | null> {
+  return new Promise((resolver) => lienzo.toBlob(resolver, 'image/jpeg', calidad));
 }

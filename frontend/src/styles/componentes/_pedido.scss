@@ -1,0 +1,405 @@
+@use 'puntos-de-corte' as *;
+
+// Las piezas del formulario de un pedido (W05, W33) y de sus diálogos.
+
+// Bloques de una pantalla, uno debajo de otro.
+.pila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-amplio);
+}
+
+// Elegir una de pocas opciones como tarjetas («Tipo de pedido» de la W05). En el teléfono se ven como
+// el control segmentado de la W33: tres botones en una fila, sin la ayuda.
+.opciones-tarjeta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-medio) var(--espacio-normal);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  @include telefono {
+    gap: 0;
+  }
+}
+
+.opciones-tarjeta__titulo {
+  grid-column: 1 / -1;
+  margin-bottom: var(--espacio-chico);
+  padding: 0;
+  font-size: var(--letra-etiqueta);
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+.opcion-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-medio);
+  min-height: var(--altura-toque);
+  padding: var(--espacio-normal);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radio-tarjeta);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+
+  &:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  @include telefono {
+    justify-content: center;
+    padding: var(--espacio-chico);
+    text-align: center;
+    border-radius: 0;
+
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+  }
+}
+
+.opcion-tarjeta__textos {
+  display: grid;
+  gap: 2px;
+}
+
+.opcion-tarjeta__nombre {
+  font-weight: 700;
+}
+
+.opcion-tarjeta__ayuda {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+
+  @include telefono {
+    display: none;
+  }
+}
+
+// Tres campos en una fila que se apilan en el teléfono.
+.campos-en-fila {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-minimo) var(--espacio-normal);
+
+  @include telefono {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Un ítem dentro del formulario: número, título y sus campos.
+// El bloque se acomoda según su propio ancho: la pantalla (W05), el panel lateral o el teléfono.
+$ancho-de-bloque-angosto: 560px;
+
+.bloque-item {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--espacio-chico);
+  min-width: 0;
+  margin: 0;
+  padding: var(--espacio-normal);
+  border: 1px solid var(--sep);
+  border-radius: var(--radio-tarjeta);
+  background: var(--paper);
+
+  @include telefono {
+    padding: var(--espacio-medio);
+  }
+}
+
+.bloque-item__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-medio);
+}
+
+.bloque-item__numero {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fill-2);
+  font-size: var(--letra-etiqueta);
+  font-weight: 700;
+}
+
+.bloque-item__titulo {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+// Descripción ancha; cantidad, unidad y categoría a su derecha (W05). En angosto, la descripción
+// arriba y los demás en dos columnas (W33).
+.bloque-item__campos {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.6fr);
+  gap: var(--espacio-minimo) var(--espacio-normal);
+
+  @container (max-width: #{$ancho-de-bloque-angosto}) {
+    grid-template-columns: 1fr 1fr;
+
+    .bloque-item__descripcion {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.bloque-item__detalles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  gap: var(--espacio-minimo) var(--espacio-normal);
+  align-items: start;
+
+  @container (max-width: #{$ancho-de-bloque-angosto}) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bloque-item__observacion {
+  grid-column: span 2;
+
+  @container (max-width: #{$ancho-de-bloque-angosto}) {
+    grid-column: auto;
+  }
+}
+
+.bloque-item__casillas {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+}
+
+// «Más detalles (opcional)»: un botón que se lee como texto, con su flecha.
+.boton-desplegar {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--espacio-minimo);
+  min-height: var(--altura-campo);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 var(--letra-base) var(--font);
+  color: var(--label-2);
+  cursor: pointer;
+
+  @include telefono {
+    min-height: var(--altura-toque);
+  }
+}
+
+// La fotografía de un ítem: miniatura (o su hueco) y «Adjuntar».
+.foto-adjunta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-chico);
+}
+
+.foto-adjunta__etiqueta {
+  width: 100%;
+  font-size: var(--letra-etiqueta);
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+.foto-adjunta__miniatura {
+  display: block;
+  width: 56px;
+  height: 40px;
+  border: 1px dashed var(--stroke);
+  border-radius: var(--radio-control);
+  background: var(--fill);
+  object-fit: cover;
+}
+
+// Barra de acciones al pie de un formulario largo (W05); en el teléfono queda a la vista, sobre la
+// barra de pestañas (W33).
+.barra-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-chico) var(--espacio-medio);
+  padding: var(--espacio-normal) var(--espacio-amplio);
+  border: 1px solid var(--border);
+  border-radius: var(--radio-tarjeta);
+  background: var(--surface);
+
+  @include telefono {
+    position: sticky;
+    bottom: var(--altura-barra-inferior);
+    z-index: 1;
+    padding: var(--espacio-chico) var(--espacio-medio);
+    background: var(--bar);
+
+    button {
+      flex: 1;
+    }
+  }
+}
+
+.barra-acciones__resumen {
+  margin-right: auto;
+  color: var(--label-2);
+
+  @include telefono {
+    width: 100%;
+  }
+}
+
+// Línea de tiempo de la W08: un punto por cambio, unidos por un filete.
+.linea-tiempo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linea-tiempo__paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--espacio-medio);
+  padding: 0 0 var(--espacio-normal) 24px;
+
+  // El punto y el filete hasta el siguiente.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gray-b);
+  }
+
+  &:first-child::before {
+    background: var(--gold);
+  }
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 19px;
+    bottom: 3px;
+    left: 6px;
+    width: 2px;
+    background: var(--sep);
+  }
+}
+
+.linea-tiempo__titulo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.linea-tiempo__fecha,
+.linea-tiempo__detalle {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+}
+
+.linea-tiempo__detalle {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+// Una consulta de la oficina, sobre fondo neutro (W08).
+.consulta {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-minimo);
+  padding: var(--espacio-medio);
+  border: 1px solid var(--sep);
+  border-radius: var(--radio-control);
+  background: var(--surface-2);
+}
+
+.consulta__pregunta,
+.consulta__respuesta {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.consulta__pregunta {
+  font-weight: 700;
+}
+
+// En el diálogo de respuesta, la etiqueta flotante del campo necesita aire bajo la pregunta.
+.mat-mdc-dialog-content .consulta__pregunta {
+  margin-bottom: var(--espacio-normal);
+}
+
+// Dos columnas de tarjetas: la línea de tiempo y, a su derecha, las consultas (W08).
+.columnas-de-detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espacio-amplio);
+
+  @include columnas-apiladas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Los datos del resumen de un pedido, en una fila (W08).
+.rejilla-de-datos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-normal);
+  margin: 0;
+
+  @include telefono {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+// Insignias en fila, con un texto que se va a la derecha («Leído por…»).
+.fila-de-insignias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-chico);
+
+  > :last-child:not(app-insignia-estado) {
+    margin-left: auto;
+  }
+}
+
+// Un paso que todavía no pasó: círculo vacío y texto tenue (W02).
+.linea-tiempo__paso.linea-tiempo__paso--pendiente {
+  &::before {
+    box-sizing: border-box;
+    border: 2px solid var(--gray-b);
+    background: var(--surface);
+  }
+
+  .linea-tiempo__titulo {
+    font-weight: 400;
+    color: var(--label-3);
+  }
+}

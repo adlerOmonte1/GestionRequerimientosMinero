@@ -9,6 +9,18 @@
     animation: entrar-panel 0.2s ease-out;
   }
 
+  // A toda la altura: el cuerpo se estira y el pie queda abajo (Material limita el cuerpo al 65 %).
+  .mat-mdc-dialog-component-host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .mat-mdc-dialog-content {
+    flex: 1;
+    max-height: none;
+  }
+
   @include telefono {
     // Material escribe el ancho del panel en línea (460 px): solo !important lo reemplaza.
     width: 100vw !important;

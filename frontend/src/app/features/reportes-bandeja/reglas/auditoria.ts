@@ -12,6 +12,8 @@ export const ETIQUETA_ENTIDAD: Readonly<Record<string, string>> = {
   item_catalogo: 'Descripción',
   motivo_no_envio: 'Motivo de no envío',
   parametro_sistema: 'Parámetro',
+  pedido: 'Pedido',
+  pedido_item: 'Ítem',
   taller_externo: 'Taller',
   tipo_equipo: 'Tipo de equipo',
   tipo_vehiculo: 'Tipo de vehículo',

@@ -1,0 +1,51 @@
+<app-encabezado-pagina
+  titulo="Borradores en este teléfono"
+  subtitulo="Pedidos guardados sin conexión. Se envían solos al recuperar la conexión, una sola vez, gracias al identificador generado en el teléfono."
+>
+  <a mat-flat-button color="primary" class="oculto-en-telefono" routerLink="/nuevo">
+    <mat-icon>add_circle</mat-icon>
+    Nuevo pedido
+  </a>
+</app-encabezado-pagina>
+
+<section class="tarjeta">
+  @if (filas().length === 0) {
+    <app-estado-vacio icono="edit_note" mensaje="No hay borradores en este teléfono" />
+  } @else {
+    <ul class="lista-valores">
+      @for (fila of filas(); track fila.borrador.uuid_cliente) {
+        <li class="lista-valores__fila fila-de-acciones" data-prueba="borrador">
+          <span class="lista-valores__texto">
+            <span class="lista-valores__nombre texto-fuerte">{{ fila.titulo }}</span>
+            <span class="lista-valores__detalle linea-completa">{{ fila.detalle }}</span>
+            <span class="lista-valores__detalle linea-completa" [class.texto-de-error]="fila.rechazado">
+              {{ fila.situacion }}
+            </span>
+          </span>
+          <a
+            mat-stroked-button
+            routerLink="/nuevo"
+            [queryParams]="{ borrador: fila.borrador.uuid_cliente }"
+            data-prueba="editar"
+          >
+            Editar
+          </a>
+          <button mat-stroked-button type="button" class="boton-peligro" (click)="descartar(fila.borrador)">
+            Descartar
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            [disabled]="noSePuedeEnviar()"
+            (click)="enviarAhora(fila.borrador)"
+            data-prueba="enviar-ahora"
+          >
+            Enviar ahora
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>
+<p class="texto-secundario">«Enviar ahora» queda deshabilitado mientras no hay conexión.</p>

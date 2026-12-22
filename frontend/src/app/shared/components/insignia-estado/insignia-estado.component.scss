@@ -33,3 +33,9 @@
   color: var(--gray);
   background: var(--fill);
 }
+
+// Fondo de tinta, para lo que debe verse primero: «Urgente» (W07).
+.insignia--tinta {
+  color: var(--texto-sobre-color);
+  background: var(--ink);
+}

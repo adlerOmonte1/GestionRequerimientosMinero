@@ -64,7 +64,7 @@ describe('Piezas compartidas de pantalla', () => {
     fixture.detectChanges();
     const raiz = fixture.nativeElement as HTMLElement;
 
-    expect(raiz.querySelector('h1')?.textContent).toBe('Usuarios');
+    expect(raiz.querySelector('h1')?.textContent?.trim()).toBe('Usuarios');
     expect(raiz.textContent).toContain('Personas que usan el sistema');
     expect(raiz.querySelector('[data-prueba="volver"]')).not.toBeNull();
   });

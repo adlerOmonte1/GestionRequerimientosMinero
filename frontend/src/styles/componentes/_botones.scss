@@ -25,3 +25,10 @@
     min-height: var(--altura-toque);
   }
 }
+
+// Anular: un botón de borde discontinuo, para que no se confunda con los demás (W08, W06).
+.mat-mdc-outlined-button.boton-peligro {
+  --mdc-outlined-button-outline-color: var(--stroke);
+  --mdc-outlined-button-label-text-color: var(--red);
+  border-style: dashed;
+}

@@ -1,3 +1,5 @@
+@use 'puntos-de-corte' as *;
+
 // Par etiqueta y valor, como `.kv` del prototipo del D05.
 .dato {
   display: flex;
@@ -43,4 +45,50 @@
 .ficha__subtitulo {
   margin: var(--espacio-normal) 0 var(--espacio-chico);
   font-size: var(--letra-subtitulo);
+}
+
+// Las cifras del inicio (W02): icono y título, número grande y una nota.
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-normal);
+
+  @include telefono {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-chico);
+  }
+}
+
+.cifra {
+  display: grid;
+  gap: var(--espacio-minimo);
+  padding: var(--espacio-normal);
+  border: 1px solid var(--border);
+  border-radius: var(--radio-tarjeta);
+  background: var(--surface);
+  color: var(--label);
+  text-decoration: none;
+}
+
+.cifra--destacada {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.cifra__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-chico);
+  font-size: var(--letra-etiqueta);
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+.cifra__numero {
+  font: 700 var(--letra-cifra-grande) / 1.1 var(--font-d);
+}
+
+.cifra__nota {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
 }

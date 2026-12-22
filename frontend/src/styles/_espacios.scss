@@ -10,6 +10,7 @@
   --espacio-grande: 24px; // relleno de un diálogo
 
   --altura-toque: 44px; // zona táctil mínima en el teléfono (RNF02, D05 §8.5)
+  --altura-barra-inferior: 63px; // la barra de pestañas del teléfono, para no taparla
   --altura-campo: 40px; // entrada de la barra de filtros (`.input` del prototipo del D05)
   --altura-campo-material: 56px; // un `mat-form-field` con la densidad del tema (0)
 }

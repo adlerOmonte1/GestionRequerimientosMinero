@@ -24,7 +24,8 @@ LogisticaMinera (ADR-21); lo nuevo va en la carpeta que le corresponde.
 | `shared/pipes/` | Los pipes de formato (`fechaLima`, `etiquetaRol`, `errorCampo`) |
 | `shared/utils/` | Fechas, textos, formatos, errores e imágenes: se usan desde aquí, nunca se copian |
 | `testing/` | Las fábricas de datos de prueba y las ayudas de las pruebas |
-| `offline/`, `notificaciones-push/` | Borradores sin conexión (módulo 4) y Web Push (módulo 6) |
+| `offline/` | Borradores en el teléfono, envío de un pedido, sincronización al volver la señal y el service worker (CU-02.3) |
+| `notificaciones-push/` | Web Push (módulo 6) |
 
 Features: `auth` (W01, W29), `catalogos` (W30, W31), `pedidos`, `atencion`, `despachos`,
 `mantenimiento` y `reportes-bandeja`. Una feature no importa de otra; solo `data-access/` habla con la

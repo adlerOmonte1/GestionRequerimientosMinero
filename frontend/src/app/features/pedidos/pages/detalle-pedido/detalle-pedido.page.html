@@ -1,0 +1,82 @@
+<app-aviso-error [error]="pedido.error()" />
+@if (pedido.cargando()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (pedido.respuesta(); as detalle) {
+  @if (resumen(); as resumen) {
+    <app-encabezado-pagina
+      [titulo]="detalle.codigo"
+      [subtitulo]="resumen.subtitulo"
+      volver="/pedidos"
+      textoVolver="Pedidos"
+    >
+      @if (resumen.esUrgente) {
+        <app-insignia-estado insignia tono="tinta" texto="Urgente" />
+      }
+      @if (detalle.acciones.puede_agregar_items) {
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="alTerminar(acciones.agregarItems(detalle))"
+          data-prueba="agregar-item"
+        >
+          <mat-icon>add</mat-icon>
+          Agregar ítem
+        </button>
+      }
+      @if (detalle.acciones.puede_anular) {
+        <button
+          mat-stroked-button
+          type="button"
+          class="boton-peligro"
+          (click)="alTerminar(acciones.anularPedido(detalle))"
+          data-prueba="anular-pedido"
+        >
+          Anular pedido
+        </button>
+      }
+    </app-encabezado-pagina>
+
+    <div class="pila">
+      <app-resumen-pedido class="pila" [resumen]="resumen" [observacion]="detalle.observacion" />
+
+      <section class="tarjeta tarjeta--con-cabecera">
+        <header class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">Ítems</h2>
+          <span class="tarjeta__referencia">Toque un ítem para ver su historial.</span>
+        </header>
+        <app-tabla-items
+          [items]="detalle.items"
+          (abrir)="verItem($event)"
+          (responder)="alTerminar(acciones.responderConsulta($event))"
+          (editar)="alTerminar(acciones.corregirItem($event))"
+          (anular)="alTerminar(acciones.anularItem($event))"
+        />
+      </section>
+
+      <div class="columnas-de-detalle">
+        <section class="tarjeta tarjeta--con-cabecera">
+          <header class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">Línea de tiempo</h2>
+            <span class="tarjeta__referencia">Cada cambio con fecha, hora y responsable</span>
+          </header>
+          <div class="tarjeta__cuerpo">
+            <app-linea-tiempo [entradas]="entradas()" />
+          </div>
+        </section>
+        <section class="tarjeta tarjeta--con-cabecera">
+          <header class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">Consultas</h2>
+          </header>
+          <div class="tarjeta__cuerpo">
+            <app-lista-consultas
+              [items]="detalle.items"
+              (responder)="alTerminar(acciones.responderConsulta($event))"
+            />
+          </div>
+        </section>
+      </div>
+    </div>
+  }
+}

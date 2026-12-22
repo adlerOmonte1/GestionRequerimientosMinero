@@ -1,0 +1,103 @@
+<app-encabezado-pagina [titulo]="saludo()" [subtitulo]="fechaYCargo()">
+  <a mat-flat-button color="primary" class="oculto-en-telefono" routerLink="/nuevo" data-prueba="nuevo">
+    <mat-icon>add_circle</mat-icon>
+    Nuevo pedido
+  </a>
+</app-encabezado-pagina>
+
+<div class="pila">
+  @if (avisoDeBorradores(); as aviso) {
+    <div class="banda banda--neutro" data-prueba="aviso-borradores">
+      <mat-icon aria-hidden="true">edit_note</mat-icon>
+      <span class="banda__texto">{{ aviso }}</span>
+      <a mat-stroked-button routerLink="/borradores">Ver borradores</a>
+    </div>
+  }
+  <app-aviso-error [error]="tablero.error()" />
+
+  <div class="cifras">
+    <a class="cifra" routerLink="/pedidos">
+      <span class="cifra__titulo"><mat-icon aria-hidden="true">inventory_2</mat-icon>Pedidos en curso</span>
+      <span class="cifra__numero" data-prueba="en-curso">{{
+        tablero.respuesta()?.enCurso?.count ?? '—'
+      }}</span>
+      <span class="cifra__nota">{{ urgentes() }}</span>
+    </a>
+    <div class="cifra" [class.cifra--destacada]="preguntas().length > 0">
+      <span class="cifra__titulo"><mat-icon aria-hidden="true">help</mat-icon>Consultas de la oficina</span>
+      <span class="cifra__numero" data-prueba="consultas">{{ preguntas().length }}</span>
+      <span class="cifra__nota">Esperan su respuesta</span>
+    </div>
+  </div>
+
+  <div class="columnas-de-detalle">
+    <div class="pila">
+      <section class="tarjeta tarjeta--con-cabecera">
+        <header class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">La oficina pregunta</h2>
+        </header>
+        <div class="tarjeta__cuerpo">
+          <ul class="lista-valores">
+            @for (pregunta of preguntas(); track pregunta.consulta.id) {
+              <li class="lista-valores__fila fila-de-acciones" data-prueba="pregunta">
+                <span class="lista-valores__texto">
+                  <a class="enlace-fila" [routerLink]="['/pedidos', pregunta.codigo]">{{
+                    pregunta.titulo
+                  }}</a>
+                  <span class="lista-valores__detalle linea-completa">
+                    {{ pregunta.consulta.pregunto }}: {{ pregunta.consulta.pregunta }}
+                  </span>
+                </span>
+                <button mat-flat-button color="primary" type="button" (click)="responder(pregunta)">
+                  Responder
+                </button>
+              </li>
+            } @empty {
+              <li class="texto-secundario">No hay consultas por responder.</li>
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="tarjeta tarjeta--con-cabecera">
+        <header class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">Pedidos recientes</h2>
+          <a mat-button class="tarjeta__accion" routerLink="/pedidos">Ver todos</a>
+        </header>
+        <div class="tarjeta__cuerpo">
+          <ul class="lista-valores">
+            @for (pedido of recientes(); track pedido.codigo) {
+              <li class="lista-valores__fila" [class.lista-valores__fila--urgente]="pedido.esUrgente">
+                <span class="lista-valores__texto">
+                  <a class="enlace-fila" [routerLink]="['/pedidos', pedido.codigo]">{{ pedido.titulo }}</a>
+                  <span class="lista-valores__detalle linea-completa">{{ pedido.detalle }}</span>
+                </span>
+                <app-insignia-estado [texto]="pedido.estado" [tono]="pedido.tono" />
+              </li>
+            } @empty {
+              <li class="texto-secundario">Todavía no hay pedidos.</li>
+            }
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    @if (ultimoPropio(); as ultimo) {
+      <section class="tarjeta tarjeta--con-cabecera">
+        <header class="tarjeta__cabecera">
+          <h2 class="tarjeta__titulo">Cómo va su último pedido</h2>
+        </header>
+        <div class="tarjeta__cuerpo">
+          <p class="texto-fuerte">{{ ultimo.titulo }}</p>
+          <ol class="linea-tiempo">
+            @for (paso of ultimo.pasos; track paso.texto) {
+              <li class="linea-tiempo__paso" [class.linea-tiempo__paso--pendiente]="!paso.cumplido">
+                <span class="linea-tiempo__titulo">{{ paso.texto }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+      </section>
+    }
+  </div>
+</div>

@@ -89,6 +89,16 @@ Ni una línea de CSS en la pantalla: cada clase está en `src/styles/componentes
 | `.ficha`, `__subtitulo` | Etiqueta a la izquierda y valor a la derecha (detalle de un registro) | W28 |
 | `.boton-enlace` | Un botón que se lee como enlace («#4512») | W28 |
 | `.tabla-desplazable` | Una tabla ancha se desplaza dentro de su tarjeta | W28 |
+| `.pila` | Bloques de una pantalla, uno debajo de otro | — |
+| `.opciones-tarjeta`, `.opcion-tarjeta` | Elegir una de pocas opciones como tarjetas; en el teléfono, control segmentado | W05, W33 |
+| `.campos-en-fila` | Tres campos en una fila que se apilan | W05 |
+| `.bloque-item` | Un ítem del formulario; se acomoda según su propio ancho (`@container`), también dentro del panel lateral | W05, W33 |
+| `.boton-desplegar`, `.foto-adjunta` | «Más detalles» y la fotografía de un ítem | W05 |
+| `.barra-acciones` | Acciones al pie de un formulario largo; en el teléfono quedan a la vista | W33 |
+| `.linea-tiempo`, `__paso--pendiente` | Un punto por cambio o por paso, unidos por un filete | W02, W08 |
+| `.consulta` | Pregunta de la oficina y su respuesta | W08 |
+| `.columnas-de-detalle`, `.rejilla-de-datos`, `.fila-de-insignias` | Columnas de tarjetas, datos del resumen e insignias en fila | W08 |
+| `.oculto-en-telefono` | Lo que en el teléfono ya está en la barra inferior | W32 |
 
 ## Colores, letra, espacios y radios
 
