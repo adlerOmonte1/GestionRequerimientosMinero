@@ -2,17 +2,17 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 21/12/2026 · **Terminados:** módulos 1, 2 y 3 (backend y frontend), verificados en Docker e integrados en `main`. Sigue el módulo 4 · `pedidos`.
+**Última actualización:** 21/12/2026 · **Terminados:** módulos 1 a 4 (backend y frontend), verificados en Docker. Los módulos 1 a 3 están en `main`; el 4 espera sus dos PR. Sigue el módulo 5 · `atencion`.
 
 ## 1. Estado general
 
 | N.º | Módulo | Parte B · Backend | Parte F · Frontend | PR backend | PR frontend | Hoja |
 |---|---|---|---|---|---|---|
 | — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — | — |
-| 1 | `cuentas` | ✅ B0 a B4 | ✅ F1 a F4 (listo para recorrer) | — | — | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
-| 2 | `catalogos` | 🟡 B0 a B3 ✅, B4 sin Postman | ⚪ | — | — | [modulo-02-catalogos.md](modulo-02-catalogos.md) |
-| 3 | `auditoria` | ⚪ B0 ✅ (ficha de M01, CU-09.1) | ⚪ | — | — | — |
-| 4 | `pedidos` | ⚪ | ⚪ | — | — | — |
+| 1 | `cuentas` | ✅ | ✅ | En `main` | En `main` | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
+| 2 | `catalogos` | ✅ | ✅ | En `main` | En `main` | [modulo-02-catalogos.md](modulo-02-catalogos.md) |
+| 3 | `auditoria` | ✅ | ✅ | En `main` | En `main` | [modulo-03-auditoria.md](modulo-03-auditoria.md) |
+| 4 | `pedidos` | ✅ | ✅ | [descripción](pr/backend-modulo-04-pedidos.md) | [descripción](pr/frontend-modulo-04-pedidos.md) | [modulo-04-pedidos.md](modulo-04-pedidos.md) |
 | 5 | `atencion` | ⚪ | ⚪ | — | — | — |
 | 6 | `notificaciones` | ⚪ | ⚪ | — | — | — |
 | 7 | `mantenimiento` | ⚪ | ⚪ | — | — | — |
@@ -33,8 +33,8 @@ Lista de trabajo por módulo y parte, en orden. El backlog del producto (épicas
 | **2-F** | W30 Catálogos, W31 Parámetros | CU-01.4, CU-01.6 | ✅ Recorrida en Docker (21/12/2026). [PR](pr/frontend-modulo-02-catalogos.md) |
 | **3-B** | `backend/apps/auditoria/` completa; audita lo que publican 1 y 2; Postman «03 · Auditoría» | CU-09.1, CU-09.4 | ✅ Verificada en Docker (21/12/2026). [Hoja](modulo-03-auditoria.md) · [PR](pr/backend-modulo-03-auditoria.md) |
 | **3-F** | W28 Auditoría | CU-09.4 | ✅ Recorrida en Docker (21/12/2026). [PR](pr/frontend-modulo-03-auditoria.md) |
-| **4-B** | `backend/apps/pedidos/` completa; Postman «04 · Pedidos» | CU-02.1 a CU-02.8, CU-01.5 (CA5.1, CA5.2), CU-09.2 | ⚪ |
-| **4-F** | W02, W05 a W08, W32, W33; borradores sin conexión | CU-02.1 a CU-02.8 | ⚪ |
+| **4-B** | `backend/apps/pedidos/` completa; Postman «04 · Pedidos» | CU-02.1 a CU-02.8, CU-01.5 (CA5.1, CA5.2), CU-09.2 | ✅ Verificada en Docker (21/12/2026). [Hoja](modulo-04-pedidos.md) · [PR](pr/backend-modulo-04-pedidos.md) |
+| **4-F** | W02, W05 a W08, W32, W33; borradores sin conexión | CU-02.1 a CU-02.8 | ✅ Recorrida en Docker (21/12/2026). [PR](pr/frontend-modulo-04-pedidos.md) |
 | **5-B** | `backend/apps/atencion/` completa; Postman «05 · Atención» | CU-03.1, CU-03.2, CU-04.1 a CU-04.8 | ⚪ |
 | **5-F** | W03, W09 a W14 | Ídem | ⚪ |
 | **6-B** | `backend/apps/notificaciones/` completa; Postman «06 · Notificaciones» | CU-08.1 a CU-08.3 | ⚪ |

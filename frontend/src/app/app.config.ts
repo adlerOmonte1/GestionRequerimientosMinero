@@ -33,7 +33,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([credencialesInterceptor, erroresInterceptor, tiempoDeEsperaInterceptor]),
     ),
-    provideServiceWorker('ngsw-worker.js', {
+    provideServiceWorker('sw-pedidos.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),

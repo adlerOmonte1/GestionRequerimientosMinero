@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>{{ item.numero }} · {{ item.descripcion }}</h2>
+<mat-dialog-content class="pila">
+  <dl class="ficha">
+    <dt>Estado</dt>
+    <dd><app-insignia-estado [texto]="estado" [tono]="tono" /></dd>
+    <dt>Cantidad</dt>
+    <dd data-prueba="cantidad">{{ cantidad }}</dd>
+    @if (detalle) {
+      <dt>Detalles</dt>
+      <dd>{{ detalle }}</dd>
+    }
+  </dl>
+
+  @if (tieneFoto) {
+    <app-visor-imagen
+      [src]="urlDeLaFoto()"
+      alt="Fotografía de {{ item.descripcion }}"
+      [estado]="estadoDeLaFoto()"
+    />
+  }
+
+  <h3 class="ficha__subtitulo">Historial del ítem</h3>
+  <app-linea-tiempo [entradas]="entradas()" />
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" type="button" mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

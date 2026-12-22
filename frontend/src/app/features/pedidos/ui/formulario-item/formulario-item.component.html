@@ -1,0 +1,89 @@
+<fieldset class="bloque-item" [formGroup]="formulario()">
+  @if (numero(); as posicion) {
+    <div class="bloque-item__cabecera">
+      <span class="bloque-item__numero">{{ posicion }}</span>
+      <span class="bloque-item__titulo">{{ titulo() }}</span>
+      @if (sePuedeQuitar()) {
+        <button
+          mat-icon-button
+          type="button"
+          attr.aria-label="Quitar el ítem {{ posicion }}"
+          (click)="quitar.emit()"
+          data-prueba="quitar-item"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </div>
+  }
+
+  <div class="bloque-item__campos">
+    <mat-form-field class="bloque-item__descripcion">
+      <mat-label>Descripción</mat-label>
+      <input
+        matInput
+        formControlName="descripcion"
+        placeholder="¿Qué se necesita?"
+        autocomplete="off"
+        [matAutocomplete]="opciones"
+        data-prueba="descripcion"
+      />
+      <mat-autocomplete
+        #opciones="matAutocomplete"
+        (optionSelected)="completarConLaSugerencia($event.option.value)"
+      >
+        @for (sugerencia of sugerencias(); track sugerencia.id) {
+          <mat-option [value]="sugerencia.nombre">{{ sugerencia.nombre }}</mat-option>
+        }
+      </mat-autocomplete>
+      <mat-error>{{ formulario().controls.descripcion | errorCampo }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Cantidad</mat-label>
+      <input
+        matInput
+        formControlName="cantidad"
+        inputmode="decimal"
+        autocomplete="off"
+        data-prueba="cantidad"
+      />
+      <mat-error>{{ formulario().controls.cantidad | errorCampo }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Unidad</mat-label>
+      <mat-select formControlName="unidad_medida" data-prueba="unidad">
+        @for (unidad of unidades(); track unidad.id) {
+          <mat-option [value]="unidad.id">{{ unidad.nombre }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ formulario().controls.unidad_medida | errorCampo }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Categoría</mat-label>
+      <mat-select formControlName="categoria_item">
+        <mat-option [value]="null">Sin categoría</mat-option>
+        @for (categoria of categorias(); track categoria.id) {
+          <mat-option [value]="categoria.id">{{ categoria.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <button
+    type="button"
+    class="boton-desplegar"
+    [attr.aria-expanded]="conDetalles()"
+    (click)="alternarDetalles()"
+    data-prueba="mas-detalles"
+  >
+    <mat-icon aria-hidden="true">{{ desplegable().icono }}</mat-icon>
+    {{ desplegable().texto }}
+  </button>
+
+  @if (conDetalles()) {
+    <app-detalles-item [formulario]="formulario()" [intentosDeEnvio]="intentosDeEnvio()" />
+  }
+</fieldset>

@@ -48,3 +48,11 @@
     }
   }
 }
+
+// Cuántos registros hay, al final de la barra de filtros («11 pedidos», W07).
+.conteo-filtro {
+  align-self: end;
+  justify-self: end;
+  line-height: var(--altura-campo);
+  color: var(--label-2);
+}

@@ -13,7 +13,13 @@ import { Observable, isObservable } from 'rxjs';
 import { Rol } from '@models/rol.model';
 import { crearUsuarioConPerfil } from '../../testing/fabricas';
 import { SesionService } from '../sesion/sesion.service';
-import { claveTemporalGuard, invitadoGuard, permisoGuard, sesionGuard } from './sesion.guards';
+import {
+  claveTemporalGuard,
+  invitadoGuard,
+  perfilConPermisoGuard,
+  permisoGuard,
+  sesionGuard,
+} from './sesion.guards';
 
 describe('Guards de sesión', () => {
   let sesion: SesionService;
@@ -68,5 +74,20 @@ describe('Guards de sesión', () => {
     expect(preguntarAlGuard(permisoGuard('GESTIONAR_USUARIOS'))).toBe('/acceso-denegado');
     entrarComo('ADMINISTRADOR');
     expect(preguntarAlGuard(permisoGuard('GESTIONAR_USUARIOS'))).toBeTrue();
+  });
+
+  it('la misma dirección abre la pantalla que toca según el perfil (W02, W03)', () => {
+    const guard = perfilConPermisoGuard('REGISTRAR_PEDIDO_EN_MINA');
+    const coincide = () => {
+      let respuesta: unknown;
+      const observable = TestBed.runInInjectionContext(() => guard({}, [])) as Observable<boolean>;
+      observable.subscribe((valor) => (respuesta = valor)).unsubscribe();
+      return respuesta;
+    };
+
+    entrarComo('UNIDAD_MINERA');
+    expect(coincide()).toBeTrue();
+    entrarComo('OFICINA');
+    expect(coincide()).toBeFalse();
   });
 });

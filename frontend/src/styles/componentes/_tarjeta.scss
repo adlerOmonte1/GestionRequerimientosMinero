@@ -59,6 +59,12 @@
   color: var(--label);
 }
 
+// Un botón en la cabecera de la tarjeta, a la derecha («Agregar ítem» de la W05).
+.tarjeta__accion {
+  align-self: center;
+  margin-left: auto;
+}
+
 // Referencia al requisito junto al título («RF43»): el D05 la muestra tenue.
 .tarjeta__referencia {
   font-size: var(--letra-etiqueta);
@@ -67,6 +73,7 @@
 
 .tarjeta__cuerpo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-normal);
   padding: var(--espacio-normal) var(--espacio-amplio) var(--espacio-amplio);
 

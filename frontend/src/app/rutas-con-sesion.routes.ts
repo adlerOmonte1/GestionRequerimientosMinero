@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { claveTemporalGuard, permisoGuard } from '@core/guards/sesion.guards';
+import { claveTemporalGuard, perfilConPermisoGuard, permisoGuard } from '@core/guards/sesion.guards';
 import { ArmazonComponent } from '@core/layout/armazon/armazon.component';
 import { provideInterfaz } from '@core/layout/provide-interfaz';
 import { RUTAS_PENDIENTES } from '@core/layout/rutas-pendientes';
@@ -29,6 +29,32 @@ export const RUTAS_CON_SESION: Routes = [
         canActivateChild: [claveTemporalGuard],
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'inicio' },
+          // La unidad minera tiene su propio inicio (W02); los demás perfiles, el provisional.
+          {
+            path: 'inicio',
+            canMatch: [perfilConPermisoGuard('REGISTRAR_PEDIDO_EN_MINA')],
+            loadChildren: () =>
+              import('./features/pedidos/pedidos.routes').then((modulo) => modulo.INICIO_MINA_ROUTES),
+          },
+          {
+            path: 'pedidos',
+            canActivate: [permisoGuard('VER_PEDIDOS')],
+            loadChildren: () =>
+              import('./features/pedidos/pedidos.routes').then((modulo) => modulo.PEDIDOS_ROUTES),
+          },
+          // Para la oficina, «/nuevo» es el pedido por llamada del módulo 5 (ruta pendiente).
+          {
+            path: 'nuevo',
+            canMatch: [perfilConPermisoGuard('REGISTRAR_PEDIDO_EN_MINA')],
+            loadChildren: () =>
+              import('./features/pedidos/pedidos.routes').then((modulo) => modulo.NUEVO_PEDIDO_ROUTES),
+          },
+          {
+            path: 'borradores',
+            canActivate: [permisoGuard('REGISTRAR_PEDIDO_EN_MINA')],
+            loadChildren: () =>
+              import('./features/pedidos/pedidos.routes').then((modulo) => modulo.BORRADORES_ROUTES),
+          },
           {
             path: 'inicio',
             title: 'Inicio',

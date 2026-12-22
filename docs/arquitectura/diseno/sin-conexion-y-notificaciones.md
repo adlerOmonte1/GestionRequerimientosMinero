@@ -1,6 +1,6 @@
 # Sin conexión y notificaciones
 
-> Copia fiel de [D06 11. VISTA DE SINC](../../expediente/D06-documento-arquitectura.md).
+> Copia fiel de [D06 11. VISTA DE SINC](../../expediente/D06-documento-arquitectura.md). Desde el 21/12/2026 se aplican además: las listas guardadas del [ADR-22](../adr/ADR-22-listas-del-pedido-sin-conexion.md) y qué borradores se envían solos ([CU-02.3](../../modulos/M02-registro-pedidos/casos-de-uso/CU-02.3-guardar-borradores-sin-conexion-y-enviarlos-sin-du.md)).
 
 ## 11. VISTA DE SINCRONIZACIÓN SIN CONEXIÓN
 

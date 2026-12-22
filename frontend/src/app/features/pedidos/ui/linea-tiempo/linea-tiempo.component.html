@@ -1,0 +1,9 @@
+<ol class="linea-tiempo">
+  @for (paso of pasos(); track $index) {
+    <li class="linea-tiempo__paso" data-prueba="paso">
+      <span class="linea-tiempo__titulo">{{ paso.titulo }}</span>
+      <time class="linea-tiempo__fecha">{{ paso.fecha }}</time>
+      <span class="linea-tiempo__detalle">{{ paso.detalle }}</span>
+    </li>
+  }
+</ol>

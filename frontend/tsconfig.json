@@ -27,6 +27,7 @@
       "@core/*": ["src/app/core/*"],
       "@shared/*": ["src/app/shared/*"],
       "@models/*": ["src/app/models/*"],
+      "@offline/*": ["src/app/offline/*"],
       "@env/*": ["src/environments/*"]
     }
   },

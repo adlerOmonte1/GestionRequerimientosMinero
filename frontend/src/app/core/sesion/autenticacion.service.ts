@@ -6,6 +6,7 @@ import { Observable, catchError, finalize, map, of, tap, throwError } from 'rxjs
 import { esErrorApi } from '@models/error-api.model';
 import { Credenciales, UsuarioSesion } from '@models/usuario.model';
 import { SesionApiService } from './sesion-api.service';
+import { SesionRecordadaService } from './sesion-recordada.service';
 import { SesionService } from './sesion.service';
 
 export const RUTA_INICIO_SESION = '/acceso';
@@ -35,6 +36,7 @@ export function elegirRutaDeEntrada(debeCambiarClave: boolean): string {
 export class AutenticacionService {
   private readonly sesionApi = inject(SesionApiService);
   private readonly sesion = inject(SesionService);
+  private readonly sesionRecordada = inject(SesionRecordadaService);
   private readonly router = inject(Router);
   private readonly motivoDelUltimoCierre = signal<string | null>(null);
 
@@ -45,7 +47,7 @@ export class AutenticacionService {
     return this.sesionApi.iniciarSesion(credenciales).pipe(
       tap((usuario) => {
         this.motivoDelUltimoCierre.set(null);
-        this.sesion.guardarUsuario(usuario);
+        this.guardarUsuarioDeLaSesion(usuario);
       }),
     );
   }
@@ -59,8 +61,8 @@ export class AutenticacionService {
       return of(this.sesion.usuario());
     }
     return this.sesionApi.obtenerUsuarioDeLaSesion().pipe(
-      tap((usuario) => this.sesion.guardarUsuario(usuario)),
-      catchError((error: unknown) => this.responderSinSesionSiEs401(error)),
+      tap((usuario) => this.guardarUsuarioDeLaSesion(usuario)),
+      catchError((error: unknown) => this.responderSinElServidor(error)),
     );
   }
 
@@ -68,7 +70,7 @@ export class AutenticacionService {
   releerUsuarioDeLaSesion(): Observable<UsuarioSesion> {
     return this.sesionApi
       .obtenerUsuarioDeLaSesion()
-      .pipe(tap((usuario) => this.sesion.guardarUsuario(usuario)));
+      .pipe(tap((usuario) => this.guardarUsuarioDeLaSesion(usuario)));
   }
 
   /** Ruta a la que va el usuario recién autenticado (CU-01.1 CA1.1, CU-01.3 CA3.4). */
@@ -94,16 +96,32 @@ export class AutenticacionService {
     this.motivoDelUltimoCierre.set(null);
   }
 
-  private responderSinSesionSiEs401(error: unknown): Observable<null> {
+  private guardarUsuarioDeLaSesion(usuario: UsuarioSesion): void {
+    this.sesion.guardarUsuario(usuario);
+    this.sesionRecordada.recordar(usuario);
+  }
+
+  /**
+   * Con 401 no hay sesión. Sin servidor, se entra como quien usó el teléfono la última vez, solo
+   * para guardar borradores (CU-02.3); el primer pedido con señal comprueba la sesión.
+   */
+  private responderSinElServidor(error: unknown): Observable<UsuarioSesion | null> {
     const status = esErrorApi(error) || error instanceof HttpErrorResponse ? error.status : null;
-    if (status !== SIN_SESION) {
-      return throwError(() => error);
+    if (status === SIN_SESION) {
+      this.sesionRecordada.olvidar();
+      this.sesion.olvidarSesion();
+      return of(null);
     }
-    this.sesion.olvidarSesion();
-    return of(null);
+    const recordado = this.sesionRecordada.leer();
+    if (esErrorApi(error) && error.esSinServidor && recordado !== null) {
+      this.sesion.guardarUsuario(recordado);
+      return of(recordado);
+    }
+    return throwError(() => error);
   }
 
   private terminarSesionYVolverAlInicioDeSesion(motivo: string | null): void {
+    this.sesionRecordada.olvidar();
     this.sesion.olvidarSesion();
     this.motivoDelUltimoCierre.set(motivo);
     void this.router.navigateByUrl(RUTA_INICIO_SESION);

@@ -18,13 +18,11 @@ interface PantallaPendiente {
  * completo.
  */
 const PANTALLAS_PENDIENTES: readonly PantallaPendiente[] = [
-  { ruta: 'pedidos', titulo: 'Pedidos', modulo: 'módulo 4 · pedidos', permiso: 'VER_PEDIDOS' },
-  { ruta: 'nuevo', titulo: 'Nuevo pedido', modulo: 'módulo 4 · pedidos', permiso: 'REGISTRAR_PEDIDO' },
   {
-    ruta: 'borradores',
-    titulo: 'Borradores',
-    modulo: 'módulo 4 · pedidos',
-    permiso: 'REGISTRAR_PEDIDO_EN_MINA',
+    ruta: 'nuevo',
+    titulo: 'Pedido por llamada',
+    modulo: 'módulo 5 · atencion',
+    permiso: 'REGISTRAR_PEDIDO_POR_LLAMADA',
   },
   {
     ruta: 'bandeja',

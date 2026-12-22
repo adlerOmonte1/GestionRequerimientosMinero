@@ -1,0 +1,86 @@
+<app-encabezado-pagina
+  titulo="Pedidos"
+  subtitulo="Todos los pedidos registrados, con su estado calculado a partir de sus ítems."
+>
+  @if (registraPorLlamada()) {
+    <a mat-flat-button color="primary" routerLink="/nuevo">
+      <mat-icon>phone_in_talk</mat-icon>
+      Pedido por llamada
+    </a>
+  }
+  @if (esDeLaMina()) {
+    <a mat-flat-button color="primary" class="oculto-en-telefono" routerLink="/nuevo" data-prueba="nuevo">
+      <mat-icon>add_circle</mat-icon>
+      Nuevo pedido
+    </a>
+  }
+</app-encabezado-pagina>
+
+<app-marco-listado
+  [cargando]="pedidos.cargando()"
+  [vacio]="pedidos.vacio()"
+  [error]="pedidos.error()"
+  [total]="pedidos.total()"
+  [pagina]="pedidos.pagina()"
+  mensajeVacio="No hay pedidos con estos filtros"
+  iconoVacio="inventory_2"
+  (cambioPagina)="pedidos.irAPagina($event)"
+>
+  <app-barra-filtros filtros [activos]="filtrosActivos()" [columnas]="4" (limpiar)="limpiarFiltros()">
+    @if (esDeLaMina()) {
+      <app-control-segmentado
+        segmentos
+        etiqueta="Autor"
+        [opciones]="opcionesDeAutor"
+        [elegida]="pedidos.filtro().mios"
+        (cambio)="filtrarPorAutor($event)"
+      />
+    }
+    <label class="campo-filtro campo-filtro--ancho">
+      <span class="campo-filtro__etiqueta">Buscar</span>
+      <span class="entrada-con-icono">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        <input
+          class="entrada"
+          type="search"
+          [value]="pedidos.filtro().buscar"
+          (change)="filtrarPorTexto($event)"
+          placeholder="Código, solicitante o ítem"
+          autocomplete="off"
+          data-prueba="buscar"
+        />
+      </span>
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Estado</span>
+      <select
+        class="entrada"
+        [ngModel]="pedidos.filtro().estado"
+        (ngModelChange)="filtrarPorEstado($event)"
+        data-prueba="estado"
+      >
+        <option [ngValue]="null">Todos los estados</option>
+        @for (estado of estados; track estado) {
+          <option [ngValue]="estado">{{ etiquetaEstado[estado] }}</option>
+        }
+      </select>
+    </label>
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Tipo</span>
+      <select
+        class="entrada"
+        [ngModel]="pedidos.filtro().tipo"
+        (ngModelChange)="filtrarPorTipo($event)"
+        data-prueba="tipo"
+      >
+        <option [ngValue]="null">Todos los tipos</option>
+        @for (tipo of tipos; track tipo) {
+          <option [ngValue]="tipo">{{ etiquetaTipo[tipo] }}</option>
+        }
+      </select>
+    </label>
+    <span class="conteo-filtro" data-prueba="cuantos">{{ cuantos() }}</span>
+  </app-barra-filtros>
+
+  <app-tabla-pedidos [filas]="filas()" />
+</app-marco-listado>

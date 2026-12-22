@@ -1,9 +1,14 @@
 // Barra de pestañas del teléfono (`.tabbar` del prototipo del D05). Va pegada abajo del contenido, que es
 // lo que se desplaza, así no tapa el final de la pantalla.
-.barra {
+// El que se pega es el elemento del componente: la barra de dentro no tiene hacia dónde moverse.
+:host {
   position: sticky;
   bottom: 0;
   z-index: 2;
+  display: block;
+}
+
+.barra {
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;

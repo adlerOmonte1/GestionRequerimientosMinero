@@ -1,0 +1,43 @@
+<div class="bloque-item__detalles" [formGroup]="formulario()">
+  <mat-form-field>
+    <mat-label>Para qué se usa</mat-label>
+    <input matInput formControlName="finalidad_uso" />
+    <mat-error>{{ formulario().controls.finalidad_uso | errorCampo }}</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Marca preferida</mat-label>
+    <input matInput formControlName="marca_preferida" />
+    <mat-error>{{ formulario().controls.marca_preferida | errorCampo }}</mat-error>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Medida o especificación</mat-label>
+    <input matInput formControlName="medida_especificacion" />
+    <mat-error>{{ formulario().controls.medida_especificacion | errorCampo }}</mat-error>
+  </mat-form-field>
+
+  <div class="foto-adjunta">
+    <span class="foto-adjunta__etiqueta">Fotografía</span>
+    @if (urlDeLaFoto(); as url) {
+      <img class="foto-adjunta__miniatura" [src]="url" alt="Fotografía adjunta" />
+      <button mat-button type="button" (click)="quitarFoto()">Quitar</button>
+    } @else {
+      <span class="foto-adjunta__miniatura" aria-hidden="true"></span>
+    }
+    <button mat-stroked-button type="button" (click)="archivo.click()">Adjuntar</button>
+    <input #archivo type="file" accept="image/*" hidden (change)="adjuntarFoto($event)" data-prueba="foto" />
+  </div>
+
+  <mat-form-field>
+    <mat-label>Equipo de destino</mat-label>
+    <input matInput formControlName="equipo_destino" />
+    <mat-error>{{ formulario().controls.equipo_destino | errorCampo }}</mat-error>
+  </mat-form-field>
+  <mat-form-field class="bloque-item__observacion">
+    <mat-label>Observación del ítem</mat-label>
+    <input matInput formControlName="observacion" />
+  </mat-form-field>
+  <div class="bloque-item__casillas">
+    <mat-checkbox formControlName="reemplaza_malogrado">Reemplaza uno malogrado</mat-checkbox>
+    <mat-checkbox formControlName="perecible">Es perecible</mat-checkbox>
+  </div>
+</div>

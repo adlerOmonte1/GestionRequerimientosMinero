@@ -26,5 +26,16 @@
         ]
       }
     }
+  ],
+  "dataGroups": [
+    {
+      "name": "listas-del-pedido",
+      "urls": [
+        "/api/v1/catalogos/unidades-medida/",
+        "/api/v1/catalogos/frentes-area/",
+        "/api/v1/catalogos/categorias-item/"
+      ],
+      "cacheConfig": { "strategy": "freshness", "maxSize": 30, "maxAge": "30d", "timeout": "5s" }
+    }
   ]
 }

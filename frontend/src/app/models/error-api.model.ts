@@ -23,6 +23,11 @@ export class ErrorApi extends Error {
   get esDeRed(): boolean {
     return this.status === 0;
   }
+
+  /** Sin red, o sin servidor detrás del proxy o del service worker (502, 503, 504). */
+  get esSinServidor(): boolean {
+    return this.esDeRed || (this.status >= 502 && this.status <= 504);
+  }
 }
 
 export function esErrorApi(valor: unknown): valor is ErrorApi {

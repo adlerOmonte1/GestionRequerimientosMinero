@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
-export type TonoInsignia = 'exito' | 'aviso' | 'error' | 'informativo' | 'neutro';
+export type TonoInsignia = 'exito' | 'aviso' | 'error' | 'informativo' | 'neutro' | 'tinta';
 
 const ICONO_POR_TONO: Readonly<Record<TonoInsignia, string>> = {
   exito: 'check_circle',
@@ -9,6 +9,7 @@ const ICONO_POR_TONO: Readonly<Record<TonoInsignia, string>> = {
   error: 'cancel',
   informativo: 'info', // el nombre del ícono de Material
   neutro: 'remove_circle_outline',
+  tinta: 'priority_high',
 };
 
 /**

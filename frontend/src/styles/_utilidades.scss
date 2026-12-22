@@ -1,3 +1,5 @@
+@use 'puntos-de-corte' as *;
+
 // Utilidades: una sola propiedad con nombre, para no repetirla en cada componente.
 
 // Texto de menos importancia (fechas, notas).
@@ -9,4 +11,33 @@
 .monoespaciado {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+// Se lee con lector de pantalla pero no se ve (el encabezado de una columna de botones).
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Una segunda línea bajo un nombre, en una tabla.
+.detalle-bajo-nombre {
+  display: block;
+  font-size: var(--letra-etiqueta);
+}
+
+// Lo que falló y hay que corregir.
+.texto-de-error {
+  color: var(--red);
+}
+
+// Lo que en el teléfono ya está en la barra inferior (el botón «Nuevo pedido» del inicio, W32).
+.oculto-en-telefono {
+  @include telefono {
+    // !important: Material pone `display` a sus botones con la misma fuerza.
+    display: none !important;
+  }
 }

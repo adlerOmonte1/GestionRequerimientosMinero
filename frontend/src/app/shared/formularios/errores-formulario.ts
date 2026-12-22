@@ -59,5 +59,11 @@ export function textoDeError(errores: ValidationErrors | null): string | null {
   if (errores['decimal']) {
     return 'Ingrese un número con hasta dos decimales';
   }
+  if (errores['cantidad']) {
+    return 'Ingrese una cantidad mayor que cero, con hasta tres decimales';
+  }
+  if (errores['fechaPasada']) {
+    return 'No puede ser una fecha pasada';
+  }
   return 'Valor no válido';
 }

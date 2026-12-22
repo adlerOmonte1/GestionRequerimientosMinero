@@ -6,7 +6,7 @@
 }
 <header class="encabezado">
   <div class="encabezado__textos">
-    <h1 class="encabezado__titulo">{{ titulo() }}</h1>
+    <h1 class="encabezado__titulo">{{ titulo() }} <ng-content select="[insignia]" /></h1>
     @if (subtitulo()) {
       <p class="encabezado__subtitulo">{{ subtitulo() }}</p>
     }

@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<mat-dialog-content class="pila">
+  <app-aviso-error [error]="envio.error()" />
+  @for (item of items.controls; track item; let posicion = $index) {
+    <app-formulario-item
+      [formulario]="item"
+      [posicion]="posicion"
+      [numerado]="sePuedeAgregar"
+      [unidades]="listas.unidades"
+      [categorias]="listas.categorias"
+      [buscarDescripciones]="buscarDescripciones"
+      [sePuedeQuitar]="items.length > 1"
+      [intentosDeEnvio]="intentosDeEnvio()"
+      (quitar)="quitar(posicion)"
+    />
+  }
+  @if (sePuedeAgregar) {
+    <button mat-stroked-button type="button" (click)="agregarOtro()">
+      <mat-icon>add</mat-icon>
+      Agregar otro ítem
+    </button>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    [disabled]="envio.enviando()"
+    (click)="guardarItems()"
+    data-prueba="guardar-items"
+  >
+    Guardar
+  </button>
+</mat-dialog-actions>

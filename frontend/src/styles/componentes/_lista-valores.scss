@@ -57,3 +57,31 @@
 .lista-valores__fila--inactiva .lista-valores__nombre {
   color: var(--label-3);
 }
+
+// Una fila con varios botones (W06): en el teléfono, el texto arriba y los botones debajo.
+.fila-de-acciones {
+  @include telefono {
+    flex-wrap: wrap;
+
+    .lista-valores__texto {
+      flex-basis: 100%;
+    }
+
+    // Los botones se reparten el ancho (W32, «Responder»).
+    > a,
+    > button {
+      flex: 1;
+    }
+  }
+}
+
+// Un detalle que ocupa su propia línea bajo el nombre.
+.linea-completa {
+  flex-basis: 100%;
+}
+
+// Una fila urgente lleva una barra a la izquierda (W02).
+.lista-valores__fila--urgente {
+  padding-left: var(--espacio-medio);
+  box-shadow: inset 4px 0 0 var(--ink);
+}
