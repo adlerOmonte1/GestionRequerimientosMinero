@@ -49,6 +49,12 @@
   overflow-wrap: anywhere;
 }
 
+// Un enlace como título de la fila sí se parte: en el teléfono no debe montarse sobre la insignia.
+.lista-valores__texto .enlace-fila {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .lista-valores__detalle {
   font-size: var(--letra-etiqueta);
   color: var(--label-2);

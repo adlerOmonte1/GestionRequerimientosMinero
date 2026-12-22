@@ -74,3 +74,19 @@
   user-select: all;
   overflow-wrap: anywhere;
 }
+
+// Título con su subtítulo y el botón de cerrar a la derecha (W10).
+.dialogo-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-normal);
+  padding: var(--espacio-chico) var(--espacio-medio) 0 0;
+}
+
+.dialogo-cabecera__subtitulo {
+  margin: 0 0 var(--espacio-chico);
+  padding: 0 24px;
+  color: var(--label-3);
+  font-size: var(--letra-etiqueta);
+}

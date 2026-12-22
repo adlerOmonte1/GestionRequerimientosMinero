@@ -92,6 +92,32 @@
   }
 }
 
+// Muchas opciones, en cuatro columnas: las siete decisiones y los responsables (W10). En el teléfono
+// quedan en dos columnas, con su casilla a la vista y sin la ayuda.
+.opciones-tarjeta--rejilla {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  .opcion-tarjeta {
+    align-items: flex-start;
+  }
+
+  @include telefono {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-chico);
+
+    .opcion-tarjeta {
+      justify-content: flex-start;
+      text-align: left;
+      border-radius: var(--radio-tarjeta);
+
+      input {
+        position: static;
+        opacity: 1;
+      }
+    }
+  }
+}
+
 // Tres campos en una fila que se apilan en el teléfono.
 .campos-en-fila {
   display: grid;
@@ -105,7 +131,7 @@
 
 // Un ítem dentro del formulario: número, título y sus campos.
 // El bloque se acomoda según su propio ancho: la pantalla (W05), el panel lateral o el teléfono.
-$ancho-de-bloque-angosto: 560px;
+$ancho-de-bloque-angosto: 640px;
 
 .bloque-item {
   container-type: inline-size;
@@ -356,6 +382,15 @@ $ancho-de-bloque-angosto: 560px;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--espacio-amplio);
+
+  @include columnas-apiladas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Las dos columnas del mismo ancho, con su contenido apilado (W03 y W11).
+.columnas-de-detalle--iguales {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   @include columnas-apiladas {
     grid-template-columns: minmax(0, 1fr);

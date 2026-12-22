@@ -1,5 +1,48 @@
 @use 'puntos-de-corte' as *;
 
+// Cada fila como una tarjeta apilada (como `data-l` del prototipo del D05).
+@mixin filas-como-tarjetas {
+  thead {
+    display: none;
+  }
+
+  // La fila de total (al pie) también es tarjeta: si quedara como fila de tabla, la tabla
+  // conservaría sus columnas y cada tarjeta se encogería a la primera.
+  tr.mat-mdc-row,
+  tr.mat-mdc-footer-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: var(--espacio-medio) var(--espacio-normal);
+    border-bottom: 1px solid var(--sep);
+  }
+
+  // En la tarjeta, cada dato se lee «Etiqueta: valor» desde la izquierda, también las cifras.
+  td.mat-mdc-cell,
+  td.mat-mdc-footer-cell {
+    border: none;
+    padding: 2px 0;
+    min-height: 0;
+    text-align: left;
+  }
+
+  td.mat-mdc-cell[data-etiqueta]::before,
+  td.mat-mdc-footer-cell[data-etiqueta]::before {
+    content: attr(data-etiqueta) ': ';
+    color: var(--label-3);
+    font-size: var(--letra-etiqueta);
+  }
+
+  .celda-acciones {
+    width: auto;
+    text-align: left;
+  }
+
+  .botones-de-fila {
+    justify-content: flex-start;
+  }
+}
+
 // Tablas de Material, como `.tbl` del prototipo del D05: encabezado pequeño sobre fondo claro y filas
 // separadas por un filete. En teléfono, cada fila se presenta como tarjeta (como `data-l`).
 .tabla {
@@ -22,42 +65,30 @@
     text-align: right;
   }
 
+  // La columna que se lee primero no se estrecha hasta partir cada palabra (W08 y W09).
+  .celda-descripcion {
+    min-width: 13rem;
+  }
+
+  // Cuando una fila tiene varias acciones, bajan de línea en vez de ensanchar la tabla (W09).
+  .botones-de-fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 14rem;
+    white-space: normal;
+  }
+
   @include telefono {
-    thead {
-      display: none;
-    }
+    @include filas-como-tarjetas;
+  }
+}
 
-    // La fila de total (al pie) también es tarjeta: si quedara como fila de tabla, la tabla
-    // conservaría sus columnas y cada tarjeta se encogería a la primera.
-    tr.mat-mdc-row,
-    tr.mat-mdc-footer-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      height: auto;
-      padding: var(--espacio-medio) var(--espacio-normal);
-      border-bottom: 1px solid var(--sep);
-    }
-
-    // En la tarjeta, cada dato se lee «Etiqueta: valor» desde la izquierda, también las cifras.
-    td.mat-mdc-cell,
-    td.mat-mdc-footer-cell {
-      border: none;
-      padding: 2px 0;
-      min-height: 0;
-      text-align: left;
-    }
-
-    td.mat-mdc-cell[data-etiqueta]::before,
-    td.mat-mdc-footer-cell[data-etiqueta]::before {
-      content: attr(data-etiqueta) ': ';
-      color: var(--label-3);
-      font-size: var(--letra-etiqueta);
-    }
-
-    .celda-acciones {
-      width: auto;
-      text-align: left;
-    }
+// Una tabla con muchas columnas y botones tampoco cabe en la tableta: ahí también se apila (W09).
+.tabla.tabla--ancha {
+  @include columnas-apiladas {
+    @include filas-como-tarjetas;
   }
 }
 
