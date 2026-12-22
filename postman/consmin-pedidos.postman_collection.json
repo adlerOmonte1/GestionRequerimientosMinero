@@ -107,6 +107,50 @@
     {
       "key": "clave_oficina_auditoria",
       "value": ""
+    },
+    {
+      "key": "manana",
+      "value": ""
+    },
+    {
+      "key": "ahora",
+      "value": ""
+    },
+    {
+      "key": "id_unidad",
+      "value": ""
+    },
+    {
+      "key": "uuid_pedido",
+      "value": ""
+    },
+    {
+      "key": "codigo_pedido",
+      "value": ""
+    },
+    {
+      "key": "id_item_pedido",
+      "value": ""
+    },
+    {
+      "key": "version_pedido",
+      "value": ""
+    },
+    {
+      "key": "id_mina04",
+      "value": ""
+    },
+    {
+      "key": "clave_mina04",
+      "value": ""
+    },
+    {
+      "key": "id_oficina04",
+      "value": ""
+    },
+    {
+      "key": "clave_oficina04",
+      "value": ""
     }
   ],
   "item": [
@@ -4129,6 +4173,1428 @@
             },
             {
               "name": "Cerrar la sesión del Administrador -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · pedidos",
+      "item": [
+        {
+          "name": "Preparación",
+          "item": [
+            {
+              "name": "Preparación · Token CSRF -> 200",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('sufijo', String(Date.now()).slice(-7));",
+                      "const lima = new Date(Date.now() - 5 * 3600 * 1000);",
+                      "lima.setUTCDate(lima.getUTCDate() + 1);",
+                      "pm.collectionVariables.set('manana', lima.toISOString().slice(0, 10));",
+                      "pm.collectionVariables.set('ahora', new Date().toISOString());"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/csrf/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "csrf",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "El Administrador inicia sesión -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"{{clave_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Leer una unidad de medida -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.collectionVariables.set('id_unidad', pm.response.json().results[0].id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/catalogos/unidades-medida/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "catalogos",
+                    "unidades-medida",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Crear un usuario de Unidad Minera -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const alta = pm.response.json();",
+                      "pm.collectionVariables.set('id_mina04', alta.usuario.id);",
+                      "pm.collectionVariables.set('clave_mina04', alta.clave_temporal);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mina04{{sufijo}}\",\n  \"nombres\": \"Prueba\",\n  \"apellidos\": \"Pedidos\",\n  \"rol\": \"UNIDAD_MINERA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Crear un usuario de Oficina -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const alta = pm.response.json();",
+                      "pm.collectionVariables.set('id_oficina04', alta.usuario.id);",
+                      "pm.collectionVariables.set('clave_oficina04', alta.clave_temporal);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina04{{sufijo}}\",\n  \"nombres\": \"Prueba\",\n  \"apellidos\": \"Pedidos\",\n  \"rol\": \"OFICINA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "La mina entra con su clave temporal -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"mina04{{sufijo}}\",\n  \"clave\": \"{{clave_mina04}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "La mina cambia su clave -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cambiar-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cambiar-clave",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clave_actual\": \"{{clave_mina04}}\",\n  \"clave_nueva\": \"{{clave_nueva}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-02.1 y CU-02.3 · Registrar un pedido",
+          "item": [
+            {
+              "name": "HU02 · CA1.1 · Registrar con un ítem -> 201",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('uuid_pedido', pm.variables.replaceIn('{{$guid}}'));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const pedido = pm.response.json();",
+                      "pm.test('Nace ENVIADO con código PED', () => pm.expect([pedido.estado, pedido.codigo.startsWith('PED-')]).to.eql(['ENVIADO', true]));",
+                      "pm.collectionVariables.set('codigo_pedido', pedido.codigo);",
+                      "pm.collectionVariables.set('id_item_pedido', pedido.items[0].id);",
+                      "pm.collectionVariables.set('version_pedido', pedido.version);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{uuid_pedido}}\",\n  \"tipo\": \"REGULAR\",\n  \"fecha_necesaria\": \"{{manana}}\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\",\n      \"cantidad\": \"3\",\n      \"unidad_medida\": {{id_unidad}}\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA3.3 · Reenviar el mismo pedido -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Es el mismo', () => pm.expect(pm.response.json().codigo).to.eql(pm.collectionVariables.get('codigo_pedido')));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{uuid_pedido}}\",\n  \"tipo\": \"REGULAR\",\n  \"fecha_necesaria\": \"{{manana}}\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\",\n      \"cantidad\": \"3\",\n      \"unidad_medida\": {{id_unidad}}\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA1.2 · Ítem sin unidad -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Señala el dato', () => pm.expect(pm.response.json().campo).to.eql('items.0.unidad_medida'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{$guid}}\",\n  \"tipo\": \"REGULAR\",\n  \"fecha_necesaria\": \"{{manana}}\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Teflón\",\n      \"cantidad\": \"1\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA1.3 · Urgente sin motivo -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Exige el motivo', () => pm.expect(pm.response.json().campo).to.eql('motivo_urgencia'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{$guid}}\",\n  \"tipo\": \"URGENTE\",\n  \"fecha_necesaria\": \"{{manana}}\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\",\n      \"cantidad\": \"3\",\n      \"unidad_medida\": {{id_unidad}}\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA1.4 · Fecha anterior -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{$guid}}\",\n  \"tipo\": \"REGULAR\",\n  \"fecha_necesaria\": \"2020-01-01\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\",\n      \"cantidad\": \"3\",\n      \"unidad_medida\": {{id_unidad}}\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-02.8 · Consultar",
+          "item": [
+            {
+              "name": "HU02 · CA8.1 · Mis pedidos -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Está el mío', () => pm.expect(pm.response.json().results.map(p => p.codigo)).to.eql([pm.collectionVariables.get('codigo_pedido')]));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/?mios=true&buscar={{codigo_pedido}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "mios",
+                      "value": "true"
+                    },
+                    {
+                      "key": "buscar",
+                      "value": "{{codigo_pedido}}"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA8.2 · Detalle del pedido -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Puede agregar ítems', () => pm.expect(pm.response.json().acciones.puede_agregar_items).to.eql(true));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/{{codigo_pedido}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    "{{codigo_pedido}}",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-02.5 a CU-02.7 · Corregir, agregar, responder y anular",
+          "item": [
+            {
+              "name": "HU02 · CA5.1 · Corregir la cantidad -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Queda 5 y versión 2', () => pm.expect([pm.response.json().cantidad, pm.response.json().version]).to.eql(['5.000', 2]));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/items/{{id_item_pedido}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "items",
+                    "{{id_item_pedido}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cantidad\": \"5\",\n  \"version\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA5.1 · Con una versión vieja -> 409",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/items/{{id_item_pedido}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "items",
+                    "{{id_item_pedido}}",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cantidad\": \"9\",\n  \"version\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA5.3 · Agregar un ítem -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "pm.test('Quedan dos ítems', () => pm.expect(pm.response.json().items.length).to.eql(2));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/{{codigo_pedido}}/agregar-items/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    "{{codigo_pedido}}",
+                    "agregar-items",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"items\": [{\"descripcion\": \"Teflón {{sufijo}}\", \"cantidad\": \"3\", \"unidad_medida\": {{id_unidad}}}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA7.1 · Responder sin consulta abierta -> 409",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/items/{{id_item_pedido}}/responder/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "items",
+                    "{{id_item_pedido}}",
+                    "responder",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"respuesta\": \"Sirve\",\n  \"version\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA6.1 · Anular un ítem con motivo -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Queda anulado', () => pm.expect(pm.response.json().estado).to.eql('ANULADO'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/items/{{id_item_pedido}}/anular/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "items",
+                    "{{id_item_pedido}}",
+                    "anular",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"motivo\": \"Ya se consiguió\",\n  \"version\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Leer el pedido para su versión -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.collectionVariables.set('version_pedido', pm.response.json().version);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/{{codigo_pedido}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    "{{codigo_pedido}}",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA6.3 · Anular el pedido -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Todo anulado', () => pm.expect(pm.response.json().estado).to.eql('ANULADO'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/{{codigo_pedido}}/anular/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    "{{codigo_pedido}}",
+                    "anular",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"motivo\": \"Se suspendió\", \"version\": {{version_pedido}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA5.4 · Agregar a un pedido anulado -> 409",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/{{codigo_pedido}}/agregar-items/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    "{{codigo_pedido}}",
+                    "agregar-items",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"items\": [{\"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\", \"cantidad\": \"3\", \"unidad_medida\": {{id_unidad}}}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA6.6 · Línea de tiempo -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Termina en el envío', () => pm.expect(pm.response.json().results.slice(-1)[0].estado).to.eql('ENVIADO'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/{{codigo_pedido}}/historial/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    "{{codigo_pedido}}",
+                    "historial",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "CU-02.4 · A nombre del solicitante",
+          "item": [
+            {
+              "name": "Cerrar la sesión de la mina -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "La oficina entra con su clave temporal -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oficina04{{sufijo}}\",\n  \"clave\": \"{{clave_oficina04}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "La oficina cambia su clave -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cambiar-clave/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cambiar-clave",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clave_actual\": \"{{clave_oficina04}}\",\n  \"clave_nueva\": \"{{clave_nueva}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA4.4 · Sin canal de origen -> 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                      "pm.test('Pide el canal', () => pm.expect(pm.response.json().campo).to.eql('canal'));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{$guid}}\",\n  \"tipo\": \"REGULAR\",\n  \"fecha_necesaria\": \"{{manana}}\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\",\n      \"cantidad\": \"3\",\n      \"unidad_medida\": {{id_unidad}}\n    }\n  ],\n  \"usuario_solicitante\": {{id_mina04}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "HU02 · CA4.1 · Registrar a nombre de la mina -> 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                      "const pedido = pm.response.json();",
+                      "pm.test('Nace leído y por llamada', () => pm.expect([pedido.estado, pedido.canal]).to.eql(['LEIDO', 'LLAMADA']));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/pedidos/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "pedidos",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_cliente\": \"{{$guid}}\",\n  \"tipo\": \"REGULAR\",\n  \"fecha_necesaria\": \"{{manana}}\",\n  \"fecha_hora_dispositivo\": \"{{ahora}}\",\n  \"items\": [\n    {\n      \"descripcion\": \"Manguera hidráulica 1/2 {{sufijo}}\",\n      \"cantidad\": \"3\",\n      \"unidad_medida\": {{id_unidad}}\n    }\n  ],\n  \"usuario_solicitante\": {{id_mina04}},\n  \"canal\": \"LLAMADA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Cerrar la sesión de la oficina -> 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/cerrar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "cerrar",
+                    ""
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Limpieza",
+          "item": [
+            {
+              "name": "El Administrador vuelve a entrar -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/sesion/iniciar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sesion",
+                    "iniciar",
+                    ""
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{usuario_admin}}\",\n  \"clave\": \"{{clave_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Desactivar al usuario de mina -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_mina04}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_mina04}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Desactivar al usuario de oficina -> 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/usuarios/{{id_oficina04}}/desactivar/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "usuarios",
+                    "{{id_oficina04}}",
+                    "desactivar",
+                    ""
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Cerrar la sesión -> 204",
               "event": [
                 {
                   "listen": "test",
