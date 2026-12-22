@@ -52,6 +52,7 @@ class ItemSerializer(serializers.ModelSerializer):
     tiene_foto = serializers.SerializerMethodField()
     anulado_por = serializers.SerializerMethodField()
     consultas = ConsultaSerializer(many=True, read_only=True)
+    responsables = serializers.SerializerMethodField()
 
     class Meta:
         model = PedidoItem
@@ -77,12 +78,24 @@ class ItemSerializer(serializers.ModelSerializer):
             "comentario_no_envio",
             "motivo_postergacion",
             "fecha_prevista",
+            "fecha_hora_compra",
+            "proveedor",
+            "item_origen",
+            "responsables",
             "motivo_anulacion",
             "fecha_anulacion",
             "anulado_por",
             "consultas",
         ]
         read_only_fields = fields
+
+    def get_responsables(self, item) -> list[dict]:
+        """Los vigentes: [{'id': 4, 'nombre': 'Luis Huamán'}]. Los retirados quedan en la base."""
+        return [
+            {"id": fila.usuario_asignado_id, "nombre": fila.usuario_asignado.nombre_completo}
+            for fila in item.asignaciones.all()
+            if fila.fecha_retiro is None
+        ]
 
     def get_tiene_foto(self, item) -> bool:
         return bool(item.foto)
@@ -176,6 +189,7 @@ class PedidoDetalleSerializer(PedidoResumenSerializer):
     registrado_por = serializers.SerializerMethodField()
     anulado_por = serializers.SerializerMethodField()
     acciones = serializers.SerializerMethodField()
+    lecturas = serializers.SerializerMethodField()
 
     class Meta(PedidoResumenSerializer.Meta):
         fields = PedidoResumenSerializer.Meta.fields + [
@@ -189,6 +203,7 @@ class PedidoDetalleSerializer(PedidoResumenSerializer):
             "fecha_anulacion",
             "anulado_por",
             "acciones",
+            "lecturas",
             "items",
         ]
         read_only_fields = fields
@@ -196,16 +211,36 @@ class PedidoDetalleSerializer(PedidoResumenSerializer):
     def get_items(self, pedido) -> list[dict]:
         """Numerados en el orden en que se pidieron, con lo que el usuario puede hacer."""
         usuario = self.context["request"].user
+        numeros = {item.pk: numero for numero, item in enumerate(pedido.items.all(), start=1)}
         items = []
-        for numero, item in enumerate(pedido.items.all(), start=1):
+        for item in pedido.items.all():
             items.append(
                 {
-                    "numero": numero,
+                    "numero": numeros[item.pk],
+                    # CA4.2: el vínculo entre las líneas de una división, con sus «N.º».
+                    "numero_origen": numeros.get(item.item_origen_id),
+                    "numeros_derivados": [
+                        numeros[otro.pk]
+                        for otro in pedido.items.all()
+                        if otro.item_origen_id == item.pk
+                    ],
                     **ItemSerializer(item).data,
                     "acciones": acciones_del_item(item, pedido, usuario),
                 }
             )
         return items
+
+    def get_lecturas(self, pedido) -> list[dict]:
+        """CA2.2: todas, de la primera a la última."""
+        fecha = serializers.DateTimeField()
+        return [
+            {
+                "usuario_id": lectura.usuario_id,
+                "nombre": lectura.usuario.nombre_completo,
+                "fecha_hora": fecha.to_representation(lectura.fecha_hora),
+            }
+            for lectura in pedido.lecturas.all()
+        ]
 
     def get_registrado_por(self, pedido) -> str:
         return pedido.usuario_registro.nombre_completo

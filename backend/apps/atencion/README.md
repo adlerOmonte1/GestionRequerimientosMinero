@@ -27,16 +27,24 @@ Cada uno tiene su diagrama de secuencia en `docs/modulos/<módulo>/diagramas/sec
 ## Capas
 
 ```text
-models/        tablas del D07 (un archivo por agregado)
-repositories/  consultas de solo lectura (vigentes, todos, existe_…)
-services/      casos de uso: funciones agrupadas por tema; validadores.py y _eventos.py (ADR-20)
-serializers/   formato JSON
-views/         ViewSets: entrada y salida HTTP
+models/        asignacion_item: quién compra o separa cada ítem (RF17)
+repositories/  bandeja de la oficina, ítems atendidos y responsables vigentes (solo lectura)
+services/      decisiones (Strategy), compras, reevaluacion, lectura, responsables, cambios y validadores
+serializers/   entrada (formato) y salida (bandeja, encargos y no enviados)
+views/         acciones del ítem, bandeja, lectura y listados
 tests/         una prueba por criterio de aceptación
 ```
 
-`views → services → repositories → models` (ADR-20). Reglas de escritura: skills `codigo-legible` y `solid-buenas-practicas-backend`.
+`views → services → repositories → models` (ADR-20). Los pedidos, ítems, consultas y lecturas son de `apps.pedidos`; dividir una línea también (`pedidos/services/divisor.py`), porque los despachos del módulo 8 la usarán.
+
+## Cómo se decide un ítem
+
+`decidir_atencion` bloquea el pedido y el ítem (RN22), comprueba que su estado admita la decisión (D03 §8.1) y aplica una fila de `ESTRATEGIAS`: cada decisión valida sus datos y cambia el ítem. Atender en parte valida las dos partes, divide la línea y aplica una estrategia a cada una. Todo ocurre en una transacción, con su línea de tiempo, su auditoría y el estado del pedido recalculado.
 
 ## Tareas programadas
 
-- `reactivar_postergados` en `management/commands/` (cron, ADR-11, `docs/arquitectura/infraestructura/entorno-desarrollo.md`).
+```bash
+docker compose exec api python manage.py reactivar_postergados
+```
+
+Devuelve a REGISTRADO los ítems postergados cuya fecha llegó (CA6.3). El servicio `cron` que la correrá a las 00:05 de Lima (ADR-11) todavía no existe ([pendientes](../../../docs/pendientes.md), P-13).

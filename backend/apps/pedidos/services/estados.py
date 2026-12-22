@@ -35,6 +35,23 @@ TRANSICIONES_DEL_ITEM = {
     ("FALTANTE", "anular"): "ANULADO",
 }
 
+# Las siete decisiones de atención (RF16, D08 §5.2) y en qué estados se puede tomar cada una.
+DECISIONES = (
+    "COMPRAR",
+    "STOCK",
+    "PARCIAL",
+    "REEMPLAZO",
+    "POSTERGAR",
+    "CONSULTAR",
+    "NO_ENVIAR",
+)
+DECISIONES_POR_ESTADO = {
+    "REGISTRADO": DECISIONES,
+    "FALTANTE": DECISIONES,  # primero vuelve a REGISTRADO («Se decide de nuevo»)
+    "POR_COMPRAR": ("POSTERGAR", "NO_ENVIAR"),  # no se consiguió hoy, o no se consigue
+}
+ESTADOS_CON_RESPONSABLES = ("POR_COMPRAR", "EN_ALMACEN")  # RF17, HU04 CA2.1
+
 MENSAJE_ITEM_DESPACHADO = (
     "Un ítem despachado no se anula: lo que llegue se registra en la recepción."
 )
@@ -51,3 +68,8 @@ def siguiente_estado_del_item(estado: str, evento: str) -> str:
     if evento == "anular" and estado == "DESPACHADO":
         raise TransicionNoPermitida(MENSAJE_ITEM_DESPACHADO)
     raise TransicionNoPermitida(MENSAJE_TRANSICION)
+
+
+def decisiones_posibles(estado: str) -> tuple[str, ...]:
+    """HU04 CA1.9. 'POR_COMPRAR' → ('POSTERGAR', 'NO_ENVIAR'); 'EN_ALMACEN' → ()."""
+    return DECISIONES_POR_ESTADO.get(estado, ())
