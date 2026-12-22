@@ -133,6 +133,11 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "API · Pedidos y despachos mina–oficina",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    # Varios modelos tienen un campo «estado»: cada lista de valores con su nombre en el esquema.
+    "ENUM_NAME_OVERRIDES": {
+        "EstadoDePedidoEnum": "apps.pedidos.models.Pedido.ESTADOS",
+        "EstadoDeItemEnum": "apps.pedidos.models.PedidoItem.ESTADOS",
+    },
 }
 
 # Sesión y CSRF (D06 §13)

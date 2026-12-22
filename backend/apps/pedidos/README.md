@@ -5,7 +5,8 @@
 | Módulo | [M02](../../../docs/modulos/M02-registro-pedidos/README.md) |
 | Historias | HU02 |
 | Puede importar de | common, cuentas, catalogos (D08 §4.1) |
-| Tablas | Las de sus historias en [diseno-por-historia.md](../../../docs/trazabilidad/diseno-por-historia.md) y [entidad-relacion.md](../../../docs/diagramas/entidad-relacion.md); se crean con la skill `modelos-desde-er` |
+| Tablas | `pedido`, `pedido_item`, `consulta_item`, `pedido_lectura`, `historial_estado_pedido`, `historial_estado_item` ([entidad-relacion.md](../../../docs/diagramas/entidad-relacion.md)) |
+| Estado | Construido; rutas y archivos en la [hoja del módulo](../../../docs/plan-de-trabajo/avance/modulo-04-pedidos.md) |
 
 ## Casos de uso
 

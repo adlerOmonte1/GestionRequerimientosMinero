@@ -107,6 +107,49 @@ class PuedeConsultarAuditoria(_PermisoPorPerfil):
     perfiles = (ADMINISTRADOR,)
 
 
+class PuedeRegistrarPedidos(_PermisoPorPerfil):
+    """W05 y W14 · CU-02.1 y CU-02.4."""
+
+    perfiles = (UNIDAD_MINERA, OFICINA)
+
+
+class PuedeResponderConsultas(_PermisoPorPerfil):
+    """CU-02.7: responde la unidad minera."""
+
+    perfiles = (UNIDAD_MINERA,)
+
+
+# --- Permisos por registro (CU-02.5 y CU-02.6) ---------------------------------------------------
+# Reciben un pedido o un ítem; el ítem llega con su pedido.
+
+
+def _pedido_de(pedido_o_item):
+    return getattr(pedido_o_item, "pedido", pedido_o_item)
+
+
+class EsSolicitanteDelPedido(BasePermission):
+    """Corregir y agregar ítems es del solicitante (RF10)."""
+
+    message = "Solo el solicitante del pedido puede hacer este cambio."
+
+    def has_object_permission(self, request, view, pedido_o_item):
+        return _pedido_de(pedido_o_item).usuario_solicitante_id == request.user.pk
+
+
+class PuedeAnularEsePedido(BasePermission):
+    """CU-02.6 CA6.5: el solicitante, quien registró el pedido o el Administrador."""
+
+    message = "Solo el solicitante, quien registró el pedido o el Administrador puede anularlo."
+
+    def has_object_permission(self, request, view, pedido_o_item):
+        return puede_anular_el_pedido(request.user, _pedido_de(pedido_o_item))
+
+
+def puede_anular_el_pedido(usuario, pedido) -> bool:
+    propio = usuario.pk in (pedido.usuario_solicitante_id, pedido.usuario_registro_id)
+    return propio or usuario.tiene_rol(ADMINISTRADOR)
+
+
 class SesionConCookieExtension(OpenApiAuthenticationExtension):
     """Le explica a OpenAPI cómo se autentica la API: con la cookie de sesión de Django."""
 
