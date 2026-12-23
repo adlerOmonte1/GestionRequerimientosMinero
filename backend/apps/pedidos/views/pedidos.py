@@ -18,8 +18,10 @@ from apps.pedidos.serializers import (
     PedidoNuevoSerializer,
     PedidoResumenSerializer,
 )
+from apps.pedidos.serializers.excel import COLUMNAS_DE_PEDIDOS, escribir_fila_de_pedido
 from apps.pedidos.services import anulacion, edicion, registro
 from apps.pedidos.services.linea_de_tiempo import linea_de_tiempo_del_pedido
+from common.exportacion import ExportaAExcel
 
 
 @extend_schema_view(
@@ -39,7 +41,12 @@ from apps.pedidos.services.linea_de_tiempo import linea_de_tiempo_del_pedido
     ),
 )
 @extend_schema(tags=["Pedidos"])
-class PedidoViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
+class PedidoViewSet(
+    ExportaAExcel, mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
+):
+    nombre_del_archivo = "pedidos"
+    columnas_de_excel = COLUMNAS_DE_PEDIDOS
+    escribir_fila_de_excel = staticmethod(escribir_fila_de_pedido)
     http_method_names = ["get", "post", "head", "options"]
     parser_classes = [JSONParser, PedidoConFotosParser]
     filterset_class = PedidoFilter

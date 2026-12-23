@@ -7,9 +7,10 @@ from decimal import Decimal
 
 from django.utils import timezone
 
-from apps.pedidos.services.validadores import limpiar_texto, validar_cantidad
+from apps.pedidos.services.validadores import validar_cantidad
 from common.excepciones import ValidacionNegocio
 from common.permisos import OFICINA
+from common.validadores import limpiar_texto
 
 MENSAJE_SIN_RESPONSABLE = "Asigne al menos un responsable."
 MENSAJE_RESPONSABLE_NO_VALIDO = "Los responsables son usuarios activos de la oficina."

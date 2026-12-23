@@ -6,7 +6,7 @@ from apps.pedidos.repositories import ItemRepositorio, PedidoRepositorio
 from apps.pedidos.services.estado_pedido import recalcular_estado_del_pedido
 from apps.pedidos.services.estados import siguiente_estado_del_item
 from apps.pedidos.services.historial import registrar_cambio_de_item
-from apps.pedidos.services.validadores import exigir_version
+from common.validadores import exigir_version
 
 
 def bloquear_item(item, version_vista: int):

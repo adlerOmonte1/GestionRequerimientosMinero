@@ -12,6 +12,7 @@ from apps.pedidos.repositories import ItemRepositorio, PedidoRepositorio
 from common.eventos import Accion, PublicadorEventos, diferencias, publicador_global
 from common.excepciones import TransicionNoPermitida
 from common.reloj import Reloj, reloj_del_sistema
+from common.validadores import exigir_version, limpiar_texto
 
 from ._items import crear_item
 from .estado_pedido import recalcular_estado_del_pedido
@@ -19,8 +20,6 @@ from .eventos import evento_de_item, valores_del_item
 from .fotos import validar_foto
 from .historial import registrar_cambio_de_item
 from .validadores import (
-    exigir_version,
-    limpiar_texto,
     validar_cantidad,
     validar_descripcion,
     validar_items,
@@ -149,14 +148,16 @@ def agregar_items(
         if pedido.estado in (Pedido.CERRADO, Pedido.ANULADO):
             raise TransicionNoPermitida(MENSAJE_PEDIDO_CERRADO)
         agregados = []
-        for item_limpio in items:
+        for posicion, item_limpio in enumerate(items):
             item = crear_item(pedido, item_limpio, autor, publicador, "agregar")
+            es_el_primero = posicion == 0  # un solo aviso por tanda (HU08 CA1.1)
             publicador.publicar(
                 evento_de_item(
                     "ItemAgregado",
                     Accion.CREAR,
                     item,
                     autor,
+                    hechos={"items_agregados": len(items)} if es_el_primero else None,
                     valores_nuevos=valores_del_item(item),
                 )
             )

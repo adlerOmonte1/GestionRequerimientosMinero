@@ -13,13 +13,14 @@ from dataclasses import dataclass
 from django.db import transaction
 
 from apps.pedidos.models import ConsultaItem, PedidoItem
+from apps.pedidos.repositories import ItemRepositorio
 from apps.pedidos.services.divisor import dividir_item
 from apps.pedidos.services.estados import decisiones_posibles
-from apps.pedidos.services.eventos import evento_de_item
-from apps.pedidos.services.validadores import limpiar_texto
+from apps.pedidos.services.eventos import evento_de_item, listar_ids_de_responsables
 from common.eventos import Accion, PublicadorEventos, publicador_global
 from common.excepciones import TransicionNoPermitida, ValidacionNegocio
 from common.reloj import Reloj, reloj_del_sistema
+from common.validadores import limpiar_texto
 
 from .cambios import aplicar_transicion, bloquear_item, guardar_item, limpiar_datos_de_la_decision
 from .responsables import dejar_como_responsables, escribir_nombres, retirar_responsables
@@ -190,6 +191,21 @@ def _aplicar_una_decision(item, opcion: str, limpios: dict, autor, momento) -> N
     guardar_item(item, autor, momento)
 
 
+def _hechos_de_la_decision(item) -> dict:
+    """HU08 CA1.2: a quién se avisa y qué se le dice, según cómo quedó el ítem."""
+    consulta = None
+    if item.estado == PedidoItem.EN_CONSULTA:
+        consulta = ItemRepositorio.consulta_abierta(item)
+    return {
+        "estado": item.estado,
+        "responsables_ids": listar_ids_de_responsables(item),
+        "pregunta": consulta.pregunta if consulta else None,
+        "motivo_no_envio": item.motivo_no_envio.nombre if item.motivo_no_envio else None,
+        "motivo_postergacion": item.motivo_postergacion,
+        "fecha_prevista": item.fecha_prevista,
+    }
+
+
 def _publicar_decision(item, autor, publicador, estado_anterior: str) -> None:
     motivo = item.motivo_no_envio.nombre if item.motivo_no_envio else None
     publicador.publicar(
@@ -198,6 +214,7 @@ def _publicar_decision(item, autor, publicador, estado_anterior: str) -> None:
             Accion.CAMBIAR_ESTADO,
             item,
             autor,
+            hechos=_hechos_de_la_decision(item),
             motivo=motivo,
             valores_anteriores={"nombre": item.descripcion, "estado": estado_anterior},
             valores_nuevos=_valores_de_la_decision(item),

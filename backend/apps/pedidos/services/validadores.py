@@ -4,7 +4,8 @@ Se hacen en el servicio, aunque el formulario ya las haya hecho."""
 
 from decimal import Decimal
 
-from common.excepciones import ConflictoVersion, ValidacionNegocio
+from common.excepciones import ValidacionNegocio
+from common.validadores import limpiar_texto
 
 from .fotos import validar_foto
 
@@ -17,12 +18,6 @@ MENSAJE_CANTIDAD = "La cantidad debe ser mayor que cero."
 MENSAJE_MOTIVO_URGENCIA = "Explique por qué es urgente."
 MENSAJE_FECHA = "La fecha en que se necesita no puede ser anterior al día del pedido."
 MENSAJE_MOTIVO_ANULACION = "Escriba el motivo de la anulación."
-MENSAJE_CONFLICTO = "Otra persona cambió este registro: recargue para ver lo nuevo."
-
-
-def limpiar_texto(texto: str | None) -> str | None:
-    """HU02 CU-02.1. '  para  el cargador ' → 'para el cargador'; '' → None."""
-    return " ".join((texto or "").split()) or None
 
 
 def validar_descripcion(descripcion: str | None, campo: str) -> str:
@@ -86,11 +81,3 @@ def exigir_motivo_de_anulacion(motivo: str | None) -> str:
     if motivo_limpio is None:
         raise ValidacionNegocio(MENSAJE_MOTIVO_ANULACION, campo="motivo")
     return motivo_limpio
-
-
-def exigir_version(registro, version_vista: int) -> None:
-    """HU02 CA5.1 y RN22. El registro cambió desde que se mostró: no se pisa el cambio de
-    otro.
-    """
-    if registro.version != version_vista:
-        raise ConflictoVersion(MENSAJE_CONFLICTO)
