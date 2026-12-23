@@ -13,10 +13,22 @@ class ConductorSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
+class ConductorSinDatosPersonalesSerializer(serializers.ModelSerializer):
+    """Como lo ve la unidad minera: solo su nombre (HU05 CA1.5, RNF13)."""
+
+    class Meta:
+        model = Chofer
+        fields = ["id", "nombres", "apellidos"]
+        read_only_fields = fields
+
+
 class VehiculoSerializer(serializers.ModelSerializer):
     tipo_vehiculo_nombre = serializers.CharField(source="tipo_vehiculo.nombre", read_only=True)
     clase = serializers.CharField(read_only=True)
     conductor = ConductorSerializer(source="chofer_habitual", read_only=True)
+    viajes = serializers.SerializerMethodField()
+    ultimo_viaje = serializers.SerializerMethodField()
+    en_viaje = serializers.SerializerMethodField()
 
     class Meta:
         model = Vehiculo
@@ -31,8 +43,28 @@ class VehiculoSerializer(serializers.ModelSerializer):
             "conductor",
             "observacion",
             "activo",
+            "viajes",
+            "ultimo_viaje",
+            "en_viaje",
         ]
         read_only_fields = fields
+
+    # Un vehículo recién registrado llega sin las cuentas de sus viajes: todavía no tiene ninguno.
+    def get_viajes(self, vehiculo) -> int:
+        return getattr(vehiculo, "viajes", 0)
+
+    def get_ultimo_viaje(self, vehiculo) -> str | None:
+        ultimo = getattr(vehiculo, "ultimo_viaje", None)
+        return serializers.DateTimeField().to_representation(ultimo) if ultimo else None
+
+    def get_en_viaje(self, vehiculo) -> bool:
+        return getattr(vehiculo, "viajes_en_camino", 0) > 0
+
+
+class VehiculoParaElegirSerializer(VehiculoSerializer):
+    """El que recibe la unidad minera al armar un despacho: sin DNI ni teléfono."""
+
+    conductor = ConductorSinDatosPersonalesSerializer(source="chofer_habitual", read_only=True)
 
 
 class ConductorCreateSerializer(serializers.Serializer):

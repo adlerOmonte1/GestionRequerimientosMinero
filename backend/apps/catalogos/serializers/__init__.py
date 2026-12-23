@@ -17,7 +17,12 @@ from .catalogos import (
     UnidadMedidaSerializer,
 )
 from .parametros import ParametroSerializer, ParametroUpdateSerializer
-from .vehiculos import ConductorSerializer, VehiculoCreateSerializer, VehiculoSerializer
+from .vehiculos import (
+    ConductorSerializer,
+    VehiculoCreateSerializer,
+    VehiculoParaElegirSerializer,
+    VehiculoSerializer,
+)
 
 __all__ = [
     "CategoriaItemCreateSerializer",
@@ -39,6 +44,7 @@ __all__ = [
     "TipoVehiculoSerializer",
     "UnidadMedidaCreateSerializer",
     "UnidadMedidaSerializer",
+    "VehiculoParaElegirSerializer",
     "VehiculoCreateSerializer",
     "VehiculoSerializer",
 ]

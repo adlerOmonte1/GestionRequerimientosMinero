@@ -1,6 +1,8 @@
-"""Controlador REST de vehículos, solo para la Oficina (CU-05.1, RF27).
+"""Controlador REST de vehículos (CU-05.1, RF27).
 
-Solo se listan y se registran. El historial por vehículo es del módulo 8 (`despachos`).
+Solo se listan y se registran. La Oficina registra; el Administrador consulta; la unidad minera
+también los lista, sin DNI ni teléfono del conductor, para despachar hacia la oficina (CU-05.2
+CA2.6). El historial por vehículo está en `despachos`.
 """
 
 from drf_spectacular.utils import extend_schema, extend_schema_view
@@ -10,9 +12,18 @@ from rest_framework.response import Response
 
 from apps.catalogos.filters import VehiculoFilter
 from apps.catalogos.repositories import VehiculoRepositorio
-from apps.catalogos.serializers import VehiculoCreateSerializer, VehiculoSerializer
+from apps.catalogos.serializers import (
+    VehiculoCreateSerializer,
+    VehiculoParaElegirSerializer,
+    VehiculoSerializer,
+)
 from apps.catalogos.services import vehiculos
-from common.permisos import ClaveDefinitiva, PuedeRegistrarVehiculos
+from common.permisos import (
+    UNIDAD_MINERA,
+    ClaveDefinitiva,
+    PuedeRegistrarVehiculos,
+    PuedeVerVehiculos,
+)
 
 _VERDADERO = {"1", "true", "True", "si", "sí"}
 
@@ -39,15 +50,25 @@ _VERDADERO = {"1", "true", "True", "si", "sí"}
 @extend_schema(tags=["Vehículos"])
 class VehiculoViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     http_method_names = ["get", "post", "head", "options"]
-    permission_classes = [IsAuthenticated, ClaveDefinitiva, PuedeRegistrarVehiculos]
     serializer_class = VehiculoSerializer
     filterset_class = VehiculoFilter
 
+    def get_permissions(self):
+        por_accion = PuedeRegistrarVehiculos if self.action == "create" else PuedeVerVehiculos
+        return [IsAuthenticated(), ClaveDefinitiva(), por_accion()]
+
+    def get_serializer_class(self):
+        usuario = self.request.user
+        if usuario.is_authenticated and usuario.tiene_rol(UNIDAD_MINERA):
+            return VehiculoParaElegirSerializer
+        return VehiculoSerializer
+
     def get_queryset(self):
         incluir_inactivos = self.request.query_params.get("incluir_inactivos") in _VERDADERO
+        consulta = VehiculoRepositorio.vigentes()
         if incluir_inactivos:
-            return VehiculoRepositorio.todos()
-        return VehiculoRepositorio.vigentes()
+            consulta = VehiculoRepositorio.todos()
+        return VehiculoRepositorio.con_sus_viajes(consulta).order_by("placa")
 
     def create(self, request, *args, **kwargs):
         entrada = VehiculoCreateSerializer(data=request.data)
