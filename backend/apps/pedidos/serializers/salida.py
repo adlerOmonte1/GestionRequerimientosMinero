@@ -81,6 +81,7 @@ class ItemSerializer(serializers.ModelSerializer):
             "fecha_hora_compra",
             "proveedor",
             "item_origen",
+            "tipo_origen",
             "responsables",
             "motivo_anulacion",
             "fecha_anulacion",
@@ -178,6 +179,23 @@ class PedidoResumenSerializer(serializers.ModelSerializer):
         }
 
 
+def _numeros_de_las_lineas_que_salieron(item, pedido, numeros: dict) -> list[int]:
+    """Los saldos de una división: las líneas hijas que no son una reposición."""
+    saldos = []
+    for otro in pedido.items.all():
+        if otro.item_origen_id == item.pk and otro.tipo_origen != otro.REPOSICION:
+            saldos.append(numeros[otro.pk])
+    return saldos
+
+
+def _numero_de_su_reposicion(item, pedido, numeros: dict) -> int | None:
+    """HU06 CA3.2: el «N.º» de la línea que repone a esta."""
+    for otro in pedido.items.all():
+        if otro.item_origen_id == item.pk and otro.tipo_origen == otro.REPOSICION:
+            return numeros[otro.pk]
+    return None
+
+
 class PedidoDetalleSerializer(PedidoResumenSerializer):
     items = serializers.SerializerMethodField()
     cargo_solicitante = serializers.CharField(
@@ -219,11 +237,8 @@ class PedidoDetalleSerializer(PedidoResumenSerializer):
                     "numero": numeros[item.pk],
                     # CA4.2: el vínculo entre las líneas de una división, con sus «N.º».
                     "numero_origen": numeros.get(item.item_origen_id),
-                    "numeros_derivados": [
-                        numeros[otro.pk]
-                        for otro in pedido.items.all()
-                        if otro.item_origen_id == item.pk
-                    ],
+                    "numeros_derivados": _numeros_de_las_lineas_que_salieron(item, pedido, numeros),
+                    "numero_reposicion": _numero_de_su_reposicion(item, pedido, numeros),
                     **ItemSerializer(item).data,
                     "acciones": acciones_del_item(item, pedido, usuario),
                 }

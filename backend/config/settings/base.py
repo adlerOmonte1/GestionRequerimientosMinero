@@ -109,6 +109,12 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Web Push (ADR-06). Un par por entorno: `manage.py generar_claves_vapid`. Sin claves no hay avisos
+# en el teléfono, pero la bandeja sigue funcionando.
+VAPID_PUBLIC_KEY = env("VAPID_PUBLIC_KEY", default="")
+VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", default="")
+VAPID_SUBJECT = env("VAPID_SUBJECT", default="")
+
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"  # volumen media (ADR-16)
 
@@ -133,10 +139,16 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "API · Pedidos y despachos mina–oficina",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
-    # Varios modelos tienen un campo «estado»: cada lista de valores con su nombre en el esquema.
+    # Varios modelos tienen «estado» o «tipo»: cada lista de valores con su nombre en el esquema.
     "ENUM_NAME_OVERRIDES": {
         "EstadoDePedidoEnum": "apps.pedidos.models.Pedido.ESTADOS",
         "EstadoDeItemEnum": "apps.pedidos.models.PedidoItem.ESTADOS",
+        "TipoDePedidoEnum": "apps.pedidos.models.Pedido.TIPOS",
+        "TipoDeAvisoEnum": "apps.notificaciones.models.Notificacion.TIPOS",
+        "EstadoDeOrdenEnum": "apps.mantenimiento.models.OrdenMantenimiento.ESTADOS",
+        "EstadoDeDespachoEnum": "apps.despachos.models.Despacho.ESTADOS",
+        "SentidoDeDespachoEnum": "apps.despachos.models.Despacho.SENTIDOS",
+        "EstadoDeRecepcionEnum": "apps.despachos.models.DespachoDetalle.ESTADOS_DE_RECEPCION",
     },
 }
 

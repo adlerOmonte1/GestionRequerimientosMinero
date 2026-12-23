@@ -40,6 +40,7 @@ class _ItemConSuPedidoSerializer(serializers.ModelSerializer):
             "id",
             "version",
             "descripcion",
+            "descripcion_reemplazo",
             "cantidad",
             "unidad_medida_nombre",
             "finalidad_uso",

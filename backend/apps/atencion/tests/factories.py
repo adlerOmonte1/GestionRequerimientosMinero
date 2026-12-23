@@ -1,9 +1,22 @@
 import factory
 
 from apps.atencion.models import AsignacionItem
-from apps.pedidos.tests.factories import ColaboradorFactory, PedidoItemFactory
+from apps.pedidos.models import PedidoItem
+from apps.pedidos.tests.factories import ColaboradorFactory, PedidoFactory, PedidoItemFactory
 
-__all__ = ["AsignacionItemFactory", "ColaboradorFactory"]
+__all__ = [
+    "AsignacionItemFactory",
+    "ColaboradorFactory",
+    "ItemEnAlmacenFactory",
+    "PedidoFactory",
+]
+
+
+class ItemEnAlmacenFactory(PedidoItemFactory):
+    """Listo para despachar. `despachos` la usa desde aquí porque no depende de `pedidos`
+    (D08 §4.1)."""
+
+    estado = PedidoItem.EN_ALMACEN
 
 
 class AsignacionItemFactory(factory.django.DjangoModelFactory):

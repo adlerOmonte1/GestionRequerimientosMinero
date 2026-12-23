@@ -12,12 +12,18 @@ from apps.pedidos.services.eventos import evento_de_item
 from common.eventos import Accion, PublicadorEventos, publicador_global
 from common.excepciones import TransicionNoPermitida
 from common.reloj import Reloj, reloj_del_sistema
+from common.validadores import limpiar_texto
 
 from .cambios import aplicar_transicion, bloquear_item, guardar_item
 from .responsables import dejar_como_responsables, escribir_nombres
-from .validadores import limpiar_texto, validar_fecha_de_compra, validar_responsables
+from .validadores import validar_fecha_de_compra, validar_responsables
 
 MENSAJE_SIN_RESPONSABLES_EN_ESE_ESTADO = "Solo un ítem por comprar o en almacén tiene responsables."
+
+
+def _listar_ids_de_los_nuevos(responsables: list, anteriores: list) -> list[int]:
+    """HU08 CA1.2: solo se avisa a quien no estaba. Antes Luis; ahora Luis y Fran → [id de Fran]."""
+    return [usuario.pk for usuario in responsables if usuario not in anteriores]
 
 
 def asignar_responsables(
@@ -48,6 +54,7 @@ def asignar_responsables(
                 Accion.MODIFICAR,
                 item,
                 autor,
+                hechos={"responsables_ids": _listar_ids_de_los_nuevos(responsables, anteriores)},
                 valores_anteriores={"responsables": escribir_nombres(anteriores) or None},
                 valores_nuevos={
                     "nombre": item.descripcion,

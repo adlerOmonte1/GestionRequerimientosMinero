@@ -50,6 +50,8 @@ DECISIONES_POR_ESTADO = {
     "FALTANTE": DECISIONES,  # primero vuelve a REGISTRADO («Se decide de nuevo»)
     "POR_COMPRAR": ("POSTERGAR", "NO_ENVIAR"),  # no se consiguió hoy, o no se consigue
 }
+# Los eventos con los que la oficina decide qué hacer con un ítem (indicador I3 del D02).
+EVENTOS_DE_DECISION = ("comprar", "stock", "postergar", "no_enviar", "consultar")
 ESTADOS_CON_RESPONSABLES = ("POR_COMPRAR", "EN_ALMACEN")  # RF17, HU04 CA2.1
 
 MENSAJE_ITEM_DESPACHADO = (

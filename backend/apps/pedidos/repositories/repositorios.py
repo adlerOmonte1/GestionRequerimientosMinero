@@ -20,6 +20,13 @@ from apps.pedidos.models import (
 ESTADOS_QUE_IMPLICAN_RECEPCION = ("RECIBIDO", "RECIBIDO_CON_OBSERVACION", "FALTANTE")
 
 
+def _registrado_antes_del_limite(limites: dict, campo_de_fecha: str) -> Q:
+    """Cada tipo con su plazo (CA3.3). `limites`: {True: límite urgente, False: el de los demás}."""
+    urgente_vencido = Q(tipo=Pedido.URGENTE, **{f"{campo_de_fecha}__lte": limites[True]})
+    otro_vencido = ~Q(tipo=Pedido.URGENTE) & Q(**{f"{campo_de_fecha}__lte": limites[False]})
+    return urgente_vencido | otro_vencido
+
+
 class PedidoRepositorio:
     @staticmethod
     def todos():
@@ -52,20 +59,65 @@ class PedidoRepositorio:
     @staticmethod
     def buscar(consulta, texto: str):
         """Por código, nombre del solicitante o descripción de un ítem."""
-        con_item = PedidoItem.objects.annotate(
-            descripcion_normalizada=Normalizar("descripcion")
-        ).filter(descripcion_normalizada__contains=Normalizar(Value(texto)))
+        con_item = PedidoRepositorio.con_descripcion(Pedido.objects.all(), texto)
         return consulta.filter(
             Q(codigo__icontains=texto)
             | Q(usuario_solicitante__nombres__icontains=texto)
             | Q(usuario_solicitante__apellidos__icontains=texto)
-            | Q(pk__in=con_item.values("pedido_id"))
+            | Q(pk__in=con_item.values("pk"))
         )
+
+    @staticmethod
+    def con_descripcion(consulta, texto: str):
+        """Los que tienen un ítem con ese texto, sin mayúsculas ni tildes (CU-09.3 CA3.2)."""
+        con_item = PedidoItem.objects.annotate(
+            descripcion_normalizada=Normalizar("descripcion")
+        ).filter(descripcion_normalizada__contains=Normalizar(Value(texto)))
+        return consulta.filter(pk__in=con_item.values("pedido_id"))
+
+    @staticmethod
+    def del_solicitante(consulta, texto: str):
+        """'raul' encuentra a «Raúl Quispe» (CU-09.3 CA3.1)."""
+        normalizados = consulta.annotate(
+            nombres_normalizados=Normalizar("usuario_solicitante__nombres"),
+            apellidos_normalizados=Normalizar("usuario_solicitante__apellidos"),
+        )
+        return normalizados.filter(
+            Q(nombres_normalizados__contains=Normalizar(Value(texto)))
+            | Q(apellidos_normalizados__contains=Normalizar(Value(texto)))
+        )
+
+    @staticmethod
+    def que_salieron_en(consulta, placa: str):
+        """Los que tienen algo que salió, sin anulados, en un vehículo de esa placa."""
+        enviados = PedidoItem.objects.filter(
+            envios__despacho__vehiculo__placa__contains=placa
+        ).exclude(envios__despacho__estado="ANULADO")
+        return consulta.filter(pk__in=enviados.values("pedido_id"))
 
     @staticmethod
     def con_consulta_abierta(consulta):
         abiertas = ConsultaItem.objects.filter(respuesta__isnull=True)
         return consulta.filter(pk__in=abiertas.values("pedido_item__pedido_id"))
+
+    @staticmethod
+    def sin_leer_fuera_de_plazo(limites: dict) -> list[Pedido]:
+        """Nadie de la oficina los abrió y su plazo venció (CA3.1)."""
+        vencido = _registrado_antes_del_limite(limites, "fecha_registro")
+        return list(Pedido.objects.filter(vencido, estado=Pedido.ENVIADO).order_by("id"))
+
+    @staticmethod
+    def leidos_con_items_fuera_de_plazo(limites: dict) -> list[Pedido]:
+        """Leídos y con ítems sin decisión pasado su plazo (CA3.2); cada uno dice cuántos en
+        `items_sin_decidir`. Los que tienen todo decidido no salen (CA3.4)."""
+        vencido = _registrado_antes_del_limite(limites, "items__fecha_registro")
+        sin_decidir = Count("items", filter=Q(items__estado=PedidoItem.REGISTRADO) & vencido)
+        leidos = Pedido.objects.exclude(estado__in=[Pedido.ENVIADO, Pedido.ANULADO])
+        return list(
+            leidos.annotate(items_sin_decidir=sin_decidir)
+            .filter(items_sin_decidir__gt=0)
+            .order_by("id")
+        )
 
     @staticmethod
     def obtener_por_uuid(uuid_cliente):

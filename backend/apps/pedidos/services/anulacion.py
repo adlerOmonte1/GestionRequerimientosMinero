@@ -13,12 +13,13 @@ from apps.pedidos.repositories import ItemRepositorio, PedidoRepositorio
 from common.eventos import Accion, PublicadorEventos, publicador_global
 from common.excepciones import TransicionNoPermitida
 from common.reloj import Reloj, reloj_del_sistema
+from common.validadores import exigir_version
 
 from .estado_pedido import recalcular_estado_del_pedido
 from .estados import TRANSICIONES_DEL_ITEM, siguiente_estado_del_item
-from .eventos import evento_de_item, evento_de_pedido
+from .eventos import evento_de_item, evento_de_pedido, listar_ids_de_responsables
 from .historial import registrar_cambio_de_item
-from .validadores import exigir_motivo_de_anulacion, exigir_version
+from .validadores import exigir_motivo_de_anulacion
 
 MENSAJE_YA_ANULADO = "El pedido ya está anulado."
 MENSAJE_CON_DESPACHADOS = (
@@ -72,6 +73,7 @@ def anular_item(
                 Accion.ANULAR,
                 item,
                 autor,
+                hechos={"responsables_ids": listar_ids_de_responsables(item)},
                 motivo=motivo,
                 valores_anteriores={"nombre": item.descripcion, "estado": estado_anterior},
                 valores_nuevos={"nombre": item.descripcion, "estado": item.estado},
@@ -100,8 +102,10 @@ def anular_pedido(
         if any(estado in ESTADOS_YA_DESPACHADOS for estado in estados):
             raise TransicionNoPermitida(MENSAJE_CON_DESPACHADOS)
         momento = reloj.ahora()
+        responsables_ids = set()  # quienes tenían a cargo algún ítem que se anula (HU08 CA1.2)
         for item in pedido.items.select_for_update():
             if (item.estado, "anular") in TRANSICIONES_DEL_ITEM:
+                responsables_ids.update(listar_ids_de_responsables(item))
                 _marcar_anulado(item, motivo, autor, momento)
         estado_anterior = pedido.estado
         pedido.motivo_anulacion = motivo
@@ -118,6 +122,7 @@ def anular_pedido(
                 Accion.ANULAR,
                 pedido,
                 autor,
+                hechos={"responsables_ids": sorted(responsables_ids)},
                 motivo=motivo,
                 valores_anteriores={"estado": estado_anterior},
                 valores_nuevos={"estado": pedido.estado},

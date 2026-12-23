@@ -10,12 +10,12 @@ from apps.pedidos.repositories import ItemRepositorio, PedidoRepositorio
 from common.eventos import Accion, PublicadorEventos, publicador_global
 from common.excepciones import TransicionNoPermitida, ValidacionNegocio
 from common.reloj import Reloj, reloj_del_sistema
+from common.validadores import exigir_version, limpiar_texto
 
 from .estado_pedido import recalcular_estado_del_pedido
 from .estados import MENSAJE_TRANSICION, siguiente_estado_del_item
 from .eventos import evento_de_item
 from .historial import registrar_cambio_de_item
-from .validadores import exigir_version, limpiar_texto
 
 MENSAJE_RESPUESTA_VACIA = "Escriba la respuesta."
 
@@ -57,6 +57,7 @@ def responder_consulta(
                 Accion.MODIFICAR,
                 item,
                 autor,
+                hechos={"consulta_de_id": consulta.usuario_pregunta_id, "respuesta": respuesta},
                 valores_anteriores={"nombre": item.descripcion, "estado": estado_anterior},
                 valores_nuevos={
                     "nombre": item.descripcion,

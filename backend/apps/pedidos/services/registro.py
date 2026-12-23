@@ -16,12 +16,13 @@ from common.eventos import Accion, PublicadorEventos, publicador_global
 from common.excepciones import ValidacionNegocio
 from common.permisos import OFICINA
 from common.reloj import Reloj, reloj_del_sistema
+from common.validadores import limpiar_texto
 
 from ._items import crear_item
 from .estado_pedido import recalcular_estado_del_pedido
 from .eventos import evento_de_pedido
 from .historial import registrar_cambio_de_pedido
-from .validadores import MENSAJE_FECHA, MENSAJE_MOTIVO_URGENCIA, limpiar_texto, validar_items
+from .validadores import MENSAJE_FECHA, MENSAJE_MOTIVO_URGENCIA, validar_items
 
 MENSAJE_SOLICITANTE = "Elija a la persona que hace el pedido."
 MENSAJE_SOLICITANTE_PROPIO = "El solicitante debe ser otra persona."
@@ -94,6 +95,12 @@ def _guardar_pedido(cabecera: dict, items: list, autor, momento, publicador) -> 
             Accion.CREAR,
             pedido,
             autor,
+            hechos={
+                "solicitante_nombre": pedido.usuario_solicitante.nombre_completo,
+                "motivo_urgencia": pedido.motivo_urgencia,
+                "cantidad_de_items": len(items),
+                "fecha_necesaria": pedido.fecha_necesaria,
+            },
             valores_nuevos={
                 "tipo": pedido.tipo,
                 "fecha_necesaria": pedido.fecha_necesaria.isoformat(),

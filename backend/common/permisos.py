@@ -101,6 +101,32 @@ class PuedeRegistrarVehiculos(_PermisoPorPerfil):
     perfiles = (OFICINA,)
 
 
+class PuedeVerVehiculos(_PermisoPorPerfil):
+    """W21 y W16. La mina los necesita para despachar (CU-05.2 CA2.6) y el Administrador los
+    consulta desde su menú (D05 §5.1)."""
+
+    # PENDIENTE: P-18
+    perfiles = (OFICINA, UNIDAD_MINERA, ADMINISTRADOR)
+
+
+class PuedeRegistrarDespachos(_PermisoPorPerfil):
+    """W16 · CU-05.2. La mina solo hacia la oficina (CA2.6): lo comprueba el servicio."""
+
+    perfiles = (OFICINA, UNIDAD_MINERA)
+
+
+class PuedeVerGuias(_PermisoPorPerfil):
+    """W17 · CU-05.3."""
+
+    perfiles = (OFICINA, UNIDAD_MINERA)
+
+
+class PuedeVerHistorialDeVehiculos(_PermisoPorPerfil):
+    """W21 · CU-05.4."""
+
+    perfiles = (OFICINA, ADMINISTRADOR)
+
+
 class PuedeConsultarAuditoria(_PermisoPorPerfil):
     """W28 · CU-09.4 (CA4.3)."""
 
@@ -123,6 +149,36 @@ class PuedeResponderConsultas(_PermisoPorPerfil):
     """CU-02.7: responde la unidad minera."""
 
     perfiles = (UNIDAD_MINERA,)
+
+
+class PuedeReportarFallas(_PermisoPorPerfil):
+    """W23 · CU-07.1: reporta quien tiene el equipo, la unidad minera."""
+
+    perfiles = (UNIDAD_MINERA,)
+
+
+class PuedeRegistrarEquipos(_PermisoPorPerfil):
+    """CU-07.1 CA1.2."""
+
+    perfiles = (UNIDAD_MINERA, OFICINA)
+
+
+class PuedeCambiarEtapas(_PermisoPorPerfil):
+    """CU-07.2: la oficina, y la unidad minera en sus etapas (D03 §8.2)."""
+
+    perfiles = (UNIDAD_MINERA, OFICINA)
+
+
+class PuedeDarDeBajaEquipos(_PermisoPorPerfil):
+    """W24 · CU-07.6."""
+
+    perfiles = (OFICINA,)
+
+
+class PuedeVerTiempos(_PermisoPorPerfil):
+    """CU-07.7."""
+
+    perfiles = (OFICINA, ADMINISTRADOR)
 
 
 # --- Permisos por registro (CU-02.5 y CU-02.6) ---------------------------------------------------
@@ -156,6 +212,31 @@ def puede_anular_el_pedido(usuario, pedido) -> bool:
     return propio or usuario.tiene_rol(ADMINISTRADOR)
 
 
+def puede_ajustar_la_salida(usuario, despacho) -> bool:
+    """CU-05.2 CA2.8: quien lo registró o la Oficina."""
+    return usuario.pk == despacho.usuario_registro_id or usuario.tiene_rol(OFICINA)
+
+
+def puede_anular_el_despacho(usuario, despacho) -> bool:
+    """CU-05.5 CA5.1: quien lo registró, la Oficina o el Administrador."""
+    propio = usuario.pk == despacho.usuario_registro_id
+    return propio or usuario.tiene_rol(OFICINA, ADMINISTRADOR)
+
+
+class PuedeAjustarEsaSalida(BasePermission):
+    message = "Solo quien registró el despacho o la oficina puede ajustar la salida."
+
+    def has_object_permission(self, request, view, despacho):
+        return puede_ajustar_la_salida(request.user, despacho)
+
+
+class PuedeAnularEseDespacho(BasePermission):
+    message = "Solo quien lo registró, la oficina o el Administrador puede anular el despacho."
+
+    def has_object_permission(self, request, view, despacho):
+        return puede_anular_el_despacho(request.user, despacho)
+
+
 class SesionConCookieExtension(OpenApiAuthenticationExtension):
     """Le explica a OpenAPI cómo se autentica la API: con la cookie de sesión de Django."""
 
@@ -164,3 +245,15 @@ class SesionConCookieExtension(OpenApiAuthenticationExtension):
 
     def get_security_definition(self, auto_schema):
         return {"type": "apiKey", "in": "cookie", "name": "sessionid"}
+
+
+class PuedeVerReportes(_PermisoPorPerfil):
+    """W04 y W27 · CU-10.1 y CU-10.2."""
+
+    perfiles = (ADMINISTRADOR,)
+
+
+class PuedeExportarAExcel(_PermisoPorPerfil):
+    """CU-10.3: exportar un reporte o una búsqueda."""
+
+    perfiles = (ADMINISTRADOR,)

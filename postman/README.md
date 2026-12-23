@@ -4,7 +4,7 @@ Pruebas manuales y automáticas de la API, caso de uso por caso de uso, con la m
 
 | Archivo o carpeta | Contenido |
 |---|---|
-| `consmin-pedidos.postman_collection.json` | La colección: una carpeta por módulo de construcción, de «01 · cuentas» a «09 · reportes» (plan por módulo). Hoy tiene «01 · cuentas» (37 solicitudes), «02 · catalogos» (40), «03 · auditoria» (21), «04 · pedidos» (33) y «05 · atencion» (41) |
+| `consmin-pedidos.postman_collection.json` | La colección: una carpeta por módulo de construcción, de «01 · cuentas» a «09 · reportes» (plan por módulo). Hoy tiene «01 · cuentas» (37 solicitudes), «02 · catalogos» (40), «03 · auditoria» (21), «04 · pedidos» (33), «05 · atencion» (41), «06 · notificaciones» (25), «07 · mantenimiento» (35), «08 · despachos» (65) y «09 · reportes» (42) |
 | `entornos/local.postman_environment.json` | Variables del backend local; sin claves reales |
 | `datos/` | Archivos de iteración (CSV o JSON) para cargas masivas con el Runner o Newman |
 | `archivos/` | Fotos de prueba para los casos con imágenes (RNF05, ADR-16) |
@@ -37,7 +37,7 @@ docker compose cp postman web:/tmp/
 docker compose exec web sh -c 'cd /tmp/postman && npx --yes newman run consmin-pedidos.postman_collection.json -e entornos/local.postman_environment.json --env-var base_url=http://api:8000'
 ```
 
-Resultado esperado de toda la colección, con la base recién creada: 172 solicitudes y 256 comprobaciones, sin fallos.
+Resultado esperado de toda la colección, con la base recién creada: 339 solicitudes y 481 comprobaciones, sin fallos.
 
 ## Convenciones
 
