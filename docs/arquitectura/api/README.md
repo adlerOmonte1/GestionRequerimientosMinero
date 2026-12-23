@@ -23,14 +23,16 @@
 | `POST /despachos/{codigo}/confirmar-salida/` | ConfirmarSalida (ajuste de la salida) | Quien registró, Oficina | HU05 CA2.8 | — |
 | `POST /despachos/{codigo}/recepcion/` | ConfirmarRecepcion, GenerarReposicion | Sede de destino | RF29–RF31 | M05 |
 | `POST /despachos/{codigo}/anular/` | AnularDespacho | Quien registró, Oficina, Administrador | RF54 | M04 |
-| `GET y POST /vehiculos/ · GET /vehiculos/{id}/historial/` | RegistrarVehiculoConConductor y consulta | Oficina | RF27, RF28 | M04 |
+| `GET y POST /vehiculos/ · GET /vehiculos/{id}/historial/` | RegistrarVehiculoConConductor y consulta | Oficina; Administrador consulta; Mina solo lista, sin DNI ni teléfono (P-18) | RF27, RF28 | M04 |
 | `GET y POST /ordenes/ · GET /ordenes/{codigo}/` | ReportarFalla y consulta | Mina reporta; Oficina gestiona | RF32–RF34 | M06 |
 | `POST /ordenes/{codigo}/cambiar-etapa/` | CambiarEtapaOrden | Oficina; Mina en las etapas marcadas (mina) | RF35, RF37 | M06 |
 | `POST /ordenes/{codigo}/dar-de-baja/` | DarDeBajaEquipo | Oficina | RF38 | M06 |
 | `GET /ordenes/{codigo}/tiempos/` | ConsultarTiempos | Oficina, Administrador | RF39 | M06 |
+| `GET /ordenes/{codigo}/foto/` | Descargar la foto de la falla, solo con sesión (ADR-16; como la de los ítems, P-17) | Todos | RF32, RNF05 | M06 |
 | `GET y POST /equipos/ · GET /equipos/ubicacion/ · GET /equipos/{id}/historial/` | RegistrarEquipo y consultas | Oficina, Mina | RF32, RF40 | M06 |
 | `GET /notificaciones/ · POST /notificaciones/{id}/leida/ · POST /notificaciones/marcar-todas/` | Bandeja de notificaciones | Todos | RF42 | M07 |
 | `POST /suscripciones-push/` | Registrar la suscripción del navegador | Todos | RF41 | M07 |
+| `GET /suscripciones-push/clave-publica/` | Clave pública VAPID que el navegador necesita para suscribirse (aprobada el 21/12/2026) | Todos | RF41 | M07 |
 | `GET /sesion/csrf/ · POST /sesion/iniciar/ · POST /sesion/cerrar/ · GET /sesion/actual/ · POST /sesion/cambiar-clave/` | Sesión, usuario actual y cambio de la clave temporal | Todos | RF01, RF02, RF04 | M01 |
 | `GET, POST y PATCH /usuarios/ · POST /usuarios/{id}/desactivar/ · POST /usuarios/{id}/activar/ · POST /usuarios/{id}/restablecer-clave/` | Administración de usuarios | Administrador | RF03, RF04 | M01 |
 | `GET y POST /catalogos/{catalogo}/ · PATCH /catalogos/{catalogo}/{id}/ · POST /catalogos/{catalogo}/{id}/desactivar/ · POST /catalogos/{catalogo}/{id}/activar/` | Catálogos base: `unidades-medida`, `categorias-item`, `items`, `motivos-no-envio`, `frentes-area`, `tipos-equipo`, `tipos-vehiculo`, `talleres` | Todos leen; Administrador escribe (los talleres también los agrega la Oficina, CU-07.5 CA5.1). Lista los vigentes; `?incluir_inactivos=true` muestra también los desactivados y `?buscar=` busca sin mayúsculas ni tildes | RF48, RF49 | M01 |
@@ -44,6 +46,12 @@
 | `GET /reportes/{tipo}/ · GET /reportes/indicadores/` (con `formato=xlsx` para exportar) | Reportes, indicadores y Excel | Administrador | RF51, RF52, RF53 | M09 |
 
 > Las rutas `GET /items/proveedores/` y `GET /usuarios/opciones/` y el filtro `mis_encargos` no están en el D08: el autor los aprobó el 21/12/2026 al construir el módulo 5 ([pendientes](../../pendientes.md), P-09 y P-11).
+
+**Cuerpos de despachos (módulo 8).** `POST /despachos/`: `sentido` (`HACIA_MINA`, `HACIA_OFICINA`), `vehiculo`, `chofer` (opcional: el habitual del vehículo), `fecha_hora_salida`, `numero_bultos`, `observacion`, `motivo_sin_carga`, `items` (`pedido_item_id`, `cantidad_enviada`) y `equipos` (códigos `MAN-…`). `POST /despachos/{codigo}/confirmar-salida/`: `version`, `fecha_hora_salida`. `POST /despachos/{codigo}/recepcion/`: `version` y `lineas` (`detalle`, `cantidad_recibida`, `estado_recepcion`, `comentario`), o bien `reponer` (id del ítem observado; responde 201). `POST /despachos/{codigo}/anular/`: `version`, `motivo`. El detalle trae `acciones` (`recibir`, `confirmar_salida`, `anular`) y cada línea, `puede_reponer`. `GET /despachos/` admite `estado` y `sentido`; `GET /vehiculos/{id}/historial/`, `desde` y `hasta`. La guía es un JSON que la aplicación dibuja en A4 e imprime con el navegador.
+
+**Cuerpos de mantenimiento (módulo 7).** `POST /ordenes/`: `equipo`, `falla_observada`, `posible_causa`, `fecha_falla`, `detiene_operacion` y `foto` (con foto, `multipart/form-data`). `POST /ordenes/{codigo}/cambiar-etapa/`: `version`, `evento` (`entregar_al_taller`, `no_requiere_taller`, `recoger_del_taller` o `resolver_en_mina`), `comentario`, `taller_externo` y `responsable` (usuario) o `responsable_tercero` (nombre). `POST /ordenes/{codigo}/dar-de-baja/`: `version`, `motivo` y `responsable` o `responsable_tercero`. El detalle de la orden trae `acciones`, los eventos que puede registrar quien consulta. `GET /ordenes/` admite `situacion` (`abiertas`, `cerradas`), `estado` y `tipo_equipo`.
+
+**Reportes y búsqueda (módulo 9).** `GET /reportes/indicadores/` y `GET /reportes/{tipo}/` admiten `desde` y `hasta` (AAAA-MM-DD); `tipo` es `pedidos-por-estado`, `tiempos-de-lectura-y-atencion`, `faltantes-por-despacho`, `despachos-por-vehiculo` o `tiempos-de-mantenimiento`. Los indicadores traen `indicadores` (I1 a I7: `valor` en segundos o de 0 a 100, `null` si no hay datos), `pedidos_enviados`, `pedidos_por_estado`, `pedidos_por_tipo` y `mantenimiento_por_etapa`; un reporte trae `titulo`, `columnas`, `filas` y `totales`. La búsqueda (CU-09.3) usa los listados: `GET /pedidos/`, `/despachos/` y `/ordenes/` admiten `buscar`, `codigo`, `desde`, `hasta`, `estado` y `descripcion`; pedidos y órdenes, además, `solicitante`; pedidos y despachos, `vehiculo` (placa). Con `formato=xlsx` cualquiera de esas rutas descarga el resultado completo en Excel, solo para el Administrador.
 
 **Cuerpos de la atención (módulo 5).** Todos llevan la `version` que se vio.
 
