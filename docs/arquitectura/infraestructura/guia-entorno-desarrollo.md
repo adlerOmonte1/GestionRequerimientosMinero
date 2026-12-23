@@ -156,7 +156,7 @@ python3 -c "import secrets; print(secrets.token_urlsafe(50))"
 | `DB_NAME` | `consmin_pedidos_dev` | |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD` | `postgres`, una clave local | Solo el contenedor local los usa |
 | `DB_PASSWORD`, `DB_MIGRATION_PASSWORD` | claves locales | Roles `pedidos_app` y `pedidos_propietario` |
-| `VAPID_*` | vacías por ahora | Se llenan en el módulo de notificaciones (M07) |
+| `VAPID_*` | las que genera `docker compose exec api python manage.py generar_claves_vapid` | Web Push (M07). Un par distinto en cada entorno; vacías, la bandeja funciona pero no llegan avisos al teléfono. Tras ponerlas, `docker compose up -d` |
 
 `.env` ya está en `.gitignore`. Nunca lo subas (HT01 CA3).
 
@@ -652,8 +652,25 @@ services:
     depends_on:
       - api
 
-  # cron: misma imagen que api con los comandos alertas_por_plazo, reintentar_push,
-  # reactivar_postergados y respaldar_bd (entorno-desarrollo.md). Se agrega en el Sprint 2.
+  # Tareas programadas (ADR-11): la imagen de api corriendo cron en vez del servidor. Las tareas y
+  # sus horas están en infra/cron/. respaldar_bd se agrega con el despliegue (HT03).
+  cron:
+    build:
+      context: ./backend
+      args:
+        REQUIREMENTS: dev
+    command: sh /cron/iniciar.sh
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DB_HOST: db
+    volumes:
+      - ./backend:/app
+      - ./infra/cron:/cron:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
   # Nginx con HTTPS para preproducción y producción: se agrega en la HT03.
 
 volumes:

@@ -1,0 +1,4 @@
+# Tareas programadas del sistema (ADR-11; D08 §11). Las horas son de Lima.
+*/5 * * * * sh /cron/correr.sh alertas_por_plazo
+*/5 * * * * sh /cron/correr.sh reintentar_push
+5 0 * * * sh /cron/correr.sh reactivar_postergados

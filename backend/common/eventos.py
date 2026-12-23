@@ -48,6 +48,10 @@ class EventoDominio:
     valores_nuevos: dict | None = None
     motivo: str | None = None
     direccion_ip: str | None = None
+    # Lo que `notificaciones` necesita para armar el aviso y no puede consultar (D08 §4.1): ids de
+    # los implicados y textos cortos. La auditoría no lo guarda.
+    para_avisar: dict | None = None
+    se_audita: bool = True  # False si el evento no cambia ningún registro (una alerta por plazo)
 
 
 Suscriptor = Callable[[EventoDominio], None]

@@ -68,8 +68,10 @@ sequenceDiagram
    - Cada módulo nuevo agrega una prueba de API que hace su operación y comprueba la fila de auditoría.
 4. **Notificaciones** (`apps/notificaciones`, módulo 6):
    - Un suscriptor más, registrado igual que la auditoría. Decide destinatarios (pedido nuevo → toda la oficina; asignación, consulta y respuesta → solo implicados; nunca el autor, CU-08.1 CA1.1 a CA1.3), arma título, mensaje y enlace (CA1.5).
-   - La bandeja se guarda siempre, en la misma transacción; el Web Push sale con `transaction.on_commit` (CU-08.2 CA2.4, D06 §12.1).
-5. **Cron** (comandos de gestión, ADR-11): `alertas_por_plazo` y `reintentar_push` cada 5 minutos, `reactivar_postergados` a las 00:05 (propuesta D08 §11), `respaldar_bd` a las 02:00. `alertas_por_plazo` lee los plazos de `parametro_sistema` y no repite la alerta de una misma condición (CU-08.3).
+   - La bandeja se guarda siempre, en la misma transacción; el Web Push sale con `transaction.on_commit` (CU-08.2 CA2.4, D06 §12.1). Un fallo del push nunca tumba la operación.
+   - `notificaciones` no importa ninguna app: lo que necesita saber llega en `EventoDominio.para_avisar` (ids de los implicados y los textos cortos), que la auditoría no guarda. Quién recibe y qué se dice lo decide `notificaciones`.
+   - Un evento que no cambia ningún registro (`AlertaPedido`) se publica con `se_audita=False`.
+5. **Cron** (comandos de gestión, ADR-11): `alertas_por_plazo` y `reintentar_push` cada 5 minutos, `reactivar_postergados` a las 00:05 (propuesta D08 §11), `respaldar_bd` a las 02:00. `alertas_por_plazo` vive en `pedidos` (conoce los pedidos y los plazos de `parametro_sistema`) y publica `AlertaPedido`; `notificaciones` no repite la alerta de una misma condición (CU-08.3). Los corre el servicio `cron` de `docker-compose.yml` con `infra/cron/`.
 6. Registra cada suscriptor en `ready()` de su app.
 
 ## Reglas

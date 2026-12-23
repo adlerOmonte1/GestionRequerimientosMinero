@@ -15,7 +15,7 @@ Fuente: D06 §6, §10 e HT01 (D04 §8). Los comandos paso a paso están en [guia
 | `db` | PostgreSQL 16 | Base con el esquema `pedidos`. Sin puerto público en producción. | D06 §6, §13 |
 | `api` | Python + Django 5.2 + Gunicorn | API REST bajo `/api`. | D06 §6 |
 | `web` | Local: Node 20 con `ng serve` y proxy a `api:8000`. Preproducción y producción: Nginx | Local: servidor de desarrollo de Angular. Nginx: HTTPS, archivos de la SPA, `/api` hacia `api`, CSP. | D06 §6, §13 |
-| `cron` | La misma imagen de `api` | Comandos: `alertas_por_plazo` y `reintentar_push` cada 5 min, `respaldar_bd` a las 02:00 de Lima, `reactivar_postergados` a las 00:05 (propuesta D08 §11). | D06 §6, ADR-11 |
+| `cron` | La misma imagen de `api` | Comandos: `alertas_por_plazo` y `reintentar_push` cada 5 min, `respaldar_bd` a las 02:00 de Lima, `reactivar_postergados` a las 00:05 (propuesta D08 §11). Las tres primeras tareas, sin el respaldo, ya corren en local (`infra/cron/`, `docker compose logs cron`). | D06 §6, ADR-11 |
 | volumen `media` | — | Fotos de ítems, recepciones y fallas; servidas solo a usuarios autenticados. | D06 ADR-16 |
 
 En desarrollo, el servicio `web` corre `ng serve` (Angular 17, Node 20) con un proxy de `/api` hacia el servicio `api`. La base se publica en el puerto 5433 del equipo; entre contenedores es `db:5432`.
