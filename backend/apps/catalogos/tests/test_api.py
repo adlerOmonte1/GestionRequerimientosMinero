@@ -77,8 +77,17 @@ def test_solo_el_administrador_configura_parametros(perfil, request, api_como):
 def test_solo_la_oficina_registra_vehiculos(perfil, request, api_como):
     cliente = api_como(request.getfixturevalue(perfil))
 
-    assert cliente.get(VEHICULOS).status_code == 403
     assert cliente.post(VEHICULOS, {}, format="json").status_code == 403
+
+
+def test_hu05_ca2_6_la_unidad_minera_lista_los_vehiculos_para_despachar(api_como, mina):
+    """CA2.6 (P-18): los necesita para enviar hacia la oficina."""
+    assert api_como(mina).get(VEHICULOS).status_code == 200
+
+
+def test_hu05_ca2_6_el_administrador_consulta_los_vehiculos(api_como, administrador):
+    """RNF11."""
+    assert api_como(administrador).get(VEHICULOS).status_code == 200
 
 
 # --- CU-01.4 · Catálogos base ------------------------------------------------------------------

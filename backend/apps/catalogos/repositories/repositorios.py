@@ -8,7 +8,7 @@ Los nombres se comparan con `Normalizar`, la misma función de los índices úni
 «CAJA», «Cája» y «caja» son el mismo valor (CU-01.4 CA4.3).
 """
 
-from django.db.models import Value
+from django.db.models import Count, Max, Q, Value
 
 from apps.catalogos.models import (
     CategoriaItem,
@@ -120,11 +120,26 @@ class VehiculoRepositorio(RepositorioCatalogo):
         return Vehiculo.objects.select_related("tipo_vehiculo", "chofer_habitual")
 
     @staticmethod
+    def con_sus_viajes(consulta):
+        """W21: cuántos viajes hizo cada vehículo, cuándo fue el último y si está en camino. La
+        relación la define `despachos`: se lee por su nombre, sin importarla (D08 §4.1)."""
+        vigentes = ~Q(despachos__estado="ANULADO")
+        return consulta.annotate(
+            viajes=Count("despachos", filter=vigentes),
+            ultimo_viaje=Max("despachos__fecha_hora_salida", filter=vigentes),
+            viajes_en_camino=Count("despachos", filter=Q(despachos__estado="EN_TRANSITO")),
+        )
+
+    @staticmethod
     def existe_placa(placa):
         return Vehiculo.objects.filter(placa=placa).exists()
 
 
 class ChoferRepositorio:
+    @staticmethod
+    def vigentes():
+        return Chofer.objects.filter(activo=True)
+
     @staticmethod
     def existe_dni(dni):
         return Chofer.objects.filter(dni=dni).exists()
