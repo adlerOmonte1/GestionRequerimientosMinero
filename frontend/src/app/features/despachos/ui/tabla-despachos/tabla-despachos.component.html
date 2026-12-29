@@ -1,0 +1,47 @@
+<div class="tabla-desplazable">
+  <table mat-table [dataSource]="filas()" class="tabla tabla--ancha">
+    <ng-container matColumnDef="codigo">
+      <th mat-header-cell *matHeaderCellDef>Código</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Código">
+        <a class="enlace-fila" [routerLink]="['/despachos', fila.codigo]">{{ fila.codigo }}</a>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="sentido">
+      <th mat-header-cell *matHeaderCellDef>Sentido</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Sentido">{{ fila.sentido }}</td>
+    </ng-container>
+    <ng-container matColumnDef="vehiculo">
+      <th mat-header-cell *matHeaderCellDef>Vehículo</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Vehículo" class="monoespaciado">
+        {{ fila.vehiculo }}
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="conductor">
+      <th mat-header-cell *matHeaderCellDef>Conductor</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Conductor">{{ fila.conductor }}</td>
+    </ng-container>
+    <ng-container matColumnDef="salida">
+      <th mat-header-cell *matHeaderCellDef>Salida</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Salida" class="monoespaciado">{{ fila.salida }}</td>
+    </ng-container>
+    <ng-container matColumnDef="llegada">
+      <th mat-header-cell *matHeaderCellDef>Llegada</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Llegada" class="monoespaciado">
+        {{ fila.llegada }}
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="carga">
+      <th mat-header-cell *matHeaderCellDef>Carga</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Carga">{{ fila.carga }}</td>
+    </ng-container>
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef>Estado</th>
+      <td mat-cell *matCellDef="let fila" data-etiqueta="Estado">
+        <app-insignia-estado [texto]="fila.estado" [tono]="fila.tono" [icono]="fila.icono" />
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let fila; columns: columnas" [class.fila-anulada]="fila.anulado"></tr>
+  </table>
+</div>

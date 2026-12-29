@@ -1,0 +1,178 @@
+@use 'puntos-de-corte' as *;
+
+// La guía de despacho (W17): una hoja A4 dentro del diálogo y, al imprimir, sola en la página.
+
+.guia {
+  display: grid;
+  gap: var(--espacio-normal);
+  padding-top: var(--espacio-normal);
+  font-size: var(--letra-etiqueta);
+  color: var(--label);
+}
+
+.guia__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-medio);
+  padding-bottom: var(--espacio-medio);
+  border-bottom: 2px solid var(--ink);
+}
+
+.guia__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-control);
+  background: var(--gold);
+  color: var(--sidebar);
+  font-weight: 800;
+  print-color-adjust: exact;
+}
+
+.guia__empresa {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.guia__titulo {
+  text-align: right;
+
+  h2.mat-mdc-dialog-title {
+    margin: 0;
+    padding: 0;
+    font-size: var(--letra-subtitulo);
+
+    &::before {
+      content: none;
+    }
+  }
+}
+
+.guia__anulada {
+  margin: 0;
+  padding: var(--espacio-chico);
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-weight: 800;
+  text-align: center;
+}
+
+.guia__datos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-medio);
+  margin: 0;
+
+  dd {
+    margin: 0;
+  }
+
+  @include telefono {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guia__tabla {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--espacio-chico);
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--surface-2);
+    font-size: var(--letra-pequena);
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}
+
+.guia__casilla {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--label);
+}
+
+.guia__subtitulo {
+  margin: 0;
+  font-size: var(--letra-etiqueta);
+  font-weight: 700;
+}
+
+.guia__observaciones {
+  min-height: 56px;
+  margin: 0;
+  padding: var(--espacio-chico);
+  border: 1px solid var(--border);
+}
+
+.guia__firmas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-grande);
+  padding-top: 48px;
+  break-inside: avoid;
+}
+
+.guia__firma {
+  display: grid;
+  padding-top: var(--espacio-chico);
+  border-top: 1px solid var(--label);
+  text-align: center;
+
+  span {
+    color: var(--label-3);
+    font-size: var(--letra-nota);
+  }
+}
+
+// Al imprimir queda solo la hoja: se oculta la aplicación y el diálogo deja de tener alto fijo y
+// desplazamiento. Material escribe esas medidas en línea, por eso el !important.
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body:has(.guia) {
+    app-root,
+    .cdk-overlay-backdrop,
+    .mat-mdc-dialog-actions {
+      display: none !important;
+    }
+
+    .cdk-overlay-container,
+    .cdk-global-overlay-wrapper,
+    .cdk-overlay-pane,
+    .mat-mdc-dialog-container,
+    .mat-mdc-dialog-surface,
+    .mat-mdc-dialog-content {
+      position: static !important;
+      display: block !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: none !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .guia__datos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

@@ -1,0 +1,76 @@
+<app-aviso-error [error]="despacho.error()" />
+
+@if (despacho.respuesta(); as visto) {
+  @if (resumen(); as ficha) {
+    <app-encabezado-pagina
+      [titulo]="visto.codigo"
+      [subtitulo]="ficha.subtitulo"
+      volver="/despachos"
+      textoVolver="Despachos"
+    >
+      <app-insignia-estado insignia [texto]="ficha.estado" [tono]="ficha.tono" [icono]="ficha.icono" />
+      @if (veGuia()) {
+        <button mat-stroked-button type="button" (click)="verGuia()" data-prueba="ver-guia">
+          <mat-icon>description</mat-icon>
+          Guía de despacho
+        </button>
+      }
+      @if (permite('confirmar_salida')) {
+        <button mat-stroked-button type="button" (click)="ajustarSalida()" data-prueba="ajustar-salida">
+          <mat-icon>schedule</mat-icon>
+          Ajustar salida
+        </button>
+      }
+      @if (permite('anular')) {
+        <button
+          mat-stroked-button
+          type="button"
+          class="boton-peligro"
+          (click)="anular()"
+          data-prueba="anular"
+        >
+          <mat-icon>block</mat-icon>
+          Anular
+        </button>
+      }
+      @if (permite('recibir')) {
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="confirmarRecepcion()"
+          data-prueba="recibir"
+        >
+          <mat-icon>check_circle</mat-icon>
+          Confirmar recepción
+        </button>
+      }
+    </app-encabezado-pagina>
+
+    <div class="pila">
+      @if (ficha.aviso) {
+        <div class="banda banda--info" data-prueba="aviso">
+          <mat-icon aria-hidden="true">info</mat-icon>
+          <p class="banda__texto">{{ ficha.aviso }}</p>
+        </div>
+      }
+
+      <section class="tarjeta">
+        <dl class="rejilla-de-datos">
+          @for (dato of ficha.fichas; track dato.etiqueta) {
+            <div class="dato">
+              <dt class="dato__etiqueta">{{ dato.etiqueta }}</dt>
+              <dd class="dato__valor">{{ dato.texto }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <app-lineas-del-despacho
+        [items]="filasDeItems()"
+        [equipos]="filasDeEquipos()"
+        (reponer)="reponer($event)"
+      />
+    </div>
+  }
+}

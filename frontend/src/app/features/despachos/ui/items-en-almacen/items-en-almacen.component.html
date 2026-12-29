@@ -1,0 +1,35 @@
+@for (grupo of grupos(); track grupo.codigo) {
+  <fieldset class="grupo-de-carga">
+    <legend class="grupo-de-carga__titulo">{{ grupo.titulo }}</legend>
+    @for (fila of grupo.filas; track fila.item.id) {
+      <div class="fila-de-carga" [formGroup]="fila.formulario">
+        <mat-checkbox
+          formControlName="marcado"
+          class="fila-de-carga__nombre"
+          attr.data-prueba="item-{{ fila.item.id }}"
+        >
+          {{ fila.descripcion }}
+        </mat-checkbox>
+        <label class="fila-de-carga__cantidad">
+          <span class="solo-lectores">Cantidad de {{ fila.descripcion }}</span>
+          <input
+            class="entrada"
+            type="text"
+            inputmode="decimal"
+            formControlName="cantidad"
+            attr.data-prueba="cantidad-{{ fila.item.id }}"
+          />
+        </label>
+        <span class="fila-de-carga__disponible">/ {{ fila.disponible }} disponibles</span>
+        @if (fila.formulario.hasError('cantidad')) {
+          <span class="fila-de-carga__error texto-de-error" role="alert">
+            Escriba una cantidad mayor que cero y hasta {{ fila.disponible }}.
+          </span>
+        }
+      </div>
+    }
+  </fieldset>
+}
+@for (nota of notas(); track nota) {
+  <p class="nota-de-carga">{{ nota }}</p>
+}

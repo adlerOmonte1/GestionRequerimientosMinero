@@ -1,0 +1,72 @@
+<mat-dialog-content>
+  <article class="guia">
+    <header class="guia__cabecera">
+      <span class="guia__logo" aria-hidden="true">C</span>
+      <div class="guia__empresa">
+        <strong>CONSMIN E.I.R.L.</strong>
+        <span>Construcción y Minería · Huánuco</span>
+      </div>
+      <div class="guia__titulo">
+        <h2 mat-dialog-title>GUÍA DE DESPACHO</h2>
+        <strong>{{ hoja.codigo }}</strong>
+      </div>
+    </header>
+
+    @if (hoja.anulada) {
+      <p class="guia__anulada">DESPACHO ANULADO</p>
+    }
+
+    <dl class="guia__datos">
+      @for (dato of hoja.fichas; track dato.etiqueta) {
+        <div class="dato">
+          <dt class="dato__etiqueta">{{ dato.etiqueta }}</dt>
+          <dd class="dato__valor">{{ dato.texto }}</dd>
+        </div>
+      }
+    </dl>
+
+    @if (hoja.filas.length > 0) {
+      <table class="guia__tabla">
+        <thead>
+          <tr>
+            <th scope="col">N.º</th>
+            <th scope="col">Ítem</th>
+            <th scope="col">Pedido</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Verificado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (fila of hoja.filas; track fila.numero) {
+            <tr>
+              <td class="texto-fuerte">{{ fila.numero }}</td>
+              <td>{{ fila.descripcion }}</td>
+              <td>{{ fila.origen }}</td>
+              <td>{{ fila.cantidad }}</td>
+              <td><span class="guia__casilla" aria-hidden="true"></span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    <h3 class="guia__subtitulo">Observaciones</h3>
+    <p class="guia__observaciones">{{ hoja.observaciones }}</p>
+
+    <footer class="guia__firmas">
+      @for (firma of hoja.firmas; track firma) {
+        <div class="guia__firma">
+          <strong>{{ firma }}</strong>
+          <span>Nombre, firma y fecha</span>
+        </div>
+      }
+    </footer>
+  </article>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" mat-dialog-close>Cerrar</button>
+  <button mat-flat-button color="primary" type="button" (click)="imprimir()" data-prueba="imprimir">
+    <mat-icon>print</mat-icon>
+    Descargar para imprimir
+  </button>
+</mat-dialog-actions>

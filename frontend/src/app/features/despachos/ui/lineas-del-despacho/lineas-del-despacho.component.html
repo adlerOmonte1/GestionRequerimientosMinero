@@ -1,0 +1,73 @@
+@if (items().length > 0) {
+  <section class="tarjeta tarjeta--con-cabecera">
+    <header class="tarjeta__cabecera">
+      <h2 class="tarjeta__titulo">Ítems</h2>
+    </header>
+    <div class="tabla-desplazable">
+      <table mat-table [dataSource]="items()" class="tabla">
+        <ng-container matColumnDef="item">
+          <th mat-header-cell *matHeaderCellDef>Ítem</th>
+          <td mat-cell *matCellDef="let fila" data-etiqueta="Ítem" class="celda-descripcion texto-fuerte">
+            {{ fila.descripcion }}
+            @if (fila.nota) {
+              <span class="detalle-bajo-nombre texto-secundario">{{ fila.nota }}</span>
+            }
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="pedido">
+          <th mat-header-cell *matHeaderCellDef>Pedido</th>
+          <td mat-cell *matCellDef="let fila" data-etiqueta="Pedido">
+            <a class="enlace-fila" [routerLink]="['/pedidos', fila.pedido]">{{ fila.pedido }}</a>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="cantidad">
+          <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+          <td mat-cell *matCellDef="let fila" data-etiqueta="Cantidad" class="monoespaciado">
+            {{ fila.cantidad }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let fila" data-etiqueta="Estado">
+            <app-insignia-estado [texto]="fila.estado" [tono]="fila.tono" />
+            @if (fila.puedeReponer) {
+              <button mat-stroked-button type="button" (click)="reponer.emit(fila)" data-prueba="reponer">
+                Pedir reposición
+              </button>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+      </table>
+    </div>
+  </section>
+}
+
+@if (equipos().length > 0) {
+  <section class="tarjeta tarjeta--con-cabecera">
+    <header class="tarjeta__cabecera">
+      <h2 class="tarjeta__titulo">Equipos</h2>
+    </header>
+    <div class="tarjeta__cuerpo">
+      <ul class="lista-valores">
+        @for (equipo of equipos(); track equipo.id) {
+          <li class="lista-valores__fila">
+            <mat-icon aria-hidden="true">build</mat-icon>
+            <span class="lista-valores__texto">
+              <span class="lista-valores__nombre texto-fuerte">{{ equipo.nombre }}</span>
+              <a
+                class="lista-valores__detalle linea-completa"
+                [routerLink]="['/mantenimiento', equipo.orden]"
+              >
+                {{ equipo.detalle }}
+              </a>
+            </span>
+            <app-insignia-estado [texto]="equipo.estado" [tono]="equipo.tono" />
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

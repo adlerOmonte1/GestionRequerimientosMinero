@@ -1,0 +1,33 @@
+<app-encabezado-pagina
+  titulo="Despachos"
+  subtitulo="Viajes entre la oficina y la unidad minera, con su guía de despacho y su estado."
+>
+  @if (registra()) {
+    <a mat-flat-button color="primary" routerLink="/despachos/nuevo" data-prueba="nuevo">
+      <mat-icon>add_circle</mat-icon>
+      Nuevo despacho
+    </a>
+  }
+</app-encabezado-pagina>
+
+<app-marco-listado
+  [cargando]="despachos.cargando()"
+  [vacio]="despachos.vacio()"
+  [error]="despachos.error()"
+  [total]="despachos.total()"
+  [pagina]="despachos.pagina()"
+  mensajeVacio="No hay despachos con este filtro"
+  iconoVacio="local_shipping"
+  (cambioPagina)="despachos.irAPagina($event)"
+>
+  <div filtros>
+    <app-control-segmentado
+      etiqueta="Estado del despacho"
+      [opciones]="opcionesDeEstado"
+      [elegida]="despachos.filtro().estado"
+      (cambio)="filtrarPorEstado($event)"
+    />
+  </div>
+
+  <app-tabla-despachos [filas]="filas()" />
+</app-marco-listado>

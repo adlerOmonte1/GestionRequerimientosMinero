@@ -1,0 +1,41 @@
+<app-encabezado-pagina
+  titulo="Recepción"
+  subtitulo="Despachos que vienen en camino. Al llegar, confirme lo recibido ítem por ítem; lo que falte queda como faltante para la oficina."
+/>
+
+<div class="pila">
+  <app-aviso-error [error]="enCamino.error()" />
+
+  @for (tarjeta of tarjetas(); track tarjeta.despacho.codigo) {
+    <app-tarjeta-en-camino
+      [tarjeta]="tarjeta"
+      (verGuia)="verGuia(tarjeta.despacho.codigo)"
+      (confirmar)="confirmar(tarjeta.despacho.codigo)"
+    />
+  } @empty {
+    @if (enCamino.respuesta()) {
+      <div class="tarjeta texto-secundario" data-prueba="sin-camino">No viene ningún despacho en camino.</div>
+    }
+  }
+
+  <section class="tarjeta tarjeta--con-cabecera">
+    <header class="tarjeta__cabecera">
+      <h2 class="tarjeta__titulo">Recibidos recientemente</h2>
+    </header>
+    <div class="tarjeta__cuerpo">
+      <ul class="lista-valores">
+        @for (fila of filasRecibidas(); track fila.codigo) {
+          <li class="lista-valores__fila fila-de-acciones">
+            <span class="lista-valores__texto">
+              <a class="enlace-fila" [routerLink]="['/despachos', fila.codigo]">{{ fila.titulo }}</a>
+              <span class="lista-valores__detalle linea-completa">{{ fila.detalle }}</span>
+            </span>
+            <app-insignia-estado [texto]="fila.estado" [tono]="fila.tono" />
+          </li>
+        } @empty {
+          <li class="lista-valores__fila texto-secundario">Todavía no se ha recibido ningún despacho.</li>
+        }
+      </ul>
+    </div>
+  </section>
+</div>
