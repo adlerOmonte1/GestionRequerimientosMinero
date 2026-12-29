@@ -1,0 +1,57 @@
+<app-encabezado-pagina
+  titulo="Mantenimiento"
+  subtitulo="Equipos que fallaron y dónde están ahora. El tiempo fuera de operación se cuenta desde el reporte."
+>
+  @if (reporta()) {
+    <a mat-flat-button color="primary" routerLink="/mantenimiento/reportar" data-prueba="reportar">
+      <mat-icon>add_circle</mat-icon>
+      Reportar falla
+    </a>
+  }
+</app-encabezado-pagina>
+
+<div class="pila">
+  <app-tarjetas-de-etapa
+    [tarjetas]="tarjetas()"
+    [elegida]="ordenes.filtro().estado"
+    (elegir)="filtrarPorEtapa($event)"
+  />
+
+  <app-marco-listado
+    [cargando]="ordenes.cargando()"
+    [vacio]="ordenes.vacio()"
+    [error]="ordenes.error()"
+    [total]="ordenes.total()"
+    [pagina]="ordenes.pagina()"
+    mensajeVacio="No hay órdenes con estos filtros"
+    iconoVacio="build"
+    (cambioPagina)="ordenes.irAPagina($event)"
+  >
+    <app-barra-filtros filtros [activos]="filtrosActivos()" [columnas]="4" (limpiar)="limpiarFiltros()">
+      <app-control-segmentado
+        segmentos
+        etiqueta="Órdenes"
+        [opciones]="opcionesDeSituacion"
+        [elegida]="ordenes.filtro().situacion"
+        (cambio)="filtrarPorSituacion($event)"
+      />
+      <label class="campo-filtro">
+        <span class="campo-filtro__etiqueta">Tipo de equipo</span>
+        <select
+          class="entrada"
+          [ngModel]="ordenes.filtro().tipo_equipo"
+          (ngModelChange)="filtrarPorTipo($event)"
+          data-prueba="tipo-equipo"
+        >
+          <option [ngValue]="null">Todos los tipos</option>
+          @for (tipo of tipos(); track tipo.id) {
+            <option [ngValue]="tipo.id">{{ tipo.nombre }}</option>
+          }
+        </select>
+      </label>
+      <span class="conteo-filtro" data-prueba="cuantas">{{ cuantas() }}</span>
+    </app-barra-filtros>
+
+    <app-tabla-ordenes [filas]="filas()" />
+  </app-marco-listado>
+</div>

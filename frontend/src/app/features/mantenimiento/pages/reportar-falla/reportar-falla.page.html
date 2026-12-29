@@ -1,0 +1,73 @@
+<app-encabezado-pagina
+  titulo="Reportar falla"
+  subtitulo="Registre el equipo y lo que pasó. La oficina coordina el traslado y el taller."
+  volver="/mantenimiento"
+  textoVolver="Mantenimiento"
+/>
+
+<app-aviso-error [error]="equipos.error()" />
+
+<form class="pila" [formGroup]="formulario" (ngSubmit)="reportar()" novalidate>
+  <app-aviso-error [error]="envio.error()" />
+
+  <section class="tarjeta pila">
+    <div class="formulario">
+      <div>
+        <mat-form-field class="campo-completo">
+          <mat-label>Equipo</mat-label>
+          <mat-select formControlName="equipo" data-prueba="equipo">
+            @for (equipo of opcionesDeEquipo(); track equipo.id) {
+              <mat-option [value]="equipo.id" [disabled]="equipo.ocupado">{{ equipo.texto }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ formulario.controls.equipo | errorCampo }}</mat-error>
+        </mat-form-field>
+        <button
+          type="button"
+          class="boton-enlace"
+          (click)="registrarEquipoNuevo()"
+          data-prueba="equipo-nuevo"
+        >
+          ¿No está en la lista? Registrar un equipo nuevo
+        </button>
+      </div>
+      <mat-form-field>
+        <mat-label>Fecha de la falla</mat-label>
+        <input matInput type="date" formControlName="fecha_falla" [max]="hoy" data-prueba="fecha" />
+        <mat-error>{{ formulario.controls.fecha_falla | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="formulario__ancho">
+        <mat-label>Descripción de la falla</mat-label>
+        <textarea matInput rows="3" formControlName="falla_observada" data-prueba="falla"></textarea>
+        <mat-error>{{ formulario.controls.falla_observada | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Causa probable (opcional)</mat-label>
+        <input matInput formControlName="posible_causa" maxlength="250" data-prueba="causa" />
+        <mat-error>{{ formulario.controls.posible_causa | errorCampo }}</mat-error>
+      </mat-form-field>
+      <div class="campo-de-eleccion">
+        <span class="campo-de-eleccion__etiqueta">¿Detiene la operación? *</span>
+        <app-control-segmentado
+          etiqueta="¿Detiene la operación?"
+          [opciones]="opcionesDeDetiene"
+          [elegida]="formulario.controls.detiene_operacion.value"
+          (cambio)="elegirDetiene($event)"
+        />
+        @if (faltaIndicarSiDetiene()) {
+          <span class="texto-de-error">Indique si detiene la operación</span>
+        }
+      </div>
+    </div>
+    <app-foto-de-falla (cambio)="guardarFoto($event)" />
+  </section>
+
+  <div class="barra-acciones">
+    <span class="barra-acciones__resumen">Se avisa a la oficina al registrar</span>
+    <a mat-stroked-button routerLink="/mantenimiento">Cancelar</a>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()" data-prueba="enviar">
+      <mat-icon>send</mat-icon>
+      Reportar falla
+    </button>
+  </div>
+</form>

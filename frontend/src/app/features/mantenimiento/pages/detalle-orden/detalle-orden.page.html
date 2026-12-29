@@ -1,0 +1,99 @@
+<app-aviso-error [error]="orden.error()" />
+@if (orden.cargando()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (orden.respuesta(); as detalle) {
+  @if (resumen(); as resumen) {
+    <app-encabezado-pagina
+      [titulo]="detalle.codigo"
+      [subtitulo]="resumen.subtitulo"
+      volver="/mantenimiento"
+      textoVolver="Mantenimiento"
+    >
+      <app-insignia-estado insignia [texto]="resumen.estado" [tono]="resumen.tono" />
+      @if (admiteBaja()) {
+        <button
+          mat-stroked-button
+          type="button"
+          class="boton-peligro"
+          (click)="registrar('dar_de_baja', detalle)"
+          data-prueba="dar_de_baja"
+        >
+          Dar de baja
+        </button>
+      }
+      @for (boton of botones(); track boton.accion) {
+        @if (boton.principal) {
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="registrar(boton.accion, detalle)"
+            [attr.data-prueba]="boton.accion"
+          >
+            {{ boton.texto }}
+          </button>
+        } @else {
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="registrar(boton.accion, detalle)"
+            [attr.data-prueba]="boton.accion"
+          >
+            {{ boton.texto }}
+          </button>
+        }
+      }
+    </app-encabezado-pagina>
+
+    <div class="pila">
+      <section class="tarjeta">
+        <div class="rejilla-de-datos">
+          @for (dato of resumen.fichas; track dato.etiqueta) {
+            <div class="dato">
+              <span class="dato__etiqueta">{{ dato.etiqueta }}</span>
+              <span class="dato__valor">{{ dato.texto }}</span>
+            </div>
+          }
+        </div>
+        @if (detalle.tiene_foto) {
+          <app-foto-de-la-orden [codigo]="detalle.codigo" />
+        }
+      </section>
+
+      @if (veTiempos) {
+        <section class="tarjeta tarjeta--con-cabecera">
+          <header class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">Tiempo en cada etapa</h2>
+            <span class="tarjeta__referencia">RF38 · indicador I7</span>
+          </header>
+          <div class="tarjeta__cuerpo">
+            <app-aviso-error [error]="tiempos.error()" />
+            <app-tiempos-de-etapa [cajas]="cajas()" />
+          </div>
+        </section>
+      }
+
+      <div class="columnas-de-detalle">
+        <section class="tarjeta tarjeta--con-cabecera">
+          <header class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">Historial</h2>
+          </header>
+          <div class="tarjeta__cuerpo">
+            <app-historial-orden [pasos]="pasos()" />
+          </div>
+        </section>
+        <section class="tarjeta tarjeta--con-cabecera">
+          <header class="tarjeta__cabecera">
+            <h2 class="tarjeta__titulo">Órdenes anteriores del equipo</h2>
+          </header>
+          <div class="tarjeta__cuerpo">
+            <app-aviso-error [error]="ordenesDelEquipo.error()" />
+            <app-ordenes-anteriores [ordenes]="anteriores()" />
+          </div>
+        </section>
+      </div>
+    </div>
+  }
+}

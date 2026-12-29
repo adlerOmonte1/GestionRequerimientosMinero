@@ -1,0 +1,13 @@
+<ul class="lista-valores">
+  @for (orden of ordenes(); track orden.codigo) {
+    <li class="lista-valores__fila" data-prueba="orden-anterior">
+      <span class="lista-valores__texto">
+        <a class="enlace-fila" [routerLink]="['/mantenimiento', orden.codigo]">{{ orden.codigo }}</a>
+        <span class="lista-valores__detalle linea-completa">{{ orden.detalle }}</span>
+      </span>
+      <app-insignia-estado [texto]="orden.estado" [tono]="orden.tono" />
+    </li>
+  } @empty {
+    <li class="lista-valores__fila texto-secundario">Es la primera orden de este equipo.</li>
+  }
+</ul>

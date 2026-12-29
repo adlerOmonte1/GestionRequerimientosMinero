@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<form [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+  <mat-dialog-content>
+    <app-aviso-error [error]="envio.error()" />
+    <div class="formulario">
+      <mat-form-field class="formulario__ancho">
+        <mat-label>Tipo de equipo</mat-label>
+        <mat-select formControlName="tipo_equipo" data-prueba="tipo">
+          @for (tipo of tipos; track tipo.id) {
+            <mat-option [value]="tipo.id">{{ tipo.nombre }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ formulario.controls.tipo_equipo | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Marca (opcional)</mat-label>
+        <input matInput formControlName="marca" maxlength="60" data-prueba="marca" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Modelo (opcional)</mat-label>
+        <input matInput formControlName="modelo" maxlength="60" data-prueba="modelo" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Código interno (opcional)</mat-label>
+        <input matInput formControlName="codigo_interno" maxlength="30" data-prueba="codigo-interno" />
+        <mat-error>{{ formulario.controls.codigo_interno | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Número de serie (opcional)</mat-label>
+        <input matInput formControlName="numero_serie" maxlength="60" data-prueba="numero-serie" />
+        <mat-error>{{ formulario.controls.numero_serie | errorCampo }}</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()" data-prueba="guardar">
+      Registrar equipo
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<form [formGroup]="formulario" (ngSubmit)="darDeBaja()" novalidate>
+  <mat-dialog-content>
+    <app-aviso-error [error]="envio.error()" />
+    <p>{{ contenido.aviso }}</p>
+    <div class="formulario formulario--una-columna">
+      <mat-form-field>
+        <mat-label>Motivo de la baja</mat-label>
+        <textarea matInput rows="3" formControlName="motivo" data-prueba="motivo"></textarea>
+        <mat-error>{{ formulario.controls.motivo | errorCampo }}</mat-error>
+      </mat-form-field>
+    </div>
+    <app-campos-responsable
+      [formulario]="responsable"
+      [personas]="contenido.personas"
+      [intentos]="intentos()"
+    />
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="warn" type="submit" [disabled]="envio.enviando()" data-prueba="guardar">
+      Dar de baja
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,48 @@
+<div class="dialogo-cabecera">
+  <div>
+    <h2 mat-dialog-title>{{ titulo }}</h2>
+    <p class="dialogo-cabecera__subtitulo">{{ contenido.subtitulo }}</p>
+  </div>
+</div>
+<form [formGroup]="formulario" (ngSubmit)="registrarEtapa()" novalidate>
+  <mat-dialog-content>
+    <app-aviso-error [error]="envio.error()" />
+    @if (pide.taller) {
+      <div class="formulario formulario--una-columna">
+        <mat-form-field>
+          <mat-label>Taller</mat-label>
+          <mat-select formControlName="taller_externo" data-prueba="taller">
+            @for (taller of talleres(); track taller.id) {
+              <mat-option [value]="taller.id">{{ taller.nombre }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ formulario.controls.taller_externo | errorCampo }}</mat-error>
+        </mat-form-field>
+      </div>
+      <app-alta-de-taller
+        [registrar]="contenido.registrarTaller"
+        (registrado)="elegirElTallerRegistrado($event)"
+      />
+    }
+    @if (pide.responsable) {
+      <app-campos-responsable
+        [formulario]="responsable"
+        [personas]="contenido.personas"
+        [intentos]="intentos()"
+      />
+    }
+    <div class="formulario formulario--una-columna">
+      <mat-form-field>
+        <mat-label>Comentario</mat-label>
+        <textarea matInput rows="3" formControlName="comentario" data-prueba="comentario"></textarea>
+        <mat-error>{{ formulario.controls.comentario | errorCampo }}</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()" data-prueba="guardar">
+      Registrar
+    </button>
+  </mat-dialog-actions>
+</form>
