@@ -37,6 +37,9 @@
           >
             <mat-icon aria-hidden="true">{{ entrada.icono }}</mat-icon>
             <span class="menu__texto">{{ entrada.etiqueta }}</span>
+            @if (contadores()[entrada.ruta]; as total) {
+              <span class="menu__contador" data-prueba="contador">{{ total }}</span>
+            }
           </a>
         </li>
       }

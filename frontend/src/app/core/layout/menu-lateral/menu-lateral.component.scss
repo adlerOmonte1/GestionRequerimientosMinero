@@ -113,6 +113,20 @@
   }
 }
 
+// Cuántos avisos esperan, a la derecha de su entrada (W25 del D05).
+.menu__contador {
+  margin-left: auto;
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: var(--radio-chico);
+  background: var(--gold);
+  color: var(--sidebar);
+  font-size: var(--letra-nota);
+  font-weight: 700;
+  text-align: center;
+  box-sizing: border-box;
+}
+
 // Riel de íconos: el menú fijo al lado, hasta 1100 px de ancho. Los textos se ocultan a la vista,
 // pero no al lector de pantalla, y el título del enlace los muestra al pasar el puntero.
 @include barra-compacta {
@@ -139,6 +153,14 @@
     justify-content: center;
     min-height: var(--altura-toque);
     padding: 0;
+  }
+
+  .menu--fijo .menu__contador {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 18px;
+    padding: 0 4px;
   }
 
   .menu--fijo .menu__accion {

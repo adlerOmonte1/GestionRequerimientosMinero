@@ -8,6 +8,7 @@ import { SesionService } from '@core/sesion/sesion.service';
 import { estabilizar } from '../../../testing/estabilizar';
 import { crearPagina, crearUsuarioConPerfil } from '../../../testing/fabricas';
 import { crearBandeja, crearItemAtendido } from '../../../testing/fabricas-atencion';
+import { proveerAvisosYaActivados } from '../../../testing/fabricas-avisos';
 import { AtencionApiService } from '../data-access/atencion-api.service';
 import { AtencionDelPedidoService } from './atencion-del-pedido/atencion-del-pedido.service';
 import { BandejaPage } from './bandeja/bandeja.page';
@@ -35,6 +36,7 @@ describe('Pantallas de la oficina (W03, W11, W12 y W13)', () => {
       providers: [
         provideNoopAnimations(),
         provideRouter([]),
+        proveerAvisosYaActivados(),
         { provide: AtencionApiService, useValue: atencionApi },
       ],
     });

@@ -13,6 +13,7 @@ import {
   crearPedidoResumen,
   crearUsuarioConPerfil,
 } from '../../../../testing/fabricas';
+import { proveerAvisosYaActivados } from '../../../../testing/fabricas-avisos';
 import { PedidosApiService } from '../../data-access/pedidos-api.service';
 import { InicioMinaPage } from './inicio-mina.page';
 
@@ -49,6 +50,7 @@ describe('InicioMinaPage (W02 y W32)', () => {
       imports: [InicioMinaPage],
       providers: [
         provideRouter([]),
+        proveerAvisosYaActivados(),
         { provide: PedidosApiService, useValue: pedidosApi },
         { provide: DialogosService, useValue: dialogos },
         {

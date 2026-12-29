@@ -26,6 +26,8 @@ export class MenuLateralComponent {
   readonly accionPrincipal = input<EntradaNavegacion | null>(null);
   /** `true` en tableta y escritorio: el menú queda al lado del contenido y puede ser riel. */
   readonly fijoAlLado = input(true);
+  /** El número que va junto a una entrada, por su ruta. Ejemplo: { '/notificaciones': 3 }. */
+  readonly contadores = input<Readonly<Record<string, number>>>({});
   readonly navego = output<void>();
 
   // 5. Textos y preguntas que usa la vista

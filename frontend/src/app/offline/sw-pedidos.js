@@ -1,6 +1,7 @@
 /*
  * Service worker de la aplicación (D06 §8.4): el de Angular, que la deja abrir sin señal, más el
- * envío de los borradores en segundo plano (CU-02.3 CA3.2). Web Push se agrega en el módulo 6.
+ * envío de los borradores en segundo plano (CU-02.3 CA3.2). Los avisos de Web Push y el abrir su
+ * registro al tocarlos (CU-08.1 CA1.5) los resuelve `ngsw-worker.js` con lo que envía el servidor.
  *
  * Es JavaScript suelto porque el navegador lo ejecuta aparte de la aplicación: no puede importar
  * sus servicios. Los nombres de la base y de la sincronización son los mismos que usan
