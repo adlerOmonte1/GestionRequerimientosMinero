@@ -2,7 +2,7 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 21/12/2026 · **Terminados:** módulos 1 a 5 (backend y frontend), verificados en Docker. Los módulos 1 a 4 están en `main`; el 5 espera sus dos PR. Sigue el módulo 6 · `notificaciones`.
+**Última actualización:** 22/12/2026 · **Terminados:** módulos 1 a 9 (backend y frontend), verificados en Docker. Los módulos 1 a 4 están en `main`; del 5 falta fusionar su PR de frontend y los módulos 6 a 9 esperan sus commits y PR. Sigue el despliegue (HT03) y las pruebas con usuarios.
 
 ## 1. Estado general
 
@@ -13,11 +13,11 @@ Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo 
 | 2 | `catalogos` | ✅ | ✅ | En `main` | En `main` | [modulo-02-catalogos.md](modulo-02-catalogos.md) |
 | 3 | `auditoria` | ✅ | ✅ | En `main` | En `main` | [modulo-03-auditoria.md](modulo-03-auditoria.md) |
 | 4 | `pedidos` | ✅ | ✅ | En `main` | En `main` | [modulo-04-pedidos.md](modulo-04-pedidos.md) |
-| 5 | `atencion` | ✅ | ✅ | [descripción](pr/backend-modulo-05-atencion.md) | [descripción](pr/frontend-modulo-05-atencion.md) | [modulo-05-atencion.md](modulo-05-atencion.md) |
-| 6 | `notificaciones` | ⚪ | ⚪ | — | — | — |
-| 7 | `mantenimiento` | ⚪ | ⚪ | — | — | — |
-| 8 | `despachos` | ⚪ | ⚪ | — | — | — |
-| 9 | `reportes` | ⚪ | ⚪ | — | — | — |
+| 5 | `atencion` | ✅ | ✅ | En `main` | [descripción](pr/frontend-modulo-05-atencion.md) | [modulo-05-atencion.md](modulo-05-atencion.md) |
+| 6 | `notificaciones` | ✅ | ✅ | [descripción](pr/backend-modulo-06-notificaciones.md) | [descripción](pr/frontend-modulo-06-notificaciones.md) | [modulo-06-notificaciones.md](modulo-06-notificaciones.md) |
+| 7 | `mantenimiento` | ✅ | ✅ | [descripción](pr/backend-modulo-07-mantenimiento.md) | [descripción](pr/frontend-modulo-07-mantenimiento.md) | [modulo-07-mantenimiento.md](modulo-07-mantenimiento.md) |
+| 8 | `despachos` | ✅ | ✅ | [descripción](pr/backend-modulo-08-despachos.md) | [descripción](pr/frontend-modulo-08-despachos.md) | [modulo-08-despachos.md](modulo-08-despachos.md) |
+| 9 | `reportes` | ✅ | ✅ | [descripción](pr/backend-modulo-09-reportes.md) | [descripción](pr/frontend-modulo-09-reportes.md) | [modulo-09-reportes.md](modulo-09-reportes.md) |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · ✅ terminado.
 
@@ -37,14 +37,14 @@ Lista de trabajo por módulo y parte, en orden. El backlog del producto (épicas
 | **4-F** | W02, W05 a W08, W32, W33; borradores sin conexión | CU-02.1 a CU-02.8 | ✅ Recorrida en Docker (21/12/2026). [PR](pr/frontend-modulo-04-pedidos.md) |
 | **5-B** | `backend/apps/atencion/` completa; Postman «05 · Atención» | CU-03.1, CU-03.2, CU-04.1 a CU-04.8 | ✅ Verificada en Docker (21/12/2026). [Hoja](modulo-05-atencion.md) · [PR](pr/backend-modulo-05-atencion.md) |
 | **5-F** | W03, W09 a W14 | Ídem | ✅ Recorrida en Docker (21/12/2026). [PR](pr/frontend-modulo-05-atencion.md) |
-| **6-B** | `backend/apps/notificaciones/` completa; Postman «06 · Notificaciones» | CU-08.1 a CU-08.3 | ⚪ |
-| **6-F** | W25 y notificaciones push | Ídem | ⚪ |
-| **7-B** | `backend/apps/mantenimiento/` completa; Postman «07 · Mantenimiento» | CU-07.1 a CU-07.3, CU-07.5 (CA5.2), CU-07.6 a CU-07.8, CU-09.2 | ⚪ |
-| **7-F** | W22 a W24 | Ídem | ⚪ |
-| **8-B** | `backend/apps/despachos/` completa; Postman «08 · Despachos» | CU-05.1 (CA1.4), CU-05.2 a CU-05.5, CU-06.1 a CU-06.3, CU-07.4 | ⚪ |
-| **8-F** | W15 a W21 | Ídem | ⚪ |
-| **9-B** | `backend/apps/reportes/` completa; Postman «09 · Reportes» | CU-10.1 a CU-10.3, CU-09.3 | ⚪ |
-| **9-F** | W04, W26, W27 | Ídem | ⚪ |
+| **6-B** | `backend/apps/notificaciones/` completa; Postman «06 · Notificaciones» | CU-08.1 a CU-08.3 | ✅ Verificada en Docker (22/12/2026). [Hoja](modulo-06-notificaciones.md) · [PR](pr/backend-modulo-06-notificaciones.md) |
+| **6-F** | W25 y notificaciones push | Ídem | ✅ Recorrida en Docker (22/12/2026). [Hoja](modulo-06-notificaciones.md) · [PR](pr/frontend-modulo-06-notificaciones.md) |
+| **7-B** | `backend/apps/mantenimiento/` completa; Postman «07 · Mantenimiento» | CU-07.1 a CU-07.3, CU-07.5 (CA5.2), CU-07.6 a CU-07.8, CU-09.2 | ✅ Verificada en Docker (22/12/2026). [Hoja](modulo-07-mantenimiento.md) · [PR](pr/backend-modulo-07-mantenimiento.md) |
+| **7-F** | W22 a W24 | Ídem | ✅ Recorrida en Docker (22/12/2026). [Hoja](modulo-07-mantenimiento.md) · [PR](pr/frontend-modulo-07-mantenimiento.md) |
+| **8-B** | `backend/apps/despachos/` completa; Postman «08 · Despachos» | CU-05.1 (CA1.4), CU-05.2 a CU-05.5, CU-06.1 a CU-06.3, CU-07.4 | ✅ Verificada en Docker (22/12/2026). [Hoja](modulo-08-despachos.md) · [PR](pr/backend-modulo-08-despachos.md) |
+| **8-F** | W15 a W21 | Ídem | ✅ Recorrida en Docker (22/12/2026). [Hoja](modulo-08-despachos.md) · [PR](pr/frontend-modulo-08-despachos.md) |
+| **9-B** | `backend/apps/reportes/` completa; Postman «09 · Reportes» | CU-10.1 a CU-10.3, CU-09.3 | ✅ Verificada en Docker (22/12/2026). [Hoja](modulo-09-reportes.md) · [PR](pr/backend-modulo-09-reportes.md) |
+| **9-F** | W04, W26, W27 | Ídem | ✅ Recorrida en Docker (22/12/2026). [Hoja](modulo-09-reportes.md) · [PR](pr/frontend-modulo-09-reportes.md) |
 
 Cada unidad B pasa por B0 a B4 y cada unidad F por F1 a F4 (plan, sección 2).
 

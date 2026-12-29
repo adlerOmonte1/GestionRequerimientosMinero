@@ -12,7 +12,7 @@ LogisticaMinera (ADR-21); lo nuevo va en la carpeta que le corresponde.
 | `core/guards/` | Los guards de sesión, invitado, contraseña temporal y permiso |
 | `core/http/` | La dirección de la API, el corte a los 30 s, descargas, paginación y parámetros |
 | `core/i18n/` | Los textos en español del paginador de Material |
-| `core/layout/` | El armazón: menú lateral, menú del usuario, barra inferior, franja de conexión y las páginas de inicio, sin acceso y pendiente |
+| `core/layout/` | El armazón: menú lateral, menú del usuario, barra inferior, franja de conexión, el buscador de la cabecera y la página de sin acceso |
 | `core/notificacion/` | Los avisos breves (snackbar) de éxito y de rechazo |
 | `core/sesion/` | La sesión en cookie con CSRF (ADR-09): iniciar, recuperar al abrir, cerrar, y el interceptor de credenciales |
 | `features/<feature>/` | Una feature del D06 §8.1 (ADR-21): `pages/`, `ui/`, `data-access/` y, si hace falta, `reglas/` |
@@ -26,7 +26,7 @@ LogisticaMinera (ADR-21); lo nuevo va en la carpeta que le corresponde.
 | `shared/utils/` | Fechas, textos, formatos, errores e imágenes: se usan desde aquí, nunca se copian |
 | `testing/` | Las fábricas de datos de prueba y las ayudas de las pruebas |
 | `offline/` | Borradores en el teléfono, envío de un pedido, sincronización al volver la señal y el service worker (CU-02.3) |
-| `notificaciones-push/` | Web Push (módulo 6) |
+| `notificaciones-push/` | La bandeja de avisos, su contador y la activación de Web Push |
 
 Features: `auth` (W01, W29), `catalogos` (W30, W31), `pedidos`, `atencion`, `despachos`,
 `mantenimiento` y `reportes-bandeja`. Una feature no importa de otra; solo `data-access/` habla con la

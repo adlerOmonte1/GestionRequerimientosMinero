@@ -70,12 +70,6 @@ $ancho-del-riel: 76px;
     padding: 0 var(--espacio-amplio);
   }
 
-  // Con el riel, la cabecera no alcanza para el título y la búsqueda: queda la búsqueda, como en
-  // el prototipo del D05, que no muestra ese título en la barra superior.
-  .armazon__titulo {
-    display: none;
-  }
-
   .armazon__contenido {
     padding-right: var(--espacio-grande);
     padding-left: var(--espacio-grande);
@@ -95,10 +89,6 @@ $ancho-del-riel: 76px;
     border-bottom: 3px solid var(--gold);
     background: var(--sidebar);
     backdrop-filter: none;
-  }
-
-  .armazon__titulo {
-    display: none;
   }
 
   .armazon__contenido {

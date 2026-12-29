@@ -37,7 +37,8 @@ export const TONO_ESTADO_ITEM: Readonly<Record<EstadoItem, TonoInsignia>> = {
   ANULADO: 'neutro',
 };
 
-const FORMATO_DIA_Y_MES = new Intl.DateTimeFormat('es-PE', {
+// 'en-GB' y no 'es-PE': sin el año, el navegador escribe '5/12' en es-PE aunque se pidan dos cifras.
+const FORMATO_DIA_Y_MES = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
   month: '2-digit',
   timeZone: ZONA_HORARIA_DE_LIMA,

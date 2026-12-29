@@ -3,7 +3,6 @@ import { Routes } from '@angular/router';
 import { claveTemporalGuard, perfilConPermisoGuard, permisoGuard } from '@core/guards/sesion.guards';
 import { ArmazonComponent } from '@core/layout/armazon/armazon.component';
 import { provideInterfaz } from '@core/layout/provide-interfaz';
-import { RUTAS_PENDIENTES } from '@core/layout/rutas-pendientes';
 
 /**
  * Pantallas con sesión, dentro del armazón (D05 §5.1). Se carga en diferido para que el inicio de
@@ -29,7 +28,7 @@ export const RUTAS_CON_SESION: Routes = [
         canActivateChild: [claveTemporalGuard],
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'inicio' },
-          // Cada perfil tiene su inicio (W02 y W03); el administrador, por ahora, el provisional.
+          // Cada perfil tiene su inicio: W02 (unidad minera), W03 (oficina) y W04 (administrador).
           {
             path: 'inicio',
             canMatch: [perfilConPermisoGuard('REGISTRAR_PEDIDO_EN_MINA')],
@@ -99,9 +98,27 @@ export const RUTAS_CON_SESION: Routes = [
           },
           {
             path: 'inicio',
-            title: 'Inicio',
-            loadComponent: () =>
-              import('@core/layout/paginas/inicio.page').then((modulo) => modulo.InicioPage),
+            canActivate: [permisoGuard('VER_REPORTES')],
+            loadChildren: () =>
+              import('./features/reportes-bandeja/reportes-bandeja.routes').then(
+                (modulo) => modulo.INICIO_ADMINISTRADOR_ROUTES,
+              ),
+          },
+          {
+            path: 'reportes',
+            canActivate: [permisoGuard('VER_REPORTES')],
+            loadChildren: () =>
+              import('./features/reportes-bandeja/reportes-bandeja.routes').then(
+                (modulo) => modulo.REPORTES_ROUTES,
+              ),
+          },
+          {
+            path: 'buscar',
+            canActivate: [permisoGuard('VER_PEDIDOS')],
+            loadChildren: () =>
+              import('./features/reportes-bandeja/reportes-bandeja.routes').then(
+                (modulo) => modulo.BUSQUEDA_ROUTES,
+              ),
           },
           {
             path: 'usuarios',
@@ -130,12 +147,45 @@ export const RUTAS_CON_SESION: Routes = [
               ),
           },
           {
+            path: 'notificaciones',
+            canActivate: [permisoGuard('VER_NOTIFICACIONES')],
+            loadChildren: () =>
+              import('./features/reportes-bandeja/reportes-bandeja.routes').then(
+                (modulo) => modulo.NOTIFICACIONES_ROUTES,
+              ),
+          },
+          {
+            path: 'mantenimiento',
+            canActivate: [permisoGuard('VER_MANTENIMIENTO')],
+            loadChildren: () =>
+              import('./features/mantenimiento/mantenimiento.routes').then(
+                (modulo) => modulo.MANTENIMIENTO_ROUTES,
+              ),
+          },
+          {
+            path: 'despachos',
+            canActivate: [permisoGuard('VER_DESPACHOS')],
+            loadChildren: () =>
+              import('./features/despachos/despachos.routes').then((modulo) => modulo.DESPACHOS_ROUTES),
+          },
+          {
+            path: 'recepcion',
+            canActivate: [permisoGuard('CONFIRMAR_RECEPCION')],
+            loadChildren: () =>
+              import('./features/despachos/despachos.routes').then((modulo) => modulo.RECEPCION_ROUTES),
+          },
+          {
+            path: 'vehiculos',
+            canActivate: [permisoGuard('GESTIONAR_VEHICULOS')],
+            loadChildren: () =>
+              import('./features/despachos/despachos.routes').then((modulo) => modulo.VEHICULOS_ROUTES),
+          },
+          {
             path: 'acceso-denegado',
             title: 'Sin acceso',
             loadComponent: () =>
               import('@core/layout/paginas/acceso-denegado.page').then((modulo) => modulo.AccesoDenegadoPage),
           },
-          ...RUTAS_PENDIENTES,
           { path: '**', redirectTo: 'inicio' },
         ],
       },

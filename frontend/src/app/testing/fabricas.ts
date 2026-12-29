@@ -148,6 +148,8 @@ export function crearItemPedido(cambios: Partial<ItemPedido> = {}): ItemPedido {
     fecha_hora_compra: null,
     proveedor: null,
     numero_origen: null,
+    tipo_origen: null,
+    numero_reposicion: null,
     numeros_derivados: [],
     acciones: { ...ACCIONES_DEL_SOLICITANTE },
     ...cambios,

@@ -1,18 +1,23 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDrawerMode, MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { Router, RouterOutlet } from '@angular/router';
-import { map } from 'rxjs';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { EMPTY, map, switchMap } from 'rxjs';
+
+import { ContadorDeAvisosService } from '../../../notificaciones-push/contador-de-avisos.service';
 
 import { AutorizacionService } from '../../autorizacion/autorizacion.service';
 import { ConectividadService } from '../../conectividad/conectividad.service';
 import { AutenticacionService, RUTA_CAMBIO_CLAVE } from '../../sesion/autenticacion.service';
 import { SesionService } from '../../sesion/sesion.service';
+import { escribirCantidadEnSingularOPlural } from '@shared/utils/textos';
 import { BarraInferiorComponent } from '../barra-inferior/barra-inferior.component';
+import { BuscadorGlobalComponent } from '../buscador-global/buscador-global.component';
 import { FranjaConexionComponent } from '../franja-conexion/franja-conexion.component';
 import { MenuLateralComponent } from '../menu-lateral/menu-lateral.component';
 import { MenuUsuarioComponent } from '../menu-usuario/menu-usuario.component';
@@ -41,7 +46,9 @@ const CONSULTA_DEL_TELEFONO = '(max-width: 760px)';
   selector: 'app-armazon',
   standalone: true,
   imports: [
+    RouterLink,
     RouterOutlet,
+    MatBadgeModule,
     MatSidenavModule,
     MatToolbarModule,
     MatButtonModule,
@@ -49,6 +56,7 @@ const CONSULTA_DEL_TELEFONO = '(max-width: 760px)';
     MenuLateralComponent,
     MenuUsuarioComponent,
     BarraInferiorComponent,
+    BuscadorGlobalComponent,
     FranjaConexionComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,6 +69,7 @@ export class ArmazonComponent {
   private readonly autenticacion = inject(AutenticacionService);
   private readonly router = inject(Router);
   private readonly menuLateral = viewChild(MatSidenav);
+  private readonly contador = inject(ContadorDeAvisosService);
 
   // 1. Datos que muestra la pantalla
   protected readonly nombreDelSistema = NOMBRE_SISTEMA;
@@ -104,6 +113,22 @@ export class ArmazonComponent {
   });
   /** Fijo al lado, el menú está siempre abierto; en el teléfono empieza cerrado. */
   protected readonly menuLateralAbierto = computed(() => !this.esTelefono());
+
+  protected readonly avisosSinLeer = this.contador.sinLeer;
+  protected readonly contadoresDelMenu = computed(() => ({ '/notificaciones': this.avisosSinLeer() }));
+  protected readonly textoDeLaCampana = computed(() =>
+    escribirCantidadEnSingularOPlural(this.avisosSinLeer(), 'aviso sin leer', 'avisos sin leer'),
+  );
+
+  // 3. Al abrir la pantalla: se cuentan los avisos mientras haya navegación (CA2.1, ADR-06).
+  constructor() {
+    toObservable(this.mostrarNavegacion)
+      .pipe(
+        switchMap((hayNavegacion) => (hayNavegacion ? this.contador.vigilar() : EMPTY)),
+        takeUntilDestroyed(),
+      )
+      .subscribe();
+  }
 
   // 4. Acciones del usuario, en el orden en que aparecen en pantalla
   abrirOCerrarMenuLateral(): void {

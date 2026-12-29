@@ -1,0 +1,28 @@
+<div class="periodo">
+  <app-control-segmentado
+    [opciones]="opciones"
+    [elegida]="opcion()"
+    etiqueta="Periodo"
+    (cambio)="elegirAtajo.emit($event)"
+  />
+  <label class="campo-filtro">
+    <span class="campo-filtro__etiqueta">Desde</span>
+    <input
+      class="entrada"
+      type="date"
+      [value]="periodo().desde"
+      (change)="escribirDesde($event)"
+      data-prueba="desde"
+    />
+  </label>
+  <label class="campo-filtro">
+    <span class="campo-filtro__etiqueta">Hasta</span>
+    <input
+      class="entrada"
+      type="date"
+      [value]="periodo().hasta"
+      (change)="escribirHasta($event)"
+      data-prueba="hasta"
+    />
+  </label>
+</div>

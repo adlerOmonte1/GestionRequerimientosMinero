@@ -1,0 +1,70 @@
+@use 'puntos-de-corte' as *;
+
+// El buscador de la barra superior del prototipo del D05.
+:host {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-chico);
+  width: 340px;
+  max-width: 100%;
+  height: 34px;
+  padding: 0 var(--espacio-medio);
+  border: 1px solid var(--border);
+  border-radius: var(--radio-control);
+  background: var(--fill);
+  box-sizing: border-box;
+
+  &:focus-within {
+    border-color: var(--gold);
+  }
+}
+
+.buscador__icono {
+  flex: none;
+  width: var(--letra-seccion);
+  height: var(--letra-seccion);
+  color: var(--label-3);
+  font-size: var(--letra-seccion);
+}
+
+.buscador__campo {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--label);
+  font: inherit;
+  font-size: var(--letra-etiqueta);
+}
+
+.buscador__atajo {
+  flex: none;
+  padding: 1px var(--espacio-chico);
+  border: 1px solid var(--border);
+  border-radius: var(--radio-control);
+  color: var(--label-3);
+  font: inherit;
+  font-size: var(--letra-etiqueta);
+  white-space: nowrap;
+}
+
+.buscador__enlace {
+  display: none;
+}
+
+@include telefono {
+  .buscador {
+    display: none;
+  }
+
+  .buscador__enlace {
+    display: inline-block;
+  }
+}

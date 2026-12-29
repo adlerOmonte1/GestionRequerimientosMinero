@@ -1,0 +1,144 @@
+@use 'puntos-de-corte' as *;
+
+// Las piezas de los reportes (W04 y W27) y de la búsqueda (W26).
+
+// El periodo de la W27: el control segmentado y, a su lado, las fechas.
+.periodo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-normal);
+}
+
+// Barras horizontales con su cifra. Por defecto, la etiqueta y la cifra arriba y la barra debajo
+// («Pedidos por estado» de la W04); con `--en-linea`, todo en una fila (W27).
+.barras {
+  display: grid;
+  gap: var(--espacio-normal);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barras__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'etiqueta cifra'
+    'pista pista';
+  align-items: center;
+  gap: var(--espacio-minimo) var(--espacio-medio);
+}
+
+.barras__etiqueta {
+  grid-area: etiqueta;
+  color: var(--label-2);
+}
+
+.barras__cifra {
+  grid-area: cifra;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.barras__pista {
+  grid-area: pista;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radio-control);
+  background: var(--fill);
+}
+
+// `--largo` llega de la pantalla: de 0 a 100.
+.barras__relleno {
+  display: block;
+  width: calc(var(--largo, 0) * 1%);
+  height: 100%;
+  border-radius: var(--radio-control);
+  background: var(--ink);
+}
+
+.barras--en-linea .barras__fila {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 4rem;
+  grid-template-areas: 'etiqueta pista cifra';
+
+  @include telefono {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'etiqueta cifra'
+      'pista pista';
+  }
+}
+
+// Los resultados de un grupo de la W26: icono, título con su detalle y el estado a la derecha.
+.resultados {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-top: 1px solid var(--sep);
+  }
+}
+
+.resultados__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-normal);
+  padding: var(--espacio-medio) 0;
+  color: var(--label);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  mat-icon {
+    flex: none;
+    color: var(--label-2);
+  }
+
+  @include telefono {
+    gap: var(--espacio-chico);
+  }
+}
+
+.resultados__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+// En el teléfono el estado baja bajo el texto, alineado con él, y no lo aprieta.
+@include telefono {
+  .resultados__fila {
+    flex-wrap: wrap;
+  }
+
+  .resultados__fila app-insignia-estado {
+    margin-left: calc(24px + var(--espacio-normal));
+  }
+
+  .resultados__textos {
+    flex-basis: calc(100% - 24px - var(--espacio-normal));
+  }
+}
+
+.resultados__titulo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resultados__detalle {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+  overflow-wrap: anywhere;
+}
+
+.resultados__vacio {
+  display: grid;
+  margin: 0;
+}

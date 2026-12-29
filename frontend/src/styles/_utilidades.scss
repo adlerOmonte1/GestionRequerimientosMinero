@@ -41,3 +41,12 @@
     display: none !important;
   }
 }
+
+// Lo que solo hace falta en el teléfono: el buscador de la W26, que en pantalla ancha está arriba.
+.solo-en-telefono {
+  display: none;
+
+  @include telefono {
+    display: block;
+  }
+}

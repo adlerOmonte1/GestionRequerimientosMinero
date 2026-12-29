@@ -95,3 +95,6 @@ $tema: mat.define-light-theme(
 @include mat.tabs-theme($tema);
 @include mat.tooltip-theme($tema);
 @include mat.icon-theme($tema);
+@include mat.badge-theme($tema);
+@include mat.checkbox-theme($tema);
+@include mat.progress-spinner-theme($tema);

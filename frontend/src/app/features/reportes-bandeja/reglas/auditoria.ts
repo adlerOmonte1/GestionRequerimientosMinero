@@ -8,9 +8,12 @@ import { escribirContenidoDelCampo, escribirNombreDelCampo } from '@shared/utils
 /** La tabla que se cambió, con el nombre que ve el usuario. Los módulos 4 a 8 agregan las suyas. */
 export const ETIQUETA_ENTIDAD: Readonly<Record<string, string>> = {
   categoria_item: 'Categoría',
+  despacho: 'Despacho',
+  equipo: 'Equipo',
   frente_area: 'Frente o área',
   item_catalogo: 'Descripción',
   motivo_no_envio: 'Motivo de no envío',
+  orden_mantenimiento: 'Orden de mantenimiento',
   parametro_sistema: 'Parámetro',
   pedido: 'Pedido',
   pedido_item: 'Ítem',

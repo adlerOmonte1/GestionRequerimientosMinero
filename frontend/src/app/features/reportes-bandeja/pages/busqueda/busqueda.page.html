@@ -1,0 +1,96 @@
+<app-encabezado-pagina
+  [titulo]="titulo()"
+  subtitulo="Busca en códigos, descripciones de ítems, placas y equipos."
+/>
+
+<div class="pila">
+  <form class="solo-en-telefono" role="search" (submit)="buscarDesdeElTelefono($event)">
+    <span class="entrada-con-icono">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <input
+        class="entrada"
+        type="search"
+        name="texto"
+        [value]="buscado()"
+        aria-label="Buscar código, ítem o placa"
+        placeholder="Buscar código, ítem o placa"
+        autocomplete="off"
+      />
+    </span>
+  </form>
+
+  @if (buscado()) {
+    <app-barra-filtros [activos]="filtrosDeFecha()" [columnas]="4" (limpiar)="limpiarFechas()">
+      <label class="campo-filtro">
+        <span class="campo-filtro__etiqueta">Desde</span>
+        <input
+          class="entrada"
+          type="date"
+          [value]="fechas().desde"
+          (change)="escribirDesde($event)"
+          data-prueba="desde"
+        />
+      </label>
+      <label class="campo-filtro">
+        <span class="campo-filtro__etiqueta">Hasta</span>
+        <input
+          class="entrada"
+          type="date"
+          [value]="fechas().hasta"
+          (change)="escribirHasta($event)"
+          data-prueba="hasta"
+        />
+      </label>
+    </app-barra-filtros>
+
+    <app-grupo-de-resultados
+      titulo="Pedidos"
+      [resultados]="resultadosDePedidos()"
+      [total]="pedidos.total()"
+      [pagina]="pedidos.pagina()"
+      [cargando]="pedidos.cargando()"
+      [error]="pedidos.error()"
+      [sePuedeExportar]="sePuedeExportar()"
+      (cambioPagina)="pedidos.irAPagina($event)"
+      (exportar)="exportar('pedidos')"
+      data-prueba="grupo-pedidos"
+    />
+    <app-grupo-de-resultados
+      titulo="Despachos"
+      [resultados]="resultadosDeDespachos()"
+      [total]="despachos.total()"
+      [pagina]="despachos.pagina()"
+      [cargando]="despachos.cargando()"
+      [error]="despachos.error()"
+      [sePuedeExportar]="sePuedeExportar()"
+      (cambioPagina)="despachos.irAPagina($event)"
+      (exportar)="exportar('despachos')"
+      data-prueba="grupo-despachos"
+    />
+    <app-grupo-de-resultados
+      titulo="Mantenimiento"
+      [resultados]="resultadosDeOrdenes()"
+      [total]="ordenes.total()"
+      [pagina]="ordenes.pagina()"
+      [cargando]="ordenes.cargando()"
+      [error]="ordenes.error()"
+      [sePuedeExportar]="sePuedeExportar()"
+      (cambioPagina)="ordenes.irAPagina($event)"
+      (exportar)="exportar('ordenes')"
+      data-prueba="grupo-ordenes"
+    />
+    <app-grupo-de-resultados
+      titulo="Vehículos"
+      [resultados]="resultadosDeVehiculos()"
+      [total]="vehiculos.total()"
+      [pagina]="vehiculos.pagina()"
+      [cargando]="vehiculos.cargando()"
+      [error]="vehiculos.error()"
+      sugerencia="Pruebe con la placa completa."
+      (cambioPagina)="vehiculos.irAPagina($event)"
+      data-prueba="grupo-vehiculos"
+    />
+  } @else {
+    <app-estado-vacio icono="search" mensaje="Escriba un código, un ítem, una placa o un equipo." />
+  }
+</div>

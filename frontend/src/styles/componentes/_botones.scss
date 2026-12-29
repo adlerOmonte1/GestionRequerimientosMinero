@@ -7,6 +7,11 @@
   }
 }
 
+// En un botón con texto en dos líneas, el ícono conserva su tamaño.
+.mat-mdc-button-base > .mat-icon {
+  flex-shrink: 0;
+}
+
 // Un botón que se lee como enlace, para abrir un registro desde su número («#4512»).
 .boton-enlace {
   min-height: var(--altura-campo);

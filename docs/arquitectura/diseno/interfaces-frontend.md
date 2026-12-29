@@ -62,7 +62,7 @@ La asignación de cada estado del D03 §8 a un tono de `app-insignia-estado` (`e
 
 Componente `app-armazon` en `core/layout/armazon/`, como el de la tesis (ADR-21): menú lateral en escritorio (riel de íconos hasta 1100 px) y, en el teléfono, botón de menú y barra inferior, según el D05 §5.1. El menú de cada perfil sale de la matriz de permisos (`core/autorizacion/permisos.ts`): cada entrada de `core/layout/navegacion.ts` lleva el permiso que la habilita.
 
-Diferencias con el D05 que trae el armazón de la tesis: los títulos de sección son fijos para todos los perfiles (**Operación**, **Gestión** y **Ayuda**); la barra inferior no tiene «Más», porque el menú completo se abre con el botón de la cabecera; y el Administrador también tiene barra inferior en el teléfono (Inicio y Pedidos). Las pantallas de módulos que aún no se construyen abren «Esta pantalla se construye en el módulo N» (`core/layout/rutas-pendientes.ts`).
+Diferencias con el D05 que trae el armazón de la tesis: los títulos de sección son fijos para todos los perfiles (**Operación**, **Gestión** y **Ayuda**); la barra inferior no tiene «Más», porque el menú completo se abre con el botón de la cabecera; y el Administrador también tiene barra inferior en el teléfono (Inicio y Pedidos). En la cabecera, el buscador (`core/layout/buscador-global/`, Ctrl/⌘ K) abre la W26; en el teléfono es un ícono.
 
 | Perfil | Menú lateral | Barra inferior |
 |---|---|---|

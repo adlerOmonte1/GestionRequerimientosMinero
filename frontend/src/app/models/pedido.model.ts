@@ -166,6 +166,9 @@ export interface ItemPedido {
   /** En una línea dividida: el número de la que le dio origen, y los de las que salieron de ella. */
   numero_origen: number | null;
   numeros_derivados: number[];
+  /** Cómo nació esta línea y, si llegó observada, cuál la repone (HU06 CA3.2). */
+  tipo_origen: 'DIVISION_COMPRA' | 'DIVISION_PARCIAL' | 'FALTANTE' | 'REPOSICION' | null;
+  numero_reposicion: number | null;
   acciones: AccionesDeItem;
 }
 
