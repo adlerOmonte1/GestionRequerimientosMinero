@@ -1,0 +1,52 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<mat-dialog-content>
+  <app-marco-listado
+    [cargando]="viajes.cargando()"
+    [vacio]="viajes.vacio()"
+    [error]="viajes.error()"
+    [total]="viajes.total()"
+    [pagina]="viajes.pagina()"
+    mensajeVacio="No hay viajes en esas fechas"
+    iconoVacio="local_shipping"
+    (cambioPagina)="viajes.irAPagina($event)"
+  >
+    <div filtros class="formulario">
+      <label class="campo-filtro">
+        <span class="campo-filtro__etiqueta">Desde</span>
+        <input
+          class="entrada"
+          type="date"
+          [ngModel]="viajes.filtro().desde"
+          (ngModelChange)="filtrar({ desde: $event || null })"
+          data-prueba="desde"
+        />
+      </label>
+      <label class="campo-filtro">
+        <span class="campo-filtro__etiqueta">Hasta</span>
+        <input
+          class="entrada"
+          type="date"
+          [ngModel]="viajes.filtro().hasta"
+          (ngModelChange)="filtrar({ hasta: $event || null })"
+          data-prueba="hasta"
+        />
+      </label>
+    </div>
+    <ul class="lista-valores">
+      @for (fila of filas(); track fila.codigo) {
+        <li class="lista-valores__fila">
+          <span class="lista-valores__texto">
+            <a class="enlace-fila" [routerLink]="['/despachos', fila.codigo]" (click)="cerrar()">
+              {{ fila.codigo }}
+            </a>
+            <span class="lista-valores__detalle linea-completa">{{ fila.detalle }}</span>
+          </span>
+          <span class="texto-secundario">{{ fila.estado }}</span>
+        </li>
+      }
+    </ul>
+  </app-marco-listado>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cerrar()">Cerrar</button>
+</mat-dialog-actions>

@@ -1,0 +1,189 @@
+@use 'puntos-de-corte' as *;
+
+// Las piezas de los despachos (W15, W16, W19, W20).
+
+// Un viaje anulado se sigue leyendo, en gris (W15).
+.fila-anulada td {
+  color: var(--label-3);
+}
+
+// Dos tarjetas lado a lado; en el teléfono, una debajo de otra.
+.rejilla-de-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-amplio);
+  align-items: start;
+
+  @include telefono {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Casillas una debajo de otra («Equipos que viajan»).
+.lista-de-marcas {
+  justify-items: start;
+}
+
+// Ítems en almacén agrupados por pedido (W16).
+.grupo-de-carga {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo-de-carga__titulo {
+  padding: 0 0 var(--espacio-chico);
+  font-size: var(--letra-etiqueta);
+  font-weight: 700;
+  color: var(--label-2);
+}
+
+.fila-de-carga {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 140px;
+  align-items: center;
+  gap: var(--espacio-chico) var(--espacio-medio);
+  padding: var(--espacio-chico) 0;
+  border-top: 1px solid var(--sep);
+
+  @include telefono {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+
+.fila-de-carga__nombre {
+  @include telefono {
+    grid-column: 1 / -1;
+  }
+}
+
+.fila-de-carga__disponible {
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+}
+
+.fila-de-carga__error {
+  grid-column: 1 / -1;
+}
+
+.nota-de-carga {
+  margin: 0;
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+}
+
+// Un despacho en camino: icono, textos y acciones arriba; la carga debajo (W19).
+.en-camino {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espacio-medio) var(--espacio-normal);
+
+  @include telefono {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+.en-camino__icono {
+  color: var(--accent);
+}
+
+.en-camino__detalle {
+  margin: 2px 0 0;
+  font-size: var(--letra-etiqueta);
+  color: var(--label-3);
+}
+
+.en-camino__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-chico);
+
+  @include telefono {
+    grid-column: 1 / -1;
+
+    > button {
+      flex: 1;
+    }
+  }
+}
+
+.en-camino__carga {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-chico);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiqueta-de-carga {
+  padding: var(--espacio-minimo) var(--espacio-chico);
+  border-radius: var(--radio-control);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: var(--letra-etiqueta);
+}
+
+// La tabla para confirmar lo recibido (W20): en el teléfono, cada ítem es un bloque.
+.recepcion__encabezado,
+.recepcion__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 64px 80px 130px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espacio-minimo) var(--espacio-chico);
+}
+
+.recepcion__encabezado {
+  padding-bottom: var(--espacio-chico);
+  font-size: var(--letra-pequena);
+  font-weight: 700;
+  color: var(--label-3);
+}
+
+.recepcion__fila {
+  padding: var(--espacio-chico) 0;
+  border-top: 1px solid var(--sep);
+}
+
+.recepcion__nombre {
+  font-weight: 700;
+}
+
+.recepcion__rotulo {
+  display: none;
+}
+
+.recepcion__error {
+  grid-column: 1 / -1;
+}
+
+@include telefono {
+  .recepcion__encabezado {
+    display: none;
+  }
+
+  .recepcion__fila {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .recepcion__rotulo {
+    display: inline;
+  }
+
+  .recepcion__nombre,
+  .recepcion__comentario {
+    grid-column: 1 / -1;
+  }
+}
+
+// Ayuda con borde punteado (W20).
+.nota-de-ayuda {
+  margin: 0;
+  padding: var(--espacio-medio);
+  border: 1px dashed var(--stroke);
+  border-radius: var(--radio-control);
+  font-size: var(--letra-etiqueta);
+  color: var(--label-2);
+}

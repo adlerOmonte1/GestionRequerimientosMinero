@@ -1,0 +1,107 @@
+<div class="dialogo-cabecera">
+  <h2 mat-dialog-title>{{ titulo }}</h2>
+  <button mat-icon-button type="button" (click)="cerrar()" aria-label="Cerrar">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+<p class="dialogo-cabecera__subtitulo">{{ subtitulo }}</p>
+<mat-dialog-content>
+  <div class="pila">
+    <app-aviso-error [error]="envio.error()" />
+    @if (filas.length > 0) {
+      <mat-checkbox
+        [checked]="todoConforme()"
+        (change)="marcarConforme($event.checked)"
+        data-prueba="todo-conforme"
+      >
+        Todo llegó conforme (marca todos los ítems como recibidos completos)
+      </mat-checkbox>
+      <div class="recepcion">
+        <div class="recepcion__encabezado" aria-hidden="true">
+          <span>Ítem</span><span>Enviado</span><span>Recibido</span><span>Estado</span><span>Comentario</span>
+        </div>
+        @for (fila of filas; track fila.detalle) {
+          <div class="recepcion__fila" [formGroup]="fila.formulario">
+            <span class="recepcion__nombre">{{ fila.descripcion }}</span>
+            <span class="recepcion__enviado">
+              <span class="recepcion__rotulo">Enviado: </span>{{ fila.enviada }}
+            </span>
+            <input
+              class="entrada"
+              type="text"
+              inputmode="decimal"
+              formControlName="cantidad"
+              (input)="cambiarCantidad(fila)"
+              attr.aria-label="Recibido de {{ fila.descripcion }}"
+              attr.data-prueba="recibido-{{ fila.detalle }}"
+            />
+            <select
+              class="entrada"
+              formControlName="estado"
+              attr.aria-label="Estado de {{ fila.descripcion }}"
+              attr.data-prueba="estado-{{ fila.detalle }}"
+            >
+              @for (opcion of opciones; track opcion.opcion) {
+                <option [value]="opcion.opcion">{{ opcion.texto }}</option>
+              }
+            </select>
+            <input
+              class="entrada recepcion__comentario"
+              type="text"
+              formControlName="comentario"
+              placeholder="Comentario"
+              attr.aria-label="Comentario de {{ fila.descripcion }}"
+              attr.data-prueba="comentario-{{ fila.detalle }}"
+            />
+            @if (intentado()) {
+              @if (fila.formulario.hasError('cantidad')) {
+                <span class="recepcion__error texto-de-error" role="alert">
+                  La cantidad recibida va de 0 a {{ fila.enviada }}.
+                </span>
+              }
+              @if (fila.formulario.hasError('comentario')) {
+                <span class="recepcion__error texto-de-error" role="alert">
+                  Escriba qué pasó con lo que llegó dañado o diferente.
+                </span>
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+    @if (equipos.length > 0) {
+      <div>
+        <h3 class="tarjeta__titulo">Equipos</h3>
+        @for (equipo of equipos; track equipo.detalle) {
+          <mat-checkbox [formControl]="equipo.llego" attr.data-prueba="equipo-{{ equipo.detalle }}">
+            {{ equipo.nombre }} llegó {{ lugar }}
+          </mat-checkbox>
+        }
+      </div>
+    }
+    @if (filas.length === 0) {
+      @if (equipos.length === 0) {
+        <p>El vehículo viajó sin carga: confirme que llegó.</p>
+      }
+    } @else {
+      <p class="nota-de-ayuda">
+        Ayuda (RN24): si la cantidad recibida es menor, el saldo queda como «Faltante» y la oficina lo ve en
+        su bandeja.
+      </p>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" (click)="cerrar()">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    (click)="confirmar()"
+    [disabled]="envio.enviando()"
+    data-prueba="guardar"
+  >
+    <mat-icon>check_circle</mat-icon>
+    Confirmar recepción
+  </button>
+</mat-dialog-actions>

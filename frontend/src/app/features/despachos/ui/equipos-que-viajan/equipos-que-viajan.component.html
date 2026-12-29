@@ -1,0 +1,18 @@
+<section class="tarjeta tarjeta--con-cabecera">
+  <header class="tarjeta__cabecera">
+    <h2 class="tarjeta__titulo">Equipos que viajan</h2>
+  </header>
+  <div class="tarjeta__cuerpo lista-de-marcas">
+    @for (equipo of equipos(); track equipo.orden) {
+      <mat-checkbox
+        [checked]="elegidos().has(equipo.orden)"
+        (change)="marcar.emit({ orden: equipo.orden, marcado: $event.checked })"
+        attr.data-prueba="equipo-{{ equipo.orden }}"
+      >
+        {{ equipo.texto }}
+      </mat-checkbox>
+    } @empty {
+      <p class="texto-secundario">No hay equipos esperando este viaje.</p>
+    }
+  </div>
+</section>

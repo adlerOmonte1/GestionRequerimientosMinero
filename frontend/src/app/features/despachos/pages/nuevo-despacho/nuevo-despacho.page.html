@@ -1,0 +1,89 @@
+<app-encabezado-pagina
+  titulo="Nuevo despacho"
+  subtitulo="Elija el vehículo y lo que viaja. Al registrar se genera la guía de despacho y los ítems pasan a «Despachado»."
+  volver="/despachos"
+  textoVolver="Despachos"
+/>
+
+<app-aviso-error [error]="vehiculos.error()" />
+
+<form class="pila" [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+  <app-aviso-error [error]="envio.error()" />
+
+  <app-datos-del-viaje
+    [formulario]="formulario"
+    [vehiculos]="vehiculosVigentes()"
+    [sentido]="sentido()"
+    [eligeSentido]="esDeLaOficina"
+    [registraVehiculos]="registraVehiculos"
+    (cambiarSentido)="elegirSentido($event)"
+    (registrarVehiculo)="registrarVehiculo()"
+  />
+
+  @if (llevaItems()) {
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Ítems en almacén</h2>
+        <span class="tarjeta__referencia">Agrupados por pedido; la cantidad puede ser parcial</span>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-items-en-almacen [grupos]="grupos()" [notas]="notas()" />
+        @if (grupos().length === 0) {
+          <p class="texto-secundario">No hay ítems en almacén.</p>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="rejilla-de-dos">
+    <app-equipos-que-viajan
+      [equipos]="equiposEnEspera()"
+      [elegidos]="equiposElegidos()"
+      (marcar)="marcarEquipo($event.orden, $event.marcado)"
+    />
+
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Carga y observaciones</h2>
+      </header>
+      <div class="tarjeta__cuerpo formulario formulario--una-columna">
+        <mat-form-field>
+          <mat-label>Bultos</mat-label>
+          <input matInput type="number" min="0" formControlName="numero_bultos" data-prueba="bultos" />
+          <mat-error>{{ formulario.controls.numero_bultos | errorCampo }}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Observación</mat-label>
+          <textarea matInput rows="2" formControlName="observacion" data-prueba="observacion"></textarea>
+        </mat-form-field>
+        @if (sinCarga()) {
+          <mat-form-field>
+            <mat-label>Motivo del viaje sin carga</mat-label>
+            <input matInput formControlName="motivo_sin_carga" data-prueba="motivo-sin-carga" />
+            <mat-error>{{ formulario.controls.motivo_sin_carga | errorCampo }}</mat-error>
+          </mat-form-field>
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="banda banda--info">
+    <mat-icon aria-hidden="true">info</mat-icon>
+    <p class="banda__texto">Si el vehículo viaja sin carga, se pide el «Motivo del viaje sin carga».</p>
+  </div>
+
+  <div class="barra-acciones">
+    <span class="barra-acciones__resumen" data-prueba="resumen">{{ resumen() }}</span>
+    <a mat-stroked-button routerLink="/despachos">Cancelar</a>
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      [disabled]="envio.enviando()"
+      data-prueba="registrar"
+    >
+      <mat-icon>send</mat-icon>
+      Registrar y generar guía
+    </button>
+  </div>
+</form>

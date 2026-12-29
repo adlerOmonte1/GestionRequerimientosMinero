@@ -1,0 +1,69 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<form [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+  <mat-dialog-content>
+    <app-aviso-error [error]="envio.error()" />
+    <div class="formulario">
+      <mat-form-field>
+        <mat-label>Placa</mat-label>
+        <input matInput formControlName="placa" data-prueba="placa" />
+        <mat-error>{{ formulario.controls.placa | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Tipo de vehículo</mat-label>
+        <mat-select formControlName="tipo_vehiculo" data-prueba="tipo">
+          @for (tipo of tipos; track tipo.id) {
+            <mat-option [value]="tipo.id">{{ tipo.nombre }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ formulario.controls.tipo_vehiculo | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Titularidad</mat-label>
+        <mat-select formControlName="titularidad" data-prueba="titularidad">
+          <mat-option value="PROPIO">Propio</mat-option>
+          <mat-option value="ALQUILADO">Alquilado</mat-option>
+        </mat-select>
+      </mat-form-field>
+      @if (titularidad() === 'ALQUILADO') {
+        <mat-form-field>
+          <mat-label>Propietario</mat-label>
+          <input matInput formControlName="propietario" data-prueba="propietario" />
+          <mat-error>{{ formulario.controls.propietario | errorCampo }}</mat-error>
+        </mat-form-field>
+      }
+    </div>
+    <h3 class="tarjeta__titulo">Conductor habitual</h3>
+    <div class="formulario" formGroupName="conductor">
+      <mat-form-field>
+        <mat-label>Nombres</mat-label>
+        <input matInput formControlName="nombres" data-prueba="nombres" />
+        <mat-error>{{ formulario.controls.conductor.controls.nombres | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Apellidos</mat-label>
+        <input matInput formControlName="apellidos" data-prueba="apellidos" />
+        <mat-error>{{ formulario.controls.conductor.controls.apellidos | errorCampo }}</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>DNI (opcional)</mat-label>
+        <input matInput inputmode="numeric" formControlName="dni" data-prueba="dni" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Teléfono (opcional)</mat-label>
+        <input matInput type="tel" formControlName="telefono" data-prueba="telefono" />
+      </mat-form-field>
+    </div>
+    <div class="formulario formulario--una-columna">
+      <mat-form-field>
+        <mat-label>Observación (opcional)</mat-label>
+        <input matInput formControlName="observacion" />
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="envio.enviando()" data-prueba="guardar">
+      Registrar
+    </button>
+  </mat-dialog-actions>
+</form>

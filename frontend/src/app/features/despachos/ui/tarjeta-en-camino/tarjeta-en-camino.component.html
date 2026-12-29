@@ -1,0 +1,26 @@
+<article class="tarjeta en-camino">
+  <mat-icon class="en-camino__icono" aria-hidden="true">local_shipping</mat-icon>
+  <div class="en-camino__textos">
+    <h2 class="tarjeta__titulo">
+      <a class="enlace-fila" [routerLink]="['/despachos', tarjeta().despacho.codigo]">{{
+        tarjeta().titulo
+      }}</a>
+    </h2>
+    <p class="en-camino__detalle">{{ tarjeta().detalle }}</p>
+  </div>
+  <div class="en-camino__acciones">
+    <button mat-stroked-button type="button" (click)="verGuia.emit()" data-prueba="ver-guia">
+      <mat-icon>description</mat-icon>
+      Ver guía
+    </button>
+    <button mat-flat-button color="primary" type="button" (click)="confirmar.emit()" data-prueba="confirmar">
+      <mat-icon>check_circle</mat-icon>
+      Confirmar recepción
+    </button>
+  </div>
+  <ul class="en-camino__carga">
+    @for (linea of tarjeta().carga; track linea.id) {
+      <li class="etiqueta-de-carga">{{ linea.texto }}</li>
+    }
+  </ul>
+</article>

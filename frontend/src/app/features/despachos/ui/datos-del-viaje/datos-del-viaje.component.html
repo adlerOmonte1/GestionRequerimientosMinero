@@ -1,0 +1,61 @@
+<section class="tarjeta tarjeta--con-cabecera" [formGroup]="formulario()">
+  <header class="tarjeta__cabecera">
+    <h2 class="tarjeta__titulo">Viaje</h2>
+  </header>
+  <div class="tarjeta__cuerpo formulario">
+    <div class="campo-de-eleccion">
+      <span class="campo-de-eleccion__etiqueta">Sentido *</span>
+      @if (eligeSentido()) {
+        <app-control-segmentado
+          etiqueta="Sentido del viaje"
+          [opciones]="opcionesDeSentido"
+          [elegida]="sentido()"
+          (cambio)="cambiarSentido.emit($event)"
+        />
+      } @else {
+        <span class="texto-fuerte" data-prueba="sentido-fijo">Unidad minera → Oficina</span>
+      }
+    </div>
+    <div>
+      <mat-form-field class="campo-completo">
+        <mat-label>Vehículo</mat-label>
+        <mat-select formControlName="vehiculo" required data-prueba="vehiculo">
+          @for (vehiculo of opcionesDeVehiculo(); track vehiculo.id) {
+            <mat-option [value]="vehiculo.id">{{ vehiculo.texto }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ formulario().controls.vehiculo | errorCampo }}</mat-error>
+      </mat-form-field>
+      @if (registraVehiculos()) {
+        <button
+          type="button"
+          class="boton-enlace"
+          (click)="registrarVehiculo.emit()"
+          data-prueba="vehiculo-nuevo"
+        >
+          ¿No está en la lista? Registrar un vehículo
+        </button>
+      }
+    </div>
+    <mat-form-field>
+      <mat-label>Conductor</mat-label>
+      <mat-select formControlName="chofer" required data-prueba="chofer">
+        @for (conductor of conductores(); track conductor.id) {
+          <mat-option [value]="conductor.id">{{ conductor.nombre }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ formulario().controls.chofer | errorCampo }}</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Salida</mat-label>
+      <input
+        matInput
+        type="datetime-local"
+        formControlName="fecha_hora_salida"
+        required
+        data-prueba="salida"
+      />
+      <mat-error>{{ formulario().controls.fecha_hora_salida | errorCampo }}</mat-error>
+    </mat-form-field>
+  </div>
+</section>

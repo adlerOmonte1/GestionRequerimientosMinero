@@ -1,0 +1,33 @@
+<app-encabezado-pagina
+  titulo="Vehículos"
+  subtitulo="Unidades propias y alquiladas que hacen los viajes. El historial muestra cada despacho por placa."
+>
+  @if (registra()) {
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      (click)="registrarVehiculo()"
+      data-prueba="registrar"
+    >
+      <mat-icon>add_circle</mat-icon>
+      Registrar vehículo
+    </button>
+  }
+</app-encabezado-pagina>
+
+<div class="pila">
+  <app-aviso-error [error]="vehiculos.error()" />
+
+  <div class="banda banda--info">
+    <mat-icon aria-hidden="true">info</mat-icon>
+    <p class="banda__texto">
+      Clase menor: camioneta hasta 1 t. Clase mayor: volquete o camión. La clase define qué carga puede
+      llevar.
+    </p>
+  </div>
+
+  <section class="tarjeta tarjeta--plana">
+    <app-tabla-vehiculos [filas]="filas()" (verHistorial)="verHistorial($event)" />
+  </section>
+</div>
