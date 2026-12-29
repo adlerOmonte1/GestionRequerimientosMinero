@@ -1,0 +1,13 @@
+<div class="cifras cifras--etapas">
+  @for (caja of cajas(); track caja.nombre) {
+    <div class="cifra" [class.cifra--elegida]="caja.enCurso" data-prueba="etapa">
+      <span class="cifra__titulo">{{ caja.nombre }}</span>
+      <span class="cifra__numero">{{ caja.duracion }}</span>
+      <span class="cifra__nota">
+        @if (caja.enCurso) {
+          en curso
+        }
+      </span>
+    </div>
+  }
+</div>

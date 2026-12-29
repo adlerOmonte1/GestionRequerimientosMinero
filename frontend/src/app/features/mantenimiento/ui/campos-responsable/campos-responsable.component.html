@@ -1,0 +1,18 @@
+<div class="formulario formulario--una-columna" [formGroup]="formulario()">
+  <mat-form-field>
+    <mat-label>Responsable</mat-label>
+    <mat-select formControlName="responsable" data-prueba="responsable">
+      <mat-option [value]="null">Nadie del sistema</mat-option>
+      @for (persona of personas(); track persona.id) {
+        <mat-option [value]="persona.id">{{ persona.nombre }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Nombre del tercero (si no usa el sistema)</mat-label>
+    <input matInput formControlName="responsable_tercero" maxlength="120" data-prueba="tercero" />
+  </mat-form-field>
+  @if (faltaElResponsable()) {
+    <p class="texto-de-error" data-prueba="falta-responsable">Indique quién se hace responsable</p>
+  }
+</div>

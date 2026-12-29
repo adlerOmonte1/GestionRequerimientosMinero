@@ -1,0 +1,16 @@
+<div class="cifras cifras--etapas" role="group" aria-label="Órdenes abiertas por etapa">
+  @for (boton of botones(); track boton.estado) {
+    <button
+      type="button"
+      class="cifra cifra--boton"
+      [class.cifra--elegida]="boton.activa"
+      [attr.aria-pressed]="boton.activa"
+      [attr.data-prueba]="boton.estado"
+      (click)="elegir.emit(boton.estado)"
+    >
+      <span class="cifra__titulo">{{ boton.nombre }}</span>
+      <span class="cifra__numero">{{ boton.cantidad }}</span>
+      <span class="cifra__nota">{{ boton.unidad }}</span>
+    </button>
+  }
+</div>

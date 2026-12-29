@@ -1,0 +1,26 @@
+@if (abierta()) {
+  <app-aviso-error [error]="envio.error()" />
+  <div class="formulario" [formGroup]="formulario">
+    <mat-form-field>
+      <mat-label>Nombre del taller nuevo</mat-label>
+      <input matInput formControlName="nombre" maxlength="120" data-prueba="taller-nombre" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Teléfono</mat-label>
+      <input matInput formControlName="telefono" maxlength="20" data-prueba="taller-telefono" />
+    </mat-form-field>
+  </div>
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="agregar()"
+    [disabled]="envio.enviando()"
+    data-prueba="taller-agregar"
+  >
+    Agregar taller
+  </button>
+} @else {
+  <button type="button" class="boton-enlace" (click)="abrir()" data-prueba="taller-nuevo">
+    ¿No está el taller? Registrar uno nuevo
+  </button>
+}

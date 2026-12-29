@@ -1,0 +1,14 @@
+<div class="foto-adjunta">
+  <span class="foto-adjunta__etiqueta">Fotografía (opcional)</span>
+  @if (urlDeLaFoto(); as url) {
+    <img class="foto-adjunta__miniatura foto-adjunta__miniatura--grande" [src]="url" alt="Foto de la falla" />
+    <button mat-button type="button" (click)="quitarFoto()">Quitar</button>
+  } @else {
+    <span class="foto-adjunta__miniatura foto-adjunta__miniatura--grande" aria-hidden="true">Foto</span>
+  }
+  <button mat-stroked-button type="button" (click)="archivo.click()">
+    <mat-icon>photo_camera</mat-icon>
+    Tomar o adjuntar
+  </button>
+  <input #archivo type="file" accept="image/*" hidden (change)="adjuntarFoto($event)" data-prueba="foto" />
+</div>
