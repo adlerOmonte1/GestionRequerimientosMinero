@@ -1,0 +1,53 @@
+<app-encabezado-pagina
+  titulo="Notificaciones"
+  subtitulo="Avisos de pedidos, consultas, despachos y mantenimiento."
+>
+  <button
+    mat-stroked-button
+    type="button"
+    [disabled]="nadaQueMarcar()"
+    (click)="marcarTodas()"
+    data-prueba="marcar-todas"
+  >
+    Marcar todas como leídas
+  </button>
+</app-encabezado-pagina>
+
+<div class="pila">
+  <app-banda-activar-avisos />
+
+  <section class="tarjeta tarjeta--con-cabecera">
+    <header class="tarjeta__cabecera">
+      <h2 class="tarjeta__titulo">Recientes</h2>
+    </header>
+    <div class="tarjeta__cuerpo">
+      <app-marco-listado
+        [cargando]="avisos.cargando()"
+        [vacio]="avisos.vacio()"
+        [error]="avisos.error()"
+        [total]="avisos.total()"
+        [pagina]="avisos.pagina()"
+        mensajeVacio="No tiene notificaciones"
+        iconoVacio="notifications_none"
+        (cambioPagina)="avisos.irAPagina($event)"
+      >
+        <ul class="lista-valores">
+          @for (fila of filas(); track fila.aviso.id) {
+            <li class="lista-valores__fila" [class.lista-valores__fila--urgente]="fila.destacada">
+              <button type="button" class="fila-boton" (click)="abrir(fila.aviso)" data-prueba="aviso">
+                <mat-icon class="texto-secundario" aria-hidden="true">{{ fila.icono }}</mat-icon>
+                <span class="lista-valores__texto">
+                  <span class="lista-valores__nombre texto-fuerte">{{ fila.aviso.titulo }}</span>
+                  <span class="lista-valores__detalle linea-completa">{{ fila.detalle }}</span>
+                </span>
+                @if (!fila.aviso.leida) {
+                  <app-insignia-estado texto="Nueva" tono="neutro" />
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      </app-marco-listado>
+    </div>
+  </section>
+</div>

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, from, switchMap, throwError } from 'rxjs';
 
 import { ErrorApi, MENSAJE_CLAVE_TEMPORAL } from '@models/error-api.model';
-import { PETICION_SIN_SESION } from '../http/contexto-http';
+import { PETICION_SILENCIOSA, PETICION_SIN_SESION } from '../http/contexto-http';
 import { NotificacionService } from '../notificacion/notificacion.service';
 import { AutenticacionService, RUTA_CAMBIO_CLAVE } from '../sesion/autenticacion.service';
 import { SesionService } from '../sesion/sesion.service';
@@ -25,6 +25,7 @@ export const erroresInterceptor: HttpInterceptorFn = (peticion, siguiente) => {
   const router = inject(Router);
   const notificacion = inject(NotificacionService);
   const llevaSesion = !peticion.context.get(PETICION_SIN_SESION);
+  const avisaSiFalla = !peticion.context.get(PETICION_SILENCIOSA);
 
   const resolverErrorDelNucleo = (error: ErrorApi): void => {
     if (error.status === 401 && llevaSesion && sesion.autenticado()) {
@@ -32,7 +33,7 @@ export const erroresInterceptor: HttpInterceptorFn = (peticion, siguiente) => {
     } else if (error.status === 403 && error.mensaje === MENSAJE_CLAVE_TEMPORAL) {
       sesion.marcarClaveTemporalPendiente();
       void router.navigateByUrl(RUTA_CAMBIO_CLAVE);
-    } else if (error.status === 403 || error.esDeRed || error.status >= 500) {
+    } else if (avisaSiFalla && (error.status === 403 || error.esDeRed || error.status >= 500)) {
       notificacion.mostrarError(error.mensaje);
     }
   };

@@ -7,6 +7,7 @@ import { forkJoin } from 'rxjs';
 
 import { DialogosService } from '@core/dialogos/dialogos.service';
 import { SesionService } from '@core/sesion/sesion.service';
+import { BandaActivarAvisosComponent } from '../../../../notificaciones-push/banda-activar-avisos/banda-activar-avisos.component';
 import { BorradoresService } from '@offline/borradores.service';
 import { Pagina } from '@models/pagina.model';
 import { PedidoResumen } from '@models/pedido.model';
@@ -61,6 +62,7 @@ const FECHA_LARGA = new Intl.DateTimeFormat('es-PE', {
     MatButtonModule,
     MatIconModule,
     AvisoErrorComponent,
+    BandaActivarAvisosComponent,
     EncabezadoPaginaComponent,
     InsigniaEstadoComponent,
   ],

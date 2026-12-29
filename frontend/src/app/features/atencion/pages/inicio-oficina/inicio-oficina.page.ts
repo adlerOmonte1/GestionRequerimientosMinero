@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import { SesionService } from '@core/sesion/sesion.service';
+import { BandaActivarAvisosComponent } from '../../../../notificaciones-push/banda-activar-avisos/banda-activar-avisos.component';
 import { Bandeja, ItemAtendido } from '@models/atencion.model';
 import { Pagina } from '@models/pagina.model';
 import { AvisoErrorComponent } from '@shared/components/aviso-error/aviso-error.component';
@@ -46,6 +47,7 @@ const FECHA_LARGA = new Intl.DateTimeFormat('es-PE', {
     MatButtonModule,
     MatIconModule,
     AvisoErrorComponent,
+    BandaActivarAvisosComponent,
     EncabezadoPaginaComponent,
     ListaPendientesComponent,
   ],

@@ -1,0 +1,30 @@
+@switch (estado()) {
+  @case ('por-activar') {
+    <div class="banda banda--neutro" data-prueba="activar-avisos">
+      <mat-icon aria-hidden="true">notifications_active</mat-icon>
+      <span class="banda__texto">
+        Active las notificaciones en este teléfono para recibir los pedidos urgentes aunque la aplicación esté
+        cerrada.
+      </span>
+      <button mat-stroked-button type="button" (click)="activar()">Activar</button>
+    </div>
+  }
+  @case ('instalar-en-iphone') {
+    <div class="banda banda--neutro" data-prueba="instalar-en-iphone">
+      <mat-icon aria-hidden="true">add_to_home_screen</mat-icon>
+      <span class="banda__texto">
+        Para recibir avisos en iPhone, toque Compartir y luego «Agregar a inicio». Después abra la aplicación
+        desde su ícono y active las notificaciones.
+      </span>
+    </div>
+  }
+  @case ('bloqueados') {
+    <div class="banda banda--neutro" data-prueba="avisos-bloqueados">
+      <mat-icon aria-hidden="true">notifications_off</mat-icon>
+      <span class="banda__texto">
+        Las notificaciones están bloqueadas en este navegador; actívelas en sus ajustes. Los avisos siguen
+        llegando a esta bandeja.
+      </span>
+    </div>
+  }
+}
