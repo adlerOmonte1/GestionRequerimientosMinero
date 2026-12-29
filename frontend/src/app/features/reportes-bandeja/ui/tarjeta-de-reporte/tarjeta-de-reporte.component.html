@@ -1,0 +1,34 @@
+<section class="tarjeta tarjeta--con-cabecera">
+  <header class="tarjeta__cabecera">
+    <h2 class="tarjeta__titulo">Reporte</h2>
+    <button
+      mat-button
+      type="button"
+      class="tarjeta__accion"
+      (click)="exportar.emit()"
+      [disabled]="sinExportar()"
+      data-prueba="exportar-reporte"
+    >
+      <mat-icon>download</mat-icon>
+      Exportar a Excel
+    </button>
+  </header>
+  <div class="tarjeta__cuerpo">
+    <label class="campo-filtro">
+      <span class="campo-filtro__etiqueta">Reporte del periodo</span>
+      <select class="entrada" (change)="elegir($event)" data-prueba="tipo-de-reporte">
+        @for (tipo of tipos; track tipo) {
+          <option [value]="tipo">{{ etiquetas[tipo] }}</option>
+        }
+      </select>
+    </label>
+    <app-aviso-error [error]="error()" />
+    @if (sinDatos()) {
+      <app-estado-vacio icono="bar_chart" mensaje="No hay datos en este periodo." />
+    } @else {
+      @if (tabla(); as tablaDelReporte) {
+        <app-tabla-reporte [reporte]="tablaDelReporte" />
+      }
+    }
+  </div>
+</section>

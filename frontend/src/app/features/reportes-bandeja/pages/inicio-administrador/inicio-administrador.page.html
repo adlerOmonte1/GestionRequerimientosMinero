@@ -1,0 +1,44 @@
+<app-encabezado-pagina [titulo]="saludo()" [subtitulo]="fechaYCargo()">
+  <a mat-stroked-button routerLink="/auditoria">
+    <mat-icon>fact_check</mat-icon>
+    Auditoría
+  </a>
+  <a mat-flat-button color="primary" routerLink="/reportes">
+    <mat-icon>bar_chart</mat-icon>
+    Reportes
+  </a>
+</app-encabezado-pagina>
+
+<div class="pila">
+  <app-banda-activar-avisos />
+  <app-aviso-error [error]="indicadores.error()" />
+  <app-aviso-error [error]="eventos.error()" />
+
+  <app-tarjetas-de-indicador [tarjetas]="tarjetas()" />
+
+  <div class="columnas-de-detalle">
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Pedidos por estado</h2>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-barras-de-cantidad [barras]="barras()" />
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Actividad reciente</h2>
+        <a mat-button class="tarjeta__accion" routerLink="/auditoria">Auditoría</a>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-actividad-reciente [actividades]="actividades()" />
+      </div>
+    </section>
+  </div>
+
+  <p class="banda banda--neutro">
+    <mat-icon aria-hidden="true">info</mat-icon>
+    El Administrador consulta y configura; no registra pedidos ni decisiones de atención.
+  </p>
+</div>

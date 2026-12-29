@@ -1,0 +1,11 @@
+<ol class="linea-tiempo">
+  @for (actividad of actividades(); track actividad.id) {
+    <li class="linea-tiempo__paso" data-prueba="actividad">
+      <span class="linea-tiempo__titulo">{{ actividad.titulo }}</span>
+      <time class="linea-tiempo__fecha">{{ actividad.momento }}</time>
+      <span class="linea-tiempo__detalle">{{ actividad.detalle }}</span>
+    </li>
+  } @empty {
+    <li class="texto-secundario">Todavía no hay actividad.</li>
+  }
+</ol>

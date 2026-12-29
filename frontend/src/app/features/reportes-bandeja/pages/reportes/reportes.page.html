@@ -1,0 +1,73 @@
+<app-encabezado-pagina
+  titulo="Reportes e indicadores"
+  subtitulo="Indicadores I1–I7 del proyecto, calculados con los datos registrados."
+>
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="exportarIndicadores()"
+    [disabled]="rangoAlReves()"
+    data-prueba="exportar-indicadores"
+  >
+    <mat-icon>download</mat-icon>
+    Exportar a Excel
+  </button>
+</app-encabezado-pagina>
+
+<div class="pila">
+  <app-selector-de-periodo
+    [opcion]="opcion()"
+    [periodo]="periodo()"
+    (elegirAtajo)="elegirAtajo($event)"
+    (escribirExtremo)="escribirExtremo($event)"
+  />
+
+  @if (rangoAlReves()) {
+    <p class="banda banda--aviso" role="alert" data-prueba="rango-al-reves">
+      <mat-icon aria-hidden="true">error</mat-icon>
+      {{ mensajeDeRango }}
+    </p>
+  }
+  <app-aviso-error [error]="indicadores.error()" />
+  @if (indicadores.cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <app-tarjetas-de-indicador [tarjetas]="tarjetas()" />
+
+  <div class="columnas-de-detalle">
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">Pedidos por estado</h2>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-barras-de-cantidad [barras]="barrasDeEstado()" [enLinea]="true" />
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--con-cabecera">
+      <header class="tarjeta__cabecera">
+        <h2 class="tarjeta__titulo">I7 por etapa</h2>
+        <span class="tarjeta__referencia">promedio</span>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <app-barras-de-cantidad [barras]="barrasDeEtapa()" [enLinea]="true" />
+      </div>
+    </section>
+  </div>
+
+  <section class="tarjeta tarjeta--con-cabecera">
+    <header class="tarjeta__cabecera">
+      <h2 class="tarjeta__titulo">Pedidos por tipo</h2>
+    </header>
+    <app-tabla-por-tipo [filas]="filasPorTipo()" />
+  </section>
+
+  <app-tarjeta-de-reporte
+    [tabla]="tabla()"
+    [error]="reporte.error()"
+    [sinExportar]="rangoAlReves()"
+    (elegirTipo)="elegirReporte($event)"
+    (exportar)="exportarReporte()"
+  />
+</div>

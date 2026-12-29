@@ -1,0 +1,12 @@
+<div class="cifras">
+  @for (tarjeta of tarjetas(); track tarjeta.codigo) {
+    <div class="cifra" attr.data-prueba="indicador-{{ tarjeta.codigo }}">
+      <span class="cifra__titulo">
+        <mat-icon aria-hidden="true">{{ tarjeta.icono }}</mat-icon>
+        {{ tarjeta.titulo }}
+      </span>
+      <span class="cifra__numero">{{ tarjeta.cifra }}</span>
+      <span class="cifra__nota">{{ tarjeta.nota }}</span>
+    </div>
+  }
+</div>

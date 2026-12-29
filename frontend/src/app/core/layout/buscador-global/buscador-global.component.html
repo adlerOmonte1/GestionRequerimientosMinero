@@ -1,0 +1,17 @@
+<form class="buscador" role="search" (submit)="buscar($event)">
+  <mat-icon class="buscador__icono" aria-hidden="true">search</mat-icon>
+  <input
+    #campo
+    class="buscador__campo"
+    type="search"
+    name="texto"
+    placeholder="Buscar código, ítem o placa"
+    aria-label="Buscar código, ítem o placa"
+    autocomplete="off"
+    data-prueba="buscador-global"
+  />
+  <kbd class="buscador__atajo" aria-hidden="true">Ctrl K</kbd>
+</form>
+<a mat-icon-button class="buscador__enlace" routerLink="/buscar" aria-label="Buscar">
+  <mat-icon>search</mat-icon>
+</a>

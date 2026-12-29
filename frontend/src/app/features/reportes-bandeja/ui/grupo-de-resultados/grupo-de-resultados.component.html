@@ -1,0 +1,52 @@
+<section class="tarjeta tarjeta--con-cabecera" [attr.aria-busy]="cargando()">
+  <header class="tarjeta__cabecera">
+    <h2 class="tarjeta__titulo">{{ titulo() }} ({{ total() }})</h2>
+    @if (sePuedeExportar()) {
+      <button
+        mat-button
+        type="button"
+        class="tarjeta__accion"
+        (click)="exportar.emit()"
+        data-prueba="exportar"
+      >
+        <mat-icon>download</mat-icon>
+        Exportar a Excel
+      </button>
+    }
+  </header>
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  <div class="tarjeta__cuerpo">
+    <app-aviso-error [error]="error()" />
+    <ul class="resultados">
+      @for (resultado of resultados(); track resultado.codigo) {
+        <li>
+          <a class="resultados__fila" [routerLink]="resultado.ruta" data-prueba="resultado">
+            <mat-icon aria-hidden="true">{{ resultado.icono }}</mat-icon>
+            <span class="resultados__textos">
+              <span class="resultados__titulo">{{ resultado.titulo }}</span>
+              <span class="resultados__detalle">{{ resultado.detalle }}</span>
+            </span>
+            <app-insignia-estado [texto]="resultado.insignia" />
+          </a>
+        </li>
+      }
+    </ul>
+    @if (sinResultados()) {
+      <p class="resultados__vacio">
+        <span class="resultados__titulo">Sin resultados</span>
+        <span class="resultados__detalle">{{ sugerencia() }}</span>
+      </p>
+    }
+    @if (hayMasPaginas()) {
+      <mat-paginator
+        [length]="total()"
+        [pageSize]="tamanoPagina"
+        [pageIndex]="indiceDePagina()"
+        [hidePageSize]="true"
+        (page)="cambiarPagina($event)"
+      />
+    }
+  </div>
+</section>
