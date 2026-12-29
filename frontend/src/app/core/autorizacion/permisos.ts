@@ -16,10 +16,15 @@ export type Permiso =
   | 'CONFIRMAR_RECEPCION'
   | 'VER_DESPACHOS'
   | 'REGISTRAR_DESPACHO'
+  | 'VER_GUIAS'
   | 'VER_MANTENIMIENTO'
+  | 'REPORTAR_FALLA'
+  | 'VER_TIEMPOS_DE_MANTENIMIENTO'
   | 'GESTIONAR_VEHICULOS'
+  | 'REGISTRAR_VEHICULO'
   | 'VER_NOTIFICACIONES'
   | 'VER_REPORTES'
+  | 'EXPORTAR_A_EXCEL'
   | 'GESTIONAR_USUARIOS'
   | 'GESTIONAR_CATALOGOS'
   | 'CONFIGURAR_PARAMETROS'
@@ -36,6 +41,7 @@ export interface DefinicionPermiso {
 const TODOS: readonly Rol[] = ['UNIDAD_MINERA', 'OFICINA', 'ADMINISTRADOR'];
 const SOLO_UNIDAD_MINERA: readonly Rol[] = ['UNIDAD_MINERA'];
 const SOLO_OFICINA: readonly Rol[] = ['OFICINA'];
+const OFICINA_Y_UNIDAD_MINERA: readonly Rol[] = ['OFICINA', 'UNIDAD_MINERA'];
 const OFICINA_Y_ADMINISTRADOR: readonly Rol[] = ['OFICINA', 'ADMINISTRADOR'];
 const SOLO_ADMINISTRADOR: readonly Rol[] = ['ADMINISTRADOR'];
 
@@ -56,7 +62,7 @@ export const DEFINICION_PERMISOS: readonly DefinicionPermiso[] = [
     permiso: 'REGISTRAR_PEDIDO',
     claseBackend: null,
     descripcion: 'Registrar un pedido, en la mina o por llamada (W05, W14)',
-    roles: ['UNIDAD_MINERA', 'OFICINA'],
+    roles: OFICINA_Y_UNIDAD_MINERA,
   },
   {
     permiso: 'REGISTRAR_PEDIDO_EN_MINA',
@@ -90,9 +96,15 @@ export const DEFINICION_PERMISOS: readonly DefinicionPermiso[] = [
   },
   {
     permiso: 'REGISTRAR_DESPACHO',
-    claseBackend: null,
-    descripcion: 'Registrar un despacho (W16)',
-    roles: SOLO_OFICINA,
+    claseBackend: 'PuedeRegistrarDespachos',
+    descripcion: 'Registrar un despacho (W16); la unidad minera, solo hacia la oficina',
+    roles: OFICINA_Y_UNIDAD_MINERA,
+  },
+  {
+    permiso: 'VER_GUIAS',
+    claseBackend: 'PuedeVerGuias',
+    descripcion: 'Ver e imprimir la guía de despacho (W17)',
+    roles: OFICINA_Y_UNIDAD_MINERA,
   },
   {
     permiso: 'VER_MANTENIMIENTO',
@@ -101,10 +113,28 @@ export const DEFINICION_PERMISOS: readonly DefinicionPermiso[] = [
     roles: TODOS,
   },
   {
-    permiso: 'GESTIONAR_VEHICULOS',
-    claseBackend: null,
-    descripcion: 'Vehículos con su conductor habitual (W21)',
+    permiso: 'REPORTAR_FALLA',
+    claseBackend: 'PuedeReportarFallas',
+    descripcion: 'Reportar la falla de un equipo (W23)',
+    roles: SOLO_UNIDAD_MINERA,
+  },
+  {
+    permiso: 'VER_TIEMPOS_DE_MANTENIMIENTO',
+    claseBackend: 'PuedeVerTiempos',
+    descripcion: 'Ver el tiempo en cada etapa de una orden (W24)',
     roles: OFICINA_Y_ADMINISTRADOR,
+  },
+  {
+    permiso: 'GESTIONAR_VEHICULOS',
+    claseBackend: 'PuedeVerHistorialDeVehiculos',
+    descripcion: 'Vehículos con su conductor habitual y sus viajes (W21)',
+    roles: OFICINA_Y_ADMINISTRADOR,
+  },
+  {
+    permiso: 'REGISTRAR_VEHICULO',
+    claseBackend: 'PuedeRegistrarVehiculos',
+    descripcion: 'Registrar un vehículo (W21)',
+    roles: SOLO_OFICINA,
   },
   {
     permiso: 'VER_NOTIFICACIONES',
@@ -114,8 +144,14 @@ export const DEFINICION_PERMISOS: readonly DefinicionPermiso[] = [
   },
   {
     permiso: 'VER_REPORTES',
-    claseBackend: null,
-    descripcion: 'Reportes e indicadores (W27)',
+    claseBackend: 'PuedeVerReportes',
+    descripcion: 'Inicio del Administrador, reportes e indicadores (W04, W27)',
+    roles: SOLO_ADMINISTRADOR,
+  },
+  {
+    permiso: 'EXPORTAR_A_EXCEL',
+    claseBackend: 'PuedeExportarAExcel',
+    descripcion: 'Exportar listados y reportes a Excel (W26, W27)',
     roles: SOLO_ADMINISTRADOR,
   },
   {

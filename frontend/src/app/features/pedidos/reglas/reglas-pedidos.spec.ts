@@ -114,6 +114,17 @@ describe('Cómo se escriben los pedidos (W02, W06, W07, W08)', () => {
     );
   });
 
+  it('de una línea ligada dice si es un saldo o una reposición (HU06 CA3.2)', () => {
+    const saldo = crearItemPedido({ numero_origen: 1, tipo_origen: 'DIVISION_PARCIAL' });
+    const reposicion = crearItemPedido({ numero_origen: 1, tipo_origen: 'REPOSICION' });
+
+    expect(escribirDetalleDelItem(saldo)).toContain('saldo de la línea 1');
+    expect(escribirDetalleDelItem(reposicion)).toContain('reposición de la línea 1');
+    expect(escribirDetalleDelItem(crearItemPedido({ numero_reposicion: 3 }))).toContain(
+      'repuesto en la línea 3',
+    );
+  });
+
   it('un anulado sigue visible con su motivo, su autor y su fecha (HU02 CA6.6)', () => {
     const resumen = resumirPedido(
       crearPedidoDetalle({

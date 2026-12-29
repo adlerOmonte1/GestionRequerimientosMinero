@@ -10,6 +10,7 @@
         [grupos]="gruposDelMenu()"
         [accionPrincipal]="accionPrincipal()"
         [fijoAlLado]="menuLateralAbierto()"
+        [contadores]="contadoresDelMenu()"
         (navego)="cerrarMenuLateralEnElTelefono()"
       />
     </mat-sidenav>
@@ -22,8 +23,23 @@
           <mat-icon>menu</mat-icon>
         </button>
       }
-      <span class="armazon__titulo">{{ nombreDelSistema }}</span>
+      @if (mostrarNavegacion()) {
+        <app-buscador-global />
+      } @else {
+        <span class="armazon__titulo">{{ nombreDelSistema }}</span>
+      }
       <span class="armazon__espaciador"></span>
+      @if (mostrarNavegacion()) {
+        <a mat-icon-button routerLink="/notificaciones" [attr.aria-label]="textoDeLaCampana()">
+          <mat-icon
+            [matBadge]="avisosSinLeer()"
+            [matBadgeHidden]="avisosSinLeer() === 0"
+            matBadgeSize="small"
+          >
+            notifications
+          </mat-icon>
+        </a>
+      }
       @if (usuario(); as usuario) {
         <app-menu-usuario
           [usuario]="usuario"

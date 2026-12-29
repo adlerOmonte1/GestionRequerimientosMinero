@@ -43,6 +43,17 @@
   min-width: 0;
 }
 
+// En el teléfono, un estado largo baja bajo el texto en vez de apretarlo en una columna.
+@include telefono {
+  .lista-valores__fila {
+    flex-wrap: wrap;
+  }
+
+  .lista-valores__texto {
+    flex-basis: 11rem;
+  }
+}
+
 .lista-valores__nombre {
   font-size: var(--letra-destacada);
   color: var(--label);
@@ -78,6 +89,32 @@
     > button {
       flex: 1;
     }
+  }
+}
+
+// Una fila que se toca entera para abrir su registro (W25): el botón ocupa la fila, sin su aspecto.
+.fila-boton {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--espacio-normal);
+  min-width: 0;
+  min-height: var(--altura-toque);
+  padding: var(--espacio-minimo) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  mat-icon {
+    flex: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
   }
 }
 

@@ -26,10 +26,20 @@ export function escribirDetalleDelItem(item: ItemPedido): string {
     item.reemplaza_malogrado ? 'reemplaza uno malogrado' : null,
     item.perecible ? 'perecible' : null,
     item.observacion,
-    item.numero_origen ? `saldo de la línea ${item.numero_origen}` : null,
+    escribirDeDondeViene(item),
     item.numeros_derivados.length ? `saldo en la línea ${item.numeros_derivados.join(', ')}` : null,
+    item.numero_reposicion ? `repuesto en la línea ${item.numero_reposicion}` : null,
   ];
   return partes.filter(Boolean).join(' · ');
+}
+
+/** 'saldo de la línea 1' o 'reposición de la línea 1'; `null` si se pidió así. */
+function escribirDeDondeViene(item: ItemPedido): string | null {
+  if (!item.numero_origen) {
+    return null;
+  }
+  const esReposicion = item.tipo_origen === 'REPOSICION';
+  return `${esReposicion ? 'reposición' : 'saldo'} de la línea ${item.numero_origen}`;
 }
 
 /** La columna «Decisión y detalle»: qué pasó con el ítem y por qué. */

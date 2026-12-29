@@ -15,7 +15,10 @@ describe('Matriz de permisos por perfil (D05 §5.1)', () => {
       'REGISTRAR_PEDIDO_EN_MINA',
       'CONFIRMAR_RECEPCION',
       'VER_DESPACHOS',
+      'REGISTRAR_DESPACHO',
+      'VER_GUIAS',
       'VER_MANTENIMIENTO',
+      'REPORTAR_FALLA',
       'VER_NOTIFICACIONES',
     ];
     for (const { permiso } of DEFINICION_PERMISOS) {

@@ -82,6 +82,11 @@
   font-size: var(--letra-etiqueta);
   font-weight: 600;
   color: var(--label-2);
+
+  // Un título en dos líneas no aplasta el ícono.
+  mat-icon {
+    flex: none;
+  }
 }
 
 .cifra__numero {
@@ -91,4 +96,41 @@
 .cifra__nota {
   font-size: var(--letra-etiqueta);
   color: var(--label-3);
+}
+
+// Las seis etapas del mantenimiento, en una fila (W22 y W24).
+.cifras--etapas {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--espacio-chico);
+
+  @include columnas-apiladas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include telefono {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cifra {
+    align-content: space-between;
+  }
+}
+
+// Una cifra que se toca para filtrar (W22).
+.cifra--boton {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+// La etapa elegida en la W22 o la que está en curso en la W24.
+.cifra--elegida {
+  border-color: var(--ink);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
