@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python3.12
+django: version: 5.2.20, settings: config.settings.test (from option)
+rootdir: /app
+configfile: pyproject.toml
+plugins: Faker-40.83.0, cov-5.0.0, django-4.8.0
+collecting ... collected 12 items
+
+apps/despachos/tests/test_zz_anexos.py::test_hu02_ca4_3_el_solicitante_ve_como_propio_lo_que_registro_la_oficina PASSED [  8%]
+apps/despachos/tests/test_zz_anexos.py::test_hu03_ca2_3_la_mina_ve_que_fue_leido_y_a_que_hora PASSED [ 16%]
+apps/despachos/tests/test_zz_anexos.py::test_hu04_ca1_6_el_item_decidido_deja_de_estar_pendiente PASSED [ 25%]
+apps/despachos/tests/test_zz_anexos.py::test_hu04_ca4_2_y_ca4_4_las_dos_lineas_de_una_atencion_parcial PASSED [ 33%]
+apps/despachos/tests/test_zz_anexos.py::test_hu04_ca8_1_y_ca8_4_estado_calculado_con_items_anulados PASSED [ 41%]
+apps/despachos/tests/test_zz_anexos.py::test_hu05_ca3_2_la_guia_mantiene_el_codigo_y_refleja_los_cambios PASSED [ 50%]
+apps/despachos/tests/test_zz_anexos.py::test_hu05_ca4_3_la_llegada_es_la_de_la_primera_recepcion PASSED [ 58%]
+apps/despachos/tests/test_zz_anexos.py::test_hu06_ca2_2_y_hu09_ca2_3_el_faltante_se_decide_de_nuevo_y_guarda_su_historia PASSED [ 66%]
+apps/despachos/tests/test_zz_anexos.py::test_hu06_ca2_3_el_solicitante_anula_el_faltante_que_ya_no_necesita PASSED [ 75%]
+apps/despachos/tests/test_zz_anexos.py::test_hu07_ca4_6_la_guia_lista_el_equipo_con_el_codigo_de_su_orden PASSED [ 83%]
+apps/despachos/tests/test_zz_anexos.py::test_hu09_ca2_2_la_mina_ve_el_mismo_historial_que_la_oficina PASSED [ 91%]
+apps/despachos/tests/test_zz_anexos.py::test_hu09_ca2_3_el_historial_de_un_no_enviado_muestra_el_motivo PASSED [100%]
+
+============================== 12 passed in 2.20s ==============================

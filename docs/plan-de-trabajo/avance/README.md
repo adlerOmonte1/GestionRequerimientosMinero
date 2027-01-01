@@ -2,22 +2,22 @@
 
 Qué se hizo, qué está en curso y qué sigue, módulo por módulo. Un módulo es una carpeta de app con todo su backend y todo su frontend, construido en dos partes: **N-B** (backend, hasta Postman) y **N-F** (frontend). Qué trae cada módulo y cómo se construye: [plan de desarrollo por módulo](../plan-de-desarrollo-por-modulo.md).
 
-**Última actualización:** 22/12/2026 · **Terminados:** módulos 1 a 9 (backend y frontend), verificados en Docker. Los módulos 1 a 4 están en `main`; del 5 falta fusionar su PR de frontend y los módulos 6 a 9 esperan sus commits y PR. Sigue el despliegue (HT03) y las pruebas con usuarios.
+**Última actualización:** 30/12/2026 · **Terminados:** módulos 1 a 9 (backend y frontend), todos en `main`. Sigue el despliegue (HT03) y las pruebas con usuarios. Resumen para la documentación: [estado del proyecto](estado-del-proyecto.md).
 
 ## 1. Estado general
 
 | N.º | Módulo | Parte B · Backend | Parte F · Frontend | PR backend | PR frontend | Hoja |
 |---|---|---|---|---|---|---|
-| — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | Por abrir | — | — |
+| — | HT01 Entorno y estándares (rama `ht01-entorno-y-estandares`) | Terminado (17/12/2026) | — | En `main` | — | — |
 | 1 | `cuentas` | ✅ | ✅ | En `main` | En `main` | [modulo-01-cuentas.md](modulo-01-cuentas.md) |
 | 2 | `catalogos` | ✅ | ✅ | En `main` | En `main` | [modulo-02-catalogos.md](modulo-02-catalogos.md) |
 | 3 | `auditoria` | ✅ | ✅ | En `main` | En `main` | [modulo-03-auditoria.md](modulo-03-auditoria.md) |
 | 4 | `pedidos` | ✅ | ✅ | En `main` | En `main` | [modulo-04-pedidos.md](modulo-04-pedidos.md) |
-| 5 | `atencion` | ✅ | ✅ | En `main` | [descripción](pr/frontend-modulo-05-atencion.md) | [modulo-05-atencion.md](modulo-05-atencion.md) |
-| 6 | `notificaciones` | ✅ | ✅ | [descripción](pr/backend-modulo-06-notificaciones.md) | [descripción](pr/frontend-modulo-06-notificaciones.md) | [modulo-06-notificaciones.md](modulo-06-notificaciones.md) |
-| 7 | `mantenimiento` | ✅ | ✅ | [descripción](pr/backend-modulo-07-mantenimiento.md) | [descripción](pr/frontend-modulo-07-mantenimiento.md) | [modulo-07-mantenimiento.md](modulo-07-mantenimiento.md) |
-| 8 | `despachos` | ✅ | ✅ | [descripción](pr/backend-modulo-08-despachos.md) | [descripción](pr/frontend-modulo-08-despachos.md) | [modulo-08-despachos.md](modulo-08-despachos.md) |
-| 9 | `reportes` | ✅ | ✅ | [descripción](pr/backend-modulo-09-reportes.md) | [descripción](pr/frontend-modulo-09-reportes.md) | [modulo-09-reportes.md](modulo-09-reportes.md) |
+| 5 | `atencion` | ✅ | ✅ | En `main` | En `main` | [modulo-05-atencion.md](modulo-05-atencion.md) |
+| 6 | `notificaciones` | ✅ | ✅ | En `main` | En `main` | [modulo-06-notificaciones.md](modulo-06-notificaciones.md) |
+| 7 | `mantenimiento` | ✅ | ✅ | En `main` | En `main` | [modulo-07-mantenimiento.md](modulo-07-mantenimiento.md) |
+| 8 | `despachos` | ✅ | ✅ | En `main` | En `main` | [modulo-08-despachos.md](modulo-08-despachos.md) |
+| 9 | `reportes` | ✅ | ✅ | En `main` | En `main` | [modulo-09-reportes.md](modulo-09-reportes.md) |
 
 Leyenda: ⚪ sin empezar · 🟡 en curso · ✅ terminado.
 

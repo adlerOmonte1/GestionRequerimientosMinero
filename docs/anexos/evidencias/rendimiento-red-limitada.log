@@ -1,0 +1,16 @@
+Medición del 30/12/2026 con 1000 pedidos de 3 ítems, red limitada en Chrome, servidor de desarrollo sin compresión.
+perfil|lista|ruta|mediana_ms|maximo_ms|KB
+3G (2000 ms, 400 kbit/s)|Pedidos (unidad minera)|pedidos/|2139|2155|7
+3G (2000 ms, 400 kbit/s)|Notificaciones|notificaciones/|2040|2048|0
+3G rápida (563 ms, 1,44 Mbit/s)|Pedidos (unidad minera)|pedidos/|611|614|7
+3G rápida (563 ms, 1,44 Mbit/s)|Notificaciones|notificaciones/|582|586|0
+3G (2000 ms, 400 kbit/s)|Pedidos (oficina)|pedidos/|2161|2165|7
+3G (2000 ms, 400 kbit/s)|Bandeja de la oficina|pedidos/bandeja/|27329|27336|1235
+3G (2000 ms, 400 kbit/s)|Despachos|despachos/|2095|2100|3
+3G rápida (563 ms, 1,44 Mbit/s)|Pedidos (oficina)|pedidos/|610|615|7
+3G rápida (563 ms, 1,44 Mbit/s)|Bandeja de la oficina|pedidos/bandeja/|7603|7608|1235
+3G rápida (563 ms, 1,44 Mbit/s)|Despachos|despachos/|592|593|3
+3G (2000 ms, 400 kbit/s)|Auditoría|auditoria/|2218|2223|8
+3G (2000 ms, 400 kbit/s)|Indicadores|reportes/indicadores/|2067|2070|1
+3G rápida (563 ms, 1,44 Mbit/s)|Auditoría|auditoria/|626|634|8
+3G rápida (563 ms, 1,44 Mbit/s)|Indicadores|reportes/indicadores/|590|594|1

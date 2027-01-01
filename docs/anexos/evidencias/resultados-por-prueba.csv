@@ -1,0 +1,1051 @@
+capa,archivo_o_suite,prueba,criterios,resultado,milisegundos
+backend,apps.atencion.tests.test_api,test_hu03_ca1_1_la_bandeja_entrega_los_grupos,HU03-CA1.1,OK,3493
+backend,apps.atencion.tests.test_api,test_hu03_ca2_4_la_atencion_es_solo_de_la_oficina[mina],HU03-CA2.4,OK,34
+backend,apps.atencion.tests.test_api,test_hu03_ca2_4_la_atencion_es_solo_de_la_oficina[administrador],HU03-CA2.4,OK,24
+backend,apps.atencion.tests.test_api,test_hu03_ca2_1_marcar_leido_devuelve_el_detalle_con_las_lecturas,HU03-CA2.1,OK,39
+backend,apps.atencion.tests.test_api,test_hu04_ca1_1_decidir_comprar_por_la_api,HU04-CA1.1,OK,34
+backend,apps.atencion.tests.test_api,test_hu04_ca4_1_el_detalle_muestra_el_vinculo_de_las_dos_lineas,HU04-CA4.1,OK,65
+backend,apps.atencion.tests.test_api,test_hu04_ca1_5_responde_400_con_el_campo_que_falta,HU04-CA1.5,OK,26
+backend,apps.atencion.tests.test_api,test_hu04_ca1_8_responde_409_si_la_version_es_vieja,HU04-CA1.8,OK,22
+backend,apps.atencion.tests.test_api,test_hu04_ca3_3_el_proveedor_escrito_queda_como_sugerencia,HU04-CA3.3,OK,29
+backend,apps.atencion.tests.test_api,test_hu04_ca5_2_los_no_enviados_se_listan_con_motivo_solicitante_y_fecha,HU04-CA5.2,OK,32
+backend,apps.atencion.tests.test_api,test_hu04_ca2_1_mis_encargos_son_los_que_me_toca_comprar_o_separar,HU04-CA2.1,OK,47
+backend,apps.atencion.tests.test_api,test_hu04_ca8_5_el_estado_del_pedido_no_se_cambia_a_mano,HU04-CA8.5,OK,10
+backend,apps.atencion.tests.test_compras,test_hu04_ca2_1_asigna_varios_responsables,HU04-CA2.1,OK,15
+backend,apps.atencion.tests.test_compras,test_hu04_ca2_2_reasignar_guarda_quien_a_quien_y_cuando,HU04-CA2.2,OK,16
+backend,apps.atencion.tests.test_compras,test_hu04_ca2_3_no_deja_un_item_sin_responsable,HU04-CA2.3,OK,7
+backend,apps.atencion.tests.test_compras,test_hu04_ca2_1_un_item_sin_decidir_no_tiene_responsables,HU04-CA2.1,OK,8
+backend,apps.atencion.tests.test_compras,test_hu04_ca3_1_marcar_comprado_pasa_a_almacen_con_fecha_proveedor_y_autor,HU04-CA3.1,OK,9
+backend,apps.atencion.tests.test_compras,test_hu04_ca3_2_la_fecha_editada_queda_en_la_auditoria,HU04-CA3.2,OK,9
+backend,apps.atencion.tests.test_compras,test_hu04_ca3_2_no_admite_una_fecha_de_compra_futura,HU04-CA3.2,OK,6
+backend,apps.atencion.tests.test_compras,test_hu04_ca3_1_solo_se_compra_lo_que_esta_por_comprar,HU04-CA3.1,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_1_comprar_asigna_responsables_y_pasa_a_por_comprar,HU04-CA1.1,OK,11
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_2_stock_de_almacen_indica_quien_separa,HU04-CA1.2,OK,11
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_3_reemplazo_describe_el_sustituto[COMPRAR],HU04-CA1.3,OK,10
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_3_reemplazo_describe_el_sustituto[STOCK],HU04-CA1.3,OK,10
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_4_consultar_guarda_la_pregunta_y_espera_respuesta,HU04-CA1.4,OK,9
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[COMPRAR-cuerpo0-responsables],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[STOCK-cuerpo1-responsables],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[REEMPLAZO-cuerpo2-sustituto],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[REEMPLAZO-cuerpo3-forma],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[CONSULTAR-cuerpo4-pregunta],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[NO_ENVIAR-cuerpo5-motivo_no_envio],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[POSTERGAR-cuerpo6-motivo_postergacion],HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_rechaza_la_decision_sin_su_dato[POSTERGAR-cuerpo7-fecha_prevista],HU04-CA1.5,OK,5
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_5_los_responsables_son_de_la_oficina,HU04-CA1.5,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca2_4_no_asigna_a_un_usuario_desactivado,HU04-CA2.4,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_8_no_pisa_la_decision_de_otro,HU04-CA1.8,OK,11
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_9_rechaza_la_decision_que_el_estado_no_admite[EN_CONSULTA-COMPRAR],HU04-CA1.9,OK,7
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_9_rechaza_la_decision_que_el_estado_no_admite[POR_COMPRAR-STOCK],HU04-CA1.9,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_9_rechaza_la_decision_que_el_estado_no_admite[POR_COMPRAR-PARCIAL],HU04-CA1.9,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_9_rechaza_la_decision_que_el_estado_no_admite[EN_ALMACEN-NO_ENVIAR],HU04-CA1.9,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_9_rechaza_la_decision_que_el_estado_no_admite[DESPACHADO-POSTERGAR],HU04-CA1.9,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca1_9_rechaza_la_decision_que_el_estado_no_admite[ANULADO-COMPRAR],HU04-CA1.9,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca5_1_no_enviar_exige_motivo_y_avisa,HU04-CA5.1,OK,8
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca5_1_el_motivo_otro_exige_un_comentario,HU04-CA5.1,OK,5
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca5_1_lo_que_no_se_consiguio_se_puede_no_enviar,HU04-CA5.1,OK,11
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca6_1_posterga_con_motivo_y_fecha,HU04-CA6.1,OK,12
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca6_2_la_fecha_prevista_es_posterior_a_hoy[fecha0],HU04-CA6.2,OK,5
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca6_2_la_fecha_prevista_es_posterior_a_hoy[fecha1],HU04-CA6.2,OK,5
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca4_1_divide_el_item_en_dos_lineas_con_su_decision,HU04-CA4.1,OK,17
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca4_3_las_partes_suman_la_cantidad_y_son_positivas[6-3],HU04-CA4.3,OK,7
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca4_3_las_partes_suman_la_cantidad_y_son_positivas[10-0],HU04-CA4.3,OK,7
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca4_3_las_partes_suman_la_cantidad_y_son_positivas[12--2],HU04-CA4.3,OK,7
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca4_1_si_la_segunda_parte_falla_no_se_divide,HU04-CA4.1,OK,6
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca8_2_el_estado_del_pedido_se_recalcula_al_decidir,HU04-CA8.2,OK,10
+backend,apps.atencion.tests.test_decisiones,test_hu04_ca6_1_decidir_un_faltante_lo_vuelve_a_atender,HU04-CA6.1,OK,11
+backend,apps.atencion.tests.test_lectura_y_bandeja,test_hu03_ca2_1_abrir_un_pedido_enviado_lo_deja_leido,HU03-CA2.1,OK,8
+backend,apps.atencion.tests.test_lectura_y_bandeja,test_hu03_ca2_2_cada_lector_queda_registrado_una_vez,HU03-CA2.2,OK,12
+backend,apps.atencion.tests.test_lectura_y_bandeja,test_hu03_ca1_1_agrupa_los_pendientes_por_tipo,HU03-CA1.1,OK,28
+backend,apps.atencion.tests.test_lectura_y_bandeja,test_hu03_ca1_2_lo_urgente_va_primero_y_luego_lo_mas_antiguo,HU03-CA1.2,OK,9
+backend,apps.atencion.tests.test_lectura_y_bandeja,test_hu03_ca1_3_un_pedido_leido_sale_de_sin_leer_y_sus_items_siguen,HU03-CA1.3,OK,10
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca1_7_revertir_vuelve_a_registrado_y_guarda_la_decision,HU04-CA1.7,OK,10
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca1_7_revertir_exige_un_comentario,HU04-CA1.7,OK,6
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca6_4_revierte_una_postergacion_y_limpia_la_fecha,HU04-CA6.4,OK,8
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca5_3_reevaluar_vuelve_a_registrado,HU04-CA5.3,OK,8
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca5_4_reevaluar_reabre_el_pedido_cerrado,HU04-CA5.4,OK,9
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca5_5_reevaluar_exige_el_comentario,HU04-CA5.5,OK,5
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca5_3_solo_se_reevalua_lo_no_enviado,HU04-CA5.3,OK,7
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca6_3_reactiva_los_postergados_cuya_fecha_llego,HU04-CA6.3,OK,10
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca6_3_la_tarea_programada_reactiva,HU04-CA6.3,OK,10
+backend,apps.atencion.tests.test_reevaluacion,test_hu04_ca6_3_un_sustituto_postergado_vuelve_a_registrado_sin_el_sustituto,HU04-CA6.3,OK,7
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_agregar_editar_y_desactivar_quedan_auditados,HU09-CA1.1,OK,15
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_3_un_valor_rechazado_no_deja_auditoria,HU09-CA1.3,OK,10
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_cada_parametro_se_puede_cambiar_con_la_auditoria_activa[plazo_alerta_urgente_min],HU09-CA1.1,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_cada_parametro_se_puede_cambiar_con_la_auditoria_activa[plazo_alerta_regular_min],HU09-CA1.1,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_cada_parametro_se_puede_cambiar_con_la_auditoria_activa[sesion_inactividad_min],HU09-CA1.1,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_cada_parametro_se_puede_cambiar_con_la_auditoria_activa[intentos_fallidos_bloqueo],HU09-CA1.1,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_cada_parametro_se_puede_cambiar_con_la_auditoria_activa[bloqueo_duracion_min],HU09-CA1.1,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_1_cada_parametro_se_puede_cambiar_con_la_auditoria_activa[foto_tamano_max_kb],HU09-CA1.1,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_4_quedan_los_ingresos_correctos_y_los_fallidos,HU09-CA1.4,OK,8
+backend,apps.auditoria.tests.test_api,test_hu09_ca1_2_la_api_no_permite_escribir_en_la_auditoria,HU09-CA1.2,OK,10
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_1_filtra_por_usuario_accion_entidad_y_fechas,HU09-CA4.1,OK,43
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_1_el_rango_de_fechas_usa_la_hora_de_lima,HU09-CA4.1,OK,9
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_1_buscar_encuentra_por_codigo_usuario_motivo_o_valores,HU09-CA4.1,OK,24
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_un_registro_muestra_el_valor_anterior_y_el_nuevo,HU09-CA4.2,OK,9
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_cada_registro_dice_a_que_se_refiere[None-ABC123-4-ABC123],HU09-CA4.2,OK,9
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_cada_registro_dice_a_que_se_refiere[valores1-None-0-jperez],HU09-CA4.2,OK,9
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_cada_registro_dice_a_que_se_refiere[valores2-None-2-plazo_alerta_urgente_min],HU09-CA4.2,OK,9
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_cada_registro_dice_a_que_se_refiere[valores3-None-9-#9],HU09-CA4.2,OK,9
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_el_usuario_se_muestra_con_su_inicial_y_primer_apellido,HU09-CA4.2,OK,10
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_2_un_registro_de_usuario_o_catalogo_dice_cual_es,HU09-CA4.2,OK,13
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_3_solo_el_administrador_consulta_la_auditoria,HU09-CA4.3,OK,21
+backend,apps.auditoria.tests.test_api,test_hu09_ca4_1_con_una_fecha_mal_escrita_responde_400,HU09-CA4.1,OK,7
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_1_guarda_usuario_fecha_accion_registro_y_valores,HU09-CA1.1,OK,3
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_1_nunca_guarda_contrasenas,HU09-CA1.1,OK,3
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_1_un_evento_sin_registro_se_guarda_con_identificador_cero,HU09-CA1.1,OK,2
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_3_una_operacion_que_se_revierte_no_deja_auditoria,HU09-CA1.3,OK,2
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_2_la_base_rechaza_modificar_o_eliminar_un_registro[modificar],HU09-CA1.2,OK,2
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_2_la_base_rechaza_modificar_o_eliminar_un_registro[eliminar],HU09-CA1.2,OK,2
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_1_la_auditoria_queda_suscrita_al_publicador_de_los_servicios,HU09-CA1.1,OK,1
+backend,apps.auditoria.tests.test_servicios,test_hu09_ca1_1_un_evento_que_no_cambia_registros_no_se_guarda,HU09-CA1.1,OK,1
+backend,apps.catalogos.tests.test_api,test_sin_sesion_todas_las_rutas_responden_401,,OK,5
+backend,apps.catalogos.tests.test_api,test_todos_los_perfiles_leen_cada_catalogo[administrador],,OK,23
+backend,apps.catalogos.tests.test_api,test_todos_los_perfiles_leen_cada_catalogo[oficina],,OK,21
+backend,apps.catalogos.tests.test_api,test_todos_los_perfiles_leen_cada_catalogo[mina],,OK,21
+backend,apps.catalogos.tests.test_api,test_los_otros_perfiles_no_escriben_en_los_catalogos[oficina],,OK,12
+backend,apps.catalogos.tests.test_api,test_los_otros_perfiles_no_escriben_en_los_catalogos[mina],,OK,11
+backend,apps.catalogos.tests.test_api,test_solo_el_administrador_configura_parametros[oficina],,OK,8
+backend,apps.catalogos.tests.test_api,test_solo_el_administrador_configura_parametros[mina],,OK,8
+backend,apps.catalogos.tests.test_api,test_solo_la_oficina_registra_vehiculos[mina],,OK,6
+backend,apps.catalogos.tests.test_api,test_solo_la_oficina_registra_vehiculos[administrador],,OK,7
+backend,apps.catalogos.tests.test_api,test_hu05_ca2_6_la_unidad_minera_lista_los_vehiculos_para_despachar,HU05-CA2.6,OK,8
+backend,apps.catalogos.tests.test_api,test_hu05_ca2_6_el_administrador_consulta_los_vehiculos,HU05-CA2.6,OK,7
+backend,apps.catalogos.tests.test_api,test_hu01_ca4_1_el_listado_trae_los_valores_iniciales_paginados,HU01-CA4.1,OK,7
+backend,apps.catalogos.tests.test_api,test_hu01_ca4_2_el_administrador_agrega_edita_desactiva_y_activa,HU01-CA4.2,OK,20
+backend,apps.catalogos.tests.test_api,test_hu01_ca4_2_el_grupo_de_la_unidad_se_valida,HU01-CA4.2,OK,10
+backend,apps.catalogos.tests.test_api,test_hu01_ca4_3_un_valor_repetido_responde_400_con_el_campo,HU01-CA4.3,OK,7
+backend,apps.catalogos.tests.test_api,test_hu01_ca4_4_no_existe_la_ruta_para_eliminar,HU01-CA4.4,OK,6
+backend,apps.catalogos.tests.test_api,test_un_valor_que_no_existe_responde_404,,OK,6
+backend,apps.catalogos.tests.test_api,test_hu01_ca5_3_un_item_desactivado_deja_de_sugerirse,HU01-CA5.3,OK,21
+backend,apps.catalogos.tests.test_api,test_un_item_con_una_unidad_desactivada_se_rechaza,,OK,8
+backend,apps.catalogos.tests.test_api,test_hu07_ca5_1_la_oficina_registra_un_taller_con_nombre_y_telefono,HU07-CA5.1,OK,14
+backend,apps.catalogos.tests.test_api,test_hu07_ca5_3_un_taller_repetido_responde_400,HU07-CA5.3,OK,10
+backend,apps.catalogos.tests.test_api,test_la_oficina_no_agrega_valores_a_los_otros_catalogos,,OK,6
+backend,apps.catalogos.tests.test_api,test_hu01_ca6_1_el_administrador_lista_y_cambia_un_parametro,HU01-CA6.1,OK,10
+backend,apps.catalogos.tests.test_api,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_responde_400[],HU01-CA6.2,OK,6
+backend,apps.catalogos.tests.test_api,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_responde_400[0],HU01-CA6.2,OK,6
+backend,apps.catalogos.tests.test_api,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_responde_400[-5],HU01-CA6.2,OK,7
+backend,apps.catalogos.tests.test_api,test_los_parametros_no_se_crean_ni_se_borran,,OK,10
+backend,apps.catalogos.tests.test_api,test_hu05_ca1_1_registrar_responde_201_con_la_clase_y_el_conductor,HU05-CA1.1,OK,14
+backend,apps.catalogos.tests.test_api,test_hu05_ca1_2_una_placa_repetida_responde_400,HU05-CA1.2,OK,12
+backend,apps.catalogos.tests.test_api,test_hu05_ca1_3_un_alquilado_sin_propietario_responde_400,HU05-CA1.3,OK,7
+backend,apps.catalogos.tests.test_api,test_faltan_datos_obligatorios_del_vehiculo_responde_400,,OK,6
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[UnidadMedida-33],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[CategoriaItem-10],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[MotivoNoEnvio-8],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[TipoEquipo-6],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[TipoVehiculo-4],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[FrenteArea-4],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_el_sistema_recien_instalado_trae_los_valores_iniciales[ParametroSistema-6],HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_1_los_tipos_de_vehiculo_traen_su_clase_y_las_unidades_su_grupo,HU01-CA4.1,OK,1
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_2_agregar_un_valor_lo_deja_vigente_y_publica_el_evento,HU01-CA4.2,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_2_desactivar_un_valor_no_altera_los_registros_que_lo_usan,HU01-CA4.2,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_2_un_valor_desactivado_se_puede_volver_a_activar,HU01-CA4.2,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_2_editar_publica_solo_lo_que_cambio,HU01-CA4.2,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_3_un_valor_existente_con_otras_mayusculas_o_tildes_se_impide[CAJA],HU01-CA4.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_3_un_valor_existente_con_otras_mayusculas_o_tildes_se_impide[caja],HU01-CA4.3,OK,2
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_3_un_valor_existente_con_otras_mayusculas_o_tildes_se_impide[  caja  ],HU01-CA4.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_3_un_valor_existente_con_otras_mayusculas_o_tildes_se_impide[C\xe1ja],HU01-CA4.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_3_un_valor_existente_con_otras_mayusculas_o_tildes_se_impide[CAJA ],HU01-CA4.3,OK,2
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca4_3_editar_un_valor_con_el_nombre_de_otro_se_impide_pero_no_consigo_mismo,HU01-CA4.3,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu07_ca5_3_un_taller_con_el_nombre_de_otro_se_advierte_antes_de_guardar,HU07-CA5.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca5_1_una_descripcion_nueva_se_incorpora_al_catalogo,HU01-CA5.1,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca5_2_una_descripcion_existente_con_otra_escritura_no_se_duplica[clavos de 3 PULGADAS],HU01-CA5.2,OK,5
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca5_2_una_descripcion_existente_con_otra_escritura_no_se_duplica[  Clavos  de 3 pulgadas ],HU01-CA5.2,OK,5
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca5_2_una_descripcion_existente_con_otra_escritura_no_se_duplica[Cl\xe1vos de 3 pulgadas],HU01-CA5.2,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca5_3_un_item_desactivado_deja_de_sugerirse_sin_alterar_los_pedidos,HU01-CA5.3,OK,6
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_1_el_plazo_nuevo_se_lee_en_el_siguiente_uso,HU01-CA6.1,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_se_rechaza_y_no_cambia_nada[],HU01-CA6.2,OK,2
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_se_rechaza_y_no_cambia_nada[0],HU01-CA6.2,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_se_rechaza_y_no_cambia_nada[-30],HU01-CA6.2,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_2_un_valor_vacio_cero_o_negativo_se_rechaza_y_no_cambia_nada[treinta],HU01-CA6.2,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_3_el_cambio_queda_con_el_valor_anterior_y_el_nuevo,HU01-CA6.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu01_ca6_3_sin_cambio_no_hay_evento_y_si_el_evento_falla_nada_cambia,HU01-CA6.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_1_el_vehiculo_queda_con_su_conductor_y_su_clase,HU05-CA1.1,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_1_un_volquete_es_de_clase_mayor,HU05-CA1.1,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_1_el_conductor_exige_nombres_y_apellidos[nombres],HU05-CA1.1,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_1_el_conductor_exige_nombres_y_apellidos[apellidos],HU05-CA1.1,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_1_un_dni_ya_registrado_en_otro_conductor_se_impide,HU05-CA1.1,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_2_una_placa_repetida_con_otra_escritura_se_impide[abc123],HU05-CA1.2,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_2_una_placa_repetida_con_otra_escritura_se_impide[ABC-123],HU05-CA1.2,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_2_una_placa_repetida_con_otra_escritura_se_impide[ abc 123 ],HU05-CA1.2,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_2_una_placa_repetida_con_otra_escritura_se_impide[Abc-123],HU05-CA1.2,OK,4
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_un_vehiculo_que_no_es_propio_exige_propietario_o_empresa[None-ALQUILADO],HU05-CA1.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_un_vehiculo_que_no_es_propio_exige_propietario_o_empresa[None-TERCEROS],HU05-CA1.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_un_vehiculo_que_no_es_propio_exige_propietario_o_empresa[-ALQUILADO],HU05-CA1.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_un_vehiculo_que_no_es_propio_exige_propietario_o_empresa[-TERCEROS],HU05-CA1.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_un_vehiculo_que_no_es_propio_exige_propietario_o_empresa[   -ALQUILADO],HU05-CA1.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_un_vehiculo_que_no_es_propio_exige_propietario_o_empresa[   -TERCEROS],HU05-CA1.3,OK,3
+backend,apps.catalogos.tests.test_servicios,test_hu05_ca1_3_con_su_empresa_se_registra_y_uno_propio_no_la_necesita,HU05-CA1.3,OK,4
+backend,apps.cuentas.tests.test_api_sesion,test_el_endpoint_csrf_entrega_la_cookie,,OK,2
+backend,apps.cuentas.tests.test_api_sesion,test_iniciar_sesion_sin_token_csrf_se_rechaza,,OK,2
+backend,apps.cuentas.tests.test_api_sesion,test_hu01_ca1_1_inicia_sesion_con_cookie_httponly_y_ve_su_perfil,HU01-CA1.1,OK,8
+backend,apps.cuentas.tests.test_api_sesion,test_hu01_ca1_2_credenciales_invalidas_responden_400_con_mensaje_generico,HU01-CA1.2,OK,4
+backend,apps.cuentas.tests.test_api_sesion,test_hu01_ca1_3_la_cuenta_bloqueada_responde_400,HU01-CA1.3,OK,11
+backend,apps.cuentas.tests.test_api_sesion,test_los_datos_sin_formato_responden_400_con_los_campos,,OK,2
+backend,apps.cuentas.tests.test_api_sesion,test_hu01_ca1_5_la_sesion_vence_por_inactividad_con_401,HU01-CA1.5,OK,7
+backend,apps.cuentas.tests.test_api_sesion,test_hu01_ca1_5_el_plazo_es_de_480_minutos_y_se_renueva_con_cada_peticion,HU01-CA1.5,OK,1
+backend,apps.cuentas.tests.test_api_sesion,test_sin_sesion_las_rutas_protegidas_responden_401,,OK,1
+backend,apps.cuentas.tests.test_api_sesion,test_cerrar_sesion_invalida_la_cookie,,OK,6
+backend,apps.cuentas.tests.test_api_sesion,test_hu01_ca3_4_con_clave_temporal_solo_se_puede_cambiar_la_clave_o_cerrar_sesion,HU01-CA3.4,OK,18
+backend,apps.cuentas.tests.test_api_sesion,test_cambiar_la_clave_con_una_nueva_debil_responde_400_con_el_campo,,OK,7
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca1_6_sin_sesion_responde_401,HU01-CA1.6,OK,2
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca1_6_los_otros_perfiles_reciben_403_en_todas_las_rutas[mina],HU01-CA1.6,OK,15
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca1_6_los_otros_perfiles_reciben_403_en_todas_las_rutas[oficina],HU01-CA1.6,OK,14
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca2_1_crear_responde_201_con_la_clave_temporal_una_sola_vez,HU01-CA2.1,OK,11
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca2_2_un_nombre_repetido_responde_400_con_el_campo,HU01-CA2.2,OK,10
+backend,apps.cuentas.tests.test_api_usuarios,test_crear_con_datos_incompletos_responde_400,,OK,6
+backend,apps.cuentas.tests.test_api_usuarios,test_el_listado_es_paginado_filtrable_y_nunca_muestra_la_contrasena,,OK,19
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca2_3_desactivar_y_activar_por_la_api,HU01-CA2.3,OK,13
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca2_4_no_existe_la_ruta_para_eliminar_un_usuario,HU01-CA2.4,OK,8
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca2_5_el_unico_administrador_no_se_desactiva_ni_cambia_de_perfil,HU01-CA2.5,OK,10
+backend,apps.cuentas.tests.test_api_usuarios,test_editar_ignora_campos_que_no_se_pueden_cambiar_por_esta_ruta,,OK,9
+backend,apps.cuentas.tests.test_api_usuarios,test_un_usuario_inexistente_responde_404,,OK,7
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca3_4_restablecer_devuelve_la_clave_temporal_y_la_anterior_deja_de_servir,HU01-CA3.4,OK,14
+backend,apps.cuentas.tests.test_api_usuarios,test_hu01_ca2_3_el_filtro_de_activos_acepta_1_como_lo_manda_la_app,HU01-CA2.3,OK,9
+backend,apps.cuentas.tests.test_api_usuarios,test_hu04_ca2_4_las_opciones_no_incluyen_desactivados,HU04-CA2.4,OK,9
+backend,apps.cuentas.tests.test_api_usuarios,test_hu04_ca2_4_solo_la_oficina_pide_las_opciones[mina],HU04-CA2.4,OK,6
+backend,apps.cuentas.tests.test_api_usuarios,test_hu04_ca2_4_solo_la_oficina_pide_las_opciones[administrador],HU04-CA2.4,OK,6
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_1_credenciales_validas_entran_y_reinician_los_intentos,HU01-CA1.1,OK,4
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_2_clave_incorrecta_se_rechaza_con_mensaje_generico_y_suma_un_intento,HU01-CA1.2,OK,3
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_2_un_usuario_inexistente_recibe_el_mismo_mensaje_que_una_clave_incorrecta,HU01-CA1.2,OK,3
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_3_al_quinto_fallo_la_cuenta_se_bloquea_aunque_luego_la_clave_sea_correcta,HU01-CA1.3,OK,8
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_3_antes_del_quinto_fallo_la_cuenta_no_se_bloquea,HU01-CA1.3,OK,6
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_3_pasados_treinta_minutos_la_cuenta_vuelve_a_entrar,HU01-CA1.3,OK,7
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_4_un_usuario_desactivado_no_entra,HU01-CA1.4,OK,3
+backend,apps.cuentas.tests.test_autenticacion,test_hu01_ca1_4_un_desactivado_con_clave_incorrecta_recibe_el_mensaje_generico,HU01-CA1.4,OK,3
+backend,apps.cuentas.tests.test_autenticacion,test_sin_usuario_o_sin_clave_se_pide_completar_los_datos[-Clave-segura-123],,OK,1
+backend,apps.cuentas.tests.test_autenticacion,test_sin_usuario_o_sin_clave_se_pide_completar_los_datos[oficina1-],,OK,1
+backend,apps.cuentas.tests.test_modelos,test_rf02_la_instalacion_trae_solo_los_tres_perfiles,,OK,1
+backend,apps.cuentas.tests.test_modelos,test_rf02_la_base_rechaza_un_perfil_que_no_existe,,OK,2
+backend,apps.cuentas.tests.test_modelos,test_hu01_ca2_2_la_base_impide_dos_usuarios_con_el_mismo_nombre,HU01-CA2.2,OK,2
+backend,apps.cuentas.tests.test_modelos,test_el_nombre_de_usuario_se_guarda_en_minusculas_y_la_clave_cifrada,,OK,2
+backend,apps.cuentas.tests.test_modelos,test_un_usuario_nuevo_queda_activo_sin_intentos_ni_bloqueo,,OK,2
+backend,apps.cuentas.tests.test_modelos,test_rnf22_los_intentos_fallidos_no_pueden_ser_negativos,,OK,2
+backend,apps.cuentas.tests.test_modelos,test_el_primer_administrador_recibe_el_perfil_administrador,,OK,2
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_1_el_administrador_registra_un_usuario_activo_que_puede_iniciar_sesion,HU01-CA2.1,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_2_un_nombre_de_usuario_repetido_se_impide_aunque_cambien_las_mayusculas,HU01-CA2.2,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_2_un_alta_rechazada_no_deja_usuario_ni_evento,HU01-CA2.2,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_1_un_perfil_que_no_existe_se_rechaza,HU01-CA2.1,OK,3
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_3_desactivar_impide_ingresar_pero_conserva_al_usuario,HU01-CA2.3,OK,5
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_3_un_usuario_desactivado_se_puede_activar_de_nuevo,HU01-CA2.3,OK,5
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_5_el_unico_administrador_activo_no_se_puede_desactivar,HU01-CA2.5,OK,3
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_5_el_unico_administrador_activo_no_puede_cambiar_de_perfil,HU01-CA2.5,OK,3
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca2_5_con_otro_administrador_activo_si_se_puede_desactivar,HU01-CA2.5,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_editar_cambia_solo_lo_permitido_y_deja_los_valores_anterior_y_nuevo_en_el_evento,,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_editar_sin_cambios_reales_no_deja_evento,,OK,3
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca3_4_restablecer_genera_una_clave_temporal_y_exige_cambiarla,HU01-CA3.4,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_hu01_ca3_4_al_cambiar_la_clave_temporal_ya_no_se_pide_cambiarla,HU01-CA3.4,OK,4
+backend,apps.cuentas.tests.test_usuarios,test_rnf10_una_clave_corta_o_comun_no_se_acepta,,OK,2
+backend,apps.cuentas.tests.test_usuarios,test_cambiar_la_clave_exige_la_actual_correcta,,OK,2
+backend,apps.cuentas.tests.test_usuarios,test_la_clave_nueva_no_puede_ser_igual_a_la_actual,,OK,2
+backend,apps.cuentas.tests.test_usuarios,test_hu09_ca1_1_el_primer_administrador_tambien_queda_auditado,HU09-CA1.1,OK,2
+backend,apps.despachos.tests.test_anulacion,test_hu05_ca5_1_anular_devuelve_items_y_equipos_a_como_estaban,HU05-CA5.1,OK,33
+backend,apps.despachos.tests.test_anulacion,test_hu05_ca5_1_anular_exige_el_motivo,HU05-CA5.1,OK,10
+backend,apps.despachos.tests.test_anulacion,test_hu05_ca5_2_con_una_recepcion_no_se_anula,HU05-CA5.2,OK,23
+backend,apps.despachos.tests.test_anulacion,test_hu05_ca5_3_el_anulado_conserva_codigo_y_motivo_y_el_numero_no_se_reutiliza,HU05-CA5.3,OK,19
+backend,apps.despachos.tests.test_anulacion,test_hu05_ca5_4_los_pedidos_vuelven_a_estar_en_atencion,HU05-CA5.4,OK,15
+backend,apps.despachos.tests.test_anulacion,test_hu05_ca5_1_rn22_con_una_version_vieja_responde_409,HU05-CA5.1,OK,10
+backend,apps.despachos.tests.test_api,test_hu05_ca2_1_la_oficina_registra_y_recibe_el_detalle,HU05-CA2.1,OK,28
+backend,apps.despachos.tests.test_api,test_hu05_ca2_4_una_cantidad_de_mas_responde_400,HU05-CA2.4,OK,13
+backend,apps.despachos.tests.test_api,test_hu05_ca2_6_el_administrador_no_registra_despachos,HU05-CA2.6,OK,9
+backend,apps.despachos.tests.test_api,test_hu05_ca1_5_la_unidad_minera_ve_el_nombre_y_no_el_dni_ni_el_telefono,HU05-CA1.5,OK,40
+backend,apps.despachos.tests.test_api,test_hu05_ca2_8_ajustar_la_salida,HU05-CA2.8,OK,77
+backend,apps.despachos.tests.test_api,test_hu05_ca3_1_la_guia_trae_lo_que_se_imprime,HU05-CA3.1,OK,47
+backend,apps.despachos.tests.test_api,test_hu05_ca4_1_el_historial_del_vehiculo_lista_sus_viajes,HU05-CA4.1,OK,35
+backend,apps.despachos.tests.test_api,test_hu05_ca4_2_el_historial_se_filtra_por_fechas[desde=2026-12-19-1],HU05-CA4.2,OK,32
+backend,apps.despachos.tests.test_api,test_hu05_ca4_2_el_historial_se_filtra_por_fechas[hasta=2026-12-18-0],HU05-CA4.2,OK,30
+backend,apps.despachos.tests.test_api,test_hu05_ca4_1_el_historial_de_un_vehiculo_que_no_existe_responde_404,HU05-CA4.1,OK,7
+backend,apps.despachos.tests.test_api,test_hu05_ca4_1_la_unidad_minera_no_ve_el_historial,HU05-CA4.1,OK,8
+backend,apps.despachos.tests.test_api,test_hu06_ca1_2_la_mina_confirma_la_recepcion,HU06-CA1.2,OK,46
+backend,apps.despachos.tests.test_api,test_hu06_ca3_1_la_mina_pide_la_reposicion,HU06-CA3.1,OK,66
+backend,apps.despachos.tests.test_api,test_hu06_ca3_2_el_pedido_muestra_la_reposicion_ligada_a_la_original,HU06-CA3.2,OK,76
+backend,apps.despachos.tests.test_api,test_hu06_ca1_1_quien_no_recibe_responde_403,HU06-CA1.1,OK,35
+backend,apps.despachos.tests.test_api,test_hu05_ca5_1_anular_con_motivo,HU05-CA5.1,OK,47
+backend,apps.despachos.tests.test_api,test_hu05_ca5_1_la_mina_no_anula_el_despacho_de_la_oficina,HU05-CA5.1,OK,33
+backend,apps.despachos.tests.test_api,test_hu05_ca5_2_anular_con_version_vieja_responde_409,HU05-CA5.2,OK,33
+backend,apps.despachos.tests.test_api,test_hu05_ca2_1_la_lista_filtra_por_estado,HU05-CA2.1,OK,38
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_1_cada_item_queda_segun_como_llego,HU06-CA1.1,OK,18
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_2_todo_conforme_recibe_todos_los_items,HU06-CA1.2,OK,25
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_3_lo_que_no_llego_queda_como_faltante,HU06-CA1.3,OK,19
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_3_si_no_llego_nada_todo_el_item_es_faltante,HU06-CA1.3,OK,16
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_4_no_se_recibe_mas_de_lo_enviado,HU06-CA1.4,OK,12
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_5_lo_danado_o_diferente_exige_comentario[DANADO],HU06-CA1.5,OK,12
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_5_lo_danado_o_diferente_exige_comentario[DIFERENTE],HU06-CA1.5,OK,12
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_5_con_comentario_queda_recibido_con_observacion,HU06-CA1.5,OK,16
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_1_faltante_con_la_cantidad_completa_no_tiene_sentido,HU06-CA1.1,OK,12
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_6_la_ultima_recepcion_completa_el_despacho_y_cierra_el_pedido,HU06-CA1.6,OK,16
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_6_con_lineas_pendientes_sigue_en_transito,HU06-CA1.6,OK,19
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_6_una_linea_no_se_recibe_dos_veces,HU06-CA1.6,OK,22
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_1_solo_recibe_la_sede_de_destino,HU06-CA1.1,OK,11
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca1_1_rn22_con_una_version_vieja_responde_409,HU06-CA1.1,OK,12
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca2_1_el_faltante_avisa_a_la_oficina,HU06-CA2.1,OK,18
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca3_1_la_reposicion_crea_un_item_nuevo_en_el_mismo_pedido,HU06-CA3.1,OK,21
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca3_3_sin_reposicion_el_observado_cuenta_como_final,HU06-CA3.3,OK,16
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca3_4_un_item_se_repone_una_sola_vez,HU06-CA3.4,OK,25
+backend,apps.despachos.tests.test_recepcion,test_hu06_ca3_1_solo_se_repone_lo_observado,HU06-CA3.1,OK,17
+backend,apps.despachos.tests.test_recepcion,test_hu07_ca4_2_la_oficina_confirma_la_llegada_del_equipo,HU07-CA4.2,OK,16
+backend,apps.despachos.tests.test_recepcion,test_hu07_ca4_4_al_llegar_a_la_mina_el_equipo_vuelve_a_operar,HU07-CA4.4,OK,22
+backend,apps.despachos.tests.test_recepcion,test_hu05_ca2_7_un_viaje_sin_carga_solo_confirma_su_llegada,HU05-CA2.7,OK,8
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_1_el_despacho_nace_en_transito_con_su_codigo_y_despacha_los_items,HU05-CA2.1,OK,10
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_2_sin_conductor_se_toma_el_habitual_y_puede_cambiarse,HU05-CA2.2,OK,9
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_3_al_enviar_menos_la_linea_se_divide,HU05-CA2.3,OK,14
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_4_no_se_envia_cero_ni_mas_de_lo_que_hay[0],HU05-CA2.4,OK,7
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_4_no_se_envia_cero_ni_mas_de_lo_que_hay[11],HU05-CA2.4,OK,8
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_4_no_se_envia_cero_ni_mas_de_lo_que_hay[-1],HU05-CA2.4,OK,7
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_5_cada_pedido_recalcula_su_estado_por_separado,HU05-CA2.5,OK,15
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_6_la_unidad_minera_solo_despacha_hacia_la_oficina,HU05-CA2.6,OK,10
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_7_un_viaje_sin_carga_exige_el_motivo,HU05-CA2.7,OK,5
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_8_la_salida_se_ajusta_en_transito_y_queda_auditada,HU05-CA2.8,OK,11
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_8_con_una_recepcion_la_salida_ya_no_cambia,HU05-CA2.8,OK,22
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_8_rn22_con_una_version_vieja_responde_409,HU05-CA2.8,OK,10
+backend,apps.despachos.tests.test_registro,test_rn23_un_item_que_no_esta_en_almacen_no_se_despacha,,OK,7
+backend,apps.despachos.tests.test_registro,test_hu05_ca2_1_los_items_solo_viajan_hacia_la_unidad_minera,HU05-CA2.1,OK,5
+backend,apps.despachos.tests.test_registro,test_hu07_ca4_1_el_equipo_reportado_viaja_a_la_oficina,HU07-CA4.1,OK,11
+backend,apps.despachos.tests.test_registro,test_hu07_ca4_3_el_equipo_en_almacen_viaja_a_la_unidad_minera,HU07-CA4.3,OK,17
+backend,apps.despachos.tests.test_registro,test_hu07_ca4_5_un_equipo_en_otra_etapa_no_viaja,HU07-CA4.5,OK,16
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca1_1_reportar_responde_201_y_deja_el_aviso,HU07-CA1.1,OK,29
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca1_1_la_oficina_no_reporta_fallas,HU07-CA1.1,OK,8
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca1_2_la_mina_registra_un_equipo_nuevo,HU07-CA1.2,OK,8
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca1_3_la_segunda_orden_responde_400,HU07-CA1.3,OK,20
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca1_1_la_foto_se_guarda_y_se_descarga,HU07-CA1.1,OK,45
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca2_1_la_oficina_no_ve_acciones_de_la_mina,HU07-CA2.1,OK,24
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca2_2_una_transicion_no_permitida_responde_409,HU07-CA2.2,OK,23
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca2_4_la_mina_cierra_la_orden,HU07-CA2.4,OK,25
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca6_1_la_mina_no_da_de_baja,HU07-CA6.1,OK,19
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca7_1_los_tiempos_son_de_oficina_y_administrador,HU07-CA7.1,OK,27
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca8_1_la_ubicacion_lista_las_ordenes_abiertas,HU07-CA8.1,OK,21
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca8_2_la_lista_filtra_por_estado_y_tipo,HU07-CA8.2,OK,26
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca8_3_el_equipo_muestra_sus_ordenes,HU07-CA8.3,OK,21
+backend,apps.mantenimiento.tests.test_api,test_hu07_ca8_1_la_lista_de_equipos_dice_cual_tiene_orden,HU07-CA8.1,OK,21
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca1_1_reportar_crea_la_orden_y_avisa_a_la_oficina,HU07-CA1.1,OK,5
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca1_2_un_equipo_nuevo_se_registra_con_su_tipo,HU07-CA1.2,OK,3
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca1_2_no_se_repite_el_codigo_interno,HU07-CA1.2,OK,3
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca1_3_con_una_orden_abierta_no_se_reporta_otra,HU07-CA1.3,OK,6
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca1_4_las_que_detienen_la_operacion_salen_primero,HU07-CA1.4,OK,11
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca1_5_la_fecha_de_la_falla_no_puede_ser_futura,HU07-CA1.5,OK,3
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca2_1_el_cambio_guarda_quien_y_avisa,HU07-CA2.1,OK,14
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca2_2_de_reportado_no_se_pasa_al_taller,HU07-CA2.2,OK,6
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca2_3_sin_taller_pasa_al_almacen_con_comentario,HU07-CA2.3,OK,13
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca2_4_resuelta_en_la_mina_se_cierra,HU07-CA2.4,OK,8
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca2_4_la_oficina_no_resuelve_en_la_mina,HU07-CA2.4,OK,6
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca2_1_otra_persona_la_cambio_antes,HU07-CA2.1,OK,16
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca3_1_el_responsable_puede_ser_un_usuario,HU07-CA3.1,OK,14
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca3_2_o_un_tercero_por_su_nombre,HU07-CA3.2,OK,16
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca3_3_entregar_o_recoger_exige_responsable,HU07-CA3.3,OK,11
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca5_2_en_taller_exige_el_taller,HU07-CA5.2,OK,12
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca6_1_la_baja_cierra_la_orden_y_desactiva_el_equipo,HU07-CA6.1,OK,13
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca6_2_la_baja_exige_motivo,HU07-CA6.2,OK,11
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca6_3_un_equipo_de_baja_no_admite_reportes,HU07-CA6.3,OK,13
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca7_1_una_orden_cerrada_suma_cada_etapa,HU07-CA7.1,OK,9
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca7_2_una_abierta_cuenta_hasta_ahora,HU07-CA7.2,OK,10
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca7_3_una_etapa_no_recorrida_no_tiene_tiempo,HU07-CA7.3,OK,5
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca8_1_las_abiertas_dicen_donde_estan,HU07-CA8.1,OK,12
+backend,apps.mantenimiento.tests.test_servicios,test_hu07_ca8_3_el_historial_del_equipo_tiene_todas_sus_ordenes,HU07-CA8.3,OK,13
+backend,apps.notificaciones.tests.test_api,test_hu08_ca2_1_la_bandeja_va_de_la_mas_reciente_a_la_mas_antigua,HU08-CA2.1,OK,49
+backend,apps.notificaciones.tests.test_api,test_hu08_ca2_2_abrir_una_la_marca_como_leida,HU08-CA2.2,OK,27
+backend,apps.notificaciones.tests.test_api,test_hu08_ca2_2_no_se_marca_la_de_otra_persona,HU08-CA2.2,OK,26
+backend,apps.notificaciones.tests.test_api,test_hu08_ca2_3_marcar_todas_deja_el_contador_en_cero,HU08-CA2.3,OK,56
+backend,apps.notificaciones.tests.test_api,test_hu08_ca2_4_sin_suscripcion_el_aviso_igual_esta_en_la_bandeja,HU08-CA2.4,OK,26
+backend,apps.notificaciones.tests.test_api,test_hu08_ca2_1_sin_sesion_no_hay_bandeja,HU08-CA2.1,OK,2
+backend,apps.notificaciones.tests.test_api,test_hu08_ca1_4_el_navegador_queda_suscrito_a_nombre_de_quien_ingreso,HU08-CA1.4,OK,14
+backend,apps.notificaciones.tests.test_api,test_hu08_ca1_4_no_se_acepta_una_direccion_interna_o_sin_https[http://fcm.googleapis.com/a],HU08-CA1.4,OK,7
+backend,apps.notificaciones.tests.test_api,test_hu08_ca1_4_no_se_acepta_una_direccion_interna_o_sin_https[https://10.0.0.5/a],HU08-CA1.4,OK,7
+backend,apps.notificaciones.tests.test_api,test_hu08_ca1_4_no_se_acepta_una_direccion_interna_o_sin_https[https://db/a],HU08-CA1.4,OK,7
+backend,apps.notificaciones.tests.test_api,test_hu08_ca1_4_no_se_acepta_una_direccion_interna_o_sin_https[https://api.local/a],HU08-CA1.4,OK,6
+backend,apps.notificaciones.tests.test_api,test_hu08_ca1_4_la_api_entrega_la_clave_publica,HU08-CA1.4,OK,12
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_1_un_pedido_nuevo_avisa_a_toda_la_oficina,HU08-CA1.1,OK,23
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_1_el_aviso_de_un_urgente_lo_dice,HU08-CA1.1,OK,21
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_1_el_envio_sale_al_confirmar_la_operacion,HU08-CA1.1,OK,22
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_3_quien_registra_por_llamada_no_se_avisa_a_si_mismo,HU08-CA1.3,OK,24
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_1_agregar_varios_items_genera_un_solo_aviso,HU08-CA1.1,OK,54
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_2_la_asignacion_avisa_solo_al_responsable,HU08-CA1.2,OK,35
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_2_al_cambiar_responsables_solo_se_avisa_a_los_nuevos,HU08-CA1.2,OK,53
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_2_la_consulta_avisa_al_solicitante_y_la_respuesta_a_quien_pregunto,HU08-CA1.2,OK,46
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_2_el_no_envio_avisa_al_solicitante_con_el_motivo,HU08-CA1.2,OK,38
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_2_la_postergacion_avisa_al_solicitante_con_la_fecha,HU08-CA1.2,OK,33
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_2_anular_un_item_avisa_a_sus_responsables,HU08-CA1.2,OK,45
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca1_5_el_aviso_lleva_al_pedido,HU08-CA1.5,OK,21
+backend,apps.notificaciones.tests.test_avisos,test_hu08_ca3_5_la_misma_condicion_no_alerta_dos_veces,HU08-CA3.5,OK,23
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_el_aviso_entregado_queda_enviado,HU08-CA1.1,OK,5
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_5_el_push_dice_que_registro_abrir,HU08-CA1.5,OK,2
+backend,apps.notificaciones.tests.test_push,test_hu08_ca2_4_sin_navegadores_queda_solo_en_la_bandeja,HU08-CA2.4,OK,4
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_una_suscripcion_caducada_se_desactiva,HU08-CA1.1,OK,5
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_un_envio_fallido_se_reintenta_tres_veces,HU08-CA1.1,OK,9
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_el_cron_no_toca_lo_recien_creado,HU08-CA1.1,OK,3
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_el_comando_reintentar_push_dice_cuantos,HU08-CA1.1,OK,4
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_404_y_410_significan_caducada[404],HU08-CA1.1,OK,2
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_404_y_410_significan_caducada[410],HU08-CA1.1,OK,2
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_otra_respuesta_de_error_queda_para_reintentar,HU08-CA1.1,OK,2
+backend,apps.notificaciones.tests.test_push,test_hu08_ca1_1_las_claves_generadas_sirven_para_firmar,HU08-CA1.1,OK,6
+backend,apps.pedidos.tests.test_alertas,test_hu08_ca3_1_un_enviado_sin_leer_fuera_de_plazo_se_alerta,HU08-CA3.1,OK,6
+backend,apps.pedidos.tests.test_alertas,test_hu08_ca3_1_dentro_del_plazo_no_se_alerta,HU08-CA3.1,OK,5
+backend,apps.pedidos.tests.test_alertas,test_hu08_ca3_2_un_leido_con_items_sin_decision_dice_cuantos,HU08-CA3.2,OK,7
+backend,apps.pedidos.tests.test_alertas,test_hu08_ca3_3_el_urgente_usa_su_plazo_mas_corto,HU08-CA3.3,OK,7
+backend,apps.pedidos.tests.test_alertas,test_hu08_ca3_4_un_leido_con_todo_decidido_no_se_alerta,HU08-CA3.4,OK,5
+backend,apps.pedidos.tests.test_alertas,test_hu08_ca3_1_el_comando_dice_cuantos_estan_fuera_de_plazo,HU08-CA3.1,OK,7
+backend,apps.pedidos.tests.test_api,test_hu02_ca1_1_registrar_responde_201_con_el_codigo,HU02-CA1.1,OK,17
+backend,apps.pedidos.tests.test_api,test_hu02_ca3_3_el_reenvio_responde_200_con_el_mismo_pedido,HU02-CA3.3,OK,25
+backend,apps.pedidos.tests.test_api,test_hu02_ca1_2_un_item_sin_unidad_responde_400_con_su_campo,HU02-CA1.2,OK,8
+backend,apps.pedidos.tests.test_api,test_hu02_ca1_5_la_foto_viaja_en_multipart_y_solo_se_descarga_con_sesion,HU02-CA1.5,OK,25
+backend,apps.pedidos.tests.test_api,test_hu02_ca4_1_la_oficina_registra_y_el_solicitante_lo_ve_como_propio,HU02-CA4.1,OK,42
+backend,apps.pedidos.tests.test_api,test_hu02_ca4_4_la_oficina_sin_canal_recibe_400,HU02-CA4.4,OK,10
+backend,apps.pedidos.tests.test_api,test_hu02_ca1_1_solo_mina_y_oficina_registran,HU02-CA1.1,OK,7
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_1_la_mina_ve_todos_y_puede_filtrar_los_propios,HU02-CA8.1,OK,40
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_3_la_oficina_y_el_administrador_ven_todos[oficina],HU02-CA8.3,OK,14
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_3_la_oficina_y_el_administrador_ven_todos[administrador],HU02-CA8.3,OK,13
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_4_van_paginados_del_mas_reciente_al_mas_antiguo,HU02-CA8.4,OK,47
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_1_se_filtra_por_estado_tipo_y_texto,HU02-CA8.1,OK,42
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_2_el_detalle_muestra_cada_item_con_su_decision,HU02-CA8.2,OK,16
+backend,apps.pedidos.tests.test_api,test_hu02_ca5_1_edita_con_patch_y_la_version_vieja_da_409,HU02-CA5.1,OK,27
+backend,apps.pedidos.tests.test_api,test_hu02_ca5_1_otro_usuario_de_mina_no_edita,HU02-CA5.1,OK,23
+backend,apps.pedidos.tests.test_api,test_hu02_ca5_3_agrega_items_a_su_pedido,HU02-CA5.3,OK,34
+backend,apps.pedidos.tests.test_api,test_hu02_ca6_5_solo_solicitante_registrador_o_administrador_anulan,HU02-CA6.5,OK,47
+backend,apps.pedidos.tests.test_api,test_hu02_ca6_2_anular_un_item_despachado_da_409,HU02-CA6.2,OK,9
+backend,apps.pedidos.tests.test_api,test_hu02_ca7_1_la_mina_responde_una_consulta,HU02-CA7.1,OK,23
+backend,apps.pedidos.tests.test_api,test_hu02_ca6_6_la_linea_de_tiempo_cuenta_lo_que_paso,HU02-CA6.6,OK,39
+backend,apps.pedidos.tests.test_api,test_hu09_ca1_1_los_pedidos_quedan_en_la_auditoria,HU09-CA1.1,OK,43
+backend,apps.pedidos.tests.test_api,test_hu02_ca7_1_el_inicio_ve_las_consultas_pendientes,HU02-CA7.1,OK,19
+backend,apps.pedidos.tests.test_api,test_hu02_ca8_1_los_pedidos_en_curso_excluyen_cerrados_y_anulados,HU02-CA8.1,OK,15
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_1_edita_un_item_sin_leer_y_guarda_el_valor_anterior,HU02-CA5.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_2_no_edita_un_item_de_un_pedido_ya_leido,HU02-CA5.2,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_1_no_edita_un_item_que_ya_no_esta_registrado,HU02-CA5.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_1_con_una_version_vieja_hay_conflicto,HU02-CA5.1,OK,7
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_3_agrega_un_item_a_un_pedido_abierto,HU02-CA5.3,OK,7
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_4_no_agrega_items_a_un_pedido_cerrado_o_anulado[CERRADO],HU02-CA5.4,OK,3
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca5_4_no_agrega_items_a_un_pedido_cerrado_o_anulado[ANULADO],HU02-CA5.4,OK,3
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anula_un_item_con_motivo[REGISTRADO],HU02-CA6.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anula_un_item_con_motivo[EN_CONSULTA],HU02-CA6.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anula_un_item_con_motivo[POR_COMPRAR],HU02-CA6.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anula_un_item_con_motivo[EN_ALMACEN],HU02-CA6.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anula_un_item_con_motivo[POSTERGADO],HU02-CA6.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anula_un_item_con_motivo[FALTANTE],HU02-CA6.1,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_1_anular_exige_el_motivo,HU02-CA6.1,OK,3
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_2_no_anula_un_item_despachado,HU02-CA6.2,OK,4
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_3_anula_el_pedido_completo,HU02-CA6.3,OK,9
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_4_no_anula_un_pedido_con_algo_despachado,HU02-CA6.4,OK,5
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca6_6_lo_anulado_se_conserva_con_motivo_autor_y_fecha,HU02-CA6.6,OK,7
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca7_1_la_respuesta_devuelve_el_item_a_registrado,HU02-CA7.1,OK,9
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca7_2_una_respuesta_vacia_se_rechaza[],HU02-CA7.2,OK,6
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca7_2_una_respuesta_vacia_se_rechaza[   ],HU02-CA7.2,OK,5
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca7_3_el_historial_guarda_pregunta_y_respuesta,HU02-CA7.3,OK,9
+backend,apps.pedidos.tests.test_cambios,test_hu02_ca7_1_responder_un_item_sin_consulta_da_409,HU02-CA7.1,OK,5
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_1_crea_el_pedido_enviado_con_su_codigo_e_items,HU02-CA1.1,OK,7
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_1_el_correlativo_avanza_y_reinicia_cada_ano,HU02-CA1.1,OK,10
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_2_un_item_incompleto_no_envia_el_pedido[cambio_en_el_item0-items.0.descripcion],HU02-CA1.2,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_2_un_item_incompleto_no_envia_el_pedido[cambio_en_el_item1-items.0.unidad_medida],HU02-CA1.2,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_2_un_item_incompleto_no_envia_el_pedido[cambio_en_el_item2-items.0.cantidad],HU02-CA1.2,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_2_un_item_incompleto_no_envia_el_pedido[cambio_en_el_item3-items.0.cantidad],HU02-CA1.2,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_2_un_item_incompleto_no_envia_el_pedido[cambio_en_el_item4-items.0.cantidad],HU02-CA1.2,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_2_un_pedido_sin_items_no_se_envia,HU02-CA1.2,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_3_un_urgente_exige_el_motivo,HU02-CA1.3,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_4_la_fecha_no_puede_ser_anterior_al_dia_del_pedido,HU02-CA1.4,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_4_un_borrador_enviado_tarde_conserva_su_fecha,HU02-CA1.4,OK,5
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_5_guarda_la_foto_de_un_item,HU02-CA1.5,OK,8
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_5_rechaza_una_foto_pesada_o_que_no_es_imagen[archivo0-imagen],HU02-CA1.5,OK,47
+backend,apps.pedidos.tests.test_registro,test_hu02_ca1_5_rechaza_una_foto_pesada_o_que_no_es_imagen[archivo1-1 MB],HU02-CA1.5,OK,3
+backend,apps.pedidos.tests.test_registro,test_hu02_ca3_3_el_mismo_envio_repetido_no_duplica_el_pedido,HU02-CA3.3,OK,7
+backend,apps.pedidos.tests.test_registro,test_hu02_ca3_3_el_identificador_de_otro_usuario_no_revela_su_pedido,HU02-CA3.3,OK,7
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_1_la_oficina_registra_a_nombre_del_solicitante,HU02-CA4.1,OK,8
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_1_el_solicitante_puede_ser_cualquier_usuario_activo,HU02-CA4.1,OK,8
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_2_el_pedido_de_la_oficina_nace_leido,HU02-CA4.2,OK,9
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_4_la_oficina_debe_indicar_solicitante_y_canal[cambios0-usuario_solicitante],HU02-CA4.4,OK,4
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_4_la_oficina_debe_indicar_solicitante_y_canal[cambios1-canal],HU02-CA4.4,OK,4
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_4_la_oficina_debe_indicar_solicitante_y_canal[cambios2-canal],HU02-CA4.4,OK,4
+backend,apps.pedidos.tests.test_registro,test_hu02_ca4_4_la_oficina_debe_indicar_solicitante_y_canal[cambios3-usuario_solicitante],HU02-CA4.4,OK,4
+backend,apps.pedidos.tests.test_registro,test_hu01_ca5_1_la_descripcion_nueva_entra_al_catalogo,HU01-CA5.1,OK,6
+backend,apps.pedidos.tests.test_registro,test_hu01_ca5_2_la_misma_descripcion_escrita_distinto_no_se_duplica,HU01-CA5.2,OK,8
+backend,apps.pedidos.tests.test_registro,test_hu02_ca3_3_dos_envios_a_la_vez_dejan_un_solo_pedido,HU02-CA3.3,OK,6
+backend,apps.reportes.tests.test_api,test_hu10_ca1_1_el_administrador_genera_un_reporte,HU10-CA1.1,OK,31
+backend,apps.reportes.tests.test_api,test_hu10_ca1_3_un_rango_al_reves_es_un_400,HU10-CA1.3,OK,6
+backend,apps.reportes.tests.test_api,test_hu10_ca1_1_un_reporte_que_no_existe_es_un_404,HU10-CA1.1,OK,6
+backend,apps.reportes.tests.test_api,test_hu10_ca1_1_solo_el_administrador_ve_los_reportes[/api/v1/reportes/indicadores/],HU10-CA1.1,OK,12
+backend,apps.reportes.tests.test_api,test_hu10_ca1_1_solo_el_administrador_ve_los_reportes[/api/v1/reportes/pedidos-por-estado/],HU10-CA1.1,OK,13
+backend,apps.reportes.tests.test_api,test_hu10_ca2_1_la_api_entrega_los_indicadores,HU10-CA2.1,OK,39
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_el_reporte_se_exporta_con_los_mismos_datos,HU10-CA3.1,OK,44
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_los_indicadores_tambien_se_exportan,HU10-CA3.1,OK,46
+backend,apps.reportes.tests.test_api,test_hu10_ca3_2_las_fechas_y_cantidades_no_se_vuelven_texto,HU10-CA3.2,OK,36
+backend,apps.reportes.tests.test_api,test_hu10_ca3_3_sin_registros_solo_van_los_encabezados,HU10-CA3.3,OK,13
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_la_busqueda_de_pedidos_se_exporta_filtrada,HU10-CA3.1,OK,23
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_un_texto_que_parece_formula_queda_como_texto,HU10-CA3.1,OK,20
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_solo_el_administrador_exporta_las_busquedas[/api/v1/pedidos/],HU10-CA3.1,OK,31
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_solo_el_administrador_exporta_las_busquedas[/api/v1/despachos/],HU10-CA3.1,OK,29
+backend,apps.reportes.tests.test_api,test_hu10_ca3_1_solo_el_administrador_exporta_las_busquedas[/api/v1/ordenes/],HU10-CA3.1,OK,30
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_pedidos_cumplen_todos_los_filtros[filtros0-esperados0],HU09-CA3.1,OK,32
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_pedidos_cumplen_todos_los_filtros[filtros1-esperados1],HU09-CA3.1,OK,30
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_pedidos_cumplen_todos_los_filtros[filtros2-esperados2],HU09-CA3.1,OK,30
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_pedidos_cumplen_todos_los_filtros[filtros3-esperados3],HU09-CA3.1,OK,31
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_pedidos_cumplen_todos_los_filtros[filtros4-esperados4],HU09-CA3.1,OK,33
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_pedidos_cumplen_todos_los_filtros[filtros5-esperados5],HU09-CA3.1,OK,33
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_por_solicitante_sin_importar_tildes,HU09-CA3.1,OK,32
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_despachos_cumplen_todos_los_filtros[filtros0-esperados0],HU09-CA3.1,OK,68
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_despachos_cumplen_todos_los_filtros[filtros1-esperados1],HU09-CA3.1,OK,43
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_despachos_cumplen_todos_los_filtros[filtros2-esperados2],HU09-CA3.1,OK,34
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_despachos_cumplen_todos_los_filtros[filtros3-esperados3],HU09-CA3.1,OK,31
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_despachos_cumplen_todos_los_filtros[filtros4-esperados4],HU09-CA3.1,OK,33
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_los_despachos_cumplen_todos_los_filtros[filtros5-esperados5],HU09-CA3.1,OK,32
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_las_ordenes_cumplen_todos_los_filtros[filtros0-esperados0],HU09-CA3.1,OK,30
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_las_ordenes_cumplen_todos_los_filtros[filtros1-esperados1],HU09-CA3.1,OK,30
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_las_ordenes_cumplen_todos_los_filtros[filtros2-esperados2],HU09-CA3.1,OK,29
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_1_las_ordenes_cumplen_todos_los_filtros[filtros3-esperados3],HU09-CA3.1,OK,28
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_2_la_descripcion_no_distingue_mayusculas_ni_tildes,HU09-CA3.2,OK,54
+backend,apps.reportes.tests.test_busqueda,test_hu09_ca3_3_el_resultado_llega_paginado,HU09-CA3.3,OK,34
+backend,apps.reportes.tests.test_indicadores,test_hu10_ca2_1_cada_indicador_usa_la_formula_del_d02,HU10-CA2.1,OK,31
+backend,apps.reportes.tests.test_indicadores,test_hu10_ca2_2_sin_datos_no_es_cero,HU10-CA2.2,OK,5
+backend,apps.reportes.tests.test_indicadores,test_hu10_ca2_3_coincide_con_el_calculo_manual,HU10-CA2.3,OK,33
+backend,apps.reportes.tests.test_indicadores,test_hu10_ca2_3_por_tipo_por_estado_y_por_etapa,HU10-CA2.3,OK,32
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_1_pedidos_por_estado_con_totales,HU10-CA1.1,OK,26
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_1_tiempos_de_lectura_y_atencion,HU10-CA1.1,OK,23
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_1_faltantes_por_despacho,HU10-CA1.1,OK,26
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_1_despachos_por_vehiculo,HU10-CA1.1,OK,25
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_1_tiempos_de_mantenimiento,HU10-CA1.1,OK,23
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_2_un_rango_sin_datos_no_es_un_error[pedidos-por-estado],HU10-CA1.2,OK,2
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_2_un_rango_sin_datos_no_es_un_error[tiempos-de-lectura-y-atencion],HU10-CA1.2,OK,2
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_2_un_rango_sin_datos_no_es_un_error[faltantes-por-despacho],HU10-CA1.2,OK,3
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_2_un_rango_sin_datos_no_es_un_error[despachos-por-vehiculo],HU10-CA1.2,OK,3
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_2_un_rango_sin_datos_no_es_un_error[tiempos-de-mantenimiento],HU10-CA1.2,OK,2
+backend,apps.reportes.tests.test_reportes,test_hu10_ca1_3_el_inicio_no_puede_ser_posterior_al_fin,HU10-CA1.3,OK,1
+backend,common.tests.test_correlativo,test_hu02_ca1_1_cada_prefijo_lleva_su_propio_contador,HU02-CA1.1,OK,2
+backend,common.tests.test_correlativo,test_hu02_ca1_1_el_ano_es_el_de_lima,HU02-CA1.1,OK,1
+backend,apps.catalogos.tests.test_validadores,test_el_nombre_queda_con_un_solo_espacio_entre_palabras,,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_la_placa_se_guarda_en_mayusculas_sin_espacios_ni_guiones[abc-123-ABC123],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_la_placa_se_guarda_en_mayusculas_sin_espacios_ni_guiones[ ab c 123 -ABC123],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_la_placa_se_guarda_en_mayusculas_sin_espacios_ni_guiones[V1A-234-V1A234],HU05-CA1.2,OK,0
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_la_placa_se_guarda_en_mayusculas_sin_espacios_ni_guiones[ABC123-ABC123],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_una_placa_vacia_o_con_simbolos_no_es_valida[],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_una_placa_vacia_o_con_simbolos_no_es_valida[AB],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_una_placa_vacia_o_con_simbolos_no_es_valida[ABC_123],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_una_placa_vacia_o_con_simbolos_no_es_valida[ABCDEFGHIJK],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu05_ca1_2_una_placa_vacia_o_con_simbolos_no_es_valida[\xd1AB123],HU05-CA1.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_el_dni_es_opcional_y_si_se_escribe_tiene_ocho_cifras,,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[   ],HU01-CA6.2,OK,0
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[0],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[-5],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[abc],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[3.5],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,"test_hu01_ca6_2_un_entero_vacio_cero_negativo_o_con_letras_se_rechaza[1,5]",HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_decimal_cero_negativo_o_vacio_se_rechaza[0],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_decimal_cero_negativo_o_vacio_se_rechaza[0.0],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_decimal_cero_negativo_o_vacio_se_rechaza[-0.5],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_decimal_cero_negativo_o_vacio_se_rechaza[],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_un_decimal_cero_negativo_o_vacio_se_rechaza[uno],HU01-CA6.2,OK,1
+backend,apps.catalogos.tests.test_validadores,test_hu01_ca6_2_los_valores_correctos_se_guardan_limpios,HU01-CA6.2,OK,1
+backend,apps.cuentas.tests.test_validadores,test_la_clave_temporal_tiene_doce_caracteres_con_letras_y_numeros_y_nunca_se_repite,,OK,2
+backend,apps.cuentas.tests.test_validadores,test_el_nombre_de_usuario_se_normaliza_a_minusculas_sin_espacios,,OK,1
+backend,apps.cuentas.tests.test_validadores,test_un_nombre_de_usuario_invalido_se_rechaza[ab],,OK,1
+backend,apps.cuentas.tests.test_validadores,test_un_nombre_de_usuario_invalido_se_rechaza[con espacio],,OK,0
+backend,apps.cuentas.tests.test_validadores,test_un_nombre_de_usuario_invalido_se_rechaza[tilde-\xf1],,OK,0
+backend,apps.cuentas.tests.test_validadores,test_un_nombre_de_usuario_invalido_se_rechaza[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx],,OK,1
+backend,apps.cuentas.tests.test_validadores,test_un_nombre_de_usuario_invalido_se_rechaza[],,OK,1
+backend,apps.despachos.tests.test_api,test_hu05_ca2_1_sin_sesion_responde_401,HU05-CA2.1,OK,2
+backend,apps.despachos.tests.test_estados,test_hu05_ca5_1_transiciones_permitidas_del_despacho[EN_TRANSITO-completar-RECIBIDO],HU05-CA5.1,OK,1
+backend,apps.despachos.tests.test_estados,test_hu05_ca5_1_transiciones_permitidas_del_despacho[EN_TRANSITO-anular-ANULADO],HU05-CA5.1,OK,1
+backend,apps.despachos.tests.test_estados,test_hu05_ca5_2_lo_que_no_admite_el_d03_responde_409[RECIBIDO-anular],HU05-CA5.2,OK,1
+backend,apps.despachos.tests.test_estados,test_hu05_ca5_2_lo_que_no_admite_el_d03_responde_409[RECIBIDO-completar],HU05-CA5.2,OK,1
+backend,apps.despachos.tests.test_estados,test_hu05_ca5_2_lo_que_no_admite_el_d03_responde_409[ANULADO-anular],HU05-CA5.2,OK,1
+backend,apps.despachos.tests.test_estados,test_hu05_ca5_2_lo_que_no_admite_el_d03_responde_409[ANULADO-completar],HU05-CA5.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_ALMACEN-despachar],HU07-CA2.1,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_OFICINA-dar_de_baja],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_OFICINA-entregar_al_taller],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_OFICINA-no_requiere_taller],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_TALLER-dar_de_baja],HU07-CA2.1,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_TALLER-recoger_del_taller],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_TRASLADO_A_MINA-anular_despacho],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_TRASLADO_A_MINA-recibir],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_TRASLADO_A_OFICINA-anular_despacho],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[EN_TRASLADO_A_OFICINA-recibir],HU07-CA2.1,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[REPORTADO-despachar],HU07-CA2.1,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_1_cada_transicion_del_d03_se_permite[REPORTADO-resolver_en_mina],HU07-CA2.1,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[REPORTADO-anular_despacho],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[REPORTADO-dar_de_baja],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[REPORTADO-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[REPORTADO-no_requiere_taller],HU07-CA2.2,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[REPORTADO-recibir],HU07-CA2.2,OK,0
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[REPORTADO-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_OFICINA-dar_de_baja],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_OFICINA-despachar],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_OFICINA-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_OFICINA-no_requiere_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_OFICINA-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_OFICINA-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OFICINA-anular_despacho],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OFICINA-despachar],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OFICINA-recibir],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OFICINA-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OFICINA-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TALLER-anular_despacho],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TALLER-despachar],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TALLER-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TALLER-no_requiere_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TALLER-recibir],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TALLER-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-anular_despacho],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-dar_de_baja],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-no_requiere_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-recibir],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_ALMACEN-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_MINA-dar_de_baja],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_MINA-despachar],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_MINA-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_MINA-no_requiere_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_MINA-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_TRASLADO_A_MINA-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-anular_despacho],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-dar_de_baja],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-despachar],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-no_requiere_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-recibir],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[EN_OPERACION-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-anular_despacho],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-dar_de_baja],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-despachar],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-entregar_al_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-no_requiere_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-recibir],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-recoger_del_taller],HU07-CA2.2,OK,1
+backend,apps.mantenimiento.tests.test_estados,test_hu07_ca2_2_todo_lo_demas_se_rechaza[DADO_DE_BAJA-resolver_en_mina],HU07-CA2.2,OK,1
+backend,apps.notificaciones.tests.test_avisos_de_despacho,test_hu05_ca2_1_el_despacho_avisa_a_la_sede_de_destino,HU05-CA2.1,OK,1
+backend,apps.notificaciones.tests.test_avisos_de_despacho,test_hu05_ca5_1_la_anulacion_avisa_a_la_sede_de_destino,HU05-CA5.1,OK,0
+backend,apps.notificaciones.tests.test_avisos_de_despacho,test_hu06_ca2_1_con_faltantes_avisa_solo_el_faltante[faltantes0-True],HU06-CA2.1,OK,1
+backend,apps.notificaciones.tests.test_avisos_de_despacho,test_hu06_ca2_1_con_faltantes_avisa_solo_el_faltante[faltantes1-False],HU06-CA2.1,OK,1
+backend,apps.notificaciones.tests.test_avisos_de_despacho,test_hu06_ca2_1_el_faltante_llega_a_la_oficina,HU06-CA2.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[REGISTRADO-consultar-EN_CONSULTA],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[EN_CONSULTA-responder-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[REGISTRADO-comprar-POR_COMPRAR],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[REGISTRADO-stock-EN_ALMACEN],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[REGISTRADO-postergar-POSTERGADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[REGISTRADO-no_enviar-NO_ENVIADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POSTERGADO-llegar_fecha-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[NO_ENVIADO-reevaluar-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POR_COMPRAR-marcar_comprado-EN_ALMACEN],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POR_COMPRAR-postergar-POSTERGADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POR_COMPRAR-no_enviar-NO_ENVIADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POR_COMPRAR-revertir-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[EN_ALMACEN-revertir-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POSTERGADO-revertir-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[EN_ALMACEN-despachar-DESPACHADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[DESPACHADO-anular_despacho-EN_ALMACEN],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[DESPACHADO-recibir-RECIBIDO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[DESPACHADO-observar-RECIBIDO_CON_OBSERVACION],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[DESPACHADO-faltar-FALTANTE],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[FALTANTE-decidir_de_nuevo-REGISTRADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[REGISTRADO-anular-ANULADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[EN_CONSULTA-anular-ANULADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POR_COMPRAR-anular-ANULADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[EN_ALMACEN-anular-ANULADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[POSTERGADO-anular-ANULADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_cada_transicion_del_d03_esta_permitida[FALTANTE-anular-ANULADO],HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_1_la_tabla_no_tiene_transiciones_de_mas,HU02-CA6.1,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_2_no_se_anula_un_item_despachado_o_terminado[DESPACHADO],HU02-CA6.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_2_no_se_anula_un_item_despachado_o_terminado[RECIBIDO],HU02-CA6.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_2_no_se_anula_un_item_despachado_o_terminado[RECIBIDO_CON_OBSERVACION],HU02-CA6.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_2_no_se_anula_un_item_despachado_o_terminado[NO_ENVIADO],HU02-CA6.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca6_2_no_se_anula_un_item_despachado_o_terminado[ANULADO],HU02-CA6.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[True-estados0-False-False-ANULADO],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados1-False-True-ANULADO],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados2-True-True-CERRADO],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados3-True-True-RECIBIDO_CON_PENDIENTES],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados4-False-True-DESPACHADO],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados5-False-True-DESPACHO_PARCIAL],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados6-False-False-EN_ATENCION],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados7-False-True-LEIDO],HU02-CA8.2,OK,1
+backend,apps.pedidos.tests.test_estados,test_hu02_ca8_2_el_estado_del_pedido_sale_de_sus_items[False-estados8-False-False-ENVIADO],HU02-CA8.2,OK,1
+backend,common.tests.test_configuracion,test_hora_de_lima_y_zonas_horarias_activas,,OK,2
+backend,common.tests.test_configuracion,test_base_usa_el_esquema_pedidos,,OK,0
+backend,common.tests.test_configuracion,test_paginacion_de_20_y_sesion_de_django,,OK,0
+backend,common.tests.test_configuracion,test_la_clave_secreta_viene_del_entorno_y_no_es_la_de_ejemplo,,OK,0
+backend,common.tests.test_dependencias_entre_apps,test_la_tabla_cubre_todas_las_apps,,OK,1
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[atencion],,OK,31
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[auditoria],,OK,11
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[catalogos],,OK,32
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[cuentas],,OK,26
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[despachos],,OK,32
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[mantenimiento],,OK,28
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[notificaciones],,OK,24
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[pedidos],,OK,53
+backend,common.tests.test_dependencias_entre_apps,test_la_app_solo_importa_lo_que_permite_el_d08[reportes],,OK,20
+backend,common.tests.test_manejador_errores,test_los_errores_de_negocio_llevan_su_codigo_http_y_su_mensaje[error0-400],,OK,1
+backend,common.tests.test_manejador_errores,test_los_errores_de_negocio_llevan_su_codigo_http_y_su_mensaje[error1-403],,OK,1
+backend,common.tests.test_manejador_errores,test_los_errores_de_negocio_llevan_su_codigo_http_y_su_mensaje[error2-409],,OK,1
+backend,common.tests.test_manejador_errores,test_los_errores_de_negocio_llevan_su_codigo_http_y_su_mensaje[error3-409],,OK,1
+backend,common.tests.test_manejador_errores,test_el_error_de_negocio_puede_indicar_el_campo,,OK,0
+backend,common.tests.test_manejador_errores,test_sin_sesion_responde_401_con_mensaje_en_espanol,,OK,1
+backend,common.tests.test_manejador_errores,test_permiso_denegado_responde_403_como_sin_permiso,,OK,1
+backend,common.tests.test_manejador_errores,test_un_registro_inexistente_responde_404,,OK,1
+backend,common.tests.test_manejador_errores,test_los_errores_de_formato_del_serializer_se_agrupan_por_campo,,OK,1
+backend,common.tests.test_publicador_eventos,test_cada_suscriptor_recibe_cada_evento_publicado,,OK,1
+backend,common.tests.test_publicador_eventos,test_sin_suscriptores_publicar_no_hace_nada,,OK,44
+frontend,"tiempoDeEsperaInterceptor (DR-7, DEF-F002)",un pedido que responde a los 29 s llega como siempre,,OK,10
+frontend,"tiempoDeEsperaInterceptor (DR-7, DEF-F002)",un pedido que no responde se corta a los 30 s y se avisa (DR-7),,OK,3
+frontend,AuditoriaApiService (rutas del D08 §6),"envía solo los filtros con valor, y la página (HU09 CA4.1)",HU09-CA4.1,OK,1
+frontend,AuditoriaApiService (rutas del D08 §6),para el filtro de usuarios junta todas las páginas,,OK,1
+frontend,AtencionApiService (rutas del D08 §6),"pide mis encargos, los proveedores y las personas de la oficina (HU04 CA2.4, CA3.3)",HU04-CA2.4 HU04-CA3.3,OK,1
+frontend,AtencionApiService (rutas del D08 §6),cada acción sobre un ítem envía la versión vista (HU04 CA1.8),HU04-CA1.8,OK,2
+frontend,AtencionApiService (rutas del D08 §6),"pide la bandeja y registra la lectura (HU03 CA1.1, CA2.1)",HU03-CA1.1 HU03-CA2.1,OK,0
+frontend,"DialogoDecisionComponent (W10, CU-04.1)",al elegir «Parcial» muestra las dos partes (HU04 CA4.1),HU04-CA4.1,OK,100
+frontend,"DialogoDecisionComponent (W10, CU-04.1)",ofrece solo las decisiones que admite el estado del ítem (HU04 CA1.9),HU04-CA1.9,OK,13
+frontend,"DialogoDecisionComponent (W10, CU-04.1)",sin decisión elegida no guarda y lo dice (HU04 CA1.5),HU04-CA1.5,OK,10
+frontend,"DialogoDecisionComponent (W10, CU-04.1)",al comprar pide responsables y los envía (HU04 CA1.1),HU04-CA1.1,OK,17
+frontend,escribirNombreDelUsuario,"muestra el nombre completo y, si no lo hay, el usuario",,OK,1
+frontend,DescargaService,toma el nombre del archivo de Content-Disposition,,OK,1
+frontend,DescargaService,descarga como Blob y devuelve el nombre del servidor,,OK,2
+frontend,Plazos de alerta de la W31,muestra los minutos guardados en la unidad de la pantalla,,OK,1
+frontend,Plazos de alerta de la W31,envía al servidor el plazo en minutos enteros (HU01 CA6.1),HU01-CA6.1,OK,0
+frontend,NotificacionService,"un rechazo muestra el mensaje de un 400 o 409, pero no repite lo que avisó el interceptor",,OK,1
+frontend,NotificacionService,"muestra el mensaje tal cual, con la clase de su tipo",,OK,2
+frontend,AppComponent,monta la raíz con su router-outlet,,OK,11
+frontend,unirConComasEY,"con una sola palabra la deja igual, y sin palabras da un texto vacío",,OK,0
+frontend,unirConComasEY,une con comas y una «y» antes de la última palabra,,OK,0
+frontend,Catálogos de la W30,"escribe junto al nombre el grupo, la clase o el teléfono",,OK,0
+frontend,Catálogos de la W30,"son ocho, en el orden del índice del prototipo (HU01 CA4.1)",HU01-CA4.1,OK,0
+frontend,Catálogos de la W30,"las unidades piden el grupo al agregar y los tipos de vehículo, la clase",,OK,0
+frontend,Catálogos de la W30,encuentra un catálogo por su ruta y no inventa uno que no existe,,OK,0
+frontend,Textos de la W28 (CU-09.4),cuenta los filtros con valor,,OK,0
+frontend,Textos de la W28 (CU-09.4),"dice quién fue, o que fue sin sesión o el sistema",,OK,1
+frontend,Textos de la W28 (CU-09.4),solo cuenta como cambio el dato que cambió,,OK,1
+frontend,Textos de la W28 (CU-09.4),"resume una creación, un ingreso, un motivo y varios cambios",,OK,1
+frontend,Textos de la W28 (CU-09.4),"nombra la entidad, el parámetro y el cambio como el prototipo (HU09 CA4.2)",HU09-CA4.2,OK,0
+frontend,Avisos en el navegador > NotificacionesApiService,pide la bandeja por páginas y marca cada aviso como leído (HU08 CA2.2),HU08-CA2.2,OK,4
+frontend,Avisos en el navegador > ContadorDeAvisosService,"cuenta al empezar y cada 60 s, sin mostrar errores (HU08 CA2.1)",HU08-CA2.1,OK,4
+frontend,Avisos en el navegador > ContadorDeAvisosService,no pregunta mientras la pantalla está oculta (ADR-06),,OK,2
+frontend,Avisos en el navegador > ActivacionDeAvisosService,"vuelve a registrar el navegador que ya estaba suscrito, para quien entró ahora",,OK,2
+frontend,Avisos en el navegador > ActivacionDeAvisosService,sin claves en el servidor no ofrece nada,,OK,1
+frontend,Avisos en el navegador > ActivacionDeAvisosService,"en iPhone sin instalar guía a la pantalla de inicio (HU08 CA1.4, RNF15)",HU08-CA1.4,OK,2
+frontend,Avisos en el navegador > ActivacionDeAvisosService,pide activar los avisos a quien aún no lo hizo y los registra (HU08 CA1.4),HU08-CA1.4,OK,3
+frontend,data-access de pedidos (D08 §6),sugiere como mucho diez descripciones del catálogo (HU02 CA2.1),HU02-CA2.1,OK,2
+frontend,data-access de pedidos (D08 §6),pide los que están en curso y los que tienen una consulta abierta (W02),,OK,2
+frontend,data-access de pedidos (D08 §6),"lista paginado, solo con los filtros elegidos (HU02 CA8.1, CA8.4)",HU02-CA8.1 HU02-CA8.4,OK,2
+frontend,data-access de pedidos (D08 §6),"con una foto nueva, el ítem corregido viaja como formulario (HU02 CA1.5)",HU02-CA1.5,OK,3
+frontend,data-access de pedidos (D08 §6),"cada cambio viaja con la versión que se vio (HU02 CA5.1, CA6.1, RN22)",HU02-CA5.1 HU02-CA6.1,OK,2
+frontend,data-access de pedidos (D08 §6),junta las tres listas del formulario (HU02 CA1.1),HU02-CA1.1,OK,2
+frontend,data-access de pedidos (D08 §6),entrega la línea de tiempo y el historial del ítem sin la envoltura (HU02 CA7.3),HU02-CA7.3,OK,1
+frontend,crearParametros,omite lo vacío y convierte los booleanos a 1/0,,OK,0
+frontend,crearParametros,envía falso como 0,,OK,0
+frontend,escribirFechaEnLima,"sin dato o con un texto que no es fecha, muestra una raya",,OK,0
+frontend,escribirFechaEnLima,una fecha sola no se corre al día anterior por la zona horaria,,OK,0
+frontend,escribirFechaEnLima,a la medianoche de Lima ya muestra el día siguiente,,OK,0
+frontend,escribirFechaEnLima,muestra día y hora de Lima,,OK,0
+frontend,"AutenticacionService (CU-01.1, ADR-09)",CA1.5: una sesión vencida guarda el motivo para la pantalla de inicio de sesión,,OK,5
+frontend,"AutenticacionService (CU-01.1, ADR-09)","cerrar la sesión la olvida y vuelve al inicio de sesión, aunque el servidor falle",,OK,3
+frontend,"AutenticacionService (CU-01.1, ADR-09)","con la clave temporal entra a cambiarla; si no, al inicio (CU-01.3 CA3.4)",,OK,2
+frontend,"AutenticacionService (CU-01.1, ADR-09)",al abrir la aplicación pregunta una sola vez quién es; un 401 significa «sin sesión»,,OK,2
+frontend,"AutenticacionService (CU-01.1, ADR-09)",pide el token CSRF antes de enviar las credenciales y guarda al usuario,,OK,2
+frontend,"NuevoDespachoPage (W16, CU-05.2)",agrupa por pedido y avisa el saldo que queda al enviar una parte (HU05 CA2.3),HU05-CA2.3,OK,60
+frontend,"NuevoDespachoPage (W16, CU-05.2)",no envía una cantidad mayor que la que hay (HU05 CA2.4),HU05-CA2.4,OK,20
+frontend,"NuevoDespachoPage (W16, CU-05.2)",sin ítems ni equipos pide el motivo del viaje sin carga (HU05 CA2.7),HU05-CA2.7,OK,10
+frontend,"NuevoDespachoPage (W16, CU-05.2)",propone el conductor habitual del vehículo elegido (HU05 CA2.2),HU05-CA2.2,OK,12
+frontend,"NuevoDespachoPage (W16, CU-05.2)",registra el viaje con los ítems marcados y su cantidad (HU05 CA2.1),HU05-CA2.1,OK,13
+frontend,"NuevoDespachoPage (W16, CU-05.2)","la unidad minera solo despacha hacia la oficina, y solo equipos (HU05 CA2.6)",HU05-CA2.6,OK,7
+frontend,"NuevoDespachoPage (W16, CU-05.2)",la oficina registra un vehículo sin salir del despacho (HU05 CA1.4),HU05-CA1.4,OK,6
+frontend,EnvioFormulario,limpia el error anterior al reenviar,,OK,0
+frontend,EnvioFormulario,un error que no es de la API se registra y se informa como inesperado,,OK,0
+frontend,EnvioFormulario,guarda el ErrorApi y lo pinta en el formulario,,OK,1
+frontend,EnvioFormulario,marca el envío en curso y lo termina,,OK,0
+frontend,enteroPositivo,"rechaza cero, negativos, decimales y texto (HU01 CA6.2)",HU01-CA6.2,OK,0
+frontend,enteroPositivo,"acepta un entero mayor que cero, como 30 minutos",,OK,0
+frontend,UsuariosApiService (rutas del D08 §6),las acciones con nombre van por POST a su subruta: nada se borra (CA2.4),,OK,0
+frontend,UsuariosApiService (rutas del D08 §6),lista con los filtros no vacíos y la página,,OK,0
+frontend,UsuariosApiService (rutas del D08 §6),editar envía solo los cambios por PATCH,,OK,0
+frontend,DialogoEtapaComponent (CU-07.2 y CU-07.3),"el taller nuevo queda elegido y el tercero sirve de responsable (HU07 CA3.2, CA5.1)",HU07-CA3.2 HU07-CA5.1,OK,24
+frontend,DialogoEtapaComponent (CU-07.2 y CU-07.3),no requiere taller exige el comentario (HU07 CA2.3),HU07-CA2.3,OK,10
+frontend,DialogoEtapaComponent (CU-07.2 y CU-07.3),"entregar al taller exige el taller y el responsable (HU07 CA3.3, CA5.2)",HU07-CA3.3 HU07-CA5.2,OK,14
+frontend,"RecepcionPage (W19, CU-06.1)",muestra lo que viene en camino a la mina con su carga (HU06 CA1.1),HU06-CA1.1,OK,14
+frontend,"RecepcionPage (W19, CU-06.1)","de lo recibido dice quién, cuándo y qué faltó (HU06 CA2.1)",HU06-CA2.1,OK,2
+frontend,igualAlCampo,la confirmación debe ser igual a la contraseña nueva,,OK,1
+frontend,"textoConIntentosRestantes (D05 W01, HU01 CA1.3)",al quinto fallo avisa que la cuenta quedó bloqueada,HU01-CA1.3,OK,0
+frontend,"textoConIntentosRestantes (D05 W01, HU01 CA1.3)",desde el tercer fallo informa los intentos que quedan,HU01-CA1.3,OK,0
+frontend,"textoConIntentosRestantes (D05 W01, HU01 CA1.3)","si el servidor ya dijo que está bloqueada, no agrega nada",HU01-CA1.3,OK,0
+frontend,"textoConIntentosRestantes (D05 W01, HU01 CA1.3)",no dice nada en los dos primeros fallos,HU01-CA1.3,OK,0
+frontend,DialogoEventoComponent (CU-09.4),"muestra quién, a qué se refiere y lo anterior y lo nuevo (HU09 CA4.2)",HU09-CA4.2,OK,6
+frontend,Guards de sesión,"la misma dirección abre la pantalla que toca según el perfil (W02, W03)",,OK,1
+frontend,Guards de sesión,"sin sesión, lleva al inicio de sesión",,OK,0
+frontend,Guards de sesión,"con sesión, el inicio de sesión lleva a la pantalla de entrada (CU-01.1 CA1.1)",,OK,1
+frontend,Guards de sesión,"con la contraseña temporal pendiente, solo se puede cambiarla (CU-01.3 CA3.4)",,OK,0
+frontend,Guards de sesión,una ruta fuera del perfil lleva a «Sin acceso» (CU-01.1 CA1.6),,OK,1
+frontend,CatalogosApiService y ParametrosApiService (rutas del D08 §6),agrega por POST y edita por PATCH solo lo que cambió,,OK,1
+frontend,CatalogosApiService y ParametrosApiService (rutas del D08 §6),lista un catálogo con los desactivados y la página,,OK,0
+frontend,CatalogosApiService y ParametrosApiService (rutas del D08 §6),desactivar y activar van por POST a su subruta: nada se borra (HU01 CA4.4),HU01-CA4.4,OK,0
+frontend,CatalogosApiService y ParametrosApiService (rutas del D08 §6),cambia el valor de un parámetro por su clave (HU01 CA6.1),HU01-CA6.1,OK,1
+frontend,pedirTodasLasPaginas,"pide ?page=n+1 sobre la misma ruta mientras haya next, sin seguir la URL absoluta",,OK,0
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)",sin señal guarda un borrador que sale solo y lo dice (HU02 CA3.1),HU02-CA3.1,OK,39
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)","si el servidor no responde al enviar, conserva el mismo identificador (HU02 CA3.3)",HU02-CA3.3,OK,18
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)","con señal, «Guardar borrador» espera a que el usuario lo envíe (HU02 CA3.4)",HU02-CA3.4,OK,270
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)","agrega y quita ítems, y el urgente pide su motivo (HU02 CA1.1, CA1.3)",HU02-CA1.1 HU02-CA1.3,OK,19
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)","envía el pedido completo y lleva a su detalle con el código (HU02 CA1.1, CA3.6)",HU02-CA1.1 HU02-CA3.6,OK,22
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)",sin los datos del ítem señala lo que falta y no envía (HU02 CA1.2),HU02-CA1.2,OK,19
+frontend,"NuevoPedidoPage (W05 y W33, CU-02.1 a CU-02.3)",«Más detalles» muestra la fotografía y los demás datos (HU02 CA1.5),HU02-CA1.5,OK,16
+frontend,"ReportesPage (W27, CU-10.1 a CU-10.3)",exporta los indicadores y el reporte con el periodo en pantalla (HU10 CA3.1),HU10-CA3.1,OK,29
+frontend,"ReportesPage (W27, CU-10.1 a CU-10.3)",con el rango al revés lo dice y no pide nada (HU10 CA1.3),HU10-CA1.3,OK,6
+frontend,"ReportesPage (W27, CU-10.1 a CU-10.3)",cambia el periodo con «Todo» y el tipo de reporte (HU10 CA1.1),HU10-CA1.1,OK,6
+frontend,"ReportesPage (W27, CU-10.1 a CU-10.3)","abre con los últimos 30 días: indicadores, pedidos del periodo y reporte (HU10 CA2.1)",HU10-CA2.1,OK,6
+frontend,"ReportesPage (W27, CU-10.1 a CU-10.3)","con un reporte sin filas dice que no hay datos, sin error (HU10 CA1.2)",HU10-CA1.2,OK,3
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),muestra la respuesta de la unidad minera y quién la dio (HU03 CA1.1),HU03-CA1.1,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),cuenta los pedidos distintos de los ítems sin decisión (HU03 CA1.1),HU03-CA1.1,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),en el inicio lo urgente va primero (HU03 CA1.2),HU03-CA1.2,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),postergar envía el motivo y la fecha prevista (HU04 CA6.1),HU04-CA6.1,OK,1
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),la atención parcial envía dos partes con su cantidad y su decisión (HU04 CA4.1),HU04-CA4.1,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),con «Solo urgentes» quedan los urgentes de cada grupo (HU03 CA1.2),HU03-CA1.2,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),calcula el saldo para que las dos partes sumen la cantidad (HU04 CA4.3),HU04-CA4.3,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),envía solo los campos que pide la decisión elegida (HU04 CA1.5),HU04-CA1.5,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),arma los grupos de la bandeja con su cuenta (HU03 CA1.1),HU03-CA1.1,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),un no enviado muestra su motivo y quién lo decidió (HU04 CA5.2),HU04-CA5.2,OK,1
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),escribe cuánto tiempo pasó,,OK,0
+frontend,Reglas de la atención (CU-03.1 a CU-04.6),solo lo que está por comprar se puede marcar como comprado (HU04 CA3.1),HU04-CA3.1,OK,0
+frontend,"DespachosPage (W15, CU-05.2)",la oficina y la unidad minera registran despachos; el Administrador solo consulta (HU05 CA2.6),HU05-CA2.6,OK,13
+frontend,"DespachosPage (W15, CU-05.2)",filtra por el estado elegido (HU05 CA5.3),HU05-CA5.3,OK,3
+frontend,"DespachosPage (W15, CU-05.2)","muestra cada viaje con su código, su carga y su estado (HU05 CA2.1)",HU05-CA2.1,OK,3
+frontend,"DialogoClaveTemporalComponent (CU-01.2 CA2.1, CU-01.3 CA3.4)",muestra la clave temporal con el nombre de la persona y la copia,,OK,2
+frontend,traducirErrorHttp (D08 §3.3),conserva el mensaje literal y el campo de un error de negocio,,OK,0
+frontend,traducirErrorHttp (D08 §3.3),une los textos de cada campo con la forma de DRF (`campos`),,OK,1
+frontend,traducirErrorHttp (D08 §3.3),lee un error que llega dentro de un Blob (descargas),,OK,1
+frontend,traducirErrorHttp (D08 §3.3),distingue la falta de red y la falla del servidor sin cuerpo uniforme,,OK,0
+frontend,traducirErrorHttp (D08 §3.3),"un pedido cortado por tiempo se informa como falla de red, con su propio texto",,OK,0
+frontend,"NuevoPedidoPage por llamada (W14, CU-02.4)",registra a nombre del solicitante con su canal (HU02 CA4.1),HU02-CA4.1,OK,12
+frontend,"NuevoPedidoPage por llamada (W14, CU-02.4)","pide solicitante y canal, y no ofrece guardar borrador (HU02 CA4.1)",HU02-CA4.1,OK,10
+frontend,"Pantallas de la oficina (W03, W11, W12 y W13)",el inicio de la oficina resume lo pendiente (HU03 CA1.1),HU03-CA1.1,OK,7
+frontend,"Pantallas de la oficina (W03, W11, W12 y W13)","«Mis encargos» marca como comprado y vuelve a pedir la lista (HU04 CA2.1, CA3.1)",HU04-CA2.1 HU04-CA3.1,OK,8
+frontend,"Pantallas de la oficina (W03, W11, W12 y W13)","la bandeja agrupa lo pendiente y filtra lo urgente (HU03 CA1.1, CA1.2)",HU03-CA1.1 HU03-CA1.2,OK,3
+frontend,"Pantallas de la oficina (W03, W11, W12 y W13)","«No enviados» permite reevaluar (HU04 CA5.2, CA5.3)",HU04-CA5.2 HU04-CA5.3,OK,7
+frontend,"DialogoRecepcionComponent (W20, CU-06.1)",lo dañado se explica antes de guardar (HU06 CA1.5),HU06-CA1.5,OK,8
+frontend,"DialogoRecepcionComponent (W20, CU-06.1)",no acepta recibir más de lo enviado (HU06 CA1.4),HU06-CA1.4,OK,2
+frontend,"DialogoRecepcionComponent (W20, CU-06.1)",menos cantidad que la enviada queda como faltante (HU06 CA1.3),HU06-CA1.3,OK,2
+frontend,"DialogoRecepcionComponent (W20, CU-06.1)","si llegó completo, se confirma todo de una vez, con sus equipos (HU06 CA1.2)",HU06-CA1.2,OK,2
+frontend,DialogoBajaComponent (CU-07.6),"exige el motivo y un responsable antes de dar de baja (HU07 CA6.1, CA6.2)",HU07-CA6.1 HU07-CA6.2,OK,7
+frontend,Pipes de formato,errorCampo muestra el texto del error del control,,OK,0
+frontend,Pipes de formato,fechaLima muestra la fecha con la hora de Lima (CG7),,OK,0
+frontend,Pipes de formato,etiquetaRol escribe el perfil como lo ve el usuario (D05 §5.1),,OK,0
+frontend,"DialogoCompraComponent (W12, CU-04.3)","envía la fecha corregida en hora de Lima y el proveedor (HU04 CA3.2, CA3.3)",HU04-CA3.2 HU04-CA3.3,OK,11
+frontend,"DialogoCompraComponent (W12, CU-04.3)",sin tocar la fecha la pone el servidor (HU04 CA3.1),HU04-CA3.1,OK,5
+frontend,MantenimientoApiService (rutas del módulo 7),"con foto, el reporte viaja como formulario (HU07 CA1.1)",HU07-CA1.1,OK,1
+frontend,MantenimientoApiService (rutas del módulo 7),cada cambio envía la versión vista (HU07 CA2.1),HU07-CA2.1,OK,0
+frontend,MantenimientoApiService (rutas del módulo 7),lista las órdenes con sus filtros (HU07 CA8.2),HU07-CA8.2,OK,0
+frontend,MantenimientoApiService (rutas del módulo 7),"pide la ubicación, el historial del equipo y los tiempos (HU07 CA7.1, CA8.1, CA8.3)",HU07-CA7.1 HU07-CA8.1 HU07-CA8.3,OK,1
+frontend,"CatalogosPage (W30, CU-01.4)","un valor inactivo se sigue viendo, tenue y con su estado (HU01 CA4.2)",HU01-CA4.2,OK,8
+frontend,"CatalogosPage (W30, CU-01.4)",un nombre repetido muestra el mensaje del servidor en el campo (HU01 CA4.3),HU01-CA4.3,OK,4
+frontend,"CatalogosPage (W30, CU-01.4)",al elegir otro catálogo pide sus valores desde la primera página,,OK,2
+frontend,"CatalogosPage (W30, CU-01.4)","al apagar «Activo» en la edición, desactiva el valor sin borrarlo (HU01 CA4.4)",HU01-CA4.4,OK,2
+frontend,"CatalogosPage (W30, CU-01.4)",agrega un valor al catálogo abierto y vuelve a listar (HU01 CA4.2),HU01-CA4.2,OK,2
+frontend,"CatalogosPage (W30, CU-01.4)",muestra los ocho catálogos y abre el de la dirección con activos e inactivos (HU01 CA4.1),HU01-CA4.1,OK,3
+frontend,"CatalogosPage (W30, CU-01.4)",no ofrece eliminar un valor: solo editarlo y desactivarlo (HU01 CA4.4),HU01-CA4.4,OK,2
+frontend,"CatalogosPage (W30, CU-01.4)","al cambiar el nombre, envía solo lo que cambió",,OK,2
+frontend,Borradores en el teléfono (CU-02.3),"guarda, reemplaza por su identificador y lista del más reciente al más antiguo (HU02 CA3.1)",HU02-CA3.1,OK,14
+frontend,Borradores en el teléfono (CU-02.3),"cada usuario solo ve los suyos y se conservan hasta descartarlos (HU02 CA3.4, CA3.5)",HU02-CA3.4 HU02-CA3.5,OK,4
+frontend,PedidoAlServidor: cancelación,al cerrarse la pantalla cancela el pedido que estaba en curso,,OK,0
+frontend,PedidoAlServidor: cancelación,una respuesta lenta de un pedido anterior no pisa a la del pedido nuevo,,OK,0
+frontend,"DetallePedidoPage en la oficina (W09, CU-03.2 y CU-04.1)","muestra los responsables y pide decidir la atención del ítem (HU04 CA1.1, CA2.1)",HU04-CA1.1 HU04-CA2.1,OK,25
+frontend,"DetallePedidoPage en la oficina (W09, CU-03.2 y CU-04.1)",si ya lo leyó no vuelve a registrar la lectura (HU03 CA2.2),HU03-CA2.2,OK,3
+frontend,"DetallePedidoPage en la oficina (W09, CU-03.2 y CU-04.1)",al abrirlo por primera vez registra la lectura y la muestra (HU03 CA2.1),HU03-CA2.1,OK,9
+frontend,BuscadorGlobalComponent (W26),"lleva a la búsqueda con lo escrito, sin espacios de más (HU09 CA3.1)",HU09-CA3.1,OK,21
+frontend,BuscadorGlobalComponent (W26),con el campo vacío no navega (HU09 CA3.1),HU09-CA3.1,OK,11
+frontend,BuscadorGlobalComponent (W26),«Ctrl K» enfoca el campo y otra tecla no,,OK,6
+frontend,SiPuedeDirective (CU-01.1 CA1.6),muestra el contenido solo al perfil con el permiso y reacciona al cambio de sesión,,OK,4
+frontend,aplicarErrorEnFormulario,marca en cada control el texto que mandó el servidor para su campo,,OK,0
+frontend,"BorradoresPage (W06, CU-02.3)",se puede editar o descartar antes de enviarlo (HU02 CA3.4),HU02-CA3.4,OK,7
+frontend,"BorradoresPage (W06, CU-02.3)",lista los borradores del usuario con fecha y hora (HU02 CA3.1),HU02-CA3.1,OK,2
+frontend,"BorradoresPage (W06, CU-02.3)",sin borradores lo dice (HU02 CA3.6),HU02-CA3.6,OK,2
+frontend,"BorradoresPage (W06, CU-02.3)",«Enviar ahora» solo se puede con conexión (HU02 CA3.2),HU02-CA3.2,OK,1
+frontend,InicioAdministradorPage (W04),"muestra los indicadores I1, I3, I5 e I7, los estados y la actividad (HU10 CA2.1)",HU10-CA2.1,OK,6
+frontend,"ReportarFallaPage (W23, CU-07.1)",el equipo registrado en el momento queda elegido y se reporta (HU07 CA1.2),HU07-CA1.2,OK,17
+frontend,"ReportarFallaPage (W23, CU-07.1)","sin equipo, falla y si detiene la operación no se envía (HU07 CA1.1)",HU07-CA1.1,OK,8
+frontend,"Envío de pedidos (CU-02.1, RNF06)","con fotos viaja como formulario, cada una en la posición de su ítem (HU02 CA1.5)",HU02-CA1.5,OK,1
+frontend,"Envío de pedidos (CU-02.1, RNF06)","el identificador es un UUID distinto cada vez, también sin página segura (HU02 CA3.3)",HU02-CA3.3,OK,0
+frontend,"Envío de pedidos (CU-02.1, RNF06)","sin fotos viaja como JSON, con el identificador del teléfono (HU02 CA3.3)",HU02-CA3.3,OK,1
+frontend,"DetallePedidoPage (W08, CU-02.5 a CU-02.8)",al tocar un ítem abre su panel con el historial (HU02 CA7.3),HU02-CA7.3,OK,4
+frontend,"DetallePedidoPage (W08, CU-02.5 a CU-02.8)","muestra cada ítem con su estado y la consulta de la oficina (HU02 CA8.2, CA7.1)",HU02-CA7.1 HU02-CA8.2,OK,4
+frontend,"DetallePedidoPage (W08, CU-02.5 a CU-02.8)","agregar y corregir abren el panel lateral con las listas (HU02 CA5.1, CA5.3)",HU02-CA5.1 HU02-CA5.3,OK,4
+frontend,"DetallePedidoPage (W08, CU-02.5 a CU-02.8)",anular abre el diálogo del motivo y vuelve a pedir el pedido (HU02 CA6.3),HU02-CA6.3,OK,7
+frontend,"DetallePedidoPage (W08, CU-02.5 a CU-02.8)","solo ofrece las acciones que este usuario puede hacer (HU02 CA5.2, CA6.5)",HU02-CA5.2 HU02-CA6.5,OK,3
+frontend,"DetallePedidoPage (W08, CU-02.5 a CU-02.8)","al guardar la anulación y la respuesta envía la versión vista (HU02 CA6.1, CA7.1)",HU02-CA6.1 HU02-CA7.1,OK,3
+frontend,PedidoAlServidor: respuesta y errores,guarda la respuesta y deja de cargar,,OK,0
+frontend,PedidoAlServidor: respuesta y errores,una falla de programación se muestra con el aviso de la interfaz,,OK,0
+frontend,PedidoAlServidor: respuesta y errores,muestra literal el mensaje del servidor cuando el pedido falla,,OK,0
+frontend,PedidoAlServidor: respuesta y errores,"llama a alRecibir con la respuesta, para lo que la pantalla hace además de mostrarla",,OK,0
+frontend,textoDeError,prioriza el texto del servidor y traduce los validadores,,OK,1
+frontend,SelectorPeriodoComponent (HU-M08-01 CA04),"sin límite, cualquier mes",,OK,5
+frontend,SelectorPeriodoComponent (HU-M08-01 CA04),antes del límite deja avanzar y retroceder,,OK,3
+frontend,SelectorPeriodoComponent (HU-M08-01 CA04),en el mes del límite no deja avanzar al mes siguiente,,OK,2
+frontend,SelectorPeriodoComponent (HU-M08-01 CA04),al pasar al año del límite el mes se recorta para no quedar en el futuro,,OK,2
+frontend,SelectorPeriodoComponent (HU-M08-01 CA04),la lista de años termina en el del límite,,OK,2
+frontend,SelectorPeriodoComponent (HU-M08-01 CA04),"en el año del límite la lista no ofrece meses futuros; en un año anterior, los doce",,OK,4
+frontend,"UsuariosPage (W29, CU-01.2 y CU-01.3)","CA2.1: al crear, muestra la contraseña temporal una sola vez",,OK,11
+frontend,"UsuariosPage (W29, CU-01.2 y CU-01.3)","lista los usuarios de la primera página, sin filtros",,OK,4
+frontend,"UsuariosPage (W29, CU-01.2 y CU-01.3)",CA2.5: el rechazo del servidor (único Administrador) se avisa con su mensaje,,OK,4
+frontend,"UsuariosPage (W29, CU-01.2 y CU-01.3)",CA2.3: desactivar pide confirmar y después vuelve a listar,,OK,4
+frontend,"UsuariosPage (W29, CU-01.2 y CU-01.3)",cancelar la confirmación no envía nada,,OK,3
+frontend,"UsuariosPage (W29, CU-01.2 y CU-01.3)",CA3.4: restablecer la contraseña muestra la temporal nueva,,OK,3
+frontend,"VehiculosPage (W21, CU-05.1)",el dueño viaja solo si el vehículo es alquilado (HU05 CA1.3),HU05-CA1.3,OK,4
+frontend,"VehiculosPage (W21, CU-05.1)",solo la oficina registra vehículos; el Administrador los consulta (HU05 CA1.1),HU05-CA1.1,OK,3
+frontend,"VehiculosPage (W21, CU-05.1)","muestra la placa, la clase, la titularidad, el conductor y si está en viaje (HU05 CA1.1)",HU05-CA1.1,OK,2
+frontend,"DetalleOrdenPage (W24, CU-07.2 a CU-07.7)","la oficina ve los datos, los tiempos, el historial y los botones (HU07 CA2.5, CA7.2)",HU07-CA2.5 HU07-CA7.2,OK,13
+frontend,"DetalleOrdenPage (W24, CU-07.2 a CU-07.7)",la unidad minera no pide los tiempos (HU07 CA7.1),HU07-CA7.1,OK,3
+frontend,"DetalleOrdenPage (W24, CU-07.2 a CU-07.7)",al cerrar el diálogo de baja vuelve a pedir la orden (HU07 CA6.1),HU07-CA6.1,OK,2
+frontend,ConectividadService,sigue los eventos online y offline del navegador,,OK,1
+frontend,InicioMinaPage (W02 y W32),"avisa de los borradores, cuenta lo que está en curso y muestra las consultas (HU02 CA3.1, CA7.1)",HU02-CA3.1 HU02-CA7.1,OK,6
+frontend,InicioMinaPage (W02 y W32),se responde desde el inicio con la versión del ítem (HU02 CA7.1),HU02-CA7.1,OK,2
+frontend,Sincronización de borradores (CU-02.3 CA3.2),"no envía solo lo que se guardó para después, ni sin señal (HU02 CA3.4)",HU02-CA3.4,OK,3
+frontend,Sincronización de borradores (CU-02.3 CA3.2),"si la red se corta, el borrador se conserva para reintentar (HU02 CA3.3)",HU02-CA3.3,OK,3
+frontend,Sincronización de borradores (CU-02.3 CA3.2),"envía los pendientes, los borra y avisa el código asignado (HU02 CA3.2, CA3.6)",HU02-CA3.2 HU02-CA3.6,OK,4
+frontend,Sincronización de borradores (CU-02.3 CA3.2),un pedido que el servidor rechaza queda marcado para corregirlo (HU02 CA3.4),HU02-CA3.4,OK,2
+frontend,Matriz de permisos por perfil (D05 §5.1),"la Unidad minera registra pedidos y confirma recepciones, pero no atiende ni administra",,OK,0
+frontend,Matriz de permisos por perfil (D05 §5.1),"solo el Administrador gestiona usuarios (CU-01.1 CA1.6); sin perfil, nada",,OK,0
+frontend,Matriz de permisos por perfil (D05 §5.1),"la Oficina atiende, despacha y registra por llamada, pero no administra usuarios",,OK,0
+frontend,Matriz de permisos por perfil (D05 §5.1),define cada operación una sola vez,,OK,0
+frontend,"NotificacionesPage (W25, CU-08.2)",lista los avisos y distingue los nuevos (HU08 CA2.1),HU08-CA2.1,OK,5
+frontend,"NotificacionesPage (W25, CU-08.2)",marca todas como leídas y vuelve a pedir la bandeja (HU08 CA2.3),HU08-CA2.3,OK,1
+frontend,"NotificacionesPage (W25, CU-08.2)","sin nada nuevo no deja marcar, y sin avisos lo dice",,OK,2
+frontend,"NotificacionesPage (W25, CU-08.2)",al tocar un aviso lo marca leído y abre su registro (HU08 CA2.2),HU08-CA2.2,OK,1
+frontend,decimalPositivo,normaliza la coma decimal del teclado en español,,OK,0
+frontend,decimalPositivo,acepta números positivos con punto o coma y hasta dos decimales,,OK,1
+frontend,decimalPositivo,"rechaza cero, negativos, texto y más de dos decimales",,OK,0
+frontend,Presentación del mantenimiento,cuenta las órdenes abiertas de cada etapa y del tipo elegido (HU07 CA8.2),HU07-CA8.2,OK,0
+frontend,Presentación del mantenimiento,las órdenes anteriores no incluyen la que se está viendo (HU07 CA8.3),HU07-CA8.3,OK,0
+frontend,Presentación del mantenimiento,marca como prioritaria la que detiene la operación y sigue abierta (HU07 CA1.4),HU07-CA1.4,OK,0
+frontend,Presentación del mantenimiento,"escribe la duración en días, horas o minutos, y «—» si no ocurrió (HU07 CA7.3)",HU07-CA7.3,OK,0
+frontend,Presentación del mantenimiento,"las etapas sin tiempo figuran sin él (HU07 CA7.1, CA7.3)",HU07-CA7.1 HU07-CA7.3,OK,0
+frontend,Presentación del mantenimiento,el historial va del cambio más reciente al más antiguo (HU07 CA2.5),HU07-CA2.5,OK,0
+frontend,AtencionDelPedidoService (CU-03.2 a CU-04.6),"decidir y asignar guardan con la versión vista (HU04 CA1.8, CA2.2)",HU04-CA1.8 HU04-CA2.2,OK,1
+frontend,AtencionDelPedidoService (CU-03.2 a CU-04.6),al registrar la lectura avisa quién y a qué hora (HU03 CA2.1),HU03-CA2.1,OK,0
+frontend,AtencionDelPedidoService (CU-03.2 a CU-04.6),"comprar, revertir y reevaluar abren su diálogo y guardan (HU04 CA3.1, CA1.7, CA5.3)",HU04-CA1.7 HU04-CA3.1 HU04-CA5.3,OK,0
+frontend,ListadoPaginado,guarda el ErrorApi de una carga fallida,,OK,0
+frontend,ListadoPaginado,carga con el filtro y la página actuales,,OK,0
+frontend,ListadoPaginado,una consulta nueva cancela la anterior: una respuesta lenta no pisa a la reciente,,OK,0
+frontend,ListadoPaginado,filtrar vuelve a la primera página,,OK,0
+frontend,"AuditoriaPage (W28, CU-09.4)",lista los eventos sin filtros y los usuarios del filtro (HU09 CA4.1),HU09-CA4.1,OK,9
+frontend,"AuditoriaPage (W28, CU-09.4)","filtra por operación, fechas y texto, y «Limpiar filtros» vuelve a todo (HU09 CA4.1)",HU09-CA4.1,OK,3
+frontend,"AuditoriaPage (W28, CU-09.4)",abre el detalle del evento elegido (HU09 CA4.2),HU09-CA4.2,OK,3
+frontend,"AuditoriaPage (W28, CU-09.4)",no ofrece editar ni borrar ningún registro (HU09 CA1.2),HU09-CA1.2,OK,3
+frontend,"DialogoGuiaComponent (W17, CU-05.3)",la de un despacho anulado lo dice bien visible (HU05 CA5.5),HU05-CA5.5,OK,3
+frontend,"DialogoGuiaComponent (W17, CU-05.3)","tiene el viaje, los ítems con su pedido, los equipos y las tres firmas (HU05 CA3.1)",HU05-CA3.1,OK,1
+frontend,"ParametrosPage (W31, CU-01.6)",sin cambios no pide nada al servidor,,OK,5
+frontend,"ParametrosPage (W31, CU-01.6)",el rechazo del servidor se muestra con su mensaje (HU01 CA6.2),HU01-CA6.2,OK,2
+frontend,"ParametrosPage (W31, CU-01.6)",un plazo en cero no se envía y se avisa en el campo (HU01 CA6.2),HU01-CA6.2,OK,2
+frontend,"ParametrosPage (W31, CU-01.6)","guarda solo el plazo que cambió, en minutos, y vuelve a leerlos (HU01 CA6.1)",HU01-CA6.1,OK,6
+frontend,"ParametrosPage (W31, CU-01.6)","muestra el plazo urgente en minutos y el regular en horas, como el prototipo",,OK,3
+frontend,"erroresInterceptor (D08 §3.3, D06 §8.2)",la contraseña temporal pendiente lleva a cambiarla (CU-01.3 CA3.4),,OK,1
+frontend,"erroresInterceptor (D08 §3.3, D06 §8.2)",avisa el 403 de un perfil sin permiso y la falla del servidor (CU-01.1 CA1.6),,OK,0
+frontend,"erroresInterceptor (D08 §3.3, D06 §8.2)",un 401 con sesión la da por vencida (CU-01.1 CA1.5),,OK,1
+frontend,"erroresInterceptor (D08 §3.3, D06 §8.2)",un 401 de la propia sesión no expira nada: lo muestra la pantalla,,OK,0
+frontend,"erroresInterceptor (D08 §3.3, D06 §8.2)",entrega siempre un ErrorApi con el mensaje literal del servidor y su campo,,OK,0
+frontend,"ArmazonComponent (D05 §5.1, CU-01.1 CA1.1)",oculta el menú mientras la contraseña temporal esté pendiente (CU-01.3 CA3.4),,OK,9
+frontend,"ArmazonComponent (D05 §5.1, CU-01.1 CA1.1)","en tableta y escritorio el menú queda fijo al lado, sin botón de menú ni barra inferior",,OK,10
+frontend,"ArmazonComponent (D05 §5.1, CU-01.1 CA1.1)",cierra la sesión desde el menú del usuario,,OK,5
+frontend,"ArmazonComponent (D05 §5.1, CU-01.1 CA1.1)",construye el menú con el perfil de la sesión,,OK,5
+frontend,"ArmazonComponent (D05 §5.1, CU-01.1 CA1.1)",en el teléfono el menú se abre con su botón y aparece la barra inferior (D05 §8.5),,OK,5
+frontend,CambiarClavePage (CU-01.3 CA3.4),no envía si la confirmación no coincide,,OK,5
+frontend,CambiarClavePage (CU-01.3 CA3.4),con la clave temporal pide definirla y ofrece cerrar sesión,,OK,2
+frontend,CambiarClavePage (CU-01.3 CA3.4),"cambia la clave, vuelve a leer la sesión y va al inicio con el mensaje del servidor",,OK,4
+frontend,CambiarClavePage (CU-01.3 CA3.4),RNF10: el rechazo del servidor queda en su campo,,OK,3
+frontend,"DespachosApiService (HU05, HU06)",anula con motivo y versión; no hay forma de borrar (HU05 CA5.1),HU05-CA5.1,OK,1
+frontend,"DespachosApiService (HU05, HU06)",según el sentido pide los equipos reparados o los averiados (HU07 CA4.1),HU07-CA4.1,OK,0
+frontend,"DespachosApiService (HU05, HU06)","filtra la lista por estado y página, sin mandar los filtros vacíos (HU05 CA2.1)",HU05-CA2.1,OK,0
+frontend,"DespachosApiService (HU05, HU06)",pide la reposición por la ruta de recepción (HU06 CA3.1),HU06-CA3.1,OK,1
+frontend,"DespachosApiService (HU05, HU06)","confirma la recepción con las líneas y la versión que se vio (HU06 CA1.1, RN22)",HU06-CA1.1,OK,0
+frontend,"PedidosPage (W07, CU-02.8)","la oficina ve todos, sin ese filtro y con «Pedido por llamada» (HU02 CA8.3)",HU02-CA8.3,OK,8
+frontend,"PedidosPage (W07, CU-02.8)",la unidad minera puede ver solo los suyos (HU02 CA8.1),HU02-CA8.1,OK,3
+frontend,"PedidosPage (W07, CU-02.8)","muestra código, solicitante, estado y cuántos hay (HU02 CA8.1, CA8.4)",HU02-CA8.1 HU02-CA8.4,OK,3
+frontend,"MantenimientoPage (W22, CU-07.8)","al tocar una etapa filtra por su estado, y al tocarla otra vez lo quita (HU07 CA8.2)",HU07-CA8.2,OK,8
+frontend,"MantenimientoPage (W22, CU-07.8)",muestra las órdenes abiertas con su tiempo fuera de operación (HU07 CA8.1),HU07-CA8.1,OK,6
+frontend,"MantenimientoPage (W22, CU-07.8)",solo la unidad minera reporta fallas (HU07 CA1.1),HU07-CA1.1,OK,2
+frontend,elegirPalabraSegunCantidad,usa el singular solo cuando la cantidad es 1,,OK,0
+frontend,"AutenticacionService sin señal (CU-02.3, ADR-22)","sin red abre con el último usuario del teléfono, para guardar borradores (HU02 CA3.1)",HU02-CA3.1,OK,1
+frontend,"AutenticacionService sin señal (CU-02.3, ADR-22)","si el servidor dice que no hay sesión, olvida al recordado",,OK,0
+frontend,data-access de reportes y búsqueda,pide un reporte por su tipo (HU10 CA1.1),HU10-CA1.1,OK,0
+frontend,data-access de reportes y búsqueda,exporta con los mismos filtros y formato xlsx (HU10 CA3.1),HU10-CA3.1,OK,1
+frontend,data-access de reportes y búsqueda,pide los indicadores del periodo y omite la fecha vacía (HU10 CA2.1),HU10-CA2.1,OK,0
+frontend,data-access de reportes y búsqueda,"busca cada grupo en su listado, con su página (HU09 CA3.3)",HU09-CA3.3,OK,0
+frontend,"BusquedaPage (W26, CU-09.3)","en el teléfono, el campo de la página lleva a la búsqueda (HU09 CA3.1)",HU09-CA3.1,OK,6
+frontend,"BusquedaPage (W26, CU-09.3)",el Administrador exporta un grupo con los mismos filtros (HU10 CA3.1),HU10-CA3.1,OK,2
+frontend,"BusquedaPage (W26, CU-09.3)",quien no puede exportar no ve el botón (HU10 CA3.1),HU10-CA3.1,OK,1
+frontend,"BusquedaPage (W26, CU-09.3)",sin texto pide que se escriba algo y no consulta (HU09 CA3.1),HU09-CA3.1,OK,1
+frontend,"BusquedaPage (W26, CU-09.3)",busca el texto en los cuatro grupos y dice cuáles no tienen resultados (HU09 CA3.1),HU09-CA3.1,OK,2
+frontend,"BusquedaPage (W26, CU-09.3)",combina el texto con las fechas (HU09 CA3.1),HU09-CA3.1,OK,3
+frontend,"Mes anterior, mes siguiente y comparación de meses",después de diciembre viene enero del año siguiente,,OK,0
+frontend,"Mes anterior, mes siguiente y comparación de meses",compara primero el año y después el mes,,OK,0
+frontend,"Mes anterior, mes siguiente y comparación de meses",antes de enero viene diciembre del año anterior,,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)",avisa lo que está sin leer y para cuándo se necesita (HU02 CA8.1),HU02-CA8.1,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)","el inicio saluda, avisa de borradores y junta las consultas (W02)",,OK,1
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)","un anulado sigue visible con su motivo, su autor y su fecha (HU02 CA6.6)",HU02-CA6.6,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)",de una línea ligada dice si es un saldo o una reposición (HU06 CA3.2),HU06-CA3.2,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)",muestra la decisión de la oficina sobre cada ítem (HU02 CA8.2),HU02-CA8.2,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)","cuenta los ítems por estado, en singular y en plural (HU02 CA8.2)",HU02-CA8.2,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)","un borrador dice si saldrá solo, si espera o por qué se rechazó (HU02 CA3.1)",HU02-CA3.1,OK,0
+frontend,"Cómo se escriben los pedidos (W02, W06, W07, W08)",la línea de tiempo nombra cada cambio con su responsable (HU02 CA7.3),HU02-CA7.3,OK,0
+frontend,FormularioItemComponent: sugerencias del catálogo (CU-02.2),sugiere desde la tercera letra (HU02 CA2.1),HU02-CA2.1,OK,10
+frontend,FormularioItemComponent: sugerencias del catálogo (CU-02.2),al elegir una sugerencia completa la descripción y su unidad (HU02 CA2.2),HU02-CA2.2,OK,9
+frontend,FormularioItemComponent: sugerencias del catálogo (CU-02.2),sin coincidencias se escribe libremente (HU02 CA2.3),HU02-CA2.3,OK,5
+frontend,FormularioUsuarioComponent (CU-01.2),en la edición trae los datos y no deja cambiar el nombre de usuario,,OK,6
+frontend,FormularioUsuarioComponent (CU-01.2),emite el valor con el perfil y el cargo,,OK,3
+frontend,FormularioUsuarioComponent (CU-01.2),CA2.2: pinta en su campo el nombre de usuario repetido que rechazó el servidor,,OK,4
+frontend,Valores del pedido en la auditoría (HU09 CA2.1),escribe los campos y los valores como se leen en pantalla,HU09-CA2.1,OK,0
+frontend,credencialesInterceptor (ADR-09),lee el valor de una cookie,,OK,1
+frontend,credencialesInterceptor (ADR-09),a un sitio ajeno no le envía ni la cookie ni el token,,OK,0
+frontend,credencialesInterceptor (ADR-09),envía la cookie siempre y el token CSRF solo en lo que cambia datos,,OK,1
+frontend,"DetalleDespachoPage (W18, CU-05 y CU-06)",un anulado conserva su motivo (HU05 CA5.3),HU05-CA5.3,OK,7
+frontend,"DetalleDespachoPage (W18, CU-05 y CU-06)",el Administrador anula pero no imprime la guía (HU05 CA5.1),HU05-CA5.1,OK,2
+frontend,"DetalleDespachoPage (W18, CU-05 y CU-06)","pide la reposición de lo que llegó observado, tras confirmar (HU06 CA3.1)",HU06-CA3.1,OK,3
+frontend,"DetalleDespachoPage (W18, CU-05 y CU-06)",solo ofrece lo que el servidor permite (HU05 CA5.2),HU05-CA5.2,OK,2
+frontend,"DetalleDespachoPage (W18, CU-05 y CU-06)",muestra lo que viaja y avisa que está en camino (HU05 CA2.1),HU05-CA2.1,OK,2
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)","la acción principal es Nuevo pedido en la mina, Despacho en la oficina y ninguna para el Administrador",,OK,0
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)","«Despachos» se marca solo en su ruta exacta; «Pedidos», también en sus hijas",,OK,0
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)",agrupa por sección sin cambiar el orden,,OK,0
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)",el Administrador ve la consulta y la administración (CU-01.1 CA1.6: solo él ve Usuarios),,OK,0
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)","la Oficina ve la atención y la gestión, sin la administración",,OK,1
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)",la barra inferior del teléfono sigue el D05 §5.1,,OK,0
+frontend,"Menú por perfil (D05 §5.1, CU-01.1 CA1.1)","la Unidad minera ve sus pedidos, la recepción y las notificaciones",,OK,0
+frontend,Formulario del pedido (CU-02.1),"al corregir, la cantidad se muestra sin ceros de más (HU02 CA5.1)",HU02-CA5.1,OK,0
+frontend,Formulario del pedido (CU-02.1),un borrador se abre con lo que se guardó (HU02 CA3.4),HU02-CA3.4,OK,1
+frontend,Formulario del pedido (CU-02.1),"arma el pedido sin espacios sobrantes, con la coma como decimal y su identificador (HU02 CA1.1)",HU02-CA1.1,OK,1
+frontend,Formulario del pedido (CU-02.1),"exige descripción, cantidad mayor que cero y unidad en cada ítem (HU02 CA1.2)",HU02-CA1.2,OK,0
+frontend,Formulario del pedido (CU-02.1),exige el motivo solo si es urgente (HU02 CA1.3),HU02-CA1.3,OK,0
+frontend,Formulario del pedido (CU-02.1),propone el día siguiente y no admite una fecha pasada (HU02 CA1.4),HU02-CA1.4,OK,1
+frontend,Fechas y horas de la planta,"hoy es el día de Lima, no el de UTC: a las 23:59 de Lima sigue siendo el 12",,OK,0
+frontend,Fechas y horas de la planta,a la medianoche de Lima ya es el día siguiente,,OK,0
+frontend,Fechas y horas de la planta,"convierte el valor de un campo de fecha y hora al ISO de la planta, y vacío en null",,OK,0
+frontend,Fechas y horas de la planta,"el último día del mes, de noche en Lima, el mes en curso sigue siendo ese mes",,OK,0
+frontend,Fechas y horas de la planta,"el 31 de diciembre de noche en Lima el mes en curso es diciembre, aunque en UTC ya sea enero",,OK,0
+frontend,Fechas y horas de la planta,separa una fecha-hora ISO en la fecha y la hora de Lima,,OK,0
+frontend,CambiosEventoComponent (CU-09.4),"muestra por cada dato el valor anterior y el nuevo, con sus nombres (HU09 CA4.2)",HU09-CA4.2,OK,1
+frontend,Piezas compartidas de pantalla,las acciones de una fila ofrecen desactivar a un activo y reactivar a un inactivo: nunca eliminar,,OK,4
+frontend,Piezas compartidas de pantalla,"sin error, el aviso no ocupa lugar",,OK,0
+frontend,Piezas compartidas de pantalla,"el encabezado muestra título, subtítulo y el enlace para volver",,OK,1
+frontend,Piezas compartidas de pantalla,el estado vacío muestra su mensaje con rol de estado,,OK,0
+frontend,Piezas compartidas de pantalla,"el aviso de error muestra el mensaje literal del servidor, como alerta",,OK,1
+frontend,Piezas compartidas de pantalla,"la insignia lleva ícono y texto, nunca solo color (D05 §10 prioridad 7)",,OK,4
+frontend,Fotografía del ítem (HU02 CA1.5),conserva la proporción y deja el lado mayor en 1600 px,HU02-CA1.5,OK,0
+frontend,Fotografía del ítem (HU02 CA1.5),reduce una foto pesada y deja igual una liviana o lo que no es imagen,HU02-CA1.5,OK,160
+frontend,reglas de reportes y búsqueda,nombra la actividad en lenguaje del proceso y omite los ingresos (HU09 CA4.1),HU09-CA4.1,OK,0
+frontend,reglas de reportes y búsqueda,presenta un reporte sin datos sin filas ni totales (HU10 CA1.2),HU10-CA1.2,OK,0
+frontend,reglas de reportes y búsqueda,escribe las celdas según el tipo y deja vacías las que no tienen total (HU10 CA1.1),HU10-CA1.1,OK,0
+frontend,reglas de reportes y búsqueda,convierte cada resultado en una fila que lleva a su detalle (HU09 CA3.1),HU09-CA3.1,OK,1
+frontend,reglas de reportes y búsqueda,escribe las etapas de I7 en días y los pedidos por tipo (HU10 CA2.1),HU10-CA2.1,OK,0
+frontend,reglas de reportes y búsqueda,suma los leídos a «En atención» y da a la mayor barra el largo completo (HU10 CA1.1),HU10-CA1.1,OK,0
+frontend,reglas de reportes y búsqueda,"escribe cada indicador con su nombre del D02 y «Sin datos», no cero (HU10 CA2.2)",HU10-CA2.2,OK,0
+frontend,reglas de reportes y búsqueda,detecta el rango con el inicio posterior al fin (HU10 CA1.3),HU10-CA1.3,OK,0
+frontend,reglas de reportes y búsqueda,"arma el periodo de 7 y 30 días contando hoy, y «Todo» sin fechas (HU10 CA1.1)",HU10-CA1.1,OK,0
+frontend,reglas de reportes y búsqueda,"dice la hora de hoy, «ayer» o el día del movimiento (HU09 CA4.1)",HU09-CA4.1,OK,1
+frontend,"LoginPage (W01, CU-01.1)",CA1.1: con credenciales válidas va a la pantalla de entrada de su perfil,,OK,7
+frontend,"LoginPage (W01, CU-01.1)",«¿Olvidó su contraseña?» explica que la restablece el Administrador (ADR-18),,OK,3
+frontend,"LoginPage (W01, CU-01.1)",CA1.3: desde el tercer fallo seguido dice cuántos intentos quedan (D05 §7.1),,OK,4
+frontend,"LoginPage (W01, CU-01.1)","CA1.2: muestra el rechazo literal del servidor sobre el formulario, sin marcar un campo",,OK,3
+frontend,"LoginPage (W01, CU-01.1)",no envía un formulario incompleto,,OK,2
+frontend,comoErrorApi,deja pasar sin tocarlo un error que ya viene normalizado del servidor,,OK,1
+frontend,comoErrorApi,convierte una falla de programación en el aviso de la interfaz y la registra en la consola,,OK,0
+frontend,MarcoListadoComponent,"sin filas muestra el estado vacío en lugar de la tabla, con el paginador de 20",,OK,1
+complementaria,pruebas_complementarias,test_hu02_ca4_3_el_solicitante_ve_como_propio_lo_que_registro_la_oficina,HU02-CA4.3,OK,
+complementaria,pruebas_complementarias,test_hu03_ca2_3_la_mina_ve_que_fue_leido_y_a_que_hora,HU03-CA2.3,OK,
+complementaria,pruebas_complementarias,test_hu04_ca1_6_el_item_decidido_deja_de_estar_pendiente,HU04-CA1.6,OK,
+complementaria,pruebas_complementarias,test_hu04_ca4_2_y_ca4_4_las_dos_lineas_de_una_atencion_parcial,HU04-CA4.2 HU04-CA4.4,OK,
+complementaria,pruebas_complementarias,test_hu04_ca8_1_y_ca8_4_estado_calculado_con_items_anulados,HU04-CA8.1 HU04-CA8.4,OK,
+complementaria,pruebas_complementarias,test_hu05_ca3_2_la_guia_mantiene_el_codigo_y_refleja_los_cambios,HU05-CA3.2,OK,
+complementaria,pruebas_complementarias,test_hu05_ca4_3_la_llegada_es_la_de_la_primera_recepcion,HU05-CA4.3,OK,
+complementaria,pruebas_complementarias,test_hu06_ca2_2_y_hu09_ca2_3_el_faltante_se_decide_de_nuevo_y_guarda_su_historia,HU06-CA2.2 HU09-CA2.3,OK,
+complementaria,pruebas_complementarias,test_hu06_ca2_3_el_solicitante_anula_el_faltante_que_ya_no_necesita,HU06-CA2.3,OK,
+complementaria,pruebas_complementarias,test_hu07_ca4_6_la_guia_lista_el_equipo_con_el_codigo_de_su_orden,HU07-CA4.6,OK,
+complementaria,pruebas_complementarias,test_hu09_ca2_2_la_mina_ve_el_mismo_historial_que_la_oficina,HU09-CA2.2,OK,
+complementaria,pruebas_complementarias,test_hu09_ca2_3_el_historial_de_un_no_enviado_muestra_el_motivo,HU09-CA2.3,OK,
