@@ -1,0 +1,914 @@
+Creando la base de referencia con los scripts del D07…
+Líneas comparadas: D07      874, migraciones      874
+--- D07 (scripts SQL)
++++ migraciones de Django
+@@ -1,4 +1,4 @@
+-columna      asignacion_item.fecha_asignacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      asignacion_item.fecha_asignacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      asignacion_item.fecha_retiro  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      asignacion_item.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      asignacion_item.pedido_item_id  bigint  nulo=NO  defecto=-  identidad=NO
+@@ -6,17 +6,17 @@
+ columna      asignacion_item.usuario_asignado_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      asignacion_item.usuario_retiro_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      categoria_item.activo  boolean  nulo=NO  defecto=true  identidad=NO
+-columna      categoria_item.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      categoria_item.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      categoria_item.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      categoria_item.nombre  character varying(80)  nulo=NO  defecto=-  identidad=NO
+ columna      chofer.activo  boolean  nulo=NO  defecto=true  identidad=NO
+ columna      chofer.apellidos  character varying(80)  nulo=NO  defecto=-  identidad=NO
+-columna      chofer.dni  character(8)  nulo=YES  defecto=-  identidad=NO
+-columna      chofer.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      chofer.dni  character varying(8)  nulo=YES  defecto=-  identidad=NO
++columna      chofer.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      chofer.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      chofer.nombres  character varying(80)  nulo=NO  defecto=-  identidad=NO
+ columna      chofer.telefono  character varying(15)  nulo=YES  defecto=-  identidad=NO
+-columna      consulta_item.fecha_pregunta  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      consulta_item.fecha_pregunta  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      consulta_item.fecha_respuesta  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      consulta_item.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      consulta_item.pedido_item_id  bigint  nulo=NO  defecto=-  identidad=NO
+@@ -34,7 +34,7 @@
+ columna      despacho.fecha_anulacion  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      despacho.fecha_hora_llegada  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      despacho.fecha_hora_salida  timestamp with time zone  nulo=NO  defecto=-  identidad=NO
+-columna      despacho.fecha_registro  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      despacho.fecha_registro  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      despacho.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      despacho.motivo_anulacion  text  nulo=YES  defecto=-  identidad=NO
+ columna      despacho.motivo_sin_carga  character varying(200)  nulo=YES  defecto=-  identidad=NO
+@@ -58,7 +58,7 @@
+ columna      equipo.activo  boolean  nulo=NO  defecto=true  identidad=NO
+ columna      equipo.codigo_interno  character varying(30)  nulo=YES  defecto=-  identidad=NO
+ columna      equipo.fecha_baja  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+-columna      equipo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      equipo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      equipo.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      equipo.marca  character varying(60)  nulo=YES  defecto=-  identidad=NO
+ columna      equipo.modelo  character varying(60)  nulo=YES  defecto=-  identidad=NO
+@@ -71,14 +71,14 @@
+ columna      evento_auditoria.direccion_ip  inet  nulo=YES  defecto=-  identidad=NO
+ columna      evento_auditoria.entidad  character varying(60)  nulo=NO  defecto=-  identidad=NO
+ columna      evento_auditoria.entidad_id  bigint  nulo=NO  defecto=-  identidad=NO
+-columna      evento_auditoria.fecha_hora  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      evento_auditoria.fecha_hora  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      evento_auditoria.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      evento_auditoria.motivo  text  nulo=YES  defecto=-  identidad=NO
+ columna      evento_auditoria.usuario_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      evento_auditoria.valores_anteriores  jsonb  nulo=YES  defecto=-  identidad=NO
+ columna      evento_auditoria.valores_nuevos  jsonb  nulo=YES  defecto=-  identidad=NO
+ columna      frente_area.activo  boolean  nulo=NO  defecto=true  identidad=NO
+-columna      frente_area.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      frente_area.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      frente_area.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      frente_area.nombre  character varying(80)  nulo=NO  defecto=-  identidad=NO
+ columna      historial_estado_item.comentario  text  nulo=YES  defecto=-  identidad=NO
+@@ -86,7 +86,7 @@
+ columna      historial_estado_item.estado_anterior  character varying(30)  nulo=YES  defecto=-  identidad=NO
+ columna      historial_estado_item.estado_nuevo  character varying(30)  nulo=NO  defecto=-  identidad=NO
+ columna      historial_estado_item.evento  character varying(40)  nulo=NO  defecto=-  identidad=NO
+-columna      historial_estado_item.fecha_hora  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      historial_estado_item.fecha_hora  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      historial_estado_item.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      historial_estado_item.pedido_item_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      historial_estado_item.usuario_id  bigint  nulo=YES  defecto=-  identidad=NO
+@@ -95,7 +95,7 @@
+ columna      historial_estado_orden.estado_anterior  character varying(25)  nulo=YES  defecto=-  identidad=NO
+ columna      historial_estado_orden.estado_nuevo  character varying(25)  nulo=NO  defecto=-  identidad=NO
+ columna      historial_estado_orden.evento  character varying(40)  nulo=NO  defecto=-  identidad=NO
+-columna      historial_estado_orden.fecha_hora  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      historial_estado_orden.fecha_hora  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      historial_estado_orden.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      historial_estado_orden.orden_mantenimiento_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      historial_estado_orden.responsable_tercero  character varying(120)  nulo=YES  defecto=-  identidad=NO
+@@ -105,26 +105,26 @@
+ columna      historial_estado_pedido.comentario  text  nulo=YES  defecto=-  identidad=NO
+ columna      historial_estado_pedido.estado_anterior  character varying(25)  nulo=YES  defecto=-  identidad=NO
+ columna      historial_estado_pedido.estado_nuevo  character varying(25)  nulo=NO  defecto=-  identidad=NO
+-columna      historial_estado_pedido.fecha_hora  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      historial_estado_pedido.fecha_hora  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      historial_estado_pedido.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      historial_estado_pedido.pedido_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      historial_estado_pedido.usuario_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      item_catalogo.activo  boolean  nulo=NO  defecto=true  identidad=NO
+ columna      item_catalogo.categoria_item_id  bigint  nulo=YES  defecto=-  identidad=NO
+-columna      item_catalogo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      item_catalogo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      item_catalogo.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      item_catalogo.nombre  character varying(200)  nulo=NO  defecto=-  identidad=NO
+ columna      item_catalogo.unidad_medida_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      item_catalogo.usuario_creacion_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      motivo_no_envio.activo  boolean  nulo=NO  defecto=true  identidad=NO
+-columna      motivo_no_envio.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      motivo_no_envio.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      motivo_no_envio.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      motivo_no_envio.nombre  character varying(80)  nulo=NO  defecto=-  identidad=NO
+ columna      motivo_no_envio.orden  smallint  nulo=NO  defecto=0  identidad=NO
+ columna      notificacion.despacho_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      notificacion.enlace  character varying(200)  nulo=YES  defecto=-  identidad=NO
+ columna      notificacion.estado_envio  character varying(15)  nulo=NO  defecto='PENDIENTE'::character varying  identidad=NO
+-columna      notificacion.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      notificacion.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      notificacion.fecha_envio  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      notificacion.fecha_lectura  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      notificacion.id  bigint  nulo=NO  defecto=-  identidad=YES
+@@ -143,7 +143,7 @@
+ columna      orden_mantenimiento.falla_observada  text  nulo=NO  defecto=-  identidad=NO
+ columna      orden_mantenimiento.fecha_cierre  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      orden_mantenimiento.fecha_falla  date  nulo=NO  defecto=-  identidad=NO
+-columna      orden_mantenimiento.fecha_reporte  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      orden_mantenimiento.fecha_reporte  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      orden_mantenimiento.foto  character varying(255)  nulo=YES  defecto=-  identidad=NO
+ columna      orden_mantenimiento.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      orden_mantenimiento.posible_causa  character varying(250)  nulo=YES  defecto=-  identidad=NO
+@@ -152,7 +152,7 @@
+ columna      orden_mantenimiento.version  integer  nulo=NO  defecto=1  identidad=NO
+ columna      parametro_sistema.clave  character varying(60)  nulo=NO  defecto=-  identidad=NO
+ columna      parametro_sistema.descripcion  character varying(250)  nulo=NO  defecto=-  identidad=NO
+-columna      parametro_sistema.fecha_actualizacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      parametro_sistema.fecha_actualizacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      parametro_sistema.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      parametro_sistema.tipo_dato  character varying(10)  nulo=NO  defecto=-  identidad=NO
+ columna      parametro_sistema.usuario_actualizacion_id  bigint  nulo=YES  defecto=-  identidad=NO
+@@ -164,7 +164,7 @@
+ columna      pedido.fecha_cierre  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      pedido.fecha_hora_dispositivo  timestamp with time zone  nulo=NO  defecto=-  identidad=NO
+ columna      pedido.fecha_necesaria  date  nulo=NO  defecto=-  identidad=NO
+-columna      pedido.fecha_registro  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      pedido.fecha_registro  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      pedido.frente_area_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      pedido.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      pedido.motivo_anulacion  text  nulo=YES  defecto=-  identidad=NO
+@@ -186,7 +186,7 @@
+ columna      pedido_item.fecha_anulacion  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      pedido_item.fecha_hora_compra  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      pedido_item.fecha_prevista  date  nulo=YES  defecto=-  identidad=NO
+-columna      pedido_item.fecha_registro  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      pedido_item.fecha_registro  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      pedido_item.finalidad_uso  character varying(200)  nulo=YES  defecto=-  identidad=NO
+ columna      pedido_item.foto  character varying(255)  nulo=YES  defecto=-  identidad=NO
+ columna      pedido_item.id  bigint  nulo=NO  defecto=-  identidad=YES
+@@ -207,7 +207,7 @@
+ columna      pedido_item.usuario_anulacion_id  bigint  nulo=YES  defecto=-  identidad=NO
+ columna      pedido_item.usuario_registro_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      pedido_item.version  integer  nulo=NO  defecto=1  identidad=NO
+-columna      pedido_lectura.fecha_hora  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      pedido_lectura.fecha_hora  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      pedido_lectura.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      pedido_lectura.pedido_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      pedido_lectura.usuario_id  bigint  nulo=NO  defecto=-  identidad=NO
+@@ -218,27 +218,27 @@
+ columna      suscripcion_push.clave_auth  character varying(100)  nulo=NO  defecto=-  identidad=NO
+ columna      suscripcion_push.clave_p256dh  character varying(200)  nulo=NO  defecto=-  identidad=NO
+ columna      suscripcion_push.endpoint  text  nulo=NO  defecto=-  identidad=NO
+-columna      suscripcion_push.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      suscripcion_push.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      suscripcion_push.fecha_ultimo_envio  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      suscripcion_push.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      suscripcion_push.usuario_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      taller_externo.activo  boolean  nulo=NO  defecto=true  identidad=NO
+ columna      taller_externo.direccion  character varying(200)  nulo=YES  defecto=-  identidad=NO
+-columna      taller_externo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      taller_externo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      taller_externo.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      taller_externo.nombre  character varying(120)  nulo=NO  defecto=-  identidad=NO
+ columna      taller_externo.telefono  character varying(20)  nulo=YES  defecto=-  identidad=NO
+ columna      tipo_equipo.activo  boolean  nulo=NO  defecto=true  identidad=NO
+-columna      tipo_equipo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      tipo_equipo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      tipo_equipo.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      tipo_equipo.nombre  character varying(60)  nulo=NO  defecto=-  identidad=NO
+ columna      tipo_vehiculo.activo  boolean  nulo=NO  defecto=true  identidad=NO
+ columna      tipo_vehiculo.clase  character varying(10)  nulo=NO  defecto=-  identidad=NO
+-columna      tipo_vehiculo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      tipo_vehiculo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      tipo_vehiculo.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      tipo_vehiculo.nombre  character varying(60)  nulo=NO  defecto=-  identidad=NO
+ columna      unidad_medida.activo  boolean  nulo=NO  defecto=true  identidad=NO
+-columna      unidad_medida.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      unidad_medida.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      unidad_medida.grupo  character varying(20)  nulo=NO  defecto=-  identidad=NO
+ columna      unidad_medida.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      unidad_medida.nombre  character varying(40)  nulo=NO  defecto=-  identidad=NO
+@@ -246,7 +246,7 @@
+ columna      usuario.apellidos  character varying(100)  nulo=NO  defecto=-  identidad=NO
+ columna      usuario.bloqueado_hasta  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+ columna      usuario.cargo  character varying(80)  nulo=YES  defecto=-  identidad=NO
+-columna      usuario.date_joined  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      usuario.date_joined  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      usuario.debe_cambiar_clave  boolean  nulo=NO  defecto=false  identidad=NO
+ columna      usuario.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      usuario.intentos_fallidos  smallint  nulo=NO  defecto=0  identidad=NO
+@@ -261,312 +261,312 @@
+ columna      vehiculo.activo  boolean  nulo=NO  defecto=true  identidad=NO
+ columna      vehiculo.chofer_habitual_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      vehiculo.fecha_actualizacion  timestamp with time zone  nulo=YES  defecto=-  identidad=NO
+-columna      vehiculo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=now()  identidad=NO
++columna      vehiculo.fecha_creacion  timestamp with time zone  nulo=NO  defecto=statement_timestamp()  identidad=NO
+ columna      vehiculo.id  bigint  nulo=NO  defecto=-  identidad=YES
+ columna      vehiculo.observacion  character varying(250)  nulo=YES  defecto=-  identidad=NO
+ columna      vehiculo.placa  character varying(10)  nulo=NO  defecto=-  identidad=NO
+ columna      vehiculo.propietario  character varying(120)  nulo=YES  defecto=-  identidad=NO
+ columna      vehiculo.tipo_vehiculo_id  bigint  nulo=NO  defecto=-  identidad=NO
+ columna      vehiculo.titularidad  character varying(10)  nulo=NO  defecto=-  identidad=NO
+-comentario   asignacion_item  Responsables de compra o separación de un ítem y su reasignación (RF17).
+-comentario   asignacion_item.fecha_asignacion  Cuándo se asignó.
+-comentario   asignacion_item.fecha_retiro  Cuándo dejó de ser responsable (reasignación).
+-comentario   asignacion_item.id  Identificador interno (clave primaria).
+-comentario   asignacion_item.pedido_item_id  Ítem asignado.
+-comentario   asignacion_item.usuario_asigna_id  Quien asignó.
+-comentario   asignacion_item.usuario_asignado_id  Responsable.
+-comentario   asignacion_item.usuario_retiro_id  Quien lo retiró.
+-comentario   categoria_item  Categorías opcionales de los ítems (RF48, D03 §9.8).
+-comentario   categoria_item.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   categoria_item.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   categoria_item.id  Identificador interno (clave primaria).
+-comentario   categoria_item.nombre  Nombre de la categoría.
+-comentario   chofer  Conductores de los vehículos (D03 §9.5). Se mantiene el nombre de tabla del D06; en pantalla se muestra «conductor».
+-comentario   chofer.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   chofer.apellidos  Apellidos.
+-comentario   chofer.dni  DNI (opcional, dato personal protegido, RNF13).
+-comentario   chofer.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   chofer.id  Identificador interno (clave primaria).
+-comentario   chofer.nombres  Nombres.
+-comentario   chofer.telefono  Teléfono (opcional, dato personal protegido, RNF13).
+-comentario   consulta_item  Preguntas de la oficina sobre un ítem y respuestas de la unidad minera (RF12, RN05).
+-comentario   consulta_item.fecha_pregunta  Cuándo se preguntó.
+-comentario   consulta_item.fecha_respuesta  Cuándo se respondió.
+-comentario   consulta_item.id  Identificador interno (clave primaria).
+-comentario   consulta_item.pedido_item_id  Ítem consultado.
+-comentario   consulta_item.pregunta  Pregunta de la oficina.
+-comentario   consulta_item.respuesta  Respuesta de la unidad minera.
+-comentario   consulta_item.usuario_pregunta_id  Quien preguntó.
+-comentario   consulta_item.usuario_respuesta_id  Quien respondió.
+-comentario   contador_correlativo  Último número de cada serie de códigos por año, con bloqueo de fila (HT02 CA2, CA3).
+-comentario   contador_correlativo.anio  Año de la serie (hora de Lima).
+-comentario   contador_correlativo.id  Identificador interno (clave primaria).
+-comentario   contador_correlativo.prefijo  Serie.
+-comentario   contador_correlativo.ultimo_valor  Último número entregado.
+-comentario   despacho  Guía de despacho entre la oficina y la unidad minera (RF24–RF28, RF54).
+-comentario   despacho.chofer_id  Conductor de este despacho (por defecto, el habitual).
+-comentario   despacho.codigo  Código DES-AAAA-NNNNN.
+-comentario   despacho.estado  Estado (D03 §8.4).
+-comentario   despacho.fecha_anulacion  Fecha y hora de anulación.
+-comentario   despacho.fecha_hora_llegada  Primera recepción registrada.
+-comentario   despacho.fecha_hora_salida  Salida prevista; ajustable hasta la primera recepción.
+-comentario   despacho.fecha_registro  Registro en el servidor.
+-comentario   despacho.id  Identificador interno (clave primaria).
+-comentario   despacho.motivo_anulacion  Motivo de anulación (RF54).
+-comentario   despacho.motivo_sin_carga  Motivo de un despacho sin ítems ni equipos.
+-comentario   despacho.numero_bultos  Número de bultos.
+-comentario   despacho.observacion  Observación.
+-comentario   despacho.sentido  Hacia la unidad minera o hacia la oficina administrativa.
+-comentario   despacho.usuario_anulacion_id  Quien anuló.
+-comentario   despacho.usuario_registro_id  Quien registró el despacho.
+-comentario   despacho.vehiculo_id  Vehículo.
+-comentario   despacho.version  Bloqueo optimista (RN22): se incrementa en cada actualización.
+-comentario   despacho_detalle  Carga del despacho: un ítem o un equipo por fila, con la cantidad enviada y su recepción (RF25, RF29, RF36).
+-comentario   despacho_detalle.cantidad_enviada  Cantidad enviada (1 para un equipo).
+-comentario   despacho_detalle.cantidad_recibida  Cantidad recibida (RN24).
+-comentario   despacho_detalle.comentario_recepcion  Obligatorio si llegó dañado o diferente.
+-comentario   despacho_detalle.despacho_id  Despacho.
+-comentario   despacho_detalle.estado_recepcion  Conforme, faltante, dañado o diferente.
+-comentario   despacho_detalle.fecha_recepcion  Cuándo se registró la recepción.
+-comentario   despacho_detalle.id  Identificador interno (clave primaria).
+-comentario   despacho_detalle.orden_mantenimiento_id  Equipo enviado, identificado por su orden.
+-comentario   despacho_detalle.pedido_item_id  Ítem enviado (solo hacia la unidad minera).
+-comentario   despacho_detalle.usuario_recepcion_id  Quien recibió.
+-comentario   equipo  Equipos de la unidad minera que pasan por mantenimiento (RF33). Su ubicación se calcula desde su orden abierta.
+-comentario   equipo.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   equipo.codigo_interno  Código interno de la empresa (opcional).
+-comentario   equipo.fecha_baja  Fecha de baja definitiva (RF38).
+-comentario   equipo.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   equipo.id  Identificador interno (clave primaria).
+-comentario   equipo.marca  Marca (opcional, HU07 CA1.2).
+-comentario   equipo.modelo  Modelo (opcional).
+-comentario   equipo.motivo_baja  Motivo de la baja.
+-comentario   equipo.numero_serie  Número de serie del fabricante (opcional).
+-comentario   equipo.tipo_equipo_id  Tipo de equipo.
+-comentario   equipo.usuario_creacion_id  Quien lo registró.
+-comentario   evento_auditoria  Auditoría de solo inserción de toda creación, modificación, cambio de estado o anulación (RF44, RNF12, HT02).
+-comentario   evento_auditoria.accion  Tipo de operación.
+-comentario   evento_auditoria.codigo_entidad  Código legible (PED-, DES-, MAN-) para buscar.
+-comentario   evento_auditoria.direccion_ip  Dirección IP de origen.
+-comentario   evento_auditoria.entidad  Tabla afectada.
+-comentario   evento_auditoria.entidad_id  Identificador del registro afectado.
+-comentario   evento_auditoria.fecha_hora  Momento de la operación.
+-comentario   evento_auditoria.id  Identificador interno (clave primaria).
+-comentario   evento_auditoria.motivo  Motivo de negocio, si lo hubo.
+-comentario   evento_auditoria.usuario_id  Usuario (nulo si fue el sistema).
+-comentario   evento_auditoria.valores_anteriores  Valores antes del cambio.
+-comentario   evento_auditoria.valores_nuevos  Valores después del cambio.
+-comentario   frente_area  Frentes o áreas de la unidad minera que originan pedidos (RF48).
+-comentario   frente_area.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   frente_area.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   frente_area.id  Identificador interno (clave primaria).
+-comentario   frente_area.nombre  Nombre del frente o área.
+-comentario   historial_estado_item  Línea de tiempo del ítem: cada transición con evento, comentario, usuario y despacho (RF45, D03 §8).
+-comentario   historial_estado_item.comentario  Comentario; obligatorio en reevaluar y revertir (RN08, RN25).
+-comentario   historial_estado_item.despacho_id  Despacho relacionado, si lo hay.
+-comentario   historial_estado_item.estado_anterior  Estado previo (nulo al registrarse).
+-comentario   historial_estado_item.estado_nuevo  Estado resultante.
+-comentario   historial_estado_item.evento  Evento de D03 §8.1 (COMPRAR, STOCK_ALMACEN, POSTERGAR, REEVALUAR, REVERTIR…).
+-comentario   historial_estado_item.fecha_hora  Momento de la transición.
+-comentario   historial_estado_item.id  Identificador interno (clave primaria).
+-comentario   historial_estado_item.pedido_item_id  Ítem.
+-comentario   historial_estado_item.usuario_id  Usuario que la realizó (nulo si fue el sistema, p. ej. postergación vencida).
+-comentario   historial_estado_orden  Transiciones de la orden con responsable de cada etapa; base del cálculo de tiempos (RF34, RF35, RF39).
+-comentario   historial_estado_orden.comentario  Comentario.
+-comentario   historial_estado_orden.despacho_id  Despacho relacionado.
+-comentario   historial_estado_orden.estado_anterior  Estado previo (nulo al reportar).
+-comentario   historial_estado_orden.estado_nuevo  Estado resultante.
+-comentario   historial_estado_orden.evento  Evento de D03 §8.2.
+-comentario   historial_estado_orden.fecha_hora  Momento de la transición.
+-comentario   historial_estado_orden.id  Identificador interno (clave primaria).
+-comentario   historial_estado_orden.orden_mantenimiento_id  Orden.
+-comentario   historial_estado_orden.responsable_tercero  Nombre del tercero responsable, por encargo (RF35).
+-comentario   historial_estado_orden.taller_externo_id  Taller de la etapa.
+-comentario   historial_estado_orden.usuario_id  Usuario que registró (o que encargó a un tercero).
+-comentario   historial_estado_orden.usuario_responsable_id  Usuario responsable de la etapa.
+-comentario   historial_estado_pedido  Cambios del estado calculado del pedido, para su línea de tiempo y los tiempos de lectura y atención (RF45, RF51).
+-comentario   historial_estado_pedido.comentario  Motivo, si lo hubo.
+-comentario   historial_estado_pedido.estado_anterior  Estado previo (nulo al crearse).
+-comentario   historial_estado_pedido.estado_nuevo  Estado resultante.
+-comentario   historial_estado_pedido.fecha_hora  Momento del cambio.
+-comentario   historial_estado_pedido.id  Identificador interno (clave primaria).
+-comentario   historial_estado_pedido.pedido_id  Pedido.
+-comentario   historial_estado_pedido.usuario_id  Usuario cuya acción originó el cambio (nulo si fue el sistema).
+-comentario   item_catalogo  Descripciones de ítems que se sugieren al escribir (RF07) y que crecen con el uso (RF49).
+-comentario   item_catalogo.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   item_catalogo.categoria_item_id  Categoría sugerida.
+-comentario   item_catalogo.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   item_catalogo.id  Identificador interno (clave primaria).
+-comentario   item_catalogo.nombre  Descripción normalizada del ítem.
+-comentario   item_catalogo.unidad_medida_id  Unidad sugerida (la última usada).
+-comentario   item_catalogo.usuario_creacion_id  Usuario cuya descripción originó la entrada.
+-comentario   motivo_no_envio  Motivos para la decisión No enviar (RN09, D03 §9.8).
+-comentario   motivo_no_envio.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   motivo_no_envio.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   motivo_no_envio.id  Identificador interno (clave primaria).
+-comentario   motivo_no_envio.nombre  Motivo.
+-comentario   motivo_no_envio.orden  Orden en la lista.
+-comentario   notificacion  Bandeja interna de notificaciones y estado de su envío push (RF41–RF43).
+-comentario   notificacion.despacho_id  Despacho relacionado.
+-comentario   notificacion.enlace  Ruta interna de la aplicación a la que lleva.
+-comentario   notificacion.estado_envio  Resultado del envío push.
+-comentario   notificacion.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   notificacion.fecha_envio  Envío push exitoso.
+-comentario   notificacion.fecha_lectura  Cuándo la leyó el destinatario.
+-comentario   notificacion.id  Identificador interno (clave primaria).
+-comentario   notificacion.intentos  Intentos de envío push.
+-comentario   notificacion.mensaje  Texto.
+-comentario   notificacion.orden_mantenimiento_id  Orden relacionada.
+-comentario   notificacion.pedido_id  Pedido relacionado.
+-comentario   notificacion.tipo  Evento que la origina (RF41, RF43).
+-comentario   notificacion.titulo  Título corto.
+-comentario   notificacion.usuario_destino_id  Destinatario.
+-comentario   orden_mantenimiento  Orden de mantenimiento de un equipo desde la falla hasta que vuelve a operar o se da de baja (RF32–RF39).
+-comentario   orden_mantenimiento.codigo  Código MAN-AAAA-NNNNN.
+-comentario   orden_mantenimiento.comentario_recojo  Comentario al recoger del taller.
+-comentario   orden_mantenimiento.detiene_operacion  Si detiene la operación (prioridad).
+-comentario   orden_mantenimiento.equipo_id  Equipo.
+-comentario   orden_mantenimiento.estado  Estado (D03 §8.2).
+-comentario   orden_mantenimiento.falla_observada  Qué ocurrió.
+-comentario   orden_mantenimiento.fecha_cierre  Cierre (EN_OPERACION o DADO_DE_BAJA).
+-comentario   orden_mantenimiento.fecha_falla  Fecha de la falla.
+-comentario   orden_mantenimiento.fecha_reporte  Registro del reporte.
+-comentario   orden_mantenimiento.foto  Ruta de la fotografía.
+-comentario   orden_mantenimiento.id  Identificador interno (clave primaria).
+-comentario   orden_mantenimiento.posible_causa  Posible causa.
+-comentario   orden_mantenimiento.taller_externo_id  Taller actual o último (obligatorio en EN_TALLER).
+-comentario   orden_mantenimiento.usuario_reporta_id  Quien reportó la falla.
+-comentario   orden_mantenimiento.version  Bloqueo optimista (RN22): se incrementa en cada actualización.
+-comentario   parametro_sistema  Parámetros de operación configurables por el Administrador (RF50).
+-comentario   parametro_sistema.clave  Nombre técnico del parámetro.
+-comentario   parametro_sistema.descripcion  Qué controla el parámetro.
+-comentario   parametro_sistema.fecha_actualizacion  Última modificación.
+-comentario   parametro_sistema.id  Identificador interno (clave primaria).
+-comentario   parametro_sistema.tipo_dato  Tipo para validar el valor (HU01 CA6.2).
+-comentario   parametro_sistema.usuario_actualizacion_id  Último usuario que lo modificó.
+-comentario   parametro_sistema.valor  Valor vigente, guardado como texto.
+-comentario   pedido  Cabecera del pedido de la unidad minera (RF05, RF09). El estado se calcula desde sus ítems (RF23, D03 §8.3).
+-comentario   pedido.canal  Canal de origen (RF09).
+-comentario   pedido.codigo  Código PED-AAAA-NNNNN (HT02).
+-comentario   pedido.estado  Estado calculado (D03 §8.3); se guarda para consultar y filtrar.
+-comentario   pedido.fecha_anulacion  Fecha y hora de anulación.
+-comentario   pedido.fecha_cierre  Cuándo pasó a CERRADO.
+-comentario   pedido.fecha_hora_dispositivo  Fecha y hora de creación según el dispositivo (D03 §9.1).
+-comentario   pedido.fecha_necesaria  Fecha en que se necesita; no anterior al día de creación.
+-comentario   pedido.fecha_registro  Fecha y hora en que el servidor recibió el pedido.
+-comentario   pedido.frente_area_id  Frente o área (opcional).
+-comentario   pedido.id  Identificador interno (clave primaria).
+-comentario   pedido.motivo_anulacion  Motivo de la anulación del pedido completo (RN11).
+-comentario   pedido.motivo_urgencia  Obligatorio si el pedido es urgente.
+-comentario   pedido.observacion  Observación general.
+-comentario   pedido.tipo  Regular, semanal de víveres o urgente.
+-comentario   pedido.usuario_anulacion_id  Quien anuló el pedido.
+-comentario   pedido.usuario_registro_id  Quien registró el pedido (el solicitante o la oficina, RN20).
+-comentario   pedido.usuario_solicitante_id  Solicitante (usuario de la unidad minera).
+-comentario   pedido.uuid_cliente  Identificador generado en el dispositivo; evita duplicados al reintentar (RF08, RNF06).
+-comentario   pedido.version  Bloqueo optimista (RN22): se incrementa en cada actualización.
+-comentario   pedido_item  Ítem (línea) de un pedido con su atención (RF06, RF16–RF22). Las divisiones y reposiciones se ligan al ítem de origen.
+-comentario   pedido_item.cantidad  Cantidad pedida o de la línea; mayor que cero, admite decimales.
+-comentario   pedido_item.categoria_item_id  Categoría (opcional).
+-comentario   pedido_item.comentario_no_envio  Comentario de No enviar.
+-comentario   pedido_item.descripcion  Descripción del ítem.
+-comentario   pedido_item.descripcion_reemplazo  Marca Reemplazo: qué se enviará en su lugar (RN07).
+-comentario   pedido_item.equipo_destino  Equipo o máquina de destino.
+-comentario   pedido_item.estado  Estado del ítem (D03 §8.1).
+-comentario   pedido_item.fecha_anulacion  Fecha y hora de anulación.
+-comentario   pedido_item.fecha_hora_compra  Fecha y hora de compra, automática y editable (RF18).
+-comentario   pedido_item.fecha_prevista  Fecha en que el ítem postergado vuelve a la bandeja.
+-comentario   pedido_item.fecha_registro  Cuándo se agregó la línea.
+-comentario   pedido_item.finalidad_uso  Para qué se usa.
+-comentario   pedido_item.foto  Ruta del archivo de imagen comprimida (máx. 1 MB, RNF05).
+-comentario   pedido_item.id  Identificador interno (clave primaria).
+-comentario   pedido_item.item_catalogo_id  Entrada del catálogo a la que corresponde la descripción.
+-comentario   pedido_item.item_origen_id  Ítem del que proviene por división o reposición (RN06, RN12, RN23, RN24).
+-comentario   pedido_item.marca_preferida  Marca preferida.
+-comentario   pedido_item.medida_especificacion  Medida o especificación (1/2", 15W40, talla 42).
+-comentario   pedido_item.motivo_anulacion  Motivo de anulación del ítem (RN11).
+-comentario   pedido_item.motivo_no_envio_id  Motivo de No enviar (RN09).
+-comentario   pedido_item.motivo_postergacion  Motivo de postergación (RF21).
+-comentario   pedido_item.observacion  Observación del ítem.
+-comentario   pedido_item.pedido_id  Pedido al que pertenece.
+-comentario   pedido_item.perecible  Perecible: prioriza el traslado.
+-comentario   pedido_item.proveedor  Proveedor (opcional).
+-comentario   pedido_item.reemplaza_malogrado  Reemplaza a uno malogrado.
+-comentario   pedido_item.tipo_origen  Cómo se originó la línea derivada.
+-comentario   pedido_item.unidad_medida_id  Unidad de medida.
+-comentario   pedido_item.usuario_anulacion_id  Quien anuló el ítem.
+-comentario   pedido_item.usuario_registro_id  Quien agregó la línea.
+-comentario   pedido_item.version  Bloqueo optimista (RN22): se incrementa en cada actualización.
+-comentario   pedido_lectura  Lectura de cada pedido por el personal de oficina: quién y cuándo (RF15).
+-comentario   pedido_lectura.fecha_hora  Primera lectura de ese usuario.
+-comentario   pedido_lectura.id  Identificador interno (clave primaria).
+-comentario   pedido_lectura.pedido_id  Pedido leído.
+-comentario   pedido_lectura.usuario_id  Usuario de oficina que lo leyó.
+-comentario   rol  Perfiles del sistema (RF02): Personal de Unidad Minera, Personal de Oficina y Administrador.
+-comentario   rol.id  Identificador interno (clave primaria).
+-comentario   rol.nombre  Código del perfil: UNIDAD_MINERA, OFICINA o ADMINISTRADOR.
+-comentario   suscripcion_push  Suscripciones Web Push de cada navegador del usuario (RF41, ADR-06).
+-comentario   suscripcion_push.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   suscripcion_push.agente_usuario  Navegador y sistema operativo, para soporte.
+-comentario   suscripcion_push.clave_auth  Secreto de autenticación del navegador.
+-comentario   suscripcion_push.clave_p256dh  Clave pública del navegador para cifrar el mensaje.
+-comentario   suscripcion_push.endpoint  Dirección del servicio push del navegador.
+-comentario   suscripcion_push.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   suscripcion_push.fecha_ultimo_envio  Último envío exitoso.
+-comentario   suscripcion_push.id  Identificador interno (clave primaria).
+-comentario   suscripcion_push.usuario_id  Usuario dueño de la suscripción.
+-comentario   taller_externo  Talleres a los que se llevan los equipos (RF37).
+-comentario   taller_externo.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   taller_externo.direccion  Dirección (opcional).
+-comentario   taller_externo.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   taller_externo.id  Identificador interno (clave primaria).
+-comentario   taller_externo.nombre  Nombre del taller.
+-comentario   taller_externo.telefono  Teléfono de contacto.
+-comentario   tipo_equipo  Tipos de equipo para mantenimiento (RF48, D03 §9.8).
+-comentario   tipo_equipo.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   tipo_equipo.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   tipo_equipo.id  Identificador interno (clave primaria).
+-comentario   tipo_equipo.nombre  Tipo (bomba, compresora, motor…).
+-comentario   tipo_vehiculo  Tipos de vehículo con su clase (RF48, D03 §9.5 y §9.8).
+-comentario   tipo_vehiculo.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   tipo_vehiculo.clase  Clase que se asigna automáticamente al vehículo según su tipo (D03 §9.5).
+-comentario   tipo_vehiculo.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   tipo_vehiculo.id  Identificador interno (clave primaria).
+-comentario   tipo_vehiculo.nombre  Tipo (camioneta, volquete, camión, otro).
+-comentario   unidad_medida  Catálogo de unidades de medida (RF48, D03 §9.8).
+-comentario   unidad_medida.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   unidad_medida.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   unidad_medida.grupo  Grupo de D03 §9.8: conteo, empaque, peso, volumen, longitud y superficie.
+-comentario   unidad_medida.id  Identificador interno (clave primaria).
+-comentario   unidad_medida.nombre  Nombre de la unidad (unidad, caja, kilogramo…).
+-comentario   unidad_medida.orden  Orden de presentación en las listas.
+-comentario   usuario  Usuarios del sistema (RF01 a RF04). Sin correo: la contraseña la restablece el Administrador (ADR-18).
+-comentario   usuario.apellidos  Apellidos de la persona.
+-comentario   usuario.bloqueado_hasta  Fin del bloqueo temporal tras el quinto intento fallido (RNF22, CU-01.1 CA1.3).
+-comentario   usuario.cargo  Cargo o función (por ejemplo, encargado de cocina para los pedidos semanales de víveres, RN21).
+-comentario   usuario.date_joined  Fecha y hora de registro (servidor).
+-comentario   usuario.debe_cambiar_clave  TRUE tras un restablecimiento por el Administrador: debe cambiarla al ingresar (CU-01.3 CA3.4).
+-comentario   usuario.id  Identificador interno (clave primaria).
+-comentario   usuario.intentos_fallidos  Intentos fallidos consecutivos; se reinicia con un ingreso correcto (RNF22).
+-comentario   usuario.is_active  Baja lógica: FALSE impide el ingreso y conserva su historial (CU-01.2 CA2.3, RN19).
+-comentario   usuario.is_staff  Campo del modelo de usuario de Django; acceso al panel de administración de Django.
+-comentario   usuario.is_superuser  Campo del modelo de usuario de Django; no da permisos en este sistema.
+-comentario   usuario.last_login  Último ingreso correcto (W29 «último acceso»).
+-comentario   usuario.nombres  Nombres de la persona.
+-comentario   usuario.password  Contraseña cifrada con el algoritmo de Django (RNF10). Nunca se muestra.
+-comentario   usuario.rol_id  Perfil del usuario en este sistema (RF02).
+-comentario   usuario.username  Nombre de usuario para iniciar sesión, en minúsculas; único (CU-01.2 CA2.2).
+-comentario   vehiculo  Vehículos que trasladan la carga, con su conductor habitual (RF27).
+-comentario   vehiculo.activo  Baja lógica: FALSE oculta el registro en los formularios sin borrarlo (RN19).
+-comentario   vehiculo.chofer_habitual_id  Conductor que se propone al elegir el vehículo.
+-comentario   vehiculo.fecha_actualizacion  Última modificación.
+-comentario   vehiculo.fecha_creacion  Fecha y hora de registro (servidor).
+-comentario   vehiculo.id  Identificador interno (clave primaria).
+-comentario   vehiculo.observacion  Marca, color, capacidad, etc.
+-comentario   vehiculo.placa  Placa, única y en mayúsculas.
+-comentario   vehiculo.propietario  Propietario o empresa; obligatorio si no es propio.
+-comentario   vehiculo.tipo_vehiculo_id  Tipo del vehículo; de él sale la clase.
+-comentario   vehiculo.titularidad  Propio, alquilado o de terceros.
++comentario   asignacion_item  -
++comentario   asignacion_item.fecha_asignacion  -
++comentario   asignacion_item.fecha_retiro  -
++comentario   asignacion_item.id  -
++comentario   asignacion_item.pedido_item_id  -
++comentario   asignacion_item.usuario_asigna_id  -
++comentario   asignacion_item.usuario_asignado_id  -
++comentario   asignacion_item.usuario_retiro_id  -
++comentario   categoria_item  -
++comentario   categoria_item.activo  -
++comentario   categoria_item.fecha_creacion  -
++comentario   categoria_item.id  -
++comentario   categoria_item.nombre  -
++comentario   chofer  -
++comentario   chofer.activo  -
++comentario   chofer.apellidos  -
++comentario   chofer.dni  -
++comentario   chofer.fecha_creacion  -
++comentario   chofer.id  -
++comentario   chofer.nombres  -
++comentario   chofer.telefono  -
++comentario   consulta_item  -
++comentario   consulta_item.fecha_pregunta  -
++comentario   consulta_item.fecha_respuesta  -
++comentario   consulta_item.id  -
++comentario   consulta_item.pedido_item_id  -
++comentario   consulta_item.pregunta  -
++comentario   consulta_item.respuesta  -
++comentario   consulta_item.usuario_pregunta_id  -
++comentario   consulta_item.usuario_respuesta_id  -
++comentario   contador_correlativo  -
++comentario   contador_correlativo.anio  -
++comentario   contador_correlativo.id  -
++comentario   contador_correlativo.prefijo  -
++comentario   contador_correlativo.ultimo_valor  -
++comentario   despacho  -
++comentario   despacho.chofer_id  -
++comentario   despacho.codigo  -
++comentario   despacho.estado  -
++comentario   despacho.fecha_anulacion  -
++comentario   despacho.fecha_hora_llegada  -
++comentario   despacho.fecha_hora_salida  -
++comentario   despacho.fecha_registro  -
++comentario   despacho.id  -
++comentario   despacho.motivo_anulacion  -
++comentario   despacho.motivo_sin_carga  -
++comentario   despacho.numero_bultos  -
++comentario   despacho.observacion  -
++comentario   despacho.sentido  -
++comentario   despacho.usuario_anulacion_id  -
++comentario   despacho.usuario_registro_id  -
++comentario   despacho.vehiculo_id  -
++comentario   despacho.version  -
++comentario   despacho_detalle  -
++comentario   despacho_detalle.cantidad_enviada  -
++comentario   despacho_detalle.cantidad_recibida  -
++comentario   despacho_detalle.comentario_recepcion  -
++comentario   despacho_detalle.despacho_id  -
++comentario   despacho_detalle.estado_recepcion  -
++comentario   despacho_detalle.fecha_recepcion  -
++comentario   despacho_detalle.id  -
++comentario   despacho_detalle.orden_mantenimiento_id  -
++comentario   despacho_detalle.pedido_item_id  -
++comentario   despacho_detalle.usuario_recepcion_id  -
++comentario   equipo  -
++comentario   equipo.activo  -
++comentario   equipo.codigo_interno  -
++comentario   equipo.fecha_baja  -
++comentario   equipo.fecha_creacion  -
++comentario   equipo.id  -
++comentario   equipo.marca  -
++comentario   equipo.modelo  -
++comentario   equipo.motivo_baja  -
++comentario   equipo.numero_serie  -
++comentario   equipo.tipo_equipo_id  -
++comentario   equipo.usuario_creacion_id  -
++comentario   evento_auditoria  -
++comentario   evento_auditoria.accion  -
++comentario   evento_auditoria.codigo_entidad  -
++comentario   evento_auditoria.direccion_ip  -
++comentario   evento_auditoria.entidad  -
++comentario   evento_auditoria.entidad_id  -
++comentario   evento_auditoria.fecha_hora  -
++comentario   evento_auditoria.id  -
++comentario   evento_auditoria.motivo  -
++comentario   evento_auditoria.usuario_id  -
++comentario   evento_auditoria.valores_anteriores  -
++comentario   evento_auditoria.valores_nuevos  -
++comentario   frente_area  -
++comentario   frente_area.activo  -
++comentario   frente_area.fecha_creacion  -
++comentario   frente_area.id  -
++comentario   frente_area.nombre  -
++comentario   historial_estado_item  -
++comentario   historial_estado_item.comentario  -
++comentario   historial_estado_item.despacho_id  -
++comentario   historial_estado_item.estado_anterior  -
++comentario   historial_estado_item.estado_nuevo  -
++comentario   historial_estado_item.evento  -
++comentario   historial_estado_item.fecha_hora  -
++comentario   historial_estado_item.id  -
++comentario   historial_estado_item.pedido_item_id  -
++comentario   historial_estado_item.usuario_id  -
++comentario   historial_estado_orden  -
++comentario   historial_estado_orden.comentario  -
++comentario   historial_estado_orden.despacho_id  -
++comentario   historial_estado_orden.estado_anterior  -
++comentario   historial_estado_orden.estado_nuevo  -
++comentario   historial_estado_orden.evento  -
++comentario   historial_estado_orden.fecha_hora  -
++comentario   historial_estado_orden.id  -
++comentario   historial_estado_orden.orden_mantenimiento_id  -
++comentario   historial_estado_orden.responsable_tercero  -
++comentario   historial_estado_orden.taller_externo_id  -
++comentario   historial_estado_orden.usuario_id  -
++comentario   historial_estado_orden.usuario_responsable_id  -
++comentario   historial_estado_pedido  -
++comentario   historial_estado_pedido.comentario  -
++comentario   historial_estado_pedido.estado_anterior  -
++comentario   historial_estado_pedido.estado_nuevo  -
++comentario   historial_estado_pedido.fecha_hora  -
++comentario   historial_estado_pedido.id  -
++comentario   historial_estado_pedido.pedido_id  -
++comentario   historial_estado_pedido.usuario_id  -
++comentario   item_catalogo  -
++comentario   item_catalogo.activo  -
++comentario   item_catalogo.categoria_item_id  -
++comentario   item_catalogo.fecha_creacion  -
++comentario   item_catalogo.id  -
++comentario   item_catalogo.nombre  -
++comentario   item_catalogo.unidad_medida_id  -
++comentario   item_catalogo.usuario_creacion_id  -
++comentario   motivo_no_envio  -
++comentario   motivo_no_envio.activo  -
++comentario   motivo_no_envio.fecha_creacion  -
++comentario   motivo_no_envio.id  -
++comentario   motivo_no_envio.nombre  -
++comentario   motivo_no_envio.orden  -
++comentario   notificacion  -
++comentario   notificacion.despacho_id  -
++comentario   notificacion.enlace  -
++comentario   notificacion.estado_envio  -
++comentario   notificacion.fecha_creacion  -
++comentario   notificacion.fecha_envio  -
++comentario   notificacion.fecha_lectura  -
++comentario   notificacion.id  -
++comentario   notificacion.intentos  -
++comentario   notificacion.mensaje  -
++comentario   notificacion.orden_mantenimiento_id  -
++comentario   notificacion.pedido_id  -
++comentario   notificacion.tipo  -
++comentario   notificacion.titulo  -
++comentario   notificacion.usuario_destino_id  -
++comentario   orden_mantenimiento  -
++comentario   orden_mantenimiento.codigo  -
++comentario   orden_mantenimiento.comentario_recojo  -
++comentario   orden_mantenimiento.detiene_operacion  -
++comentario   orden_mantenimiento.equipo_id  -
++comentario   orden_mantenimiento.estado  -
++comentario   orden_mantenimiento.falla_observada  -
++comentario   orden_mantenimiento.fecha_cierre  -
++comentario   orden_mantenimiento.fecha_falla  -
++comentario   orden_mantenimiento.fecha_reporte  -
++comentario   orden_mantenimiento.foto  -
++comentario   orden_mantenimiento.id  -
++comentario   orden_mantenimiento.posible_causa  -
++comentario   orden_mantenimiento.taller_externo_id  -
++comentario   orden_mantenimiento.usuario_reporta_id  -
++comentario   orden_mantenimiento.version  -
++comentario   parametro_sistema  -
++comentario   parametro_sistema.clave  -
++comentario   parametro_sistema.descripcion  -
++comentario   parametro_sistema.fecha_actualizacion  -
++comentario   parametro_sistema.id  -
++comentario   parametro_sistema.tipo_dato  -
++comentario   parametro_sistema.usuario_actualizacion_id  -
++comentario   parametro_sistema.valor  -
++comentario   pedido  -
++comentario   pedido.canal  -
++comentario   pedido.codigo  -
++comentario   pedido.estado  -
++comentario   pedido.fecha_anulacion  -
++comentario   pedido.fecha_cierre  -
++comentario   pedido.fecha_hora_dispositivo  -
++comentario   pedido.fecha_necesaria  -
++comentario   pedido.fecha_registro  -
++comentario   pedido.frente_area_id  -
++comentario   pedido.id  -
++comentario   pedido.motivo_anulacion  -
++comentario   pedido.motivo_urgencia  -
++comentario   pedido.observacion  -
++comentario   pedido.tipo  -
++comentario   pedido.usuario_anulacion_id  -
++comentario   pedido.usuario_registro_id  -
++comentario   pedido.usuario_solicitante_id  -
++comentario   pedido.uuid_cliente  -
++comentario   pedido.version  -
++comentario   pedido_item  -
++comentario   pedido_item.cantidad  -
++comentario   pedido_item.categoria_item_id  -
++comentario   pedido_item.comentario_no_envio  -
++comentario   pedido_item.descripcion  -
++comentario   pedido_item.descripcion_reemplazo  -
++comentario   pedido_item.equipo_destino  -
++comentario   pedido_item.estado  -
++comentario   pedido_item.fecha_anulacion  -
++comentario   pedido_item.fecha_hora_compra  -
++comentario   pedido_item.fecha_prevista  -
++comentario   pedido_item.fecha_registro  -
++comentario   pedido_item.finalidad_uso  -
++comentario   pedido_item.foto  -
++comentario   pedido_item.id  -
++comentario   pedido_item.item_catalogo_id  -
++comentario   pedido_item.item_origen_id  -
++comentario   pedido_item.marca_preferida  -
++comentario   pedido_item.medida_especificacion  -
++comentario   pedido_item.motivo_anulacion  -
++comentario   pedido_item.motivo_no_envio_id  -
++comentario   pedido_item.motivo_postergacion  -
++comentario   pedido_item.observacion  -
++comentario   pedido_item.pedido_id  -
++comentario   pedido_item.perecible  -
++comentario   pedido_item.proveedor  -
++comentario   pedido_item.reemplaza_malogrado  -
++comentario   pedido_item.tipo_origen  -
++comentario   pedido_item.unidad_medida_id  -
++comentario   pedido_item.usuario_anulacion_id  -
++comentario   pedido_item.usuario_registro_id  -
++comentario   pedido_item.version  -
++comentario   pedido_lectura  -
++comentario   pedido_lectura.fecha_hora  -
++comentario   pedido_lectura.id  -
++comentario   pedido_lectura.pedido_id  -
++comentario   pedido_lectura.usuario_id  -
++comentario   rol  -
++comentario   rol.id  -
++comentario   rol.nombre  -
++comentario   suscripcion_push  -
++comentario   suscripcion_push.activo  -
++comentario   suscripcion_push.agente_usuario  -
++comentario   suscripcion_push.clave_auth  -
++comentario   suscripcion_push.clave_p256dh  -
++comentario   suscripcion_push.endpoint  -
++comentario   suscripcion_push.fecha_creacion  -
++comentario   suscripcion_push.fecha_ultimo_envio  -
++comentario   suscripcion_push.id  -
++comentario   suscripcion_push.usuario_id  -
++comentario   taller_externo  -
++comentario   taller_externo.activo  -
++comentario   taller_externo.direccion  -
++comentario   taller_externo.fecha_creacion  -
++comentario   taller_externo.id  -
++comentario   taller_externo.nombre  -
++comentario   taller_externo.telefono  -
++comentario   tipo_equipo  -
++comentario   tipo_equipo.activo  -
++comentario   tipo_equipo.fecha_creacion  -
++comentario   tipo_equipo.id  -
++comentario   tipo_equipo.nombre  -
++comentario   tipo_vehiculo  -
++comentario   tipo_vehiculo.activo  -
++comentario   tipo_vehiculo.clase  -
++comentario   tipo_vehiculo.fecha_creacion  -
++comentario   tipo_vehiculo.id  -
++comentario   tipo_vehiculo.nombre  -
++comentario   unidad_medida  -
++comentario   unidad_medida.activo  -
++comentario   unidad_medida.fecha_creacion  -
++comentario   unidad_medida.grupo  -
++comentario   unidad_medida.id  -
++comentario   unidad_medida.nombre  -
++comentario   unidad_medida.orden  -
++comentario   usuario  -
++comentario   usuario.apellidos  -
++comentario   usuario.bloqueado_hasta  -
++comentario   usuario.cargo  -
++comentario   usuario.date_joined  -
++comentario   usuario.debe_cambiar_clave  -
++comentario   usuario.id  -
++comentario   usuario.intentos_fallidos  -
++comentario   usuario.is_active  -
++comentario   usuario.is_staff  -
++comentario   usuario.is_superuser  -
++comentario   usuario.last_login  -
++comentario   usuario.nombres  -
++comentario   usuario.password  -
++comentario   usuario.rol_id  -
++comentario   usuario.username  -
++comentario   vehiculo  -
++comentario   vehiculo.activo  -
++comentario   vehiculo.chofer_habitual_id  -
++comentario   vehiculo.fecha_actualizacion  -
++comentario   vehiculo.fecha_creacion  -
++comentario   vehiculo.id  -
++comentario   vehiculo.observacion  -
++comentario   vehiculo.placa  -
++comentario   vehiculo.propietario  -
++comentario   vehiculo.tipo_vehiculo_id  -
++comentario   vehiculo.titularidad  -
+ disparador   evento_auditoria  tg_evento_auditoria_sin_truncate
+ disparador   evento_auditoria  tg_evento_auditoria_solo_insercion
+ disparador   historial_estado_item  tg_historial_estado_item_sin_truncate
+@@ -699,7 +699,7 @@
+ indice       ux_frente_area_nombre  UNIQUE USING btree (normalizar((nombre)::text))
+ indice       ux_item_catalogo_nombre  UNIQUE USING btree (normalizar((nombre)::text))
+ indice       ux_motivo_no_envio_nombre  UNIQUE USING btree (normalizar((nombre)::text))
+-indice       ux_orden_abierta_por_equipo  UNIQUE USING btree (equipo_id) WHERE ((estado)::text <> ALL ((ARRAY['EN_OPERACION'::character varying, 'DADO_DE_BAJA'::character varying])::text[]))
++indice       ux_orden_abierta_por_equipo  UNIQUE USING btree (equipo_id) WHERE (NOT ((estado)::text = ANY ((ARRAY['EN_OPERACION'::character varying, 'DADO_DE_BAJA'::character varying])::text[])))
+ indice       ux_taller_externo_nombre  UNIQUE USING btree (normalizar((nombre)::text))
+ indice       ux_tipo_equipo_nombre  UNIQUE USING btree (normalizar((nombre)::text))
+ indice       ux_tipo_vehiculo_nombre  UNIQUE USING btree (normalizar((nombre)::text))
+@@ -766,8 +766,8 @@
+ restriccion  asignacion_item  ck_asignacion_item_01  CHECK (((fecha_retiro IS NULL) = (usuario_retiro_id IS NULL)))
+ restriccion  categoria_item  categoria_item_pkey  PRIMARY KEY (id)
+ restriccion  chofer  chofer_pkey  PRIMARY KEY (id)
+-restriccion  chofer  ck_chofer_dni  CHECK ((dni ~ '^[0-9]{8}$'::text))
+-restriccion  consulta_item  ck_consulta_item_01  CHECK ((((respuesta IS NULL) = (fecha_respuesta IS NULL)) AND ((respuesta IS NULL) = (usuario_respuesta_id IS NULL))))
++restriccion  chofer  ck_chofer_dni  CHECK (((dni)::text ~ '^[0-9]{8}$'::text))
++restriccion  consulta_item  ck_consulta_item_01  CHECK ((((fecha_respuesta IS NULL) AND (respuesta IS NULL) AND (usuario_respuesta_id IS NULL)) OR ((fecha_respuesta IS NOT NULL) AND (respuesta IS NOT NULL) AND (usuario_respuesta_id IS NOT NULL))))
+ restriccion  consulta_item  ck_consulta_item_02  CHECK (((respuesta IS NULL) OR (length(TRIM(BOTH FROM respuesta)) > 0)))
+ restriccion  consulta_item  consulta_item_pkey  PRIMARY KEY (id)
+ restriccion  contador_correlativo  ck_contador_correlativo_anio  CHECK (((anio >= 2026) AND (anio <= 2100)))
+@@ -777,7 +777,7 @@
+ restriccion  contador_correlativo  uq_contador_correlativo_prefijo_anio  UNIQUE (prefijo, anio)
+ restriccion  despacho  ck_despacho_01  CHECK ((((estado)::text = 'ANULADO'::text) = (fecha_anulacion IS NOT NULL)))
+ restriccion  despacho  ck_despacho_02  CHECK (((fecha_anulacion IS NULL) OR ((motivo_anulacion IS NOT NULL) AND (usuario_anulacion_id IS NOT NULL))))
+-restriccion  despacho  ck_despacho_03  CHECK ((((estado)::text <> 'RECIBIDO'::text) OR (fecha_hora_llegada IS NOT NULL)))
++restriccion  despacho  ck_despacho_03  CHECK (((NOT ((estado)::text = 'RECIBIDO'::text)) OR (fecha_hora_llegada IS NOT NULL)))
+ restriccion  despacho  ck_despacho_codigo  CHECK (((codigo)::text ~ '^DES-[0-9]{4}-[0-9]{5}$'::text))
+ restriccion  despacho  ck_despacho_estado  CHECK (((estado)::text = ANY ((ARRAY['EN_TRANSITO'::character varying, 'RECIBIDO'::character varying, 'ANULADO'::character varying])::text[])))
+ restriccion  despacho  ck_despacho_numero_bultos  CHECK ((numero_bultos >= 0))
+@@ -787,7 +787,7 @@
+ restriccion  despacho  uq_despacho_codigo  UNIQUE (codigo)
+ restriccion  despacho_detalle  ck_despacho_detalle_01  CHECK ((num_nonnulls(pedido_item_id, orden_mantenimiento_id) = 1))
+ restriccion  despacho_detalle  ck_despacho_detalle_02  CHECK (((cantidad_recibida IS NULL) OR (cantidad_recibida <= cantidad_enviada)))
+-restriccion  despacho_detalle  ck_despacho_detalle_03  CHECK ((((estado_recepcion)::text <> ALL ((ARRAY['DANADO'::character varying, 'DIFERENTE'::character varying])::text[])) OR (comentario_recepcion IS NOT NULL)))
++restriccion  despacho_detalle  ck_despacho_detalle_03  CHECK (((NOT ((estado_recepcion)::text = ANY ((ARRAY['DANADO'::character varying, 'DIFERENTE'::character varying])::text[]))) OR (comentario_recepcion IS NOT NULL)))
+ restriccion  despacho_detalle  ck_despacho_detalle_04  CHECK ((((estado_recepcion)::text = 'PENDIENTE'::text) = (fecha_recepcion IS NULL)))
+ restriccion  despacho_detalle  ck_despacho_detalle_05  CHECK (((fecha_recepcion IS NULL) = (usuario_recepcion_id IS NULL)))
+ restriccion  despacho_detalle  ck_despacho_detalle_06  CHECK (((orden_mantenimiento_id IS NULL) OR (cantidad_enviada = (1)::numeric)))
+@@ -798,7 +798,7 @@
+ restriccion  despacho_detalle  uq_despacho_detalle_despacho_orden_mantenimiento  UNIQUE (despacho_id, orden_mantenimiento_id)
+ restriccion  despacho_detalle  uq_despacho_detalle_despacho_pedido_item  UNIQUE (despacho_id, pedido_item_id)
+ restriccion  equipo  ck_equipo_01  CHECK (((fecha_baja IS NULL) = (motivo_baja IS NULL)))
+-restriccion  equipo  ck_equipo_02  CHECK (((fecha_baja IS NULL) OR (activo = false)))
++restriccion  equipo  ck_equipo_02  CHECK (((fecha_baja IS NULL) OR (NOT activo)))
+ restriccion  equipo  equipo_pkey  PRIMARY KEY (id)
+ restriccion  evento_auditoria  ck_evento_auditoria_accion  CHECK (((accion)::text = ANY ((ARRAY['CREAR'::character varying, 'MODIFICAR'::character varying, 'CAMBIAR_ESTADO'::character varying, 'ANULAR'::character varying, 'DESACTIVAR'::character varying, 'INICIAR_SESION'::character varying, 'SESION_FALLIDA'::character varying])::text[])))
+ restriccion  evento_auditoria  evento_auditoria_pkey  PRIMARY KEY (id)
+@@ -817,7 +817,7 @@
+ restriccion  notificacion  ck_notificacion_intentos  CHECK ((intentos >= 0))
+ restriccion  notificacion  ck_notificacion_tipo  CHECK (((tipo)::text = ANY ((ARRAY['PEDIDO_NUEVO'::character varying, 'PEDIDO_URGENTE'::character varying, 'ASIGNACION'::character varying, 'CONSULTA'::character varying, 'RESPUESTA_CONSULTA'::character varying, 'NO_ENVIO'::character varying, 'POSTERGACION'::character varying, 'ANULACION_ITEM'::character varying, 'DESPACHO'::character varying, 'FALTANTE'::character varying, 'ORDEN_MANTENIMIENTO'::character varying, 'ALERTA_PLAZO'::character varying])::text[])))
+ restriccion  notificacion  notificacion_pkey  PRIMARY KEY (id)
+-restriccion  orden_mantenimiento  ck_orden_mantenimiento_01  CHECK ((((estado)::text <> 'EN_TALLER'::text) OR (taller_externo_id IS NOT NULL)))
++restriccion  orden_mantenimiento  ck_orden_mantenimiento_01  CHECK (((NOT ((estado)::text = 'EN_TALLER'::text)) OR (taller_externo_id IS NOT NULL)))
+ restriccion  orden_mantenimiento  ck_orden_mantenimiento_02  CHECK ((((estado)::text = ANY ((ARRAY['EN_OPERACION'::character varying, 'DADO_DE_BAJA'::character varying])::text[])) = (fecha_cierre IS NOT NULL)))
+ restriccion  orden_mantenimiento  ck_orden_mantenimiento_03  CHECK ((fecha_falla <= ((fecha_reporte AT TIME ZONE 'America/Lima'::text))::date))
+ restriccion  orden_mantenimiento  ck_orden_mantenimiento_codigo  CHECK (((codigo)::text ~ '^MAN-[0-9]{4}-[0-9]{5}$'::text))
+@@ -828,10 +828,10 @@
+ restriccion  parametro_sistema  ck_parametro_sistema_tipo_dato  CHECK (((tipo_dato)::text = ANY ((ARRAY['ENTERO'::character varying, 'DECIMAL'::character varying, 'TEXTO'::character varying, 'BOOLEANO'::character varying])::text[])))
+ restriccion  parametro_sistema  parametro_sistema_pkey  PRIMARY KEY (id)
+ restriccion  parametro_sistema  uq_parametro_sistema_clave  UNIQUE (clave)
+-restriccion  pedido  ck_pedido_01  CHECK ((((tipo)::text <> 'URGENTE'::text) OR (motivo_urgencia IS NOT NULL)))
++restriccion  pedido  ck_pedido_01  CHECK (((NOT ((tipo)::text = 'URGENTE'::text)) OR (motivo_urgencia IS NOT NULL)))
+ restriccion  pedido  ck_pedido_02  CHECK ((fecha_necesaria >= ((fecha_hora_dispositivo AT TIME ZONE 'America/Lima'::text))::date))
+ restriccion  pedido  ck_pedido_03  CHECK (((fecha_anulacion IS NULL) OR ((motivo_anulacion IS NOT NULL) AND (usuario_anulacion_id IS NOT NULL))))
+-restriccion  pedido  ck_pedido_04  CHECK ((((canal)::text = 'SISTEMA'::text) OR (usuario_registro_id <> usuario_solicitante_id)))
++restriccion  pedido  ck_pedido_04  CHECK ((((canal)::text = 'SISTEMA'::text) OR (NOT (usuario_registro_id = usuario_solicitante_id))))
+ restriccion  pedido  ck_pedido_canal  CHECK (((canal)::text = ANY ((ARRAY['SISTEMA'::character varying, 'LLAMADA'::character varying, 'MENSAJERIA'::character varying])::text[])))
+ restriccion  pedido  ck_pedido_codigo  CHECK (((codigo)::text ~ '^PED-[0-9]{4}-[0-9]{5}$'::text))
+ restriccion  pedido  ck_pedido_estado  CHECK (((estado)::text = ANY ((ARRAY['ENVIADO'::character varying, 'LEIDO'::character varying, 'EN_ATENCION'::character varying, 'DESPACHO_PARCIAL'::character varying, 'DESPACHADO'::character varying, 'RECIBIDO_CON_PENDIENTES'::character varying, 'CERRADO'::character varying, 'ANULADO'::character varying])::text[])))
+@@ -840,12 +840,12 @@
+ restriccion  pedido  pedido_pkey  PRIMARY KEY (id)
+ restriccion  pedido  uq_pedido_codigo  UNIQUE (codigo)
+ restriccion  pedido  uq_pedido_uuid_cliente  UNIQUE (uuid_cliente)
+-restriccion  pedido_item  ck_pedido_item_01  CHECK (((item_origen_id IS NULL) = (tipo_origen IS NULL)))
+-restriccion  pedido_item  ck_pedido_item_02  CHECK ((((estado)::text <> 'NO_ENVIADO'::text) OR (motivo_no_envio_id IS NOT NULL)))
+-restriccion  pedido_item  ck_pedido_item_03  CHECK ((((estado)::text <> 'POSTERGADO'::text) OR ((motivo_postergacion IS NOT NULL) AND (fecha_prevista IS NOT NULL))))
+-restriccion  pedido_item  ck_pedido_item_04  CHECK ((((estado)::text <> 'ANULADO'::text) OR ((motivo_anulacion IS NOT NULL) AND (fecha_anulacion IS NOT NULL) AND (usuario_anulacion_id IS NOT NULL))))
+-restriccion  pedido_item  ck_pedido_item_05  CHECK (((descripcion_reemplazo IS NULL) OR ((estado)::text <> ALL ((ARRAY['REGISTRADO'::character varying, 'EN_CONSULTA'::character varying])::text[]))))
+-restriccion  pedido_item  ck_pedido_item_06  CHECK (((item_origen_id IS NULL) OR (item_origen_id <> id)))
++restriccion  pedido_item  ck_pedido_item_01  CHECK ((((item_origen_id IS NULL) AND (tipo_origen IS NULL)) OR ((item_origen_id IS NOT NULL) AND (tipo_origen IS NOT NULL))))
++restriccion  pedido_item  ck_pedido_item_02  CHECK (((NOT ((estado)::text = 'NO_ENVIADO'::text)) OR (motivo_no_envio_id IS NOT NULL)))
++restriccion  pedido_item  ck_pedido_item_03  CHECK (((NOT ((estado)::text = 'POSTERGADO'::text)) OR ((fecha_prevista IS NOT NULL) AND (motivo_postergacion IS NOT NULL))))
++restriccion  pedido_item  ck_pedido_item_04  CHECK (((NOT ((estado)::text = 'ANULADO'::text)) OR ((fecha_anulacion IS NOT NULL) AND (motivo_anulacion IS NOT NULL) AND (usuario_anulacion_id IS NOT NULL))))
++restriccion  pedido_item  ck_pedido_item_05  CHECK (((descripcion_reemplazo IS NULL) OR (NOT ((estado)::text = ANY ((ARRAY['REGISTRADO'::character varying, 'EN_CONSULTA'::character varying])::text[])))))
++restriccion  pedido_item  ck_pedido_item_06  CHECK (((item_origen_id IS NULL) OR (NOT ((item_origen_id = id) AND (item_origen_id IS NOT NULL)))))
+ restriccion  pedido_item  ck_pedido_item_cantidad  CHECK ((cantidad > (0)::numeric))
+ restriccion  pedido_item  ck_pedido_item_estado  CHECK (((estado)::text = ANY ((ARRAY['REGISTRADO'::character varying, 'EN_CONSULTA'::character varying, 'POR_COMPRAR'::character varying, 'EN_ALMACEN'::character varying, 'POSTERGADO'::character varying, 'DESPACHADO'::character varying, 'RECIBIDO'::character varying, 'RECIBIDO_CON_OBSERVACION'::character varying, 'FALTANTE'::character varying, 'NO_ENVIADO'::character varying, 'ANULADO'::character varying])::text[])))
+ restriccion  pedido_item  ck_pedido_item_tipo_origen  CHECK (((tipo_origen)::text = ANY ((ARRAY['DIVISION_PARCIAL'::character varying, 'DIVISION_DESPACHO'::character varying, 'DIVISION_RECEPCION'::character varying, 'REPOSICION'::character varying])::text[])))
+@@ -853,7 +853,7 @@
+ restriccion  pedido_item  pedido_item_pkey  PRIMARY KEY (id)
+ restriccion  pedido_lectura  pedido_lectura_pkey  PRIMARY KEY (id)
+ restriccion  pedido_lectura  uq_pedido_lectura_pedido_usuario  UNIQUE (pedido_id, usuario_id)
+-restriccion  rol  ck_rol_nombre  CHECK (((nombre)::text = ANY ((ARRAY['UNIDAD_MINERA'::character varying, 'OFICINA'::character varying, 'ADMINISTRADOR'::character varying])::text[])))
++restriccion  rol  ck_rol_nombre  CHECK (((nombre)::text = ANY (ARRAY[('UNIDAD_MINERA'::character varying)::text, ('OFICINA'::character varying)::text, ('ADMINISTRADOR'::character varying)::text])))
+ restriccion  rol  rol_pkey  PRIMARY KEY (id)
+ restriccion  rol  uq_rol_nombre  UNIQUE (nombre)
+ restriccion  suscripcion_push  suscripcion_push_pkey  PRIMARY KEY (id)
+Hay diferencias (arriba). Se corrige el modelo o se documenta con la skill actualizar-docs.

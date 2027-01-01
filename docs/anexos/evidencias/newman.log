@@ -1,0 +1,1564 @@
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+newman
+
+CONSMIN · Pedidos y despachos
+
+❏ 01 · cuentas / CU-01.1 · Iniciar sesión según el perfil
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 27ms]
+  ✓  Responde 200
+  ✓  Entrega la cookie csrftoken
+
+↳ HU01 · CA1.6 · Sin sesión -> 401
+  GET http://api:8000/api/v1/sesion/actual/ [401 Unauthorized, 429B, 47ms]
+  ✓  Responde 401
+  ✓  Error NoAutenticado en español
+
+↳ HU01 · CA1.2 · Clave incorrecta -> 400 con mensaje genérico
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 404B, 154ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA1.2 · Datos incompletos -> 400 con los campos
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 485B, 42ms]
+  ✓  Responde 400
+  ✓  Indica usuario y clave
+
+↳ HU01 · CA1.1 · El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 159ms]
+  ✓  Responde 200
+  ✓  Perfil ADMINISTRADOR y sin contraseña
+  ✓  Cookie de sesión httpOnly
+
+↳ HU01 · CA1.1 · Usuario de la sesión -> 200
+  GET http://api:8000/api/v1/sesion/actual/ [200 OK, 653B, 51ms]
+  ✓  Responde 200
+  ✓  Es el Administrador
+
+❏ 01 · cuentas / CU-01.2 · Gestionar usuarios y perfiles
+↳ HU01 · CA2.1 · Crear usuario de Oficina -> 201 con clave temporal
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 789B, 161ms]
+  ✓  Responde 201
+  ✓  Usuario activo con clave temporal de 12 caracteres
+  ✓  No muestra la contraseña cifrada
+
+↳ HU01 · CA2.2 · Nombre repetido con otras mayúsculas -> 400
+  POST http://api:8000/api/v1/usuarios/ [400 Bad Request, 584B, 51ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+  ✓  Indica el campo
+
+↳ HU01 · CA2.1 · Crear usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 788B, 155ms]
+  ✓  Responde 201
+
+↳ Listar usuarios (paginado, sin contraseñas) -> 200
+  GET http://api:8000/api/v1/usuarios/ [200 OK, 1.36kB, 59ms]
+  ✓  Responde 200
+  ✓  Paginado y con al menos los tres usuarios
+  ✓  Ningún usuario trae contraseña
+
+↳ Filtrar por perfil -> 200
+  GET http://api:8000/api/v1/usuarios/?rol=OFICINA&q=oficina.1981639 [200 OK, 792B, 52ms]
+  ✓  Responde 200
+  ✓  Solo el usuario de Oficina
+
+↳ Editar el cargo -> 200
+  PATCH http://api:8000/api/v1/usuarios/2/ [200 OK, 738B, 52ms]
+  ✓  Responde 200
+  ✓  Cargo actualizado
+
+↳ HU01 · CA2.5 · El único Administrador no se desactiva -> 400
+  POST http://api:8000/api/v1/usuarios/1/desactivar/ [400 Bad Request, 589B, 50ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA2.5 · El único Administrador no cambia de perfil -> 400
+  PATCH http://api:8000/api/v1/usuarios/1/ [400 Bad Request, 590B, 53ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA2.3 · Desactivar al usuario de Unidad Minera -> 200
+  POST http://api:8000/api/v1/usuarios/3/desactivar/ [200 OK, 729B, 52ms]
+  ✓  Responde 200
+  ✓  Queda desactivado
+
+↳ HU01 · CA2.4 · No existe la ruta para eliminar -> 405
+  DELETE http://api:8000/api/v1/usuarios/2/ [405 Method Not Allowed, 552B, 49ms]
+  ✓  Responde 405
+
+❏ 01 · cuentas / CU-01.3 · Restablecer y cambiar la contraseña
+↳ HU01 · CA3.4 · Restablecer la clave de Oficina -> 200 con clave temporal
+  POST http://api:8000/api/v1/usuarios/2/restablecer-clave/ [200 OK, 781B, 160ms]
+  ✓  Responde 200
+  ✓  Clave temporal de 12 caracteres
+
+↳ Cerrar la sesión del Administrador -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+↳ HU01 · CA1.4 · Usuario desactivado no ingresa -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 434B, 152ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA3.4 · Oficina ingresa con la clave temporal -> 200 y debe cambiarla
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 791B, 150ms]
+  ✓  Responde 200
+  ✓  Debe cambiar la clave
+
+↳ HU01 · CA3.4 · Con clave temporal solo puede cambiarla -> 403
+  GET http://api:8000/api/v1/usuarios/ [403 Forbidden, 570B, 49ms]
+  ✓  Responde 403
+  ✓  Error SinPermiso en español
+
+↳ HU01 · CA3.4 · RNF10 · Clave nueva débil -> 400 con el campo
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [400 Bad Request, 693B, 151ms]
+  ✓  Responde 400
+  ✓  Indica clave_nueva
+
+↳ HU01 · CA3.4 · Cambiar la clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 251ms]
+  ✓  Responde 200
+
+↳ HU01 · CA3.4 · Ya no se le pide cambiar la clave -> 200
+  GET http://api:8000/api/v1/sesion/actual/ [200 OK, 662B, 51ms]
+  ✓  Responde 200
+  ✓  Clave definitiva
+
+↳ HU01 · CA1.6 · Oficina no administra usuarios -> 403
+  GET http://api:8000/api/v1/usuarios/ [403 Forbidden, 562B, 49ms]
+  ✓  Responde 403
+  ✓  Error SinPermiso en español
+
+↳ Cerrar la sesión de Oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+❏ 01 · cuentas / CU-01.1 · Bloqueo por intentos fallidos (CA1.3)
+↳ HU01 · CA1.3 · Intento fallido 1 de 5 -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 404B, 164ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA1.3 · Intento fallido 2 de 5 -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 404B, 150ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA1.3 · Intento fallido 3 de 5 -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 404B, 154ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA1.3 · Intento fallido 4 de 5 -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 404B, 150ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA1.3 · Intento fallido 5 de 5 -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 404B, 153ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA1.3 · Con la clave correcta, la cuenta sigue bloqueada -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 495B, 51ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ El Administrador vuelve a ingresar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 158ms]
+  ✓  Responde 200
+
+↳ HU01 · CA3.4 · Restablecer la clave también desbloquea -> 200
+  POST http://api:8000/api/v1/usuarios/2/restablecer-clave/ [200 OK, 811B, 153ms]
+  ✓  Responde 200
+
+↳ La cuenta quedó sin bloqueo -> 200
+  GET http://api:8000/api/v1/usuarios/?q=oficina.1981639 [200 OK, 830B, 53ms]
+  ✓  Responde 200
+  ✓  Sin intentos ni bloqueo
+
+↳ Limpieza · Desactivar al usuario de Oficina de la prueba -> 200
+  POST http://api:8000/api/v1/usuarios/2/desactivar/ [200 OK, 768B, 52ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión del Administrador -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+❏ 02 · catalogos / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 42ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 160ms]
+  ✓  Responde 200
+
+❏ 02 · catalogos / CU-01.4 · Gestionar los catálogos base
+↳ HU01 · CA4.1 · Unidades de medida iniciales -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 7ms]
+  ✓  Responde 200
+  ✓  33 unidades vigentes, de 20 en 20
+
+↳ HU01 · CA4.1 · Tipos de vehículo con su clase -> 200
+  GET http://api:8000/api/v1/catalogos/tipos-vehiculo/ [200 OK, 756B, 50ms]
+  ✓  Responde 200
+  ✓  Volquete es MAYOR
+
+↳ HU01 · CA4.2 · Agregar un frente -> 201
+  POST http://api:8000/api/v1/catalogos/frentes-area/ [201 Created, 525B, 52ms]
+  ✓  Responde 201
+  ✓  Queda activo
+
+↳ HU01 · CA4.3 · El mismo nombre con otras mayúsculas -> 400
+  POST http://api:8000/api/v1/catalogos/frentes-area/ [400 Bad Request, 595B, 51ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+  ✓  Indica el campo
+
+↳ HU01 · CA4.2 · Editar el frente -> 200
+  PATCH http://api:8000/api/v1/catalogos/frentes-area/5/ [200 OK, 516B, 57ms]
+  ✓  Responde 200
+  ✓  Nombre nuevo
+
+↳ HU01 · CA4.2 · Desactivar el frente -> 200
+  POST http://api:8000/api/v1/catalogos/frentes-area/5/desactivar/ [200 OK, 516B, 53ms]
+  ✓  Responde 200
+  ✓  Queda inactivo
+
+↳ HU01 · CA4.2 · El formulario ya no lo ofrece -> 200
+  GET http://api:8000/api/v1/catalogos/frentes-area/ [200 OK, 707B, 57ms]
+  ✓  Responde 200
+  ✓  No está entre los vigentes
+
+↳ HU01 · CA4.2 · Con incluir_inactivos sí aparece -> 200
+  GET http://api:8000/api/v1/catalogos/frentes-area/?incluir_inactivos=true [200 OK, 763B, 50ms]
+  ✓  Responde 200
+  ✓  Está entre todos
+
+↳ HU01 · CA4.2 · Activar el frente -> 200
+  POST http://api:8000/api/v1/catalogos/frentes-area/5/activar/ [200 OK, 515B, 52ms]
+  ✓  Responde 200
+  ✓  Queda activo
+
+↳ HU01 · CA4.4 · No existe la ruta para eliminar -> 405
+  DELETE http://api:8000/api/v1/catalogos/frentes-area/5/ [405 Method Not Allowed, 552B, 49ms]
+  ✓  Responde 405
+
+❏ 02 · catalogos / CU-01.5 · Ítems que crecen con el uso (CA5.3)
+↳ HU01 · CA5.3 · Agregar un ítem con error de escritura -> 201
+  POST http://api:8000/api/v1/catalogos/items/ [201 Created, 578B, 57ms]
+  ✓  Responde 201
+
+↳ HU01 · CA5.3 · Se sugiere al buscar sin tildes -> 200
+  GET http://api:8000/api/v1/catalogos/items/?buscar=CLÁVOS 1985783 [200 OK, 625B, 59ms]
+  ✓  Responde 200
+  ✓  Aparece
+
+↳ HU01 · CA5.3 · Desactivar el ítem -> 200
+  POST http://api:8000/api/v1/catalogos/items/1/desactivar/ [200 OK, 563B, 51ms]
+  ✓  Responde 200
+
+↳ HU01 · CA5.3 · Ya no se sugiere -> 200
+  GET http://api:8000/api/v1/catalogos/items/?buscar=clavos 1985783 [200 OK, 524B, 52ms]
+  ✓  Responde 200
+  ✓  Sin sugerencias
+
+❏ 02 · catalogos / CU-01.6 · Configurar los parámetros de operación
+↳ HU01 · CA6.1 · Parámetros iniciales -> 200
+  GET http://api:8000/api/v1/catalogos/parametros/ [200 OK, 2.05kB, 8ms]
+  ✓  Responde 200
+  ✓  Seis parámetros
+
+↳ HU01 · CA6.2 · Valor cero -> 400 con mensaje claro
+  PATCH http://api:8000/api/v1/catalogos/parametros/plazo_alerta_urgente_min/ [400 Bad Request, 599B, 52ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA6.2 · Valor vacío -> 400
+  PATCH http://api:8000/api/v1/catalogos/parametros/plazo_alerta_urgente_min/ [400 Bad Request, 570B, 50ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ HU01 · CA6.1 · CA6.3 · Cambiar el plazo urgente a 45 -> 200
+  PATCH http://api:8000/api/v1/catalogos/parametros/plazo_alerta_urgente_min/ [200 OK, 717B, 53ms]
+  ✓  Responde 200
+  ✓  Valor nuevo y quién lo cambió
+
+↳ Volver el plazo a 30 -> 200
+  PATCH http://api:8000/api/v1/catalogos/parametros/plazo_alerta_urgente_min/ [200 OK, 717B, 56ms]
+  ✓  Responde 200
+
+↳ Los parámetros no se borran -> 405
+  DELETE http://api:8000/api/v1/catalogos/parametros/plazo_alerta_urgente_min/ [405 Method Not Allowed, 552B, 49ms]
+  ✓  Responde 405
+
+↳ Crear un usuario de Oficina para lo que sigue -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 787B, 186ms]
+  ✓  Responde 201
+
+↳ Cerrar la sesión del Administrador -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+↳ La Oficina ingresa con la clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 781B, 159ms]
+  ✓  Responde 200
+
+↳ La Oficina cambia su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 254ms]
+  ✓  Responde 200
+
+↳ CG1 · La Oficina no ve los parámetros -> 403
+  GET http://api:8000/api/v1/catalogos/parametros/ [403 Forbidden, 556B, 51ms]
+  ✓  Responde 403
+  ✓  Error SinPermiso en español
+
+↳ CG1 · La Oficina no agrega frentes -> 403
+  POST http://api:8000/api/v1/catalogos/frentes-area/ [403 Forbidden, 562B, 49ms]
+  ✓  Responde 403
+
+❏ 02 · catalogos / CU-07.5 · Registrar talleres
+↳ HU07 · CA5.1 · La Oficina registra un taller -> 201
+  POST http://api:8000/api/v1/catalogos/talleres/ [201 Created, 566B, 54ms]
+  ✓  Responde 201
+  ✓  Con su teléfono
+
+↳ HU07 · CA5.3 · Un taller con el mismo nombre -> 400
+  POST http://api:8000/api/v1/catalogos/talleres/ [400 Bad Request, 596B, 51ms]
+  ✓  Responde 400
+  ✓  Error ValidacionNegocio en español
+
+↳ La Oficina no edita talleres -> 403
+  PATCH http://api:8000/api/v1/catalogos/talleres/1/ [403 Forbidden, 552B, 50ms]
+  ✓  Responde 403
+
+❏ 02 · catalogos / CU-05.1 · Registrar vehículos con su conductor
+↳ HU05 · CA1.1 · Registrar un vehículo con su conductor -> 201
+  POST http://api:8000/api/v1/vehiculos/ [201 Created, 791B, 53ms]
+  ✓  Responde 201
+  ✓  Placa normalizada y clase según el tipo
+  ✓  Con su conductor
+
+↳ HU05 · CA1.2 · La misma placa con otra escritura -> 400
+  POST http://api:8000/api/v1/vehiculos/ [400 Bad Request, 576B, 59ms]
+  ✓  Responde 400
+  ✓  Indica la placa
+
+↳ HU05 · CA1.3 · Alquilado sin propietario -> 400
+  POST http://api:8000/api/v1/vehiculos/ [400 Bad Request, 596B, 53ms]
+  ✓  Responde 400
+  ✓  Indica el propietario
+
+↳ HU05 · CA1.1 · Buscar el vehículo por su placa -> 200
+  GET http://api:8000/api/v1/vehiculos/?placa=v-1985783 [200 OK, 838B, 59ms]
+  ✓  Responde 200
+  ✓  Lo encuentra
+
+↳ Cerrar la sesión de Oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 51ms]
+  ✓  Responde 204
+
+↳ El Administrador vuelve a ingresar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 162ms]
+  ✓  Responde 200
+
+↳ CG1 · El Administrador no registra vehículos -> 403
+  POST http://api:8000/api/v1/vehiculos/ [403 Forbidden, 562B, 51ms]
+  ✓  Responde 403
+
+↳ Limpieza · Desactivar al usuario de Oficina de la prueba -> 200
+  POST http://api:8000/api/v1/usuarios/4/desactivar/ [200 OK, 759B, 52ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión del Administrador -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 51ms]
+  ✓  Responde 204
+
+❏ 03 · auditoria / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 47ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 168ms]
+  ✓  Responde 200
+
+❏ 03 · auditoria / CU-09.1 · Auditar cada operación
+↳ HU09 · CA1.1 · Agregar un frente -> 201
+  POST http://api:8000/api/v1/catalogos/frentes-area/ [201 Created, 527B, 52ms]
+  ✓  Responde 201
+
+↳ HU09 · CA1.1 · Editarlo -> 200
+  PATCH http://api:8000/api/v1/catalogos/frentes-area/6/ [200 OK, 520B, 53ms]
+  ✓  Responde 200
+
+↳ HU09 · CA1.1 · Quedan la creación y el cambio -> 200
+  GET http://api:8000/api/v1/auditoria/?entidad=frente_area&buscar=1989045 [200 OK, 1.31kB, 56ms]
+  ✓  Responde 200
+  ✓  El más reciente primero
+
+↳ HU09 · CA1.4 · Un usuario que no existe intenta entrar -> 400
+  POST http://api:8000/api/v1/sesion/iniciar/ [400 Bad Request, 546B, 53ms]
+  ✓  Responde 400
+
+↳ HU09 · CA1.4 · El intento fallido queda auditado -> 200
+  GET http://api:8000/api/v1/auditoria/?accion=SESION_FALLIDA&buscar=nadie1989045 [200 OK, 883B, 54ms]
+  ✓  Responde 200
+  ✓  Un registro sin usuario ni identificador
+
+↳ HU09 · CA1.2 · Borrar un registro -> 405
+  DELETE http://api:8000/api/v1/auditoria/39/ [405 Method Not Allowed, 556B, 52ms]
+  ✓  Responde 405
+
+↳ HU09 · CA1.2 · Modificar un registro -> 405
+  PATCH http://api:8000/api/v1/auditoria/39/ [405 Method Not Allowed, 555B, 53ms]
+  ✓  Responde 405
+
+❏ 03 · auditoria / CU-09.4 · Consultar la auditoría
+↳ HU09 · CA4.2 · Un registro muestra lo anterior y lo nuevo -> 200
+  GET http://api:8000/api/v1/auditoria/39/ [200 OK, 855B, 51ms]
+  ✓  Responde 200
+  ✓  Nombre anterior y nuevo
+
+↳ HU09 · CA4.1 · Filtrar por operación, fechas y entidad -> 200
+  GET http://api:8000/api/v1/auditoria/?accion=CREAR&entidad=frente_area&desde=2026-12-30&hasta=2026-12-30 [200 OK, 1.32kB, 62ms]
+  ✓  Responde 200
+  ✓  Solo creaciones de hoy
+
+↳ HU09 · CA4.1 · Filtrar por usuario -> 200
+  GET http://api:8000/api/v1/auditoria/?usuario=1 [200 OK, 8.38kB, 11ms]
+  ✓  Responde 200
+  ✓  Solo del Administrador
+
+↳ HU09 · CA4.1 · Una fecha mal escrita -> 400
+  GET http://api:8000/api/v1/auditoria/?desde=ayer [400 Bad Request, 597B, 50ms]
+  ✓  Responde 400
+
+↳ HU09 · CA4.3 · Crear un usuario de Oficina para probar -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 791B, 232ms]
+  ✓  Responde 201
+
+↳ La Oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 785B, 154ms]
+  ✓  Responde 200
+
+↳ La Oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 257ms]
+  ✓  Responde 200
+
+↳ HU09 · CA4.3 · La Oficina no ve la auditoría -> 403
+  GET http://api:8000/api/v1/auditoria/ [403 Forbidden, 556B, 50ms]
+  ✓  Responde 403
+
+↳ El Administrador vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 158ms]
+  ✓  Responde 200
+
+❏ 03 · auditoria / Limpieza
+↳ Limpieza · Desactivar el frente de la prueba -> 200
+  POST http://api:8000/api/v1/catalogos/frentes-area/6/desactivar/ [200 OK, 520B, 51ms]
+  ✓  Responde 200
+
+↳ Limpieza · Desactivar al usuario de la prueba -> 200
+  POST http://api:8000/api/v1/usuarios/5/desactivar/ [200 OK, 763B, 52ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión del Administrador -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+❏ 04 · pedidos / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 47ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 165ms]
+  ✓  Responde 200
+
+↳ Leer una unidad de medida -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 7ms]
+  ✓  Responde 200
+
+↳ Crear un usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 791B, 155ms]
+  ✓  Responde 201
+
+↳ Crear un usuario de Oficina -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 788B, 159ms]
+  ✓  Responde 201
+
+↳ La mina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 785B, 157ms]
+  ✓  Responde 200
+
+↳ La mina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 254ms]
+  ✓  Responde 200
+
+❏ 04 · pedidos / CU-02.1 y CU-02.3 · Registrar un pedido
+↳ HU02 · CA1.1 · Registrar con un ítem -> 201
+  POST http://api:8000/api/v1/pedidos/ [201 Created, 2.05kB, 24ms]
+  ✓  Responde 201
+  ✓  Nace ENVIADO con código PED
+
+↳ HU02 · CA3.3 · Reenviar el mismo pedido -> 200
+  POST http://api:8000/api/v1/pedidos/ [200 OK, 2.04kB, 12ms]
+  ✓  Responde 200
+  ✓  Es el mismo
+
+↳ HU02 · CA1.2 · Ítem sin unidad -> 400
+  POST http://api:8000/api/v1/pedidos/ [400 Bad Request, 582B, 48ms]
+  ✓  Responde 400
+  ✓  Señala el dato
+
+↳ HU02 · CA1.3 · Urgente sin motivo -> 400
+  POST http://api:8000/api/v1/pedidos/ [400 Bad Request, 578B, 50ms]
+  ✓  Responde 400
+  ✓  Exige el motivo
+
+↳ HU02 · CA1.4 · Fecha anterior -> 400
+  POST http://api:8000/api/v1/pedidos/ [400 Bad Request, 619B, 49ms]
+  ✓  Responde 400
+
+❏ 04 · pedidos / CU-02.8 · Consultar
+↳ HU02 · CA8.1 · Mis pedidos -> 200
+  GET http://api:8000/api/v1/pedidos/?mios=true&buscar=PED-2026-00001 [200 OK, 855B, 62ms]
+  ✓  Responde 200
+  ✓  Está el mío
+
+↳ HU02 · CA8.2 · Detalle del pedido -> 200
+  GET http://api:8000/api/v1/pedidos/PED-2026-00001/ [200 OK, 2.04kB, 16ms]
+  ✓  Responde 200
+  ✓  Puede agregar ítems
+
+❏ 04 · pedidos / CU-02.5 a CU-02.7 · Corregir, agregar, responder y anular
+↳ HU02 · CA5.1 · Corregir la cantidad -> 200
+  PATCH http://api:8000/api/v1/items/1/ [200 OK, 1.14kB, 55ms]
+  ✓  Responde 200
+  ✓  Queda 5 y versión 2
+
+↳ HU02 · CA5.1 · Con una versión vieja -> 409
+  PATCH http://api:8000/api/v1/items/1/ [409 Conflict, 573B, 53ms]
+  ✓  Responde 409
+
+↳ HU02 · CA5.3 · Agregar un ítem -> 201
+  POST http://api:8000/api/v1/pedidos/PED-2026-00001/agregar-items/ [201 Created, 2.98kB, 26ms]
+  ✓  Responde 201
+  ✓  Quedan dos ítems
+
+↳ HU02 · CA7.1 · Responder sin consulta abierta -> 409
+  POST http://api:8000/api/v1/items/1/responder/ [409 Conflict, 563B, 51ms]
+  ✓  Responde 409
+
+↳ HU02 · CA6.1 · Anular un ítem con motivo -> 200
+  POST http://api:8000/api/v1/items/1/anular/ [200 OK, 1.19kB, 58ms]
+  ✓  Responde 200
+  ✓  Queda anulado
+
+↳ Leer el pedido para su versión -> 200
+  GET http://api:8000/api/v1/pedidos/PED-2026-00001/ [200 OK, 3.04kB, 15ms]
+  ✓  Responde 200
+
+↳ HU02 · CA6.3 · Anular el pedido -> 200
+  POST http://api:8000/api/v1/pedidos/PED-2026-00001/anular/ [200 OK, 3.14kB, 21ms]
+  ✓  Responde 200
+  ✓  Todo anulado
+
+↳ HU02 · CA5.4 · Agregar a un pedido anulado -> 409
+  POST http://api:8000/api/v1/pedidos/PED-2026-00001/agregar-items/ [409 Conflict, 574B, 55ms]
+  ✓  Responde 409
+
+↳ HU02 · CA6.6 · Línea de tiempo -> 200
+  GET http://api:8000/api/v1/pedidos/PED-2026-00001/historial/ [200 OK, 1.77kB, 13ms]
+  ✓  Responde 200
+  ✓  Termina en el envío
+
+❏ 04 · pedidos / CU-02.4 · A nombre del solicitante
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 47ms]
+  ✓  Responde 204
+
+↳ La oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 782B, 153ms]
+  ✓  Responde 200
+
+↳ La oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 252ms]
+  ✓  Responde 200
+
+↳ HU02 · CA4.4 · Sin canal de origen -> 400
+  POST http://api:8000/api/v1/pedidos/ [400 Bad Request, 594B, 53ms]
+  ✓  Responde 400
+  ✓  Pide el canal
+
+↳ HU02 · CA4.1 · Registrar a nombre de la mina -> 201
+  POST http://api:8000/api/v1/pedidos/ [201 Created, 2.31kB, 22ms]
+  ✓  Responde 201
+  ✓  Nace leído y por llamada
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 48ms]
+  ✓  Responde 204
+
+❏ 04 · pedidos / Limpieza
+↳ El Administrador vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 158ms]
+  ✓  Responde 200
+
+↳ Desactivar al usuario de mina -> 200
+  POST http://api:8000/api/v1/usuarios/6/desactivar/ [200 OK, 763B, 55ms]
+  ✓  Responde 200
+
+↳ Desactivar al usuario de oficina -> 200
+  POST http://api:8000/api/v1/usuarios/7/desactivar/ [200 OK, 760B, 52ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 50ms]
+  ✓  Responde 204
+
+❏ 05 · atencion / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 43ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 169ms]
+  ✓  Responde 200
+
+↳ Leer una unidad de medida -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 8ms]
+  ✓  Responde 200
+
+↳ Leer los motivos de no envío -> 200
+  GET http://api:8000/api/v1/catalogos/motivos-no-envio/ [200 OK, 1.03kB, 48ms]
+  ✓  Responde 200
+
+↳ Crear un usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 793B, 158ms]
+  ✓  Responde 201
+
+↳ Crear un usuario de Oficina -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 790B, 150ms]
+  ✓  Responde 201
+
+↳ La mina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 787B, 154ms]
+  ✓  Responde 200
+
+↳ La mina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 253ms]
+  ✓  Responde 200
+
+↳ La mina registra un pedido urgente con tres ítems -> 201
+  POST http://api:8000/api/v1/pedidos/ [201 Created, 3.93kB, 24ms]
+  ✓  Responde 201
+
+↳ HU03 · CA2.4 · La mina no ve la bandeja -> 403
+  GET http://api:8000/api/v1/pedidos/bandeja/ [403 Forbidden, 556B, 47ms]
+  ✓  Responde 403
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 48ms]
+  ✓  Responde 204
+
+↳ La oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 784B, 159ms]
+  ✓  Responde 200
+
+↳ La oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 254ms]
+  ✓  Responde 200
+
+❏ 05 · atencion / CU-03.1 y CU-03.2 · Bandeja y lectura
+↳ HU03 · CA1.1 · La bandeja agrupa lo pendiente -> 200
+  GET http://api:8000/api/v1/pedidos/bandeja/ [200 OK, 2.28kB, 16ms]
+  ✓  Responde 200
+  ✓  El pedido está sin leer
+
+↳ HU03 · CA2.1 · Marcar el pedido como leído -> 200
+  POST http://api:8000/api/v1/pedidos/PED-2026-00003/leido/ [200 OK, 4.34kB, 17ms]
+  ✓  Responde 200
+  ✓  Queda LEIDO con la lectura
+
+↳ HU04 · CA2.4 · Personas que se pueden asignar -> 200
+  GET http://api:8000/api/v1/usuarios/opciones/?rol=OFICINA [200 OK, 533B, 47ms]
+  ✓  Responde 200
+  ✓  Incluye al usuario de oficina
+
+❏ 05 · atencion / CU-04.1 a CU-04.6 · Decidir y seguir la atención
+↳ HU04 · CA1.5 · Comprar sin responsable -> 400
+  POST http://api:8000/api/v1/items/4/decidir/ [400 Bad Request, 566B, 53ms]
+  ✓  Responde 400
+
+↳ HU04 · CA1.1 · Decidir comprar -> 200
+  POST http://api:8000/api/v1/items/4/decidir/ [200 OK, 1.17kB, 62ms]
+  ✓  Responde 200
+  ✓  Queda POR_COMPRAR
+
+↳ HU04 · CA1.8 · Con una versión vieja -> 409
+  POST http://api:8000/api/v1/items/4/decidir/ [409 Conflict, 572B, 52ms]
+  ✓  Responde 409
+
+↳ HU04 · CA2.1 · Reasignar responsables -> 200
+  POST http://api:8000/api/v1/items/4/asignar/ [200 OK, 1.17kB, 58ms]
+  ✓  Responde 200
+
+↳ HU04 · CA2.1 · Está en mis encargos -> 200
+  GET http://api:8000/api/v1/items/?mis_encargos=true [200 OK, 1.11kB, 62ms]
+  ✓  Responde 200
+  ✓  Aparece el ítem
+
+↳ HU04 · CA3.2 · Fecha de compra futura -> 400
+  POST http://api:8000/api/v1/items/4/marcar-comprado/ [400 Bad Request, 583B, 53ms]
+  ✓  Responde 400
+
+↳ HU04 · CA3.1 · Marcar como comprado -> 200
+  POST http://api:8000/api/v1/items/4/marcar-comprado/ [200 OK, 1.21kB, 59ms]
+  ✓  Responde 200
+  ✓  Pasa a almacén
+
+↳ HU04 · CA3.3 · El proveedor queda como sugerencia -> 200
+  GET http://api:8000/api/v1/items/proveedores/ [200 OK, 489B, 55ms]
+  ✓  Responde 200
+  ✓  Incluye el nuevo
+
+↳ HU04 · CA1.7 · Revertir sin comentario -> 400
+  POST http://api:8000/api/v1/items/4/revertir/ [400 Bad Request, 573B, 50ms]
+  ✓  Responde 400
+
+↳ HU04 · CA1.7 · Revertir la decisión -> 200
+  POST http://api:8000/api/v1/items/4/revertir/ [200 OK, 1.13kB, 60ms]
+  ✓  Responde 200
+  ✓  Vuelve a REGISTRADO
+
+↳ HU04 · CA4.3 · Las partes no suman el total -> 400
+  POST http://api:8000/api/v1/items/5/decidir/ [400 Bad Request, 563B, 55ms]
+  ✓  Responde 400
+
+↳ HU04 · CA4.1 · Atender en parte -> 200
+  POST http://api:8000/api/v1/items/5/decidir/ [200 OK, 1.16kB, 72ms]
+  ✓  Responde 200
+  ✓  La línea se queda con 6
+
+↳ HU04 · CA5.1 · No enviar sin motivo -> 400
+  POST http://api:8000/api/v1/items/6/decidir/ [400 Bad Request, 579B, 53ms]
+  ✓  Responde 400
+
+↳ HU04 · CA5.1 · No enviar con motivo -> 200
+  POST http://api:8000/api/v1/items/6/decidir/ [200 OK, 1.13kB, 67ms]
+  ✓  Responde 200
+
+↳ HU04 · CA5.2 · Bandeja de no enviados -> 200
+  GET http://api:8000/api/v1/items/?estado=NO_ENVIADO [200 OK, 1.09kB, 60ms]
+  ✓  Responde 200
+  ✓  Aparece con su motivo
+
+↳ HU04 · CA5.3 · Reevaluar -> 200
+  POST http://api:8000/api/v1/items/6/reevaluar/ [200 OK, 1.12kB, 58ms]
+  ✓  Responde 200
+
+↳ HU04 · CA1.4 · Consultar a la mina -> 200
+  POST http://api:8000/api/v1/items/6/decidir/ [200 OK, 1.3kB, 63ms]
+  ✓  Responde 200
+
+↳ HU04 · CA6.2 · Postergar para una fecha pasada -> 400
+  POST http://api:8000/api/v1/items/4/decidir/ [400 Bad Request, 581B, 54ms]
+  ✓  Responde 400
+
+↳ HU04 · CA6.1 · Postergar -> 200
+  POST http://api:8000/api/v1/items/4/decidir/ [200 OK, 1.14kB, 63ms]
+  ✓  Responde 200
+
+↳ HU04 · CA1.9 · Decidir un postergado -> 409
+  POST http://api:8000/api/v1/items/4/decidir/ [409 Conflict, 570B, 55ms]
+  ✓  Responde 409
+
+❏ 05 · atencion / Limpieza
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 51ms]
+  ✓  Responde 204
+
+↳ El Administrador vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 166ms]
+  ✓  Responde 200
+
+↳ Desactivar al usuario de mina -> 200
+  POST http://api:8000/api/v1/usuarios/8/desactivar/ [200 OK, 765B, 54ms]
+  ✓  Responde 200
+
+↳ Desactivar al usuario de oficina -> 200
+  POST http://api:8000/api/v1/usuarios/9/desactivar/ [200 OK, 762B, 51ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+❏ 06 · notificaciones / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 47ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 165ms]
+  ✓  Responde 200
+
+↳ Leer una unidad de medida -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 7ms]
+  ✓  Responde 200
+
+↳ Crear un usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 791B, 152ms]
+  ✓  Responde 201
+
+↳ Crear un usuario de Oficina -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 788B, 177ms]
+  ✓  Responde 201
+
+↳ La mina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 785B, 153ms]
+  ✓  Responde 200
+
+↳ La mina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 251ms]
+  ✓  Responde 200
+
+↳ La mina registra un pedido urgente -> 201
+  POST http://api:8000/api/v1/pedidos/ [201 Created, 2.05kB, 19ms]
+  ✓  Responde 201
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 47ms]
+  ✓  Responde 204
+
+↳ La oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 782B, 156ms]
+  ✓  Responde 200
+
+↳ La oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 252ms]
+  ✓  Responde 200
+
+❏ 06 · notificaciones / CU-08.2 · Bandeja
+↳ HU08 · CA2.1 · El pedido urgente llegó a la bandeja -> 200
+  GET http://api:8000/api/v1/notificaciones/?leida=false [200 OK, 745B, 53ms]
+  ✓  Responde 200
+  ✓  Dice que es urgente (CA1.1)
+
+↳ HU08 · CA2.2 · Abrirlo lo marca como leído -> 200
+  POST http://api:8000/api/v1/notificaciones/7/leida/ [200 OK, 687B, 52ms]
+  ✓  Responde 200
+  ✓  Queda leído
+
+↳ HU08 · CA1.2 · La oficina consulta al solicitante -> 200
+  POST http://api:8000/api/v1/items/8/decidir/ [200 OK, 1.3kB, 66ms]
+  ✓  Responde 200
+
+↳ HU08 · CA2.3 · Marcar todas como leídas -> 200
+  POST http://api:8000/api/v1/notificaciones/marcar-todas/ [200 OK, 475B, 50ms]
+  ✓  Responde 200
+
+↳ HU08 · CA2.3 · El contador queda en cero -> 200
+  GET http://api:8000/api/v1/notificaciones/?leida=false [200 OK, 518B, 50ms]
+  ✓  Responde 200
+  ✓  Sin pendientes
+
+❏ 06 · notificaciones / CU-08.1 · Avisos y suscripción
+↳ HU08 · CA1.4 · La clave pública para suscribirse -> 200
+  GET http://api:8000/api/v1/suscripciones-push/clave-publica/ [200 OK, 488B, 50ms]
+  ✓  Responde 200
+  ✓  Trae el campo
+
+↳ HU08 · CA1.4 · Registrar el navegador -> 201
+  POST http://api:8000/api/v1/suscripciones-push/ [201 Created, 433B, 51ms]
+  ✓  Responde 201
+
+↳ HU08 · CA1.4 · Una dirección interna se rechaza -> 400
+  POST http://api:8000/api/v1/suscripciones-push/ [400 Bad Request, 584B, 51ms]
+  ✓  Responde 400
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 52ms]
+  ✓  Responde 204
+
+↳ La mina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 786B, 163ms]
+  ✓  Responde 200
+
+↳ HU08 · CA1.2 · La consulta le llegó al solicitante -> 200
+  GET http://api:8000/api/v1/notificaciones/ [200 OK, 762B, 50ms]
+  ✓  Responde 200
+  ✓  Es una consulta
+
+↳ HU08 · CA2.2 · No puede marcar el aviso de otra persona -> 404
+  POST http://api:8000/api/v1/notificaciones/7/leida/ [404 Not Found, 521B, 50ms]
+  ✓  Responde 404
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 50ms]
+  ✓  Responde 204
+
+↳ HU08 · CA2.1 · Sin sesión no hay bandeja -> 401
+  GET http://api:8000/api/v1/notificaciones/ [401 Unauthorized, 429B, 43ms]
+  ✓  Responde 401
+
+❏ 07 · mantenimiento / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 44ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 171ms]
+  ✓  Responde 200
+
+↳ Leer una unidad de medida -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 9ms]
+  ✓  Responde 200
+
+↳ Crear un usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 798B, 152ms]
+  ✓  Responde 201
+
+↳ Crear un usuario de Oficina -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 795B, 150ms]
+  ✓  Responde 201
+
+↳ La mina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 792B, 154ms]
+  ✓  Responde 200
+
+↳ La mina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 253ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 51ms]
+  ✓  Responde 204
+
+↳ La oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 789B, 155ms]
+  ✓  Responde 200
+
+↳ La oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 253ms]
+  ✓  Responde 200
+
+↳ Leer un tipo de equipo -> 200
+  GET http://api:8000/api/v1/catalogos/tipos-equipo/ [200 OK, 786B, 49ms]
+  ✓  Responde 200
+
+↳ HU07 · CA5.1 · La oficina agrega un taller -> 201
+  POST http://api:8000/api/v1/catalogos/talleres/ [201 Created, 561B, 51ms]
+  ✓  Responde 201
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 48ms]
+  ✓  Responde 204
+
+❏ 07 · mantenimiento / La unidad minera reporta
+↳ La mina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 793B, 157ms]
+  ✓  Responde 200
+
+↳ HU07 · CA1.2 · Registrar un equipo nuevo -> 201
+  POST http://api:8000/api/v1/equipos/ [201 Created, 730B, 52ms]
+  ✓  Responde 201
+
+↳ HU07 · CA1.2 · El código interno no se repite -> 400
+  POST http://api:8000/api/v1/equipos/ [400 Bad Request, 582B, 51ms]
+  ✓  Responde 400
+
+↳ HU07 · CA1.5 · Una fecha de falla futura se rechaza -> 400
+  POST http://api:8000/api/v1/ordenes/ [400 Bad Request, 587B, 52ms]
+  ✓  Responde 400
+
+↳ HU07 · CA1.1 · Reportar la falla -> 201
+  POST http://api:8000/api/v1/ordenes/ [201 Created, 1.24kB, 63ms]
+  ✓  Responde 201
+  ✓  Código MAN y estado REPORTADO
+
+↳ HU07 · CA1.3 · Con una orden abierta no se reporta otra -> 400
+  POST http://api:8000/api/v1/ordenes/ [400 Bad Request, 606B, 51ms]
+  ✓  Responde 400
+  ✓  Dice cuál es la vigente
+
+↳ HU07 · CA8.3 · El historial del equipo -> 200
+  GET http://api:8000/api/v1/equipos/1/historial/ [200 OK, 777B, 54ms]
+  ✓  Responde 200
+  ✓  Trae su orden
+
+↳ HU07 · CA6.1 · La mina no da de baja -> 403
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00001/dar-de-baja/ [403 Forbidden, 551B, 48ms]
+  ✓  Responde 403
+
+↳ Otro equipo, para resolverlo en la mina -> 201
+  POST http://api:8000/api/v1/equipos/ [201 Created, 698B, 52ms]
+  ✓  Responde 201
+
+↳ Reportar su falla -> 201
+  POST http://api:8000/api/v1/ordenes/ [201 Created, 1.22kB, 67ms]
+  ✓  Responde 201
+
+↳ HU07 · CA2.4 · Sin comentario no se cierra -> 400
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00002/cambiar-etapa/ [400 Bad Request, 579B, 52ms]
+  ✓  Responde 400
+
+↳ HU07 · CA2.4 · Resuelta en la mina: se cierra -> 200
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00002/cambiar-etapa/ [200 OK, 1.48kB, 17ms]
+  ✓  Responde 200
+  ✓  En operación
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 47ms]
+  ✓  Responde 204
+
+❏ 07 · mantenimiento / La oficina hace seguimiento
+↳ La oficina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 790B, 151ms]
+  ✓  Responde 200
+
+↳ HU07 · CA1.1 · El aviso llegó a la oficina -> 200
+  GET http://api:8000/api/v1/notificaciones/?leida=false [200 OK, 1.29kB, 52ms]
+  ✓  Responde 200
+  ✓  Aviso de la falla
+
+↳ HU07 · CA1.4 · Abiertas: primero las que detienen la operación -> 200
+  GET http://api:8000/api/v1/ordenes/?situacion=abiertas [200 OK, 821B, 54ms]
+  ✓  Responde 200
+  ✓  La primera detiene la operación
+
+↳ HU07 · CA8.1 · Dónde está cada equipo -> 200
+  GET http://api:8000/api/v1/equipos/ubicacion/ [200 OK, 730B, 53ms]
+  ✓  Responde 200
+  ✓  En la unidad minera
+
+↳ HU07 · CA8.2 · Filtrar por estado -> 200
+  GET http://api:8000/api/v1/ordenes/?estado=EN_TALLER [200 OK, 524B, 55ms]
+  ✓  Responde 200
+
+↳ HU07 · CA2.2 · De reportado no se pasa al taller -> 409
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00001/cambiar-etapa/ [409 Conflict, 583B, 59ms]
+  ✓  Responde 409
+
+↳ HU07 · CA2.5 · La orden con su línea de tiempo -> 200
+  GET http://api:8000/api/v1/ordenes/MAN-2026-00001/ [200 OK, 1.21kB, 57ms]
+  ✓  Responde 200
+  ✓  Tiene el reporte
+
+↳ HU07 · CA7.3 · Tiempos: lo no recorrido va sin tiempo -> 200
+  GET http://api:8000/api/v1/ordenes/MAN-2026-00001/tiempos/ [200 OK, 863B, 56ms]
+  ✓  Responde 200
+  ✓  Sin tiempo, no cero
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 50ms]
+  ✓  Responde 204
+
+❏ 08 · despachos / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 44ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 169ms]
+  ✓  Responde 200
+
+↳ Leer una unidad de medida -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 8ms]
+  ✓  Responde 200
+
+↳ Crear un usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 794B, 153ms]
+  ✓  Responde 201
+
+↳ Crear un usuario de Oficina -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 791B, 155ms]
+  ✓  Responde 201
+
+↳ La mina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 788B, 188ms]
+  ✓  Responde 200
+
+↳ La mina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 268ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 66ms]
+  ✓  Responde 204
+
+↳ La oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 785B, 158ms]
+  ✓  Responde 200
+
+↳ La oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 255ms]
+  ✓  Responde 200
+
+↳ Quién soy (la oficina) -> 200
+  GET http://api:8000/api/v1/sesion/actual/ [200 OK, 656B, 53ms]
+  ✓  Responde 200
+
+↳ Leer un tipo de vehículo -> 200
+  GET http://api:8000/api/v1/catalogos/tipos-vehiculo/ [200 OK, 756B, 58ms]
+  ✓  Responde 200
+
+↳ Leer un tipo de equipo -> 200
+  GET http://api:8000/api/v1/catalogos/tipos-equipo/ [200 OK, 786B, 54ms]
+  ✓  Responde 200
+
+↳ Agregar un taller -> 201
+  POST http://api:8000/api/v1/catalogos/talleres/ [201 Created, 558B, 60ms]
+  ✓  Responde 201
+
+↳ HU05 · CA1.1 · Registrar el vehículo del viaje -> 201
+  POST http://api:8000/api/v1/vehiculos/ [201 Created, 799B, 15ms]
+  ✓  Responde 201
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+❏ 08 · despachos / La unidad minera pide y envía equipos
+↳ La mina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 789B, 153ms]
+  ✓  Responde 200
+
+↳ Registrar el pedido que se va a despachar -> 201
+  POST http://api:8000/api/v1/pedidos/ [201 Created, 3kB, 31ms]
+  ✓  Responde 201
+
+↳ Registrar un equipo averiado -> 201
+  POST http://api:8000/api/v1/equipos/ [201 Created, 698B, 56ms]
+  ✓  Responde 201
+
+↳ Reportar su falla -> 201
+  POST http://api:8000/api/v1/ordenes/ [201 Created, 1.19kB, 61ms]
+  ✓  Responde 201
+
+↳ Registrar otro equipo averiado -> 201
+  POST http://api:8000/api/v1/equipos/ [201 Created, 700B, 51ms]
+  ✓  Responde 201
+
+↳ Reportar la falla del segundo -> 201
+  POST http://api:8000/api/v1/ordenes/ [201 Created, 1.19kB, 61ms]
+  ✓  Responde 201
+
+↳ HU05 · CA2.6 · La mina no envía hacia la mina -> 403
+  POST http://api:8000/api/v1/despachos/ [403 Forbidden, 591B, 51ms]
+  ✓  Responde 403
+
+↳ HU05 · CA2.6 · La mina envía los equipos a la oficina -> 201
+  POST http://api:8000/api/v1/despachos/ [201 Created, 1.92kB, 35ms]
+  ✓  Responde 201
+  ✓  Viajan dos equipos
+
+↳ HU05 · CA1.5 · La mina no ve el DNI ni el teléfono -> 200
+  GET http://api:8000/api/v1/vehiculos/ [200 OK, 1.13kB, 52ms]
+  ✓  Responde 200
+  ✓  Sin datos personales
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 47ms]
+  ✓  Responde 204
+
+❏ 08 · despachos / La oficina despacha
+↳ La oficina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 786B, 157ms]
+  ✓  Responde 200
+
+↳ HU05 · CA2.1 · La oficina recibe los equipos -> 200
+  POST http://api:8000/api/v1/despachos/DES-2026-00001/recepcion/ [200 OK, 1.94kB, 27ms]
+  ✓  Responde 200
+  ✓  Recibido
+
+↳ HU07 · CA6.1 · Dar de baja el segundo equipo en la oficina -> 200
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00004/dar-de-baja/ [200 OK, 1.98kB, 15ms]
+  ✓  Responde 200
+  ✓  Dado de baja
+
+↳ HU07 · CA2.1 · Entregar el primero al taller -> 200
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00003/cambiar-etapa/ [200 OK, 1.98kB, 14ms]
+  ✓  Responde 200
+
+↳ HU07 · CA3.1 · Recogerlo: queda en almacén -> 200
+  POST http://api:8000/api/v1/ordenes/MAN-2026-00003/cambiar-etapa/ [200 OK, 2.2kB, 15ms]
+  ✓  Responde 200
+  ✓  En almacén
+
+↳ HU03 · CA2.1 · Marcar el pedido como leído -> 200
+  POST http://api:8000/api/v1/pedidos/PED-2026-00005/leido/ [200 OK, 3.33kB, 18ms]
+  ✓  Responde 200
+
+↳ Atender de stock el primer ítem -> 200
+  POST http://api:8000/api/v1/items/9/decidir/ [200 OK, 1.17kB, 55ms]
+  ✓  Responde 200
+
+↳ Atender de stock el segundo -> 200
+  POST http://api:8000/api/v1/items/10/decidir/ [200 OK, 1.17kB, 64ms]
+  ✓  Responde 200
+
+↳ HU05 · CA2.4 · Más de lo que hay -> 400
+  POST http://api:8000/api/v1/despachos/ [400 Bad Request, 604B, 52ms]
+  ✓  Responde 400
+
+↳ HU05 · CA2.7 · Sin carga y sin motivo -> 400
+  POST http://api:8000/api/v1/despachos/ [400 Bad Request, 589B, 50ms]
+  ✓  Responde 400
+
+↳ HU07 · CA4.5 · Un equipo dado de baja no viaja -> 409
+  POST http://api:8000/api/v1/despachos/ [409 Conflict, 594B, 56ms]
+  ✓  Responde 409
+
+↳ HU05 · CA2.3 · Despachar 6 de 10, los guantes y el equipo reparado -> 201
+  POST http://api:8000/api/v1/despachos/ [201 Created, 2.32kB, 29ms]
+  ✓  Responde 201
+  ✓  Código DES y conductor habitual
+  ✓  Había 10 y van 6
+
+↳ HU05 · CA2.3 · El saldo de 4 sigue en almacén -> 200
+  GET http://api:8000/api/v1/items/?estado=EN_ALMACEN [200 OK, 1.7kB, 10ms]
+  ✓  Responde 200
+  ✓  Quedan 4
+
+↳ HU05 · CA3.1 · La guía de despacho -> 200
+  GET http://api:8000/api/v1/despachos/DES-2026-00002/guia/ [200 OK, 1.2kB, 53ms]
+  ✓  Responde 200
+  ✓  Con ítems y equipo
+
+↳ HU05 · CA2.8 · Ajustar la salida -> 200
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/confirmar-salida/ [200 OK, 2.31kB, 18ms]
+  ✓  Responde 200
+
+↳ RN22 · Con una versión vieja -> 409
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/confirmar-salida/ [409 Conflict, 572B, 56ms]
+  ✓  Responde 409
+
+↳ HU06 · CA1.1 · La oficina no confirma lo que va a la mina -> 403
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [403 Forbidden, 561B, 58ms]
+  ✓  Responde 403
+
+↳ Otro viaje con el saldo, por error -> 201
+  POST http://api:8000/api/v1/despachos/ [201 Created, 1.5kB, 27ms]
+  ✓  Responde 201
+
+↳ HU05 · CA5.1 · Anular exige el motivo -> 400
+  POST http://api:8000/api/v1/despachos/DES-2026-00003/anular/ [400 Bad Request, 564B, 54ms]
+  ✓  Responde 400
+
+↳ HU05 · CA5.1 · Anular: los ítems vuelven al almacén -> 200
+  POST http://api:8000/api/v1/despachos/DES-2026-00003/anular/ [200 OK, 1.51kB, 46ms]
+  ✓  Responde 200
+  ✓  Anulado y en almacén
+
+↳ HU05 · CA4.1 · Salidas y llegadas del vehículo -> 200
+  GET http://api:8000/api/v1/vehiculos/2/historial/ [200 OK, 1.2kB, 58ms]
+  ✓  Responde 200
+  ✓  Tres viajes
+
+↳ HU05 · CA2.1 · Los que están en tránsito -> 200
+  GET http://api:8000/api/v1/despachos/?estado=EN_TRANSITO&sentido=HACIA_MINA [200 OK, 2.13kB, 15ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 50ms]
+  ✓  Responde 204
+
+❏ 08 · despachos / La unidad minera recibe
+↳ La mina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 789B, 150ms]
+  ✓  Responde 200
+
+↳ HU05 · CA2.1 · El aviso llegó a la mina -> 200
+  GET http://api:8000/api/v1/notificaciones/?leida=false [200 OK, 2.18kB, 8ms]
+  ✓  Responde 200
+  ✓  Aviso del despacho
+
+↳ HU06 · CA1.4 · Más de lo enviado -> 400
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [400 Bad Request, 659B, 54ms]
+  ✓  Responde 400
+
+↳ HU06 · CA1.5 · Dañado sin comentario -> 400
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [400 Bad Request, 587B, 59ms]
+  ✓  Responde 400
+
+↳ HU06 · CA1.1 y CA1.3 · Recibir: un faltante, un dañado y el equipo -> 200
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [200 OK, 2.45kB, 34ms]
+  ✓  Responde 200
+  ✓  Recibido, con un faltante
+  ✓  Se puede reponer lo dañado
+
+↳ HU07 · CA4.4 · El equipo vuelve a operar -> 200
+  GET http://api:8000/api/v1/ordenes/MAN-2026-00003/ [200 OK, 2.76kB, 11ms]
+  ✓  Responde 200
+  ✓  En operación
+
+↳ HU06 · CA3.1 · Pedir la reposición -> 201
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [201 Created, 2.46kB, 30ms]
+  ✓  Responde 201
+  ✓  Ya no se ofrece
+
+↳ HU06 · CA3.4 · No se repone dos veces -> 400
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [400 Bad Request, 554B, 57ms]
+  ✓  Responde 400
+
+↳ HU06 · CA1.6 · Lo recibido no se vuelve a recibir -> 409
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/recepcion/ [409 Conflict, 563B, 55ms]
+  ✓  Responde 409
+
+↳ HU05 · CA5.2 · La mina no anula lo de la oficina -> 403
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/anular/ [403 Forbidden, 584B, 63ms]
+  ✓  Responde 403
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 51ms]
+  ✓  Responde 204
+
+❏ 08 · despachos / La oficina da seguimiento
+↳ La oficina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 786B, 207ms]
+  ✓  Responde 200
+
+↳ HU06 · CA2.1 · El faltante avisa a la oficina -> 200
+  GET http://api:8000/api/v1/notificaciones/?leida=false [200 OK, 1.95kB, 8ms]
+  ✓  Responde 200
+  ✓  Aviso de faltante
+
+↳ HU06 · CA2.1 · El faltante está en la bandeja -> 200
+  GET http://api:8000/api/v1/pedidos/bandeja/ [200 OK, 2.86kB, 21ms]
+  ✓  Responde 200
+
+↳ HU05 · CA5.2 · Con recepciones no se anula -> 409
+  POST http://api:8000/api/v1/despachos/DES-2026-00002/anular/ [409 Conflict, 563B, 55ms]
+  ✓  Responde 409
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 48ms]
+  ✓  Responde 204
+
+❏ 09 · reportes / Preparación
+↳ Preparación · Token CSRF -> 200
+  GET http://api:8000/api/v1/sesion/csrf/ [200 OK, 535B, 45ms]
+  ✓  Responde 200
+
+↳ El Administrador inicia sesión -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 160ms]
+  ✓  Responde 200
+
+↳ Leer una unidad de medida -> 200
+  GET http://api:8000/api/v1/catalogos/unidades-medida/ [200 OK, 1.96kB, 10ms]
+  ✓  Responde 200
+
+↳ Crear un usuario de Unidad Minera -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 793B, 173ms]
+  ✓  Responde 201
+
+↳ Crear un usuario de Oficina -> 201
+  POST http://api:8000/api/v1/usuarios/ [201 Created, 790B, 172ms]
+  ✓  Responde 201
+
+↳ La mina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 787B, 156ms]
+  ✓  Responde 200
+
+↳ La mina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 257ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 50ms]
+  ✓  Responde 204
+
+↳ La oficina entra con su clave temporal -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 784B, 155ms]
+  ✓  Responde 200
+
+↳ La oficina cambia su clave -> 200
+  POST http://api:8000/api/v1/sesion/cambiar-clave/ [200 OK, 504B, 254ms]
+  ✓  Responde 200
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 49ms]
+  ✓  Responde 204
+
+↳ La mina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 788B, 159ms]
+  ✓  Responde 200
+
+↳ Registrar un pedido para medir -> 201
+  POST http://api:8000/api/v1/pedidos/ [201 Created, 2.06kB, 23ms]
+  ✓  Responde 201
+
+↳ Cerrar la sesión de la mina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 47ms]
+  ✓  Responde 204
+
+↳ La oficina vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 785B, 151ms]
+  ✓  Responde 200
+
+↳ La oficina lee el pedido -> 200
+  POST http://api:8000/api/v1/pedidos/PED-2026-00006/leido/ [200 OK, 2.31kB, 18ms]
+  ✓  Responde 200
+
+❏ 09 · reportes / CU-09.3 · Buscar y filtrar
+↳ HU10 · La oficina no ve los indicadores -> 403
+  GET http://api:8000/api/v1/reportes/indicadores/ [403 Forbidden, 556B, 49ms]
+  ✓  Responde 403
+
+↳ HU10 · La oficina no exporta a Excel -> 403
+  GET http://api:8000/api/v1/pedidos/?formato=xlsx [403 Forbidden, 562B, 48ms]
+  ✓  Responde 403
+
+↳ HU09 · CA3.2 · La oficina busca sin tildes ni mayúsculas -> 200
+  GET http://api:8000/api/v1/pedidos/?buscar=RODAMIENTO%20CONICO [200 OK, 945B, 59ms]
+  ✓  Responde 200
+  ✓  Encuentra el pedido
+
+↳ HU09 · CA3.1 · Varios filtros a la vez -> 200
+  GET http://api:8000/api/v1/pedidos/?buscar=rodamiento&desde=2026-12-30&hasta=2026-12-30&estado=LEIDO [200 OK, 945B, 58ms]
+  ✓  Responde 200
+  ✓  Todos cumplen los filtros
+
+↳ HU09 · CA3.1 · Un filtro que nada cumple -> 200
+  GET http://api:8000/api/v1/pedidos/?buscar=rodamiento&desde=2026-12-31 [200 OK, 524B, 55ms]
+  ✓  Responde 200
+  ✓  Sin resultados
+
+↳ HU09 · CA3.3 · Buscar despachos (paginado) -> 200
+  GET http://api:8000/api/v1/despachos/?buscar=rodamiento [200 OK, 524B, 56ms]
+  ✓  Responde 200
+  ✓  Paginado
+
+↳ HU09 · Buscar órdenes de mantenimiento -> 200
+  GET http://api:8000/api/v1/ordenes/?buscar=compresora [200 OK, 524B, 55ms]
+  ✓  Responde 200
+  ✓  Paginado
+
+↳ Cerrar la sesión de la oficina -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 51ms]
+  ✓  Responde 204
+
+❏ 09 · reportes / CU-10.1 y CU-10.2 · Indicadores y reportes
+↳ El Administrador vuelve a entrar -> 200
+  POST http://api:8000/api/v1/sesion/iniciar/ [200 OK, 783B, 160ms]
+  ✓  Responde 200
+
+↳ HU10 · CA2.1 · Indicadores I1 a I7 del día -> 200
+  GET http://api:8000/api/v1/reportes/indicadores/?desde=2026-12-30&hasta=2026-12-30 [200 OK, 1.96kB, 19ms]
+  ✓  Responde 200
+  ✓  Siete indicadores
+  ✓  Cuenta los pedidos del periodo
+
+↳ HU10 · CA2.2 · Un periodo sin datos no inventa ceros -> 200
+  GET http://api:8000/api/v1/reportes/indicadores/?desde=2020-01-01&hasta=2020-01-31 [200 OK, 1.99kB, 11ms]
+  ✓  Responde 200
+  ✓  Todos sin datos
+
+↳ HU10 · CA1.1 · Pedidos por estado -> 200
+  GET http://api:8000/api/v1/reportes/pedidos-por-estado/?desde=2026-12-30&hasta=2026-12-30 [200 OK, 821B, 50ms]
+  ✓  Responde 200
+  ✓  Trae título, columnas y filas
+
+↳ HU10 · CA1.1 · Tiempos de lectura y de atención -> 200
+  GET http://api:8000/api/v1/reportes/tiempos-de-lectura-y-atencion/?desde=2026-12-30&hasta=2026-12-30 [200 OK, 1.98kB, 11ms]
+  ✓  Responde 200
+  ✓  Trae título, columnas y filas
+
+↳ HU10 · CA1.1 · Faltantes por despacho -> 200
+  GET http://api:8000/api/v1/reportes/faltantes-por-despacho/?desde=2026-12-30&hasta=2026-12-30 [200 OK, 1.08kB, 54ms]
+  ✓  Responde 200
+  ✓  Trae título, columnas y filas
+
+↳ HU10 · CA1.1 · Despachos por vehículo -> 200
+  GET http://api:8000/api/v1/reportes/despachos-por-vehiculo/?desde=2026-12-30&hasta=2026-12-30 [200 OK, 896B, 58ms]
+  ✓  Responde 200
+  ✓  Trae título, columnas y filas
+
+↳ HU10 · CA1.1 · Tiempos de mantenimiento -> 200
+  GET http://api:8000/api/v1/reportes/tiempos-de-mantenimiento/?desde=2026-12-30&hasta=2026-12-30 [200 OK, 2.45kB, 11ms]
+  ✓  Responde 200
+  ✓  Trae título, columnas y filas
+
+↳ HU10 · CA1.2 · Reporte sin datos -> 200
+  GET http://api:8000/api/v1/reportes/faltantes-por-despacho/?desde=2020-01-01&hasta=2020-01-31 [200 OK, 883B, 49ms]
+  ✓  Responde 200
+  ✓  Sin filas y sin error
+
+↳ HU10 · CA1.3 · Rango al revés -> 400
+  GET http://api:8000/api/v1/reportes/pedidos-por-estado/?desde=2026-12-31&hasta=2026-12-01 [400 Bad Request, 583B, 50ms]
+  ✓  Responde 400
+  ✓  Señala el campo
+
+↳ Un reporte que no existe -> 404
+  GET http://api:8000/api/v1/reportes/inventado/ [404 Not Found, 508B, 49ms]
+  ✓  Responde 404
+
+❏ 09 · reportes / CU-10.3 · Exportar a Excel
+↳ HU10 · CA3.1 · Exportar los indicadores -> 200
+  GET http://api:8000/api/v1/reportes/indicadores/?formato=xlsx [200 OK, 5.96kB, 27ms]
+  ✓  Responde 200
+  ✓  Es un archivo de Excel
+  ✓  Se descarga con su nombre
+
+↳ HU10 · CA3.1 · Exportar un reporte -> 200
+  GET http://api:8000/api/v1/reportes/pedidos-por-estado/?formato=xlsx [200 OK, 5.61kB, 12ms]
+  ✓  Responde 200
+  ✓  Es un archivo de Excel
+  ✓  Se descarga con su nombre
+
+↳ HU10 · CA3.3 · Exportar un reporte sin registros -> 200
+  GET http://api:8000/api/v1/reportes/despachos-por-vehiculo/?desde=2020-01-01&hasta=2020-01-31&formato=xlsx [200 OK, 5.57kB, 10ms]
+  ✓  Responde 200
+  ✓  Es un archivo de Excel
+  ✓  Se descarga con su nombre
+
+↳ HU10 · CA3.1 · Exportar la búsqueda de pedidos -> 200
+  GET http://api:8000/api/v1/pedidos/?buscar=rodamiento&formato=xlsx [200 OK, 5.78kB, 14ms]
+  ✓  Responde 200
+  ✓  Es un archivo de Excel
+  ✓  Se descarga con su nombre
+
+↳ HU10 · CA3.1 · Exportar los despachos -> 200
+  GET http://api:8000/api/v1/despachos/?formato=xlsx [200 OK, 5.94kB, 14ms]
+  ✓  Responde 200
+  ✓  Es un archivo de Excel
+  ✓  Se descarga con su nombre
+
+↳ HU10 · CA3.1 · Exportar las órdenes -> 200
+  GET http://api:8000/api/v1/ordenes/?formato=xlsx [200 OK, 5.94kB, 11ms]
+  ✓  Responde 200
+  ✓  Es un archivo de Excel
+  ✓  Se descarga con su nombre
+
+↳ Cerrar la sesión de el Administrador -> 204
+  POST http://api:8000/api/v1/sesion/cerrar/ [204 No Content, 392B, 47ms]
+  ✓  Responde 204
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │               339 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │               678 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │               374 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               481 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 30.9s                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 180.53kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 76ms [min: 7ms, max: 268ms, s.d.: 61ms] │
+└────────────────────────────────────────────────────────────────┘

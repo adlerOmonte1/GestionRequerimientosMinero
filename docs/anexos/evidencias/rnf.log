@@ -1,0 +1,29 @@
+## RNF10 · algoritmo de las contraseñas guardadas
+pbkdf2_sha256|17
+## RNF12 · la cuenta de la API no modifica ni borra la auditoría
+ERROR:  permission denied for table evento_auditoria
+ERROR:  permission denied for table evento_auditoria
+ERROR:  permission denied for table historial_estado_item
+ERROR:  permission denied for table historial_estado_pedido
+## RNF11 · sin sesión
+401 pedidos/
+401 pedidos/bandeja/
+401 items/
+401 despachos/
+401 ordenes/
+401 vehiculos/
+401 usuarios/
+401 auditoria/
+401 reportes/indicadores/
+401 notificaciones/
+404 parametros/
+401 catalogos/unidades-medida/
+## RNF21 · OpenAPI
+0
+90
+104
+## RNF20 · mensajes convencionales
+      82
+2
+dfba529 docs(Avance): Plan de Avance
+f58a49e Inicializar Proyecto Gestion de Requerimientos Minero

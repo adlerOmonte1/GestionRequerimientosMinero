@@ -1,0 +1,41 @@
+Comprobaciones estáticas del 30/12/2026
+
+## ruff
+All checks passed!
+
+## ruffformat
+337 files already formatted
+
+## legibilidad
+python3 scripts/dev/validar_legibilidad.py
+
+Legibilidad: 0 problema(s)
+python3 scripts/dev/validar_estilos.py
+Estilos: 0 hallazgos en el frontend.
+
+## validar_docs
+[enlaces] OK
+[mermaid] OK
+[casos] OK
+[secuencias] OK
+[requerimientos] OK
+[modulos] OK
+[cifras] OK
+[generados] OK
+[skills] OK
+[agentes] OK
+
+Casos de uso: 49 · Criterios: 202 · RF: 53
+0 problema(s)
+
+## frontlint
+ Container consmin-anexos-web-run-2478b014c169 Creating 
+ Container consmin-anexos-web-run-2478b014c169 Created 
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+> prettier --check "src/**/*.{ts,html,scss,json}"
+
+Checking formatting...
+All matched files use Prettier code style!
